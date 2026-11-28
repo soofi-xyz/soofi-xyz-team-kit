@@ -154,14 +154,50 @@ Field mapping from the extractor → loan:
 Link: borrower `person` —`person_has_loan`→ `loan` ←`property_has_loan`— `property`
 (the parcel matched in Stage 3).
 
-### ⚠️ Lexicon gap to confirm before loading
-Recorded security instruments usually **do not state the note rate**, and the prepayment
-penalty is only knowable from a rider or the program rule. If `note_rate_percent` /
-`prepayment_penalty_indicator` (or `loan_amount`/`note_amount`) are **required** in the
-live lexicon, loads will fail. Per the Nov-27 meeting the plan is to make these
-**nullable** (and estimate the rate later from the average market rate at the note date).
-Verify the required-fields state with the lexicon owner (Unown/Uxie) and request the
-nullability change before a bulk load.
+### ✅ The `loan` lexicon EXISTS — verified against live Persist (2026-11-28)
+A `describe_schema(["loan"])` against the live graph **confirms the `loan` vertex is present**
+with every field above, **and** the link edges we need: `property_has_loan`, `person_has_loan`,
+`terms_of_loan__has_loan`, `finance_relation__has_loan`. So mortgage data has a real target in
+the lexicon today — no new vertex is required. (This resolves the open "does the lexicon support
+mortgage?" question from the call: it does.)
+
+### ⚠️ The one gap: required-field nullability
+Recorded security instruments usually **do not state the note rate**, and the prepayment penalty
+is only knowable from a rider or the program rule. If `note_rate_percent` /
+`prepayment_penalty_indicator` (or `loan_amount`/`note_amount`) turn out to be **required** in the
+live lexicon, loads will fail. Per the Nov-27 meeting the plan is to make these **nullable** (and
+estimate the rate later from the market rate at the note date). The e2e test below will surface
+exactly which fields block; request the nullability change from the lexicon owner (Unown/Uxie)
+for any that do.
+
+---
+
+## 5b. Stage 5 — End-to-end into Persist (the `loan` data group) — **next: Richard**
+
+This is the only piece not yet built. Prove the **extract → transform → validate → persist** cycle
+on a **handful of real documents (1–3 per county)** before anyone distributes counties to mine.
+Use the **same `elephant-cli` path county data uses** (see the `build-county-transform` and
+`county-ingest-run` skills) — just targeting the `loan` vertex instead of `property`:
+
+1. **Extract** — run the terra pipeline (`aws/extract-run.mjs`, §3) on a few S3 docs per county →
+   validated `loan` records (`extracted/<ST>/<county>/<year>/<inst>.json`).
+2. **Map → lexicon JSON** — apply the field mapping in §5 (`program`→`mortgage_type`,
+   `loanAmount`→`loan_amount`+`note_amount`, dates, rate, lender) to produce a `loan` fact, plus a
+   `person` (borrower, from the index `grantors`) and the parcel link (§3).
+3. **Validate** — `elephant-cli validate <dir> --output-csv errors.csv`. **This is the real test:**
+   it tells you which required fields are missing (expect `note_rate_percent` /
+   `prepayment_penalty_indicator`). Record them → that's the nullability ask above.
+4. **Hash + submit/persist** — `elephant-cli hash`, then the normal submit/ingestion path, exactly
+   as county data is pushed. Confirm the `loan` + `person` + edges land in Persist (query with the
+   read-only Persist MCP).
+5. **Parcel match** — for Duval, `src/mortgage/parcel-link.mjs` (`parcelIdFromRecord`) links the
+   PIN → `property`; for no-PIN / other counties there is **no parcel join yet** (§3 gap — design
+   the appraiser crosswalk). The test can persist the `loan`+`person` without the parcel edge where
+   the PIN is absent, and flag it.
+
+**Done = one document per county visible in Persist as a `loan` with its borrower `person` (and a
+`property_has_loan` edge where a parcel was matched), and a written list of any lexicon fields that
+had to be made nullable.** Then counties can be distributed to mine at scale.
 
 ---
 
@@ -181,12 +217,17 @@ Run from `skills/use-oracle/runtime`.
 
 ## 7. What's left (the teammate's scope)
 
-1. **Extract at scale:** Textract (pages 1–4) + `extractLoanTerms` over the S3 documents;
-   write results keyed by instrument. Comprehend only as an optional name fallback.
-2. **Link:** borrower (index names → `person`), parcel (PIN matcher for Duval; design the
-   appraiser-crosswalk fallback for no-PIN and for TX/other counties).
-3. **Lexicon:** confirm/relax required fields (`note_rate_percent`,
-   `prepayment_penalty_indicator`, amounts) before loading.
+1. **Extract at scale:** the terra pipeline (`aws/extract-run.mjs`, §3) over the S3 documents —
+   multimodal `gpt-6.1-terra` on page images + the MERS pass, **no OCR/regex/Comprehend**; write
+   validated results keyed by instrument (Bedrock batch for the full corpus).
+2. **Link to the correct property (the hard open problem):** borrower (index names → `person`) is
+   straightforward; **matching each mortgage to the right parcel is not solved for most records**.
+   Duval has a PIN in some legal descriptions (`parcel-link.mjs`, ~95% where present); for no-PIN
+   Duval and for every TX/other county there is **no parcel join today** — design the appraiser
+   crosswalk (subdivision+lot → RE#, address → RE#) or another reliable link. This is a required
+   deliverable, not optional.
+3. **Lexicon:** confirmed the `loan` vertex exists (§5); confirm/relax the required fields
+   (`note_rate_percent`, `prepayment_penalty_indicator`, amounts) via the e2e validate step.
 4. **Load** `loan` + `person` + edges into Persist; expose via the Persist MCP / metrics.
 5. **Rate estimation (later):** fill `note_rate_percent` from the market rate at `note_date`
    where the document doesn't state it (as agreed in the meeting).
@@ -196,9 +237,9 @@ Run from `skills/use-oracle/runtime`.
 ---
 
 ## 8. Open decisions (for product / Soofi)
-- No-PIN parcel fallback = load the appraiser crosswalk (bigger data task) vs. ship
-  PIN-only linking first.
-- Comprehend: the agent tested it and does **not** recommend it as the extraction method
-  (§3); confirm the regex-led approach is accepted.
-- TX / blocked counties: records request vs. local human-in-the-loop runner
-  (`local/local-run.mjs`) vs. leave partial.
+- **Mortgage → property link:** no-PIN parcel matching = load the appraiser crosswalk (bigger data
+  task) vs. ship PIN-only linking (Duval) first. This is the main unsolved piece.
+- Extraction method is **decided: terra on images, batch** (§3) — OCR, regex and Comprehend were
+  all tested and rejected on accuracy/cost. Confirm acceptance.
+- TX / blocked counties (Dallas now CAPTCHA-blocked too): records request vs. local
+  human-in-the-loop runner (`local/local-run.mjs`) vs. leave partial. Never solve/evade a CAPTCHA.
