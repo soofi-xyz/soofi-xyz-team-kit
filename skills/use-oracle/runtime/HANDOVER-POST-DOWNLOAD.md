@@ -243,3 +243,8 @@ Run from `skills/use-oracle/runtime`.
   all tested and rejected on accuracy/cost. Confirm acceptance.
 - TX / blocked counties (Dallas now CAPTCHA-blocked too): records request vs. local
   human-in-the-loop runner (`local/local-run.mjs`) vs. leave partial. Never solve/evade a CAPTCHA.
+
+## E2E scripts
+
+The extract -> link -> human review -> Persist scripts used for the 2026-11-28 ten-county e2e and 300-document sample are in
+`src/mortgage/e2e/` (start with its README.md).
