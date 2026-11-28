@@ -161,14 +161,39 @@ with every field above, **and** the link edges we need: `property_has_loan`, `pe
 the lexicon today — no new vertex is required. (This resolves the open "does the lexicon support
 mortgage?" question from the call: it does.)
 
-### ⚠️ The one gap: required-field nullability
+### ⚠️ The gap: the published `Mortgage` data group rejects most recorded mortgages
 Recorded security instruments usually **do not state the note rate**, and the prepayment penalty
-is only knowable from a rider or the program rule. If `note_rate_percent` /
-`prepayment_penalty_indicator` (or `loan_amount`/`note_amount`) turn out to be **required** in the
-live lexicon, loads will fail. Per the Nov-27 meeting the plan is to make these **nullable** (and
-estimate the rate later from the market rate at the note date). The e2e test below will surface
-exactly which fields block; request the nullability change from the lexicon owner (Unown/Uxie)
-for any that do.
+is only knowable from a rider or the program rule. The published lexicon (`Mortgage` data group
+`bafkreidopm3ydngeogo7kn32nx7khpp3cjhjy5ujttipnfyj5rljcrl63y`) makes `elephant-cli validate` fail
+on all of these (confirmed 2026-11-28 with elephant-cli 1.x on the ten-county e2e and on real
+Bexar loans):
+
+- `loan.note_rate_percent`, `loan.prepayment_penalty_indicator`, `loan.loan_amount` and
+  `loan.note_amount` may not be null.
+- `person_has_loan` **and** `property_has_loan` are required, so an LLC/trust borrower or a loan
+  without a confident parcel match cannot be loaded.
+- There is no `company_has_loan`, so a company borrower has no edge at all.
+
+elephant-cli needs no change: it validates whatever data group the lexicon manifest publishes.
+The fix is a lexicon change in `elephant-xyz/lexicon` (`src/data/lexicon.json`,
+[elephant-xyz/lexicon#213](https://github.com/elephant-xyz/lexicon/pull/213)): make the four
+fields nullable, make both edges optional, and add `company → loan` (`company_has_loan`,
+one-to-many). Rebuild the model composition (`npm run model:composition`); its compatibility
+report rates the change `ZERO_BREAKING_STRICT_ADDITIVE`. Validated locally against that proposed
+lexicon, every realistic case passes (no rate, no amount, company borrower, no parcel match) and
+bad data still fails (a rate given as text, a missing key, an empty borrower list). Real Bexar
+loans: 0/5 pass on the published lexicon, 5/5 on the proposed one. Keys stay required: write
+`null`, do not leave a field out. Until the change is published, load through Persist (§5b /
+`src/mortgage/e2e/`).
+
+Two transform rules the lexicon already enforces:
+
+- **Borrowers:** link a company borrower (LLC, Inc, Trust) with `company_has_loan`; do not drop it
+  and do not link the company's owners, who are not on the note. When the matched property already
+  has owner vertices in Persist and the borrower matches one, link that vertex; create a new person
+  or company only when no owner matches (a new purchase usually post-dates the roll).
+- **Name case:** the `person` name pattern allows a capital only at the start of each word part,
+  so write `Mcconnell` and `Deleon`, not `McConnell` and `DeLeon`.
 
 ---
 

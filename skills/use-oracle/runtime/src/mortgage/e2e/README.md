@@ -34,7 +34,11 @@ links each loan to a county parcel, and loads the loan + borrowers onto that par
    Do not ingest while county loads are running (a mortgage write triggers a county-wide metric recount that stalls loads).
 
 ## Known gaps
-- **elephant-cli rejects every record today**: the lexicon requires `note_rate_percent`, `prepayment_penalty_indicator`,
-  `loan_amount`, `note_amount` and a `person_has_loan` borrower, which most recorded mortgages (and LLC/trust borrowers) lack.
-  Until those are nullable in the lexicon, step 6 loads straight into Persist instead of going through elephant-cli + Atlas.
+- **elephant-cli rejects every record today**: the published lexicon requires `note_rate_percent`, `prepayment_penalty_indicator`,
+  `loan_amount`, `note_amount`, a `person_has_loan` borrower **and** `property_has_loan`, and has no `company_has_loan`, so
+  most recorded mortgages, LLC/trust borrowers and unmatched loans fail. Until the lexicon change in
+  `HANDOVER-POST-DOWNLOAD.md` §5 is published, step 6 loads straight into Persist instead of going through elephant-cli + Atlas.
+- Once it is published, `build.py` must follow it: take the new `Mortgage` CID, leave `property_has_loan` out of an
+  unlinked record instead of requiring `link`, and write company borrowers as `company` + `company_has_loan` instead of
+  dropping them.
 - Linking: no legal-description matching; Collin has no address matching; Denton has none (roll has no situs address).
