@@ -32,6 +32,12 @@ read `skills/use-oracle/reference/operating-in-vm.md`.
   TCP refusal from a US hosting IP is a firewall refusing that egress, not "down" and not
   a geo-block.
 - Probe with the approved browser profile, never Playwright's default launch.
+- When a portal judges the browser (invisible Turnstile or reCAPTCHA that a fresh or
+  headless Chrome fails, or a checkbox on every search), load
+  `skills/real-browser-session/SKILL.md`: a real headed browser with a long-lived profile,
+  attached over CDP, one tab per portal, and the operator ticking any visible challenge.
+  Never solve a challenge from code. Outside the US, route that browser through one US
+  egress as its references describe.
 - Before you report a source blocked, finish the checklist in `source-access.md` and name
   the remaining unblock options (alternate egress, proxy rotation, access agreement,
   records request, purchase) in the hand-back. Ask the operator for approval of an

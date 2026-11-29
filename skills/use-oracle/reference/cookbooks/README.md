@@ -16,5 +16,9 @@ pitfalls. Trimming and parsing rules for every HTML source:
 [`../../../build-county-transform/reference/html-capture-and-parsing.md`](../../../build-county-transform/reference/html-capture-and-parsing.md). General rules live in
 [`../source-access.md`](../source-access.md).
 
+Short, dated findings for permit and recorder portals harvested through a real browser
+(Accela, OpenGov, SagesGov, iWorQ, Acclaim, Tyler Self-Service, Landmark) are in
+[`../../../real-browser-session/reference/vendor-notes.md`](../../../real-browser-session/reference/vendor-notes.md).
+
 Add a recipe when a second county on the same vendor is likely (Accela Citizen Access,
 Cloudpermit, iWorQ, OpenGov, SagesGov, Tyler EnerGov are the next candidates).
