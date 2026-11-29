@@ -1,10 +1,7 @@
 out/
 groups/
 review-images/
-*.jsonl
-pick.json
-resolved.json
-validate-summary.json
 sample-*.json
 sample-*.log
 __pycache__/
+cache/

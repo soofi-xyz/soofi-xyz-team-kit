@@ -1,7 +1,7 @@
 # Mortgage Data Group — post-download handover
 
 Last updated 2026-11-27. This covers everything **after** the documents are downloaded:
-OCR → field extraction → link to person & parcel → load into Persist. For the download
+OCR → field extraction → link to person & parcel → publish through elephant-cli and Atlas. For the download
 fleet itself (AWS workers, S3 layout, how to run more years/counties), see
 `aws/HANDOFF.md`. Story: Asana task 1220921880558990.
 
@@ -133,7 +133,7 @@ description often embeds a **PIN** (e.g. `PIN 162222-1215`). `src/mortgage/parce
 
 ---
 
-## 5. Stage 4 — Load into Persist (the target model)
+## 5. Stage 4 — The target model
 
 Relevant lexicon (from `describe_schema`):
 
@@ -183,46 +183,46 @@ report rates the change `ZERO_BREAKING_STRICT_ADDITIVE`. Validated locally again
 lexicon, every realistic case passes (no rate, no amount, company borrower, no parcel match) and
 bad data still fails (a rate given as text, a missing key, an empty borrower list). Real Bexar
 loans: 0/5 pass on the published lexicon, 5/5 on the proposed one. Keys stay required: write
-`null`, do not leave a field out. Until the change is published, load through Persist (§5b /
-`src/mortgage/e2e/`).
+`null`, do not leave a field out. Nothing is published until the change is in the Filebase
+catalog; do not load mortgages into Persist directly in the meantime.
 
 Two transform rules the lexicon already enforces:
 
 - **Borrowers:** link a company borrower (LLC, Inc, Trust) with `company_has_loan`; do not drop it
-  and do not link the company's owners, who are not on the note. When the matched property already
-  has owner vertices in Persist and the borrower matches one, link that vertex; create a new person
-  or company only when no owner matches (a new purchase usually post-dates the roll).
+  and do not link the company's owners, who are not on the note. Keep "NAME TRUSTEE" as a person.
 - **Name case:** the `person` name pattern allows a capital only at the start of each word part,
   so write `Mcconnell` and `Deleon`, not `McConnell` and `DeLeon`.
 
 ---
 
-## 5b. Stage 5 — End-to-end into Persist (the `loan` data group) — **next: Richard**
+## 5b. Stage 5 — End-to-end through elephant-cli and Atlas (the `mortgage` data group)
 
-This is the only piece not yet built. Prove the **extract → transform → validate → persist** cycle
-on a **handful of real documents (1–3 per county)** before anyone distributes counties to mine.
-Use the **same `elephant-cli` path county data uses** (see the `build-county-transform` and
-`county-ingest-run` skills) — just targeting the `loan` vertex instead of `property`:
+Mortgages are published the way every data group is: one archive per county for the `mortgage`
+group, registered on the county's Atlas page. Persist imports publications from Atlas. **Never
+write mortgages to Persist directly.** The scripts and the exact steps are in
+`src/mortgage/e2e/README.md`:
 
-1. **Extract** — run the terra pipeline (`aws/extract-run.mjs`, §3) on a few S3 docs per county →
-   validated `loan` records (`extracted/<ST>/<county>/<year>/<inst>.json`).
-2. **Map → lexicon JSON** — apply the field mapping in §5 (`program`→`mortgage_type`,
-   `loanAmount`→`loan_amount`+`note_amount`, dates, rate, lender) to produce a `loan` fact, plus a
-   `person` (borrower, from the index `grantors`) and the parcel link (§3).
-3. **Validate** — `elephant-cli validate <dir> --output-csv errors.csv`. **This is the real test:**
-   it tells you which required fields are missing (expect `note_rate_percent` /
-   `prepayment_penalty_indicator`). Record them → that's the nullability ask above.
-4. **Hash + submit/persist** — `elephant-cli hash`, then the normal submit/ingestion path, exactly
-   as county data is pushed. Confirm the `loan` + `person` + edges land in Persist (query with the
-   read-only Persist MCP).
-5. **Parcel match** — for Duval, `src/mortgage/parcel-link.mjs` (`parcelIdFromRecord`) links the
-   PIN → `property`; for no-PIN / other counties there is **no parcel join yet** (§3 gap — design
-   the appraiser crosswalk). The test can persist the `loan`+`person` without the parcel edge where
-   the PIN is absent, and flag it.
+1. **Extract** — `extract-e2e.mjs` (terra on page images plus the MERS pass, §3), also reading the
+   property address, parcel ID and legal description printed on the document.
+2. **Link** — `link.py` matches each loan to a county parcel (§4); a loan whose evidence disagrees
+   stays unlinked. Review a random sample per county before any bulk run.
+3. **Build** — `build.py` writes one property directory per linked loan. It looks the parcel up in
+   the county's published Atlas `county` group (its `property` table) and copies, by CID, the
+   property's Seed and the county's `property` record, so the property CID and the
+   `property_has_loan` start are the ones already published. The archive is keyed by property, so
+   an unmatched loan, a second loan on one parcel, or a parcel the county group does not publish is
+   held back with the reason, not published.
+4. **Validate and publish** — `skills/use-oracle/reference/car-publication.md` with `group=mortgage`:
+   `validate`, `hash --output-car`, `validate <car>`, `export-tables --atlas-page`, `upload`, one
+   Atlas pull request per county page. A code owner approves; merging is publication.
 
-**Done = one document per county visible in Persist as a `loan` with its borrower `person` (and a
-`property_has_loan` edge where a parcel was matched), and a written list of any lexicon fields that
-had to be made nullable.** Then counties can be distributed to mine at scale.
+Checked 2026-11-29 on Bexar parcel 347078 (Richard's e2e match) against the proposed lexicon,
+up to the Atlas page and without uploading: the archive validates, its property CID and its
+`property` record CID equal the county group's, and the page gains only a `mortgage` group.
+
+**Done = one document per county in its county's `mortgage` archive, registered in Atlas, with the
+loan, its borrowers and the `property_has_loan` edge to the county's property.** Then counties can
+be distributed to mine at scale.
 
 ---
 
@@ -253,7 +253,7 @@ Run from `skills/use-oracle/runtime`.
    deliverable, not optional.
 3. **Lexicon:** confirmed the `loan` vertex exists (§5); confirm/relax the required fields
    (`note_rate_percent`, `prepayment_penalty_indicator`, amounts) via the e2e validate step.
-4. **Load** `loan` + `person` + edges into Persist; expose via the Persist MCP / metrics.
+4. **Publish** each county's `mortgage` archive through elephant-cli and Atlas (§5b).
 5. **Rate estimation (later):** fill `note_rate_percent` from the market rate at `note_date`
    where the document doesn't state it (as agreed in the meeting).
 6. **Coverage:** keep Hillsborough finishing; pursue records-request / bulk-data for the
@@ -271,5 +271,5 @@ Run from `skills/use-oracle/runtime`.
 
 ## E2E scripts
 
-The extract -> link -> human review -> Persist scripts used for the 2026-11-28 ten-county e2e and 300-document sample are in
-`src/mortgage/e2e/` (start with its README.md).
+The extract -> link -> human review -> build scripts used for the 2026-11-28 ten-county e2e and 300-document sample are in
+`src/mortgage/e2e/` (start with its README.md); publication follows `car-publication.md`.
