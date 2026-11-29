@@ -242,7 +242,7 @@ exceeds the window.
 When a permit portal passes in a normal browser but challenges Playwright or headless
 Chrome (OpenGov Turnstile, invisible reCAPTCHA, a reCAPTCHA checkbox per search), do not
 build the vendor module on a launched browser. Harvest it as a bulk snapshot through a
-real headed browser with a long-lived profile, as
+the operator's own headed browser and real profile, as
 [`real-browser-session`](../real-browser-session/SKILL.md) describes, and link the snapshot
 with `PERMIT_BULK_DIR_<COUNTY>`. Never solve a challenge from code; the operator ticks it.
 

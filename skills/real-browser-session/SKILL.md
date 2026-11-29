@@ -1,6 +1,6 @@
 ---
 name: real-browser-session
-description: "Harvest public records from portals whose bot checks reject headless or fresh browsers (invisible Turnstile, invisible reCAPTCHA, Cloudflare managed challenge) or that need a human tick per search, by driving a real headed browser with a long-lived profile over CDP, with the operator solving any visible challenge by hand. Covers one-tab-per-portal discipline, human-in-the-loop CAPTCHA waits, measured pacing, US egress through a SOCKS proxy for operators outside the US, and a US team machine over Tailscale for Prism employees. Use when a source passes in a normal browser but fails under Playwright/headless, when a permit, recorder or registry portal shows a challenge, or when an operator outside the US is geo-blocked."
+description: "Harvest public records from portals whose bot checks reject headless or fresh browsers (invisible Turnstile, invisible reCAPTCHA, Cloudflare managed challenge) or that need a human tick per search, by driving the operator's own headed browser with their real everyday profile (history, cookies, logins) over CDP, with the operator solving any visible challenge by hand. Covers one-tab-per-portal discipline, human-in-the-loop CAPTCHA waits, measured pacing, US egress through a SOCKS proxy for operators outside the US, and a US team machine over Tailscale for Prism employees. Use when a source passes in a normal browser but fails under Playwright/headless, when a permit, recorder or registry portal shows a challenge, or when an operator outside the US is geo-blocked."
 ---
 
 # Real browser session
@@ -8,10 +8,10 @@ description: "Harvest public records from portals whose bot checks reject headle
 Some public portals judge the **browser**, not the request. A fresh Playwright or headless
 Chrome on a good US IP gets a visible "Verify you are human" box, an "identity could not be
 verified" error, or a search that sits on "Searching…" forever. The same portal, on the
-same IP, passes invisibly in a real headed browser with a long-lived profile: history,
-cookies, local storage and a normal extension-free Chrome build.
+same IP, passes invisibly in the operator's real browser with their real profile: months
+of history, cookies, logins and local storage.
 
-This skill runs harvests through that kind of browser. Automation attaches to it over the
+This skill runs harvests through the operator's own browser and profile. Automation attaches to it over the
 Chrome DevTools Protocol (CDP), drives one tab per portal, and **waits for a human** whenever
 a portal asks for one. It never clicks, solves or bypasses a challenge.
 
@@ -24,7 +24,7 @@ fix ([`reference/us-egress-proxy.md`](./reference/us-egress-proxy.md)), not a br
 
 Same egress for every row: one US residential line.
 
-| Portal (vendor, check) | Fresh Playwright Chrome, headed | Headless Chrome | Real browser, long-lived profile, CDP |
+| Portal (vendor, check) | Fresh Playwright Chrome, headed | Headless Chrome | Operator's real browser and profile, CDP |
 |---|---|---|---|
 | Austell, Smyrna (OpenGov, Cloudflare Turnstile) | visible "Verify you are human" box | search stuck on "Searching…" | passed invisibly, 15k records harvested, 0 challenges |
 | Kennesaw `/601` (iWorQ, invisible reCAPTCHA) | "identity could not be verified" | — | passed |
@@ -43,6 +43,9 @@ escalating to one.
   reCAPTCHA widget, a "Verify you are human" box or an image puzzle from code. Do not use
   solver services, token farms or audio-challenge transcription. A visible challenge is a
   stop-and-wait for the operator (section 5).
+- **The operator's real profile, never a fresh one.** Attach to the browser the operator
+  already uses (section 1). A new, empty or Playwright-launched profile is the thing these
+  checks reject.
 - **No fingerprint spoofing.** Use a stock browser build. Do not inject stealth scripts,
   patch `navigator` properties, spoof canvas/WebGL, or use anti-detect browsers. The point
   of a real profile is that nothing needs hiding.
@@ -63,69 +66,88 @@ escalating to one.
 - **Respect the person at the keyboard.** The browser is a human's window. Never close,
   reload or navigate a tab another process or the operator is using (section 4).
 
-## 1. Choose the browser and profile
+## 1. Use the operator's real profile
 
-- **Browser:** stock Google Chrome, Chromium, or a Chromium derivative with no anti-detect
-  features. Headed. It may run on a desktop the operator sees, or on a machine whose screen
-  the operator can reach (VNC, screen sharing, Tailscale + remote desktop).
-- **Profile:** a **dedicated**, persistent `--user-data-dir` used only for harvesting, for
-  example `~/.config/<project>-harvest-browser`. Do not use the operator's personal daily
-  profile: it holds their mail, banking and passwords, and automation attached to it can
-  read all of it.
-- **Warm the profile.** Before the first harvest, have the operator use the profile like a
-  normal person for a few minutes: open the portal, run a search by hand, accept the
-  disclaimer, sign in if the portal needs an account. Cookies, local storage and history
-  build up from there and keep building as the harvest runs. Never copy cookies or profiles
-  between machines.
-- **Keep the profile alive.** Do not delete it between runs. A new profile starts from zero
-  trust again.
+**Use the real browser profile of the person running the harvest**: the one they browse
+with every day, with its months of history, cookies, saved logins and local storage. That
+history is what the bot checks score. A new or "dedicated" empty profile starts at zero
+trust and gets the same visible challenges as a fresh Playwright browser. Do not create a
+new profile for harvesting, and do not let Playwright launch one.
 
-Chrome 136 and later refuse `--remote-debugging-port` on the default profile directory, so a
-dedicated `--user-data-dir` is required anyway.
+- **Browser:** the operator's own Chromium-based browser (Google Chrome, Chromium, Helium,
+  Brave), stock, headed, on a desktop the operator can see so they can tick a challenge.
+  No anti-detect builds.
+- **Consent and scope:** automation attached to that profile can technically reach
+  everything in it: mail, banking, saved passwords. Get the operator's explicit OK, and
+  touch only the portal's own tab. Never read, export or log cookies, passwords, other tabs
+  or history.
+- **Sign in as the operator.** If a portal needs an account, the operator signs in by hand
+  in that profile, once; the session then lives in the profile like any of their logins.
+- **Keep using it.** The operator keeps browsing normally in that profile; the harvest just
+  shares it. Never copy the profile to another machine or another OS user.
+
+### Opening the real profile to automation
+
+The browser must start with a DevTools (CDP) port. How depends on the build:
+
+- **Chromium, Helium and other Chromium builds:** quit the browser, then start it again
+  from the command line with the CDP flags (section 2). It opens the operator's usual
+  profile, with every tab and login.
+- **Google Chrome 136 and later** ignore `--remote-debugging-port` on the default profile
+  directory, as protection against cookie-stealing malware. Copy the operator's real profile
+  once into a second directory on the same machine and OS user, and start Chrome from that
+  copy. The copy keeps the history, cookies and logins (same keychain, so they still
+  decrypt). From then on the operator does their portal browsing in that copy too, so it
+  stays a real, lived-in profile:
+
+  ```bash
+  # macOS; quit Chrome first
+  rsync -a "$HOME/Library/Application Support/Google/Chrome/" \
+           "$HOME/Library/Application Support/Google/Chrome-harvest/"
+  # Linux
+  rsync -a ~/.config/google-chrome/ ~/.config/google-chrome-harvest/
+  ```
+
+  Copying also helps when the harvest needs a US proxy (section 9): the proxy flag then
+  applies only to the copy, and the operator's everyday browser stays on their normal
+  connection.
+
+Check that the profile is the real one before harvesting: the operator's bookmarks and
+history are there, and they are still signed in to their usual sites.
 
 ## 2. Launch with CDP on loopback
 
-Linux (systemd user unit, survives logouts with `loginctl enable-linger`):
+Linux (a systemd user unit, so it survives logouts with `loginctl enable-linger`; use the
+real profile directory, or the copy for Google Chrome 136+):
 
 ```ini
 # ~/.config/systemd/user/harvest-browser.service
 [Unit]
-Description=Headed harvest browser (CDP on loopback)
+Description=Operator's browser with CDP on loopback
 
 [Service]
 Environment=TZ=America/New_York
-ExecStart=/usr/bin/google-chrome \
-  --user-data-dir=%h/.config/harvest-browser \
+ExecStart=/usr/bin/chromium \
+  --user-data-dir=%h/.config/chromium \
   --remote-debugging-address=127.0.0.1 \
-  --remote-debugging-port=9333 \
-  --no-first-run --no-default-browser-check
+  --remote-debugging-port=9333
 Restart=on-failure
 
 [Install]
 WantedBy=default.target
 ```
 
-macOS:
+macOS (quit the browser first):
 
 ```bash
 open -na "Google Chrome" --args \
-  --user-data-dir="$HOME/Library/Application Support/harvest-browser" \
-  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9333 \
-  --no-first-run --no-default-browser-check
+  --user-data-dir="$HOME/Library/Application Support/Google/Chrome-harvest" \
+  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9333
 ```
 
-Windows (shortcut target or PowerShell):
-
-```powershell
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" `
-  --user-data-dir="$env:LOCALAPPDATA\harvest-browser" `
-  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9333 `
-  --no-first-run --no-default-browser-check
-```
-
-- Bind CDP to `127.0.0.1` only. CDP gives full control of the browser, including every
-  cookie; never expose the port on a LAN or the internet. To drive it from another machine,
-  forward it over SSH (`ssh -L 9333:127.0.0.1:9333 host`).
+- Bind CDP to `127.0.0.1` only. CDP gives full control of the browser and every cookie in
+  the operator's profile; never expose the port on a LAN, the tailnet or the internet. To
+  drive it from another machine, forward it over SSH (`ssh -L 9333:127.0.0.1:9333 host`).
 - Add `--proxy-server=…` only when the egress needs it
   ([`reference/us-egress-proxy.md`](./reference/us-egress-proxy.md)).
 - Set `TZ` to the egress's time zone so the browser's clock and its IP agree.
@@ -143,13 +165,17 @@ const context = browser.contexts()[0];          // the real profile: its cookies
 const page = await pickPortalTab(context, "austellga.portal.opengov.com");
 ```
 
-- Use `browser.contexts()[0]`. **Never** call `browser.newContext()`: it creates an empty,
-  incognito-like context without the profile's cookies, and the portal sees a fresh browser.
+- Use `browser.contexts()[0]`: that is the operator's real profile. **Never** call
+  `browser.newContext()` or `chromium.launch()` / `launchPersistentContext()`: they create an
+  empty browser without the profile's history and cookies, and the portal sees a fresh
+  visitor.
 - Do not pass Playwright launch options, user agents, viewport overrides or init scripts.
   The browser already is what it is.
 - On exit, let the process end or disconnect. Do not close pages, contexts or the browser.
 
 ## 4. One tab per portal
+
+Code: [`reference/code-samples.md`](./reference/code-samples.md) §1.
 
 Tabs pile up fast when every restart, retry or batch opens a new page. Keep exactly one tab
 per portal, reused across restarts:
@@ -175,6 +201,8 @@ async function pickPortalTab(context, host) {
   and after a change and report the numbers.
 
 ## 5. Human-in-the-loop challenges
+
+Code: [`reference/code-samples.md`](./reference/code-samples.md) §2 and §5.
 
 Detect a visible challenge before every action and after every navigation:
 
@@ -217,6 +245,8 @@ submit; the token is valid for one submit. Paging through results needs no tick.
 
 ## 6. Pacing and back-off
 
+Code: [`reference/code-samples.md`](./reference/code-samples.md) §3.
+
 - Start from a measurement, not a guess (`source-access.md` §5). Typical floors that
   held in practice:
 
@@ -236,6 +266,8 @@ submit; the token is valid for one submit. Paging through results needs no tick.
 
 ## 7. Use the page's own API from inside the page
 
+Code: [`reference/code-samples.md`](./reference/code-samples.md) §4.
+
 Many portals are single-page apps that call a JSON API with a clearance token the browser
 holds (OpenGov's Turnstile clearance, Acclaim's `GetSearchResults`). Find that call in the
 network log, then make it **from the page**, so it carries the page's own cookies and
@@ -254,6 +286,8 @@ const rows = await page.evaluate(async (url) => {
   users and report the filtered count; a single large `page[size]` can be the correct route.
 
 ## 8. Run it as a service
+
+Code: [`reference/code-samples.md`](./reference/code-samples.md) §6.
 
 - Run each harvester as a supervised service (systemd user unit, launchd agent) with a
   checkpoint that resumes exactly where it stopped.
@@ -286,5 +320,15 @@ Report per portal:
 - tabs before and after (one per portal);
 - operator actions needed (ticks, a login, a records request), each with a reason.
 
-Vendor-specific findings live in [`reference/vendor-notes.md`](./reference/vendor-notes.md).
-Add to it, dated, when a run teaches something new.
+## References
+
+- [`reference/code-samples.md`](./reference/code-samples.md): runnable building blocks
+  (attach and pick the tab, challenge detection and the human wait, pacer with floor and
+  back-off, JSON capture from the page, the per-search checkbox flow, checkpointed loop
+  with graceful shutdown).
+- [`reference/us-egress-proxy.md`](./reference/us-egress-proxy.md): US egress through an SSH
+  SOCKS5 proxy for operators outside the US.
+- [`reference/prism-tailscale-us-machine.md`](./reference/prism-tailscale-us-machine.md): a
+  US team machine over Tailscale for Prism employees.
+- [`reference/vendor-notes.md`](./reference/vendor-notes.md): dated vendor findings. Add to
+  it when a run teaches something new.

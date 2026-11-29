@@ -52,8 +52,7 @@ WantedBy=default.target
 systemctl --user daemon-reload && systemctl --user enable --now us-socks
 ```
 
-On macOS use a launchd agent with the same command and `KeepAlive`. On Windows the built-in
-OpenSSH client takes the same flags.
+On macOS use a launchd agent with the same command and `KeepAlive`.
 
 ## 3. Point the browser at it
 
@@ -70,19 +69,22 @@ Add these flags to the browser launch from [`../SKILL.md`](../SKILL.md) §2:
   local resolver. `EXCLUDE 127.0.0.1` keeps the CDP endpoint reachable.
 - Set `TZ` to the egress's time zone (for example `America/New_York` or
   `America/Los_Angeles`) so the browser's clock matches its IP.
-- WebRTC can reveal your real local address. Keep the harvest profile free of WebRTC use,
-  or set the WebRTC IP handling policy to `disable_non_proxied_udp` through Chrome policy.
+- WebRTC can reveal your real local address. In the proxied browser, set the WebRTC IP
+  handling policy to `disable_non_proxied_udp` (Chrome policy `WebRtcIPHandling`).
 
-Launching a separate Chrome profile with these flags leaves your normal Chrome untouched;
-the flags apply only to that profile's process.
+The proxy flag applies to the whole browser process, so every site you open in it leaves
+through the US machine. To keep your everyday browsing on your own connection, run the
+harvest from the copy of your real profile (`../SKILL.md` §1, the Google Chrome 136+ copy)
+with these flags, and your usual browser without them. The copy still carries your
+history, cookies and logins; never start from an empty profile.
 
 ## 4. Verify before harvesting
 
 1. The tunnel: `curl -s --socks5-hostname 127.0.0.1:1080 https://ipinfo.io/json`. Check
    `country` is `US`, and that `org` is the ISP you expect, not a hosting company.
-2. The browser: open `https://ipinfo.io/json` in the harvest profile. It must show the same
-   IP.
-3. The portal: load it by hand in the harvest profile and run one search.
+2. The browser: open `https://ipinfo.io/json` in the proxied browser. It must show the same
+   IP. ([`code-samples.md`](./code-samples.md) §1 checks it from the portal tab.)
+3. The portal: load it by hand in that browser and run one search.
 
 Record the egress IP and ISP in the run notes. If the exit IP ever changes, stop and find
 out why before continuing.

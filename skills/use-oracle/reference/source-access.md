@@ -14,7 +14,7 @@ approved browser profile (section 3). Then read the symptom, not the guess:
 | `Failed to connect … Couldn't connect to server` within ~100 ms, on 443 and 80, while the county's main website loads | The county firewall refuses this egress, usually because it is a hosting/datacenter ASN | Retry through an alternate egress (section 2). Do not record "down" or "firewalled" without that retry |
 | Timeout after many seconds | Source slow, overloaded, or silently dropping | Retry later and once through an alternate egress before calling it down |
 | 403 with `Just a moment…` / `Performing security verification` / `cf-ray` | Cloudflare managed challenge | Approved browser profile (section 3). A plain `curl` 403 here proves nothing about the data |
-| Visible CAPTCHA, Turnstile widget, reCAPTCHA checkbox, or login wall | Interactive challenge | Retry once in a real headed browser with a long-lived profile ([`real-browser-session`](../../real-browser-session/SKILL.md)); invisible checks often pass there. If a checkbox remains, the operator ticks it by hand and automation waits; never solve it from code. Otherwise record it as blocked and route a records request or an access agreement |
+| Visible CAPTCHA, Turnstile widget, reCAPTCHA checkbox, or login wall | Interactive challenge | Retry once in the operator's own headed browser with their real profile ([`real-browser-session`](../../real-browser-session/SKILL.md)); invisible checks often pass there. If a checkbox remains, the operator ticks it by hand and automation waits; never solve it from code. Otherwise record it as blocked and route a records request or an access agreement |
 | Visible challenge or endless "Searching…" only under Playwright/headless, while a normal browser on the same IP works | The portal judges the browser, not the IP | [`real-browser-session`](../../real-browser-session/SKILL.md). Changing egress will not fix it |
 | 403 / "Access Denied" / blank page only from a non-US egress | Geo-block | US egress. Check with `curl -s https://ipinfo.io/json` (look at `country` **and** `org`) |
 | 403 from every egress and every browser, no challenge page | Deliberate block or terms restriction | Stop. Records request |
@@ -84,8 +84,8 @@ What does **not** pass a Cloudflare managed challenge (measured 2026-11-25 on qP
 
 When this profile fails, but a normal browser on the same egress passes (OpenGov
 Turnstile, iWorQ and Acclaim invisible reCAPTCHA, measured 2026-11-27), use
-[`real-browser-session`](../../real-browser-session/SKILL.md): a real headed browser with a
-long-lived profile attached over CDP. It adds no spoofing; it is the same rule set.
+[`real-browser-session`](../../real-browser-session/SKILL.md): the operator's own headed
+browser with their real everyday profile, attached over CDP. It adds no spoofing; it is the same rule set.
 
 Until the CLI waits out a non-interactive challenge, capture such sources with a dedicated
 runner that uses this profile, and keep the CLI for `transform`, `validate`, `hash` and
@@ -136,7 +136,7 @@ Report blocked only after all of these, and name them in the hand-back:
 - [ ] Symptom classified with the table in section 1 (state which row).
 - [ ] Redirect target checked.
 - [ ] Approved browser profile tried (not Playwright's default).
-- [ ] For a challenge: a real headed browser with a long-lived profile tried
+- [ ] For a challenge: the operator's own browser with their real profile tried
       ([`real-browser-session`](../../real-browser-session/SKILL.md)).
 - [ ] Alternate egress tried, or the operator asked for approval to try it.
 - [ ] Remaining options named for the operator: alternate egress, proxy rotation, access
