@@ -8,6 +8,7 @@ export const PERMIT_ADAPTER_KEYS = Object.freeze([
   "accela",
   "arcgis-feature-service",
   "bcs-posse",
+  "bulk-snapshot",
   "citizenserve",
   "click2gov",
   "coconut-creek-status",
@@ -34,6 +35,7 @@ const sourceSurfaceSchema = z
     role: z.enum([
       "historical-search",
       "daily-bulk-export",
+      "published-report",
       "current-intake",
       "records-information",
     ]),
@@ -128,9 +130,31 @@ const adapterConfigSchema = z
     contractorDetailCapability: z
       .enum(["public-detail", "not-exposed", "unknown"])
       .optional(),
+    // `bulk-snapshot` routes: the collector under `src/permits/bulk/` that
+    // enumerates the source once, instead of a per-parcel search.
+    bulkCollector: z
+      .enum([
+        "accela-case-prefix",
+        "arcgis-layer",
+        "document-list",
+        "energov-search",
+      ])
+      .optional(),
+    caseNumberPrefix: z.string().min(1).optional(),
+    // A source with weaker meaning (no date, number or status; a status that
+    // does not prove issuance). Off unless named when the snapshot is built.
+    optionalSource: z.boolean().optional(),
+    sourceCaveat: z.string().min(1).optional(),
   })
   .strict()
   .superRefine((config, context) => {
+    if (config.optionalSource === true && !config.sourceCaveat) {
+      context.addIssue({
+        code: "custom",
+        path: ["sourceCaveat"],
+        message: "An optional permit source must state its caveat",
+      });
+    }
     const configuredUrls = [
       config.baseUrl,
       config.apiBaseUrl,
@@ -209,7 +233,9 @@ const jurisdictionSchema = z
   .superRefine((jurisdiction, context) => {
     const historicalSource = jurisdiction.sources.some(
       (source) =>
-        ["historical-search", "daily-bulk-export"].includes(source.role) &&
+        ["historical-search", "daily-bulk-export", "published-report"].includes(
+          source.role,
+        ) &&
         source.access === "public",
     );
     if (

@@ -18,6 +18,13 @@ import { artifactPaths, atomicWriteJson, readJson } from "./storage.mjs";
  *     linked-permits.jsonl   one normalized permit record per line
  *                            (`normalizedPermitRecordSchema`), each already
  *                            bound to its `parcel_identifier`
+ *                            Records written by `bulk/snapshot.mjs` also
+ *                            carry `sourcePayload.sourceKey`,
+ *                            `sourcePayload.link.rule` (how the record was
+ *                            linked) and, for an optional source,
+ *                            `optionalSource` + `sourceCaveat`
+ *                            (`bulkSnapshotSourcePayloadSchema`); they pass
+ *                            through unchanged into the parcel artifacts.
  *     summary.json           {jurisdictionKey, routeKey?, adapterKey?,
  *                             snapshotSha256?, completedAt?,
  *                             detailFingerprintVersion?}
