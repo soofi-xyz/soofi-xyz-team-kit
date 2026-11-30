@@ -2,7 +2,9 @@
  * PublishGroup (workflow, key `<county>-<group>-<jobId>`): validate group →
  * hash → validate CAR → export-tables, then waits on the durable promise
  * `approval` (resolved by `approve` or `reject`), then uploads the CAR and the
- * tables with readback. It stops before the Atlas PR.
+ * tables with readback, requires both roots pinned, adds the CAR as one file
+ * (the page's `car`) and reads it back, then applies the staged Atlas page.
+ * It stops before the Atlas PR.
  */
 import * as restate from "@restatedev/restate-sdk";
 import { TerminalError } from "@restatedev/restate-sdk";

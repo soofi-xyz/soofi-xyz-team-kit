@@ -13,6 +13,8 @@
  *  - FAKE_DATA_GROUP               → data-group label (default "County")
  *  - FAKE_NO_SEED=1                → county transform emits no Seed root
  *  - transform without a package    → seed mode (seed.csv → Seed group)
+ *  - FAKE_UPLOAD_SHAPE=cli2        → upload prints Elephant CLI 2's document (no verdict field)
+ *  - FAKE_UPLOAD_SHAPE=no-readback → upload reports a root but no readback evidence
  */
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -182,7 +184,9 @@ if (command === "export-tables") {
   if (page) {
     mkdirSync(path.dirname(page), { recursive: true });
     const current = existsSync(page) ? JSON.parse(readFileSync(page, "utf8")) : { county: option("--county") };
-    current.groups = { ...(current.groups ?? {}), [rest[0]]: { root, tables: root } };
+    const group = path.basename(car, ".car").replace(`${option("--county")}-`, "");
+    const entry = { cid: readFileSync(car, "utf8"), schema: "bafkreifakeschema", tables: root };
+    current.groups = { ...(current.groups ?? {}), [group]: entry };
     writeFileSync(page, JSON.stringify(current));
   }
   out(summary);
@@ -193,7 +197,14 @@ if (command === "upload") {
   const root = target.endsWith(".car")
     ? readFileSync(target, "utf8")
     : readFileSync(path.join(target, "ROOT"), "utf8");
-  const summary = { command: "upload", cid: root, gatewayUrl: `https://gateway.example/ipfs/${root}`, verified: true };
+  const shape = process.env.FAKE_UPLOAD_SHAPE;
+  const gatewayUrl = `https://gateway.example/ipfs/${root}`;
+  const summary =
+    shape === "no-readback"
+      ? { command: "upload", input: target, root }
+      : shape === "cli2"
+        ? { command: "upload", input: target, api: "https://rpc.example", root, gateway_url: gatewayUrl, uploaded_at: "t" }
+        : { command: "upload", cid: root, gatewayUrl, verified: true };
   if (option("--output-json")) writeFileSync(option("--output-json"), JSON.stringify(summary));
   out(summary);
 }

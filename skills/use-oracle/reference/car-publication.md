@@ -61,6 +61,24 @@ elephant-cli upload ./$county-$group-tables --output-json $county-$group-tables-
 export FILEBASE_ACCESS_KEY=... FILEBASE_SECRET_KEY=... FILEBASE_BUCKET=elephant-oracle-county-repair   # the team bucket for county uploads
 elephant-cli upload $county-$group.car --api https://rpc.filebase.io --output-json $county-$group-upload.json
 elephant-cli upload ./$county-$group-tables --api https://rpc.filebase.io --output-json $county-$group-tables-upload.json
+
+# 6. Confirm the uploads and add the archive as one plain file (required before the PR;
+#    see "The archive as one CAR file"). Same node and token as step 5; never echo them.
+export IPFS_API=https://rpc.filebase.io GW=https://ipfs.filebase.io
+TOKEN=$(printf %s "$FILEBASE_ACCESS_KEY:$FILEBASE_SECRET_KEY:$FILEBASE_BUCKET" | base64 | tr -d '\n')
+rpc() { curl -sfS -X POST -H "Authorization: Bearer $TOKEN" "$@"; }
+#  6a. Both roots are pinned: each call must list the root under Keys.
+rpc "$IPFS_API/api/v0/pin/ls?arg=<archive root>&type=recursive"
+rpc "$IPFS_API/api/v0/pin/ls?arg=<tables root>&type=recursive"
+#  6b. Add the CAR file itself (streamed, pinned) and keep the Hash it returns.
+car=$(rpc -F file=@$county-$group.car \
+  "$IPFS_API/api/v0/add?pin=true&cid-version=1&raw-leaves=true&chunker=size-262144" | tail -n1 | jq -r .Hash)
+rpc "$IPFS_API/api/v0/pin/ls?arg=$car&type=recursive"
+#  6c. Read it back: the gateway's first 64 KiB must equal the file's.
+curl -sfS -r 0-65535 "$GW/ipfs/$car" | cmp - <(head -c 65536 $county-$group.car) && echo "car $car read back"
+#  6d. Write it as the group's `car` on the page export-tables wrote.
+jq --arg g $group --arg car "$car" '.groups[$g].car = $car' ./atlas/counties/$state/$county.json > page.tmp \
+  && mv page.tmp ./atlas/counties/$state/$county.json
 ```
 
 `upload <county>-<group>.car` succeeds only after the node reports the same root the archive
@@ -72,12 +90,40 @@ equal the one recorded in the tables index, imports `tables.car`, reads the tabl
 from the gateway, and writes the same summary shape (api, tables root, county root, parts,
 gateway URL). It takes the same `--api` and token options as the CAR upload.
 
+`PublishGroup` runs step 6 itself after approval (`verifying-uploads`): it asks the same
+node for both pins, adds the CAR file, reads its first 64 KiB back, writes `car` on the
+staged page, and only then copies the page into the Atlas checkout.
+
 At review and at merge the archive and tables roots must be retrievable from the IPFS
 network by root CID. Upload to any IPFS pinning provider, or to a node that stays online
 and publicly reachable until the Atlas merge; Atlas fetches the archive by its root from
 public gateways and copies it onto the org account on merge. Filebase through
 `--api https://rpc.filebase.io` is the worked example because `upload` already targets it.
 A local kubo behind NAT that goes offline before the merge cannot be registered.
+
+## The archive as one CAR file
+
+Every group entry carries `car`: the CID of the same archive added to IPFS as one plain
+file (UnixFS, by its own CID, not the archive root). Atlas `validate` (and the publish
+transfer) downloads that file in one resumable request; without it, Atlas assembles the
+archive shard by shard through the gateway. A provider that holds an archive as an
+imported DAG serves its cold blocks slowly: a 952k-property county archive (191 shards,
+5.9 GB) was served at about 50–100 KB/s per shard and `validate` hit the 6-hour job limit,
+while the same archive as one file downloads in minutes. Most published groups already
+carry `car`; make it a required step, not a habit.
+
+Never open the Atlas PR until every upload is confirmed complete:
+
+- the archive root and the tables root are listed by `pin/ls` (recursive) on the node
+  they were uploaded to, or, for an S3 `import=car` upload, the object's `Pinning-Status`
+  is `pinned`; an upload request that returned is not a finished pin
+- the CAR file is added and pinned, and the gateway serves its first bytes equal to the
+  local file's
+- the page carries `cid`, `schema`, `tables` and `car` for the group
+
+A PR opened before its archive had finished pinning, and with no `car`, sent `validate` to
+assemble the archive shard by shard from cold blocks until the job ran out of time. The PR
+is the publication request, so it comes last.
 
 ## Packed and linked archives
 
@@ -154,28 +200,32 @@ today). It holds **one JSON page per county** at `counties/<STATE>/<county>.json
     "county": {
       "cid": "<CountyIndex root printed by hash>",
       "schema": "<data-group schema CID for this group>",
-      "tables": "<CountyTables root printed by export-tables>"
+      "tables": "<CountyTables root printed by export-tables>",
+      "car": "<CID of the archive CAR added as one file (step 6)>"
     },
     "property_improvement": { "cid": "…", "schema": "…", "tables": "…" }
   }
 }
 ```
 
-A group entry holds exactly three CIDs: `cid` is the archive root printed by `hash`,
-`tables` the root printed by `export-tables`, `schema` the data-group schema CID of that
-archive. `export-tables --atlas-page` writes the entry (step 4 above): it reads the
+A group entry holds four CIDs: `cid` is the archive root printed by `hash`, `tables` the
+root printed by `export-tables`, `schema` the data-group schema CID of that archive, and
+`car` the same archive as one CAR file (Atlas treats it as optional; this skill requires
+it). `export-tables --atlas-page` writes the first three (step 4 above): it reads the
 archive's data-group map, drops Seed, requires exactly one remaining schema, and uses its
 snake_cased title as the group key (`County` → `county`, `Property Improvement` →
 `property_improvement`). `--county`, `--state`, and `--fips` are required for a new page and
 must match an existing one. Other groups on the page are kept and keys are sorted, so
 running the sequence once per group builds the whole page. Supersede a group by exporting
-its new archive over the same page. Withdraw a group by removing its key by hand; that is
-the only hand edit the page ever gets. The page carries no history, no evidence, and no
+its new archive over the same page, then set its new `car` (step 6). Withdraw a group by
+removing its key by hand. Setting `car` and withdrawing a group are the only edits the page
+gets outside `export-tables`. The page carries no history, no evidence, and no
 counts.
 
 ### Open the pull request
 
-One PR per publication, touching exactly that county's page:
+One PR per publication, touching exactly that county's page. Open it only after step 6
+confirmed both pins and the CAR file readback, and the page carries `car`:
 
 ```bash
 cd ./atlas && git checkout -b publish/fl-lee
@@ -197,7 +247,8 @@ county's page, is rejected.
 The `validate` check on the PR fails closed. It verifies:
 
 - the page matches the schema and every CID is unique across the whole registry
-- the archive root fetches from a gateway, and so do shard 0 and one property CID
+- the archive downloads (the `car` file in one request when the page has it, otherwise the
+  DAG by root or shard by shard) and the CLI validates every block of it
 - the `schema` CID appears in the archive's own data-group map
 - the `tables` root points back at the archive root, and one table part is served
 
@@ -260,10 +311,11 @@ publication.
   The per-file cost that broke the earlier Pinata setup does not apply.
 - **Validation is offline.** `validate <county>-<group>.car` resolves every link from inside
   the archive; a missing block is an error, never a network fetch.
-- **Atlas fetches by root CID from public gateways.** An archive pinned on a provider is
-  retrievable in full by its root from every major public gateway and from a cold IPFS
-  node within seconds; both the `validate` check and the merge-time transfer rely on
-  that. Upload to any IPFS pinning provider, or to a node that stays online and publicly
+- **Atlas fetches by root CID from public gateways, or the `car` file when the page has
+  one.** A pinned root block resolves quickly, but a whole archive does not: a provider
+  serves the cold blocks of an imported DAG one by one, so a large archive (millions of
+  blocks, several GB) can take hours by root, longer than the `validate` job may run. The
+  same archive as one file (`car`) downloads as one resumable stream. Upload to any IPFS pinning provider, or to a node that stays online and publicly
   reachable until the Atlas merge; Atlas copies the archive onto the org account on
   merge. Filebase through `--api https://rpc.filebase.io` is the worked example because
   `upload` already targets it. A local kubo behind NAT that goes offline before the merge
@@ -304,9 +356,11 @@ publication.
 - `<county>-<group>-hash.csv` and the printed `CAR written` line
 - `<county>-<group>-car-errors.csv` empty, and the six per-check counts from the summary
 - the archive upload summary, plus the gateway URL that served the root
+- the `pin/ls` answers (or `Pinning-Status: pinned`) for the archive and tables roots
+- the `car` CID, its `pin/ls` answer, and the gateway URL whose first 64 KiB matched
 - the printed `Tables written` line, the tables export summary, and the tables root
 - the tables upload summary, plus the gateway URL that served the tables root
-- the three Atlas page values (`cid`, `schema`, `tables`) for the group, the Atlas PR URL,
+- the four Atlas page values (`cid`, `schema`, `tables`, `car`) for the group, the Atlas PR URL,
   the `validate` check state, and whether it merged (or the revert issue URL)
 - the CLI commit, the layout (packed or linked, and the `not_packed` count of a packed
   run) and the manifest URL used
@@ -315,7 +369,7 @@ publication.
 
 For a supplied list of properties across counties (for example the Open Door set): split the
 list by county, build one `seed.csv` per county, run capture and transform for those rows
-only, then steps 1 through 5 per county per group, and one Atlas PR per county. Each county
+only, then steps 1 through 6 per county per group, and one Atlas PR per county. Each county
 yields its own page; each group its own archive, root, and tables root. Do not merge
 counties into one archive; the index is a county index.
 
