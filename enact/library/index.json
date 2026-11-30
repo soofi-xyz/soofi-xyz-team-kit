@@ -8,14 +8,14 @@
       "used_by_stays_local": []
     },
     "use-oracle": {
-      "reason": "3256661 bytes of text, over 3 MiB; paths the library refuses: skills/use-oracle/runtime/.dockerignore, skills/use-oracle/runtime/.env.example, skills/use-oracle/runtime/.gitignore, skills/use-oracle/runtime/src/mortgage/e2e/.gitignore",
+      "reason": "3427297 bytes of text, over 3 MiB; paths the library refuses: skills/use-oracle/runtime/.dockerignore, skills/use-oracle/runtime/.env.example, skills/use-oracle/runtime/.gitignore, skills/use-oracle/runtime/src/mortgage/e2e/.gitignore",
       "used_by": [],
       "used_by_stays_local": [
         "oracle"
       ]
     }
   },
-  "kit_version": "0.205.0",
+  "kit_version": "0.206.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,

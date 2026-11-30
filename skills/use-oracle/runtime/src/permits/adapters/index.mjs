@@ -1,6 +1,7 @@
 import { createAccelaAdapter } from "./accela.mjs";
 import { createArcgisFeatureServiceAdapter } from "./arcgis-feature-service.mjs";
 import { createBcsPosseAdapter } from "./bcs-posse.mjs";
+import { createBulkSnapshotAdapter } from "./bulk-snapshot.mjs";
 import { createClick2GovAdapter } from "./click2gov.mjs";
 import { createCitizenserveAdapter } from "./citizenserve.mjs";
 import { createCoconutCreekStatusAdapter } from "./coconut-creek-status.mjs";
@@ -13,6 +14,7 @@ const adapterFactories = Object.freeze({
   accela: createAccelaAdapter,
   "arcgis-feature-service": createArcgisFeatureServiceAdapter,
   "bcs-posse": createBcsPosseAdapter,
+  "bulk-snapshot": createBulkSnapshotAdapter,
   click2gov: createClick2GovAdapter,
   citizenserve: createCitizenserveAdapter,
   "coconut-creek-status": createCoconutCreekStatusAdapter,

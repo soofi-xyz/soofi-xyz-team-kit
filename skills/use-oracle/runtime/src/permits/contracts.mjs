@@ -128,6 +128,48 @@ export const normalizedPermitRecordSchema = permitTableRowSchema
     }
   });
 
+/**
+ * How a bulk-snapshot record was linked to its parcel. Every rule links only
+ * on exactly one parcel (`address-link.mjs`, `point-in-parcel.mjs`).
+ */
+export const PERMIT_LINK_RULE_KEYS = Object.freeze([
+  "parcel",
+  "point_in_parcel",
+  "address",
+  "address_countywide",
+  "address_loose",
+  "address_zip",
+  "address_fuzzy",
+]);
+
+/**
+ * `sourcePayload` of a record written by the bulk snapshot builder
+ * (`bulk/snapshot.mjs`): the source it came from, whether that source is
+ * optional (then with its caveat), and the link rule. Extra keys pass.
+ */
+export const bulkSnapshotSourcePayloadSchema = z
+  .object({
+    sourceKey: z.string().regex(KEY_PATTERN),
+    optionalSource: z.boolean(),
+    sourceCaveat: nullableText,
+    link: z
+      .object({
+        rule: z.enum(PERMIT_LINK_RULE_KEYS),
+        printedParcel: nullableText,
+      })
+      .passthrough(),
+  })
+  .passthrough()
+  .superRefine((payload, context) => {
+    if (payload.optionalSource && !payload.sourceCaveat) {
+      context.addIssue({
+        code: "custom",
+        path: ["sourceCaveat"],
+        message: "A record from an optional source must carry the source caveat",
+      });
+    }
+  });
+
 export const permitFailureSchema = z
   .object({
     parcelIdentifier: z.string().trim().min(1),

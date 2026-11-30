@@ -204,7 +204,48 @@ login-gated portal), write it as a linked snapshot and point
 same raw/extracted/status artifacts, a fingerprint over the linked file for resume) and
 falls back to the live adapter for a jurisdiction without one; a blocked primary portal
 is still covered by its snapshot. Link records to parcels inside the snapshot tool with
-the same rules as live harvest (exact parcel first); never guess.
+the same rules as live harvest (exact parcel first); never guess. Source types that
+raise coverage, the order of link rules after the exact parcel and the truth-sample test
+each rule needs are in
+[`../use-oracle/reference/permit-coverage-playbook.md`](../use-oracle/reference/permit-coverage-playbook.md).
+
+**Bulk-only sources (`bulk-snapshot` adapter, `bin/permit-bulk.mjs`).** When a source has
+no per-parcel search worth running live (published report documents, a search that takes
+only a case number, a public search API paged end to end, an open GIS layer), route it
+through adapter key `bulk-snapshot` with `adapterConfig.bulkCollector` naming the
+collector. The live route sends no request and reports `bulk_snapshot_missing` until the
+snapshot exists. Mark a source with weaker meaning `optionalSource: true` with a
+`sourceCaveat` (the profile rejects one without the other).
+
+- **Collect** (`src/permits/bulk/`, `permit-bulk collect --collector <name>`):
+  `document-list` (report documents; a list line `originalUrl<TAB>captureTimestamp`
+  fetches the raw Internet Archive capture and marks it `archived_copy`),
+  `accela-case-prefix` (Accela general search by case-number prefix, then one detail
+  page per selected row; applicant, owner and contractor blocks are not stored),
+  `energov-search` (Tyler EnerGov self-service search API), `arcgis-layer` (`--geometry`
+  keeps points or polygons). Each sends the runtime's own user agent, one request at a
+  time, honours `Retry-After`, resumes from its receipts, and exits 3 on a login
+  redirect, CAPTCHA, challenge page or refusal. Access rules:
+  [`../use-oracle/reference/source-access.md`](../use-oracle/reference/source-access.md).
+- **Prepare rows** (county code): map each collector's output to NDJSON rows of
+  `preparedPermitRowSchema` (`src/permits/bulk/snapshot.mjs`): `id`, `sourceUrl`, and
+  where printed `permitNumber`, `permitType`, `status`, `issued`, `applied`, `finaled`,
+  `opened`, `address`, `zip`, `parcel`, `point` (`[x, y]`), `request`, `lexicon`.
+  Contractor, owner and cost fields are rejected.
+- **Snapshot** (`permit-bulk snapshot --plan <plan.json> --out <bulk dir>
+  [--include <optional sourceKey>]`): the plan names `countyKey`, `parcelIndex` (CSV:
+  `parcel_id,address,zip,scope`, `scope` being the jurisdiction key), optional
+  `parcelPolygons` (GeoJSON) with `parcelProperty`, `linkRules`, `notImprovementTerms`,
+  and `sources` (`sourceKey`, `sourceSystem`, `jurisdictionKey`, `rows`, `optional`,
+  `caveat`). It filters records that are not improvements, keeps the first row per
+  permit type + number, and links each row by the first enabled rule that lands on
+  exactly one parcel: `parcel`, `point_in_parcel` (`src/permits/point-in-parcel.mjs`),
+  then the address rules (`src/permits/address-link.mjs`). Only `parcel` is on by
+  default. Every record carries `sourcePayload.link.rule`; `snapshot-summary.json`
+  reports counts per rule and a truth sample for each rule not yet enabled.
+- **Improvement group** (`permit-bulk improvement-group`): snapshot records with a
+  `lexicon` mapping to lexicon `property_improvement` files beside the County group's
+  identity files. File-level; no Restate stage runs it.
 
 Artifact layout: `data/artifacts/permits/<county>/<jobId>/{raw,extracted,status}/…`.
 Accela date-window backfills also write a vendor-specific `permit-lists/` dir beside

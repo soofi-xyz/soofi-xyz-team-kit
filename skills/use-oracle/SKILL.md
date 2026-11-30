@@ -64,6 +64,10 @@ CLI-exported tables are the MCP/public source.
     cloud VM or runner
 13. [`reference/pipeline-reporting.md`](./reference/pipeline-reporting.md) for the team's
     six pipeline stages, the Asana claim, and Console coverage reporting
+14. [`reference/permit-coverage-playbook.md`](./reference/permit-coverage-playbook.md)
+    when a county's permit coverage is low or you plan its permit sources: the ordered
+    checklist, source types, link rules, hygiene, the runtime command for each
+    (`runtime/bin/permit-bulk.mjs`), and what the runtime cannot do yet
 
 ## Choose the ingestion stack
 
@@ -114,7 +118,9 @@ Run these stages in order:
    (`sunbiz:<documentNumber>:company`). Do not write
    `https://dos.fl.gov/sunbiz/other-services/data-downloads/` onto the company.
 4. **Permits:** `county-permit-adapter`, `county-ingest-run`, then permit evidence
-   preflight. When a permit prints a license number, use that license number, the
+   preflight. When coverage is low, work through
+   [`reference/permit-coverage-playbook.md`](./reference/permit-coverage-playbook.md)
+   in order. When a permit prints a license number, use that license number, the
    person name, and the company name only as search keys for the official DBPR
    license-detail lookup. Persist company, person, and license from the DBPR
    record. If DBPR returns no match, write no contractor, person, or license. Do
@@ -205,7 +211,9 @@ its CID as the group's `car` on the staged page, and only then copies the staged
 key). A pin or readback still missing after `PUBLISH_PIN_WAIT_MS` retries that step. It rejects group `seed`. It stops before the Atlas PR;
 open the PR yourself as below. Today only the County group (or another
 appraisal-transform group) is publishable this way: no Restate stage yet turns permit
-artifacts into a `property_improvement` group, nor emits official identity edges.
+artifacts into a `property_improvement` group, nor emits official identity edges. For a
+county with a linked bulk snapshot, `bin/permit-bulk.mjs improvement-group` writes that
+group's files from the snapshot (file-level; validate and publish them yourself).
 
 ```bash
 curl localhost:8080/PublishGroup/<county>-<group>-<jobId>/run/send --json \
