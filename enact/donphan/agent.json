@@ -15,7 +15,7 @@
     "max_turns": 100
   },
   "mcp_servers": [
-    "persist"
+    "elephant"
   ],
   "model": "opus",
   "name": "donphan",
