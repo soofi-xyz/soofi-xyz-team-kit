@@ -206,6 +206,32 @@ falls back to the live adapter for a jurisdiction without one; a blocked primary
 is still covered by its snapshot. Link records to parcels inside the snapshot tool with
 the same rules as live harvest (exact parcel first); never guess.
 
+**Bulk-only sources (`bulk-snapshot` adapter).** When a source has no per-parcel search
+worth running live (published report documents, a search that takes only a case number,
+a public search API paged end to end, an open GIS layer), route it through adapter key
+`bulk-snapshot` with `adapterConfig.bulkCollector` naming the collector. The live route
+sends no request and reports `bulk_snapshot_missing` until the snapshot exists.
+
+- Collectors (`src/permits/bulk/`): `document-list.mjs` (report documents, with raw
+  Internet Archive captures of an issuer's own documents marked `archived_copy`),
+  `accela-case-prefix.mjs` (Accela general search by case-number prefix, then one detail
+  page per usable row; applicant, owner and contractor blocks are not stored),
+  `energov-search.mjs` (Tyler EnerGov self-service search API), `arcgis-layer.mjs`.
+  All use the runtime's own user agent, one request at a time, honour `Retry-After`,
+  and stop with exit 3 on a login redirect, CAPTCHA, challenge page or refusal: record
+  that source as blocked; never retry around it.
+- Link rules (`src/permits/address-link.mjs`), each only on exactly one roll parcel:
+  printed parcel, exact address in the issuer's area, loose key (directionals and
+  quadrant dropped), printed-ZIP tie-break, one-edit street in the printed ZIP. Every
+  record carries `sourcePayload.link.rule`; measure each rule against a printed-parcel
+  truth set and keep the numbers in the county module before using it.
+- County plan (`src/counties/permit-bulk-plans.mjs`, CLI `bin/permit-bulk.mjs`):
+  `collect`, `parse`, `snapshot`, and `improvement-group` (normalized records to lexicon
+  `property_improvement` files beside the County group's identity files). Mark a source
+  with weaker meaning `optionalSource` with a `sourceCaveat`; the snapshot leaves it out
+  unless named in `--include`.
+- Worked example: Gwinnett GA, `skills/use-oracle/runtime/docs/gwinnett-permits.md`.
+
 Artifact layout: `data/artifacts/permits/<county>/<jobId>/{raw,extracted,status}/…`.
 Accela date-window backfills also write a vendor-specific `permit-lists/` dir beside
 them.

@@ -35,9 +35,37 @@ export function normalizeBrowardParcelIdentifier(value) {
   return normalized;
 }
 
+/**
+ * Gwinnett County (GA) PIN as the tax roll prints it: `R`, four digits, a
+ * space or a letter, two or three digits and an optional letter
+ * (`R6113 123`, `R7008A051`, `R5001 012A`). Permit sources print the same
+ * value without the real-property `R` (`6113 123`); the `R` is restored.
+ * Nothing else is rewritten, so the form is lossless.
+ */
+export function normalizeGwinnettParcelIdentifier(value) {
+  const raw = String(value ?? "")
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, " ");
+  const pin = /^R/.test(raw) ? raw : `R${raw}`;
+  if (!/^R\d{4}[A-Z ]\d{2,3}[A-Z]?$/.test(pin)) {
+    throw new PermitSourceError(
+      `Invalid Gwinnett PIN "${String(value ?? "")}"`,
+      {
+        classification: "permanent",
+        code: "invalid_parcel_identifier",
+      },
+    );
+  }
+  return pin;
+}
+
 export function normalizePermitParcelIdentifier(profile, value) {
   if (profile.parcelIdentifierFormat === "broward-folio") {
     return normalizeBrowardParcelIdentifier(value);
+  }
+  if (profile.parcelIdentifierFormat === "gwinnett-pin") {
+    return normalizeGwinnettParcelIdentifier(value);
   }
   return normalizeDuvalParcelIdentifier(value);
 }

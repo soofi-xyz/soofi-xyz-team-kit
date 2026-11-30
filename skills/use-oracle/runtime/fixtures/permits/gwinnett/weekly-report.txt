@@ -1,0 +1,38 @@
+                                                                                 GWINNETT COUNTY
+
+                                                                    DEPARTMENT OF PLANNING AND DEVELOPMENT
+
+
+
+                                                         PERMITS ISSUED BETWEEN 3/2/2026 AND 3/6/2026
+    CASE NUMBER BLD2026-00101                    PARCEL # 6113 123                     ISSUED ON 3/2/2026                    PROJECT: SAMPLE SUBDIVISION 012/A
+
+    CENSUS CODE:     101 Single Family Detached                                     CONTRACTOR: FIXTURE BUILDER (NOT KEPT)
+   CENSUS TRACT:                                                                                                                                              NO. OF UNITS:   1
+             LOT:    012                                                                                                                                ESTIMATED COST:              $1.00
+           BLOCK:    A                                                                 Sewer/Septic:     Sewer
+     SUBDIVISION:                                                                                                                                        UNHEATED AREA:
+ ST ADDRESS, CITY:   100 EXAMPLE OAK DR, LAWRENCEVILLE                                     TENANT: FIXTURE TENANT (NOT KEPT)
+       COMM/RES:     Residential                                                                USE:     Single Family Detached Dwelling                     City Limit (TNC
+                                                                                   TYPE OF WORK:        Complete Building Permit                                     ONLY):
+   USE OF CONST.:    Fixture description, not kept.
+    CASE NUMBER COMBLD2026-                      PARCEL # 6113 124                     ISSUED ON 3/3/2026                    PROJECT: SAMPLE PLAZA
+                01450
+    CENSUS CODE:     437 Alterations (Non-Res), Interior Finish                     CONTRACTOR: FIXTURE BUILDER (NOT KEPT)
+ ST ADDRESS, CITY:   102 EXAMPLE OAK DR, LAWRENCEVILLE                                     TENANT: FIXTURE TENANT (NOT KEPT)
+       COMM/RES:     Commercial                                                                 USE:     Commercial Zoning C1,C2,C3                          City Limit (TNC
+                                                                                   TYPE OF WORK:        Interior Finish                                              ONLY):
+    CASE NUMBER BLD2026-00102                    PARCEL # 6113 999                     ISSUED ON 3/4/2026                    PROJECT: ACREAGE
+
+    CENSUS CODE:     O/S Fire Repair, Sign, Above Ground Pool, Mech                  CONTRACTOR: FIXTURE BUILDER (NOT KEPT)
+ ST ADDRESS, CITY:   300 RETIRED PIN RD, LAWRENCEVILLE                                     TENANT:
+       COMM/RES:     Residential                                                                USE:     Residential Garage Detached                         City Limit (TNC
+                                                                                   TYPE OF WORK:        Repair                                                       ONLY):
+    CASE NUMBER BLD2026-00103                    PARCEL #                              ISSUED ON 3/5/2026                    PROJECT: ACREAGE
+
+    CENSUS CODE:     O/S Fire Repair, Sign, Above Ground Pool, Mech                  CONTRACTOR: FIXTURE BUILDER (NOT KEPT)
+ ST ADDRESS, CITY:   1 NO PARCEL PRINTED WAY, DACULA                                       TENANT:
+       COMM/RES:     Residential                                                                USE:     Single Family Detached Dwelling                     City Limit (TNC
+                                                                                   TYPE OF WORK:        Mechanical Only                                              ONLY):
+
+                                                         TOTAL PERMITS ISSUED:       4
