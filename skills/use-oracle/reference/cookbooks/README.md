@@ -7,6 +7,7 @@ something new (dated, with the county and the measurement).
 | Vendor | Recognize it by | Recipe |
 |---|---|---|
 | Schneider Geospatial qPublic | `qpublic.schneidercorp.com/Application.aspx?AppID=…` | [`qpublic.md`](./qpublic.md) |
+| Accela Citizen Access (bulk by case-number prefix) | `aca-prod.accela.com/<AGENCY>/Cap/CapHome.aspx?module=…` | [`accela-case-prefix.md`](./accela-case-prefix.md) |
 
 Each recipe states: URL patterns and how to find the county's IDs, identifier format,
 access (egress, challenge, session rule), readiness condition, the **data container**

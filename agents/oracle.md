@@ -164,8 +164,10 @@ separate, and stop. Do not continue into the pipeline below.
    coverage (properties with at least one linked permit) is low, follow the ordered
    checklist in `skills/use-oracle/reference/permit-coverage-playbook.md`: widest single
    source, trade permits, assessor copy, each issuer by vendor, reports and archives,
-   state and regional records, then a measured linking pass. Its hard rules apply to
-   every step; record a refusing jurisdiction as blocked with the reason. Preserve raw
+   state and regional records, then a measured linking pass. It names the runtime
+   command for each step (`runtime/bin/permit-bulk.mjs`: bulk collectors, linked
+   snapshot with a link rule on every record). Access rules stay in
+   `use-oracle/reference/source-access.md`. Preserve raw
    contacts,
    unmatched permits, folio identity, source provenance, and tombstones. When a
    permit prints a license number, use that license number, the person name, and
@@ -300,7 +302,8 @@ separate, and stop. Do not continue into the pipeline below.
   Running on a cloud VM: `use-oracle/reference/operating-in-vm.md`.
 - Low permit coverage, a new permit source type (trade permits, issued-permit reports,
   archives, state or regional records), a new permit link rule, or permit filtering and
-  de-duplication: `use-oracle/reference/permit-coverage-playbook.md`.
+  de-duplication: `use-oracle/reference/permit-coverage-playbook.md` (technique to
+  runtime command table).
 - Full/direct web output for one property with no transformation:
   `use-oracle/reference/raw-property-capture.md`; return the raw body and stop.
 - Printed permit license or Sunbiz company detail: `dbpr-license-ingest` and
