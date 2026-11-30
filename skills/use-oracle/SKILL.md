@@ -205,7 +205,9 @@ its CID as the group's `car` on the staged page, and only then copies the staged
 key). A pin or readback still missing after `PUBLISH_PIN_WAIT_MS` retries that step. It rejects group `seed`. It stops before the Atlas PR;
 open the PR yourself as below. Today only the County group (or another
 appraisal-transform group) is publishable this way: no Restate stage yet turns permit
-artifacts into a `property_improvement` group, nor emits official identity edges.
+artifacts into a `property_improvement` group, nor emits official identity edges. For a
+county with a linked bulk snapshot, `bin/permit-bulk.mjs improvement-group` writes that
+group's files from the snapshot (file-level; validate and publish them yourself).
 
 ```bash
 curl localhost:8080/PublishGroup/<county>-<group>-<jobId>/run/send --json \

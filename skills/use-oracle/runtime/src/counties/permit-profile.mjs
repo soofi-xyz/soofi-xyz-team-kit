@@ -8,6 +8,7 @@ export const PERMIT_ADAPTER_KEYS = Object.freeze([
   "accela",
   "arcgis-feature-service",
   "bcs-posse",
+  "bulk-snapshot",
   "citizenserve",
   "click2gov",
   "coconut-creek-status",
@@ -34,6 +35,7 @@ const sourceSurfaceSchema = z
     role: z.enum([
       "historical-search",
       "daily-bulk-export",
+      "published-report",
       "current-intake",
       "records-information",
     ]),
@@ -69,6 +71,9 @@ const sourceSurfaceSchema = z
         "source-unavailable",
         "identity-unproven",
         "adapter-unavailable",
+        // the portal or its robots.txt refuses self-identified automated
+        // clients; it is not harvested and nothing is presented as a browser
+        "automation-refused",
       ])
       .optional(),
   })
@@ -128,6 +133,19 @@ const adapterConfigSchema = z
     contractorDetailCapability: z
       .enum(["public-detail", "not-exposed", "unknown"])
       .optional(),
+    // `bulk-snapshot` routes: the collector under `src/permits/bulk/` that
+    // enumerates the source once, instead of a per-parcel search.
+    bulkCollector: z
+      .enum([
+        "accela-case-prefix",
+        "arcgis-layer",
+        "document-report",
+        "energov-search",
+      ])
+      .optional(),
+    caseNumberPrefix: z.string().min(1).optional(),
+    optionalSource: z.boolean().optional(),
+    sourceCaveat: z.string().min(1).optional(),
   })
   .strict()
   .superRefine((config, context) => {
@@ -209,7 +227,9 @@ const jurisdictionSchema = z
   .superRefine((jurisdiction, context) => {
     const historicalSource = jurisdiction.sources.some(
       (source) =>
-        ["historical-search", "daily-bulk-export"].includes(source.role) &&
+        ["historical-search", "daily-bulk-export", "published-report"].includes(
+          source.role,
+        ) &&
         source.access === "public",
     );
     if (
@@ -285,7 +305,7 @@ export const permitProfileSchema = z
     countyFips: z.string().regex(/^\d{5}$/),
     parcelIdentifierPattern: z.string().min(1),
     parcelIdentifierFormat: z
-      .enum(["duval-re", "broward-folio"])
+      .enum(["duval-re", "broward-folio", "gwinnett-pin"])
       .default("duval-re"),
     defaultRoutingPolicy: z
       .enum(["fallback", "explicit-only"])
