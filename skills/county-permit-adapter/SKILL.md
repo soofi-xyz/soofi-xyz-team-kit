@@ -204,7 +204,10 @@ login-gated portal), write it as a linked snapshot and point
 same raw/extracted/status artifacts, a fingerprint over the linked file for resume) and
 falls back to the live adapter for a jurisdiction without one; a blocked primary portal
 is still covered by its snapshot. Link records to parcels inside the snapshot tool with
-the same rules as live harvest (exact parcel first); never guess.
+the same rules as live harvest (exact parcel first); never guess. Source types that
+raise coverage, the order of link rules after the exact parcel, the truth-sample test
+each rule needs, and the hard rules for permit sources are in
+[`../use-oracle/reference/permit-coverage-playbook.md`](../use-oracle/reference/permit-coverage-playbook.md).
 
 Artifact layout: `data/artifacts/permits/<county>/<jobId>/{raw,extracted,status}/…`.
 Accela date-window backfills also write a vendor-specific `permit-lists/` dir beside

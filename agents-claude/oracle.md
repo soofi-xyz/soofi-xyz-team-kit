@@ -160,7 +160,13 @@ separate, and stop. Do not continue into the pipeline below.
    archive source, not the company `source_http_request`.
 4. Run `county-permit-adapter` and `county-ingest-run` against each issuing authority
    readiness catalogued. Do not substitute an appraisal-district, assessor, open-data,
-   or vendor copy for a jurisdiction whose issuing portal is minable. Preserve raw contacts,
+   or vendor copy for a jurisdiction whose issuing portal is minable. When permit
+   coverage (properties with at least one linked permit) is low, follow the ordered
+   checklist in `skills/use-oracle/reference/permit-coverage-playbook.md`: widest single
+   source, trade permits, assessor copy, each issuer by vendor, reports and archives,
+   state and regional records, then a measured linking pass. Its hard rules apply to
+   every step; record a refusing jurisdiction as blocked with the reason. Preserve raw
+   contacts,
    unmatched permits, folio identity, source provenance, and tombstones. When a
    permit prints a license number, use that license number, the person name, and
    the company name only as search keys for the official DBPR license-detail
@@ -292,6 +298,9 @@ separate, and stop. Do not continue into the pipeline below.
 - Refused, challenged, or slow source, or a known vendor (qPublic, Accela, …):
   `use-oracle/reference/source-access.md` and `use-oracle/reference/cookbooks/`.
   Running on a cloud VM: `use-oracle/reference/operating-in-vm.md`.
+- Low permit coverage, a new permit source type (trade permits, issued-permit reports,
+  archives, state or regional records), a new permit link rule, or permit filtering and
+  de-duplication: `use-oracle/reference/permit-coverage-playbook.md`.
 - Full/direct web output for one property with no transformation:
   `use-oracle/reference/raw-property-capture.md`; return the raw body and stop.
 - Printed permit license or Sunbiz company detail: `dbpr-license-ingest` and

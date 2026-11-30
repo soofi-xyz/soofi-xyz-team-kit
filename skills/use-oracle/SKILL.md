@@ -64,6 +64,9 @@ CLI-exported tables are the MCP/public source.
     cloud VM or runner
 13. [`reference/pipeline-reporting.md`](./reference/pipeline-reporting.md) for the team's
     six pipeline stages, the Asana claim, and Console coverage reporting
+14. [`reference/permit-coverage-playbook.md`](./reference/permit-coverage-playbook.md)
+    when a county's permit coverage is low or you plan its permit sources: the ordered
+    checklist, source types, link rules, hygiene, and what the runtime cannot do yet
 
 ## Choose the ingestion stack
 
@@ -114,7 +117,9 @@ Run these stages in order:
    (`sunbiz:<documentNumber>:company`). Do not write
    `https://dos.fl.gov/sunbiz/other-services/data-downloads/` onto the company.
 4. **Permits:** `county-permit-adapter`, `county-ingest-run`, then permit evidence
-   preflight. When a permit prints a license number, use that license number, the
+   preflight. When coverage is low, work through
+   [`reference/permit-coverage-playbook.md`](./reference/permit-coverage-playbook.md)
+   in order. When a permit prints a license number, use that license number, the
    person name, and the company name only as search keys for the official DBPR
    license-detail lookup. Persist company, person, and license from the DBPR
    record. If DBPR returns no match, write no contractor, person, or license. Do

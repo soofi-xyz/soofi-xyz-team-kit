@@ -227,6 +227,11 @@ Procedure per county:
    serves every jurisdiction on that vendor — the leverage that makes 25k-60k tractable).
 5. Bank the catalog (commit + push with the findings doc).
 
+Catalog more than building-permit portals: trade permits, issued-permit reports, older
+datasets, and state or regional records each get a row. The source types and the order to
+try them are in
+[`../use-oracle/reference/permit-coverage-playbook.md`](../use-oracle/reference/permit-coverage-playbook.md).
+
 ## Reference example
 
 Lee County profile: Accela at `aca-prod.accela.com/LEECO/...` (no CAPTCHA, tolerates
