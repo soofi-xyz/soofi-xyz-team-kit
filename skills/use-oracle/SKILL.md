@@ -33,6 +33,7 @@ validate group
   → validate CAR
   → export normalized tables and Atlas page
   → upload CAR and tables with readback
+  → confirm both pins; add the CAR as one file, read it back, set `car`
   → Atlas county-page PR
   → merge
   → verify global Atlas IPNS
@@ -196,9 +197,12 @@ validate CAR → export-tables durably, then wait in phase `awaiting-approval`. 
 supplied digest must match) or `reject({reason})`; both are refused in any other phase.
 Before approval, `export-tables --atlas-page` writes only a STAGED copy of the county
 page (`status().atlasPage.staged`, under `data/publish/<county>/<jobId>/<group>/atlas/`);
-the given Atlas checkout is untouched. After approval it uploads with readback, then
-copies the staged page onto `atlasPage` — and fails if that checkout page changed after
-export (rerun under a new key). It rejects group `seed`. It stops before the Atlas PR;
+the given Atlas checkout is untouched. After approval it uploads with readback (an upload
+without readback evidence fails), then in phase `verifying-uploads` requires the archive
+and tables roots pinned on the node, adds the CAR as one file, reads it back and writes
+its CID as the group's `car` on the staged page, and only then copies the staged page onto
+`atlasPage` — and fails if that checkout page changed after export (rerun under a new
+key). A pin or readback still missing after `PUBLISH_PIN_WAIT_MS` retries that step. It rejects group `seed`. It stops before the Atlas PR;
 open the PR yourself as below. Today only the County group (or another
 appraisal-transform group) is publishable this way: no Restate stage yet turns permit
 artifacts into a `property_improvement` group, nor emits official identity edges.
@@ -249,9 +253,23 @@ example. A local node is acceptable only for development unless it remains publi
 reachable through Atlas merge. Require archive-root and tables-root readback before the
 PR.
 
+Then add the archive CAR as one plain file and set it as the group's `car` (step 6 of
+[`car-publication.md`](./reference/car-publication.md#command-sequence-once-per-data-group)).
+This is required. Without `car`, Atlas `validate` assembles the archive shard by shard
+from the gateway, and a large archive's cold blocks arrive slowly enough to exceed the
+6-hour job limit; a 952k-property county did. Never open the Atlas PR until every upload
+is confirmed complete:
+
+- archive root and tables root listed by `pin/ls` on the node (or `Pinning-Status:
+  pinned` for an S3 `import=car` upload); a returned upload request is not a finished pin
+- the CAR file added and pinned, its first bytes read back through the gateway equal to
+  the local file's
+- the page carrying `cid`, `schema`, `tables` and `car` for the group
+
 ## Register and verify
 
-1. Confirm only `counties/<STATE>/<county>.json` changed in the Atlas clone.
+1. Confirm only `counties/<STATE>/<county>.json` changed in the Atlas clone, the uploads
+   above are confirmed, and every changed group carries `car`.
 2. Open branch `publish/<state>-<county>`.
 3. Create one PR per county, request review from the code owners, link it in the
    county's Asana story, and wait for `validate`.

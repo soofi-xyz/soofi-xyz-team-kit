@@ -118,8 +118,9 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
   where `blocked` is a blocked source); `PermitFeed` (and its `-c<N>` child runs) →
   `PermitHarvest`; `PublishGroup` (`<county>-<group>-<jobId>`) runs validate → hash →
   validate CAR → export-tables onto a staged Atlas page, waits in `awaiting-approval`
-  for `approve({approvedBy, groupDigest?})`, uploads with readback, copies the staged
-  page onto the Atlas checkout only then, and stops before the Atlas PR. Only the County
+  for `approve({approvedBy, groupDigest?})`, uploads with readback, requires both roots
+  pinned and the CAR added as one file, read back and set as the group's `car`, copies
+  the staged page onto the Atlas checkout only then, and stops before the Atlas PR. Only the County
   group is publishable this way today; no stage yet produces a `property_improvement`
   group.
 - Files live under `DATA_DIR`: `artifacts/appraisal|permits/<county>/<jobId>/`,
@@ -203,7 +204,9 @@ separate, and stop. Do not continue into the pipeline below.
    4. `elephant-cli export-tables <county>-<group>.car --output <tables-dir> --output-json <tables-export.json> --atlas-page <atlas>/counties/<STATE>/<county>.json --county <county> --state <STATE> --fips <fips>`
    5. Run `elephant-cli upload <county>-<group>.car` and
       `elephant-cli upload <tables-dir>`; require CID-matching readback through a
-      public gateway.
+      public gateway. Then require the archive and tables roots pinned on that node,
+      add the CAR as one plain file, read it back, and set its CID as the group's `car`
+      (step 6 of `car-publication.md`). Open no Atlas PR until all three are confirmed.
    6. Open one Atlas PR touching only `counties/<STATE>/<county>.json`; request review
       from the code owners, link it in the county's Asana story, wait for `validate`,
       hand the merge to the miner, and handle an automatic revert as a failed
