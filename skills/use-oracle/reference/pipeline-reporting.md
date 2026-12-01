@@ -126,10 +126,95 @@ counted key, and why it matches the seed. Example: PR
 `prismteam-ai/meet-backfill-progress-report#151` (Cobb GA). Skip it when the row already
 exists.
 
+### Permit sources catalog (`data/permit-sources.csv`)
+
+The Console's **Permits by source** tab (`permit-sources` report) tracks every county's
+permit sources — both active portals/archives and blocked or custodian-only sources —
+against what is published in Atlas/Persist and what is currently mined locally. Right after
+permit-source discovery (`county-discovery`), whenever a new issuing portal or archive is
+added, or when a source's access status or blocker changes, open a PR in
+`prismteam-ai/meet-backfill-progress-report` updating `data/permit-sources.csv` (skip rows
+that already exist and are up to date). Never leave a blocked source only in local notes.
+
+Columns (15, in exact order):
+`fips,source_key,source_name,source_type,description,portal_url,key_prefixes,access_status,blocker_reason,verified_at,harvest_mode,date_basis,target_from_date,target_to_date,notes`
+
+- `source_key`: lowercase hyphen slug (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), unique per `fips`.
+- `key_prefixes`: pipe-separated canonical prefixes matching the report's DuckDB normalizer
+  (`county-coverage/permit_sources_sql.py`):
+  - dedicated city/county portal or file archive: `<host>` (lowercase, no `www.`, no `:80`/`:443`);
+  - Accela (`aca-prod.accela.com`) and ArcGIS Online (`services[0-9]*.arcgis.com`): `<host>/<agency_or_org>`;
+  - OpenGov ViewpointCloud (`*.viewpointcloud.com`): `<host>/v2/<city>`;
+  - multi-tenant portals (`us.cloudpermit.com`, `mgoconnect.org`, `app.vertexplans.com`, `vertexplans.com`): `<host>/@tenant=<slug>`.
+- `access_status`: `active` | `blocked_captcha` | `blocked_login` | `custodian_only` | `unavailable`.
+  `blocker_reason` is required when `access_status != active` and must be blank when `active`.
+- `source_type`: `city_portal` | `county_portal` | `county_gis` | `open_data` | `file_archive` | `assessor_page` | `records_request` | `other`.
+- `harvest_mode`: `date_desc` | `bulk` | `per_parcel` | `file_archive` | `unknown`;
+  `date_basis`: `issue` | `application` | `completion` | `any` | `none`.
+- `target_from_date` / `target_to_date`: ISO `YYYY-MM-DD` (leave `target_to_date` blank for
+  live ongoing portals; set it for retired/closed legacy portals). Never use semicolons `;`
+  in any CSV field.
+
+After editing `data/permit-sources.csv`, regenerate `report/permit-sources.json` and run all
+checks before committing both files in one PR:
+
+```bash
+python3 county-coverage/permit_sources_sql.py
+python3 county-coverage/permit_sources_sql.py --check
+python3 -m unittest discover -s county-coverage/tests
+node --test 'tests/**/*.test.mjs'
+```
+
+### Local per-source permit progress (`progress.json`)
+
+While mining, packing, or uploading a permit source — before it is published in Atlas and
+loaded into Persist — write a per-source progress file on the mining machine at:
+
+```text
+<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json
+```
+
+(The exporter also reads `<repair_dir>/source/<name>/fetch-progress.json` when it declares
+`"source_key"`.)
+
+Schema:
+
+```json
+{
+  "source_key": "san-antonio-accela",
+  "state": "TX",
+  "status": "in_progress",
+  "records": 42500,
+  "properties": 18200,
+  "min_date": "2016-01-04",
+  "max_date": "2026-11-30",
+  "note": "Harvesting 2010-2015 date window",
+  "updated_at": "2026-12-01T08:00:00Z"
+}
+```
+
+- `source_key`: lowercase slug matching `data/permit-sources.csv` (unregistered slugs still
+  surface as **Local (unconfigured)** until the catalog PR merges).
+- `status`: `in_progress` | `mined` | `packed` | `uploaded` | `blocked`.
+- `records`: integer ≥ 0 (permit rows collected so far for this source).
+- Optional fields: `state` (2-letter uppercase US state; include it whenever
+  `docs/<county>-sources.yaml` is absent), `properties` (distinct linked properties ≥ 0),
+  `min_date` / `max_date` (`YYYY-MM-DD`), `note` (short plain-language status, no `;` or `|`),
+  and `updated_at` (UTC ISO-8601; falls back to file mtime).
+
+Update `progress.json` at every permit-source milestone (start, each significant batch or 10%,
+`mined`, `packed`, `uploaded`, or `blocked`), then run `county-coverage-autopush.sh` and
+`gh workflow run county-coverage.yml -R prismteam-ai/meet-backfill-progress-report`. The
+workflow publishes the updated CSVs and triggers a `permit-sources` report refresh so the
+Console's **Permits by source** tab shows `Local rows`, local status badges (`Local (in progress)`,
+`Local (mined)`, `Local (packed)`, `Local (uploaded)`, `Blocked (local)`), and the **Local**
+filter pill before Atlas publication.
+
 ## In every status and required report
 
 Name the county's Pipeline stage (1–6) and the Local % (mined ÷ official parcels), and
 flag when the Console lags the Restate status or the file counts by more than about an
 hour (`monitoring-county-ingestion`). Give it beside the Restate hand-off block from
 `npm run status` (`county-ingest-run/reference/full-run-flow-control.md`): the Restate UI
-link, the SSH tunnel, the parcels-left query and the Console Pipeline tab link.
+link, the SSH tunnel, the parcels-left query, the Console Pipeline tab link, and (for permit
+work) the Console Permits by source tab link.
