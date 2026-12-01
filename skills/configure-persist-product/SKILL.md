@@ -204,22 +204,30 @@ never bare "index".
    A Puller `PATCH` replaces the whole map, so resend every existing key.
    Resuming a `PAUSED` subscription installs every release since the pause;
    ask who paused it first.
-3. Register by adding `indexes` to the MCP configuration in its owning
+3. Register by adding `indexes` (and optionally up to 5 `index_reader_roles`
+   for partner-scoped MCP access) to the MCP configuration in its owning
    repository, keeping the rest of the document (a direct
    `PUT /persist/mcp/configuration` only on your own dev/test stack), then `GET`
-   it again to confirm. Expect `501` while the feature is off and `400` for more than 10, a
-   repeated name or a file outside the bucket.
-4. Verify `persist-registered-ipfs-indexes/<name>/active.json` and
-   `versions/<cid>.json`, and the sync log `outcome` (`Activated`,
-   `Unchanged`, `Incomplete`, `Failed`, `Skipped`). The first copy may take
-   several 15-minute runs; gateway 429s on a few parts are normal.
-5. Query the copy with `GET /persist/registered-ipfs-indexes`, `GET .../{name}`
-   (`?scope=&table=` for columns) and `POST .../{name}/query` (or MCP
-   `list_indexes`, `describe_index`, `query_index`); cite the answer's
-   `source` CIDs. Expect `404` unknown, `409` not synced yet, `400` refused
-   or over 4 MiB, `422` failed or timed out, `501` off, `503` when all 4 query
-   slots are busy. For Atlas, permits are `property_improvement` in the
-   `<ST>/<county>/property_improvement` scope, and dates are text.
+   it again to confirm. Expect `400` for more than 10 registrations, more than 5
+   `index_reader_roles`, a repeated name, or a file outside the bucket (while
+   the feature is off, well-formed registrations store dormant without running).
+4. Verify `persist-registered-ipfs-indexes/<name>/active.json`,
+   `_meta/catalog-applied.json` (`state: "applied"`, `applied_grant_hashes`),
+   and the sync log `outcome` (`Activated`, `Unchanged`, `PartiallyActivated`,
+   `Incomplete`, `Failed`, `Skipped`) and `catalogState` (`applied`,
+   `unchanged`, `deferred`, `failed`). The first copy may take several
+   15-minute runs; gateway 429s on a few parts are normal.
+5. Query the copy with `POST /persist/registered-ipfs-indexes/query` or the
+   single MCP tool `query_index` using Athena v3 (Trino) SQL (`SHOW TABLES`,
+   `DESCRIBE <table>`, `SHOW PARTITIONS <table>`,
+   `SELECT * FROM index_scopes`, and merged-table partition columns
+   `atlas_index`, `atlas_state`, `atlas_county`, `atlas_data_group`, plus
+   `"$path"` for per-file part CIDs); cite `index_cid`, `archive_cid`, and
+   `table_list_cid` from `index_scopes`. Expect `409` not synced/applied yet,
+   `400` malformed/refused/over byte or scan cap, `422` Athena SQL error,
+   `501` off, `503` reconciling/failed/drift/all 4 query slots busy, `504`
+   timed out (25 s). For Atlas, permits are `property_improvement` in
+   `atlas_data_group = 'property_improvement'`, and dates are text.
 6. Keep the copy current: an OIDC role that only `elephant-xyz/atlas` `main`
    can assume, allowed `s3:PutObject` on the one object, and the
    `ATLAS_INDEX_S3_URI`, `ATLAS_INDEX_S3_ROLE_ARN` and `ATLAS_INDEX_S3_REGION`
