@@ -88,12 +88,17 @@ index", never bare "index". Keep it off unless the install parameter
 `PersistRegisteredIpfsIndexBucketName` names a bucket, ask
 `registeredIpfsIndexesInstall` and build every resource under
 `underCondition(..., install.registeredIpfsIndexes, ...)`. Treat gateways as
-untrusted and keep `lambda/registered-ipfs-indexes/` pure. Write a version's
-`active.json` last and nothing when the index is unchanged. Keep DuckDB in
-the query function only, with no `httpfs`, and all three query safety layers:
-`checkReadOnlySql`, the locked fresh DuckDB and a role that only reads the
-copy prefix. After any `lambda/` change, re-pin
-the Fargate images with `just marketplace-pin-images <run id>`.
+untrusted and keep `lambda/registered-ipfs-indexes/` and
+`lambda/registered-ipfs-index-metrics/` pure. Write a version's `active.json`
+last and nothing when the index is unchanged; reconcile the base and per-grant
+Glue databases before writing `_meta/catalog-applied.json`. Serve queries
+through Amazon Athena v3 (`POST /persist/registered-ipfs-indexes/query` and
+single MCP tool `query_index`, zero DuckDB) with read-only enforcement in AWS
+IAM + an enforced Athena v3 WorkGroup (Managed Query Results, 10 GiB scan cap,
+explicit S3 write Deny, `ScopedRole` + inline STS session policy for
+`index_reader_roles`, and pre-query/pre-return admission checks). After any
+`lambda/` change, re-pin the Fargate images with
+`just marketplace-pin-images <run id>`.
 
 ## Access users
 
