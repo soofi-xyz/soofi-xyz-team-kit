@@ -44,7 +44,9 @@ only; measure the first live run of each on a small slice.
 |---|---|
 | Whole public layer, with or without geometry | `node bin/permit-bulk.mjs collect --collector arcgis-layer --layer-url <url> --out <dir> [--geometry --out-sr <wkid>]` (`src/permits/bulk/arcgis-layer.mjs`) |
 | Trade permits and others by permit-number prefix (Accela) | `collect --collector accela-case-prefix --base-url <url> --agency <code> --series <prefix> --years <YYYY,...> --out <dir> [--detail]` (`src/permits/bulk/accela-case-prefix.mjs`; recipe [`cookbooks/accela-case-prefix.md`](./cookbooks/accela-case-prefix.md)) |
-| One issuer's whole list (Tyler EnerGov self-service) | `collect --collector energov-search --base-url <url> --tenant-name <name> --out <dir>` (`src/permits/bulk/energov-search.mjs`) |
+| One issuer's whole list (Tyler EnerGov self-service) | `collect --collector energov-search --base-url <url> --tenant-name <name> --out <dir>` (`src/permits/bulk/energov-search.mjs`); a tenant over the 10,000-hit window exits 4: add `--keywords <streets> [--fallback-addresses <addresses>]` |
+| One issuer's permits by address (MyGov) | `collect --collector mygov-locations --tenant <tenant> --addresses <situs list> --out <dir>` (`src/permits/bulk/mygov-locations.mjs`) |
+| Collector output to prepared rows (EnerGov, MyGov) | `prepare --vendor energov\|energov-keywords\|mygov --in <dir> --out <rows.ndjson> --classifier <county classify.mjs>` (`src/permits/bulk/vendor-rows.mjs`; example county: `runtime/counties/tarrant/permits/`) |
 | Issued-permit reports, council packets, older yearly files | `collect --collector document-list --list <file> --out <dir>` (`src/permits/bulk/document-list.mjs`): each document byte for byte with a receipt |
 | Internet Archive copy of an issuer's own report | the same collector; a list line `originalUrl<TAB>captureTimestamp` fetches the raw archived bytes and marks the receipt `archived_copy` |
 | Link by printed parcel, then address | `src/permits/address-link.mjs`: exact key in the issuer's area, exact key county-wide, loose key (directions and quadrant dropped), ZIP tie-break, one-letter street in the same ZIP |
@@ -58,8 +60,8 @@ only; measure the first live run of each on a small slice.
 
 The snapshot plan and the prepared-row shape are in
 [`../../county-permit-adapter/SKILL.md`](../../county-permit-adapter/SKILL.md) (Bulk-only
-sources). Mapping a collector's output to prepared rows (field names, status meaning,
-lexicon type) is county work: keep it in the county's module with its tests.
+sources). Field names are mapped per vendor (`vendor-rows.mjs`); what a status or type
+means in lexicon terms is county work: keep it in the county's classifier with its tests.
 
 ## Checklist for low coverage
 
@@ -206,7 +208,7 @@ For every rule:
 
 ## Not possible in Oracle yet
 
-Checked at kit 0.206.0 by searching `skills/use-oracle/runtime/`. A technique listed here
+Checked at kit 0.207.0 by searching `skills/use-oracle/runtime/`. A technique listed here
 needs a reviewed, versioned county tool, or must be reported as not done. Remove a line
 when the runtime gains the capability.
 
@@ -219,9 +221,10 @@ when the runtime gains the capability.
 - **No browser-driven collector for whole lists.** Several vendor adapters start a
   Chromium session per parcel; no collector drives a browser through a portal's list.
 
-Smaller gaps, stated where they apply above: no mapping from a collector's output to
-prepared rows without county code, no de-duplication against already published permits
-from the command line, and no highway-form, unit-level or tax-district address rules.
+Smaller gaps, stated where they apply above: no mapping from ArcGIS, Accela or
+document-list output to prepared rows without county code (EnerGov and MyGov have
+`permit-bulk prepare`), no de-duplication against already published permits from the
+command line, and no highway-form, unit-level or tax-district address rules.
 
 ## Report
 

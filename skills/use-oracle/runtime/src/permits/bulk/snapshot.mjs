@@ -72,6 +72,10 @@ export const preparedPermitRowSchema = z
     applied: ISO_DATE.nullish(),
     finaled: ISO_DATE.nullish(),
     opened: ISO_DATE.nullish(),
+    /** The source's own completion date (work complete), when it prints one. */
+    completed: ISO_DATE.nullish(),
+    /** The source's own close date for a permit closed without completion. */
+    closed: ISO_DATE.nullish(),
     address: z.string().nullish(),
     zip: z.string().nullish(),
     /** Parcel identifier as the source printed it. */
@@ -322,8 +326,8 @@ export async function buildLinkedPermitSnapshot({
         permit_issue_date: notFuture(row.issued),
         application_received_date: notFuture(row.applied),
         final_inspection_date: notFuture(row.finaled),
-        permit_close_date: null,
-        completion_date: null,
+        permit_close_date: notFuture(row.closed),
+        completion_date: notFuture(row.completed),
         expiration_date: null,
         opened_date: notFuture(row.opened),
         source_system: source.sourceSystem,
