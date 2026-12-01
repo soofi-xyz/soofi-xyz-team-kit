@@ -1,7 +1,7 @@
 {
   "name": "soofi-xyz-team-kit",
-  "description": "Product builders and configurers with guided feature increments for Documentation, Account, Access, Console, Environment, Build, Deploy, Model, Marketplace, Transform, Persist, Rule, Connect, System, Report, Schedule, Inference and Enact.",
-  "version": "0.210.0",
+  "description": "Product builders and configurers with guided feature increments for Documentation, Account, Access, Console, Environment, Build, Deploy, Model, Marketplace, Transform, Persist, Rule, Connect, System, Report, Schedule, Inference, Extraction and Enact.",
+  "version": "0.211.0",
   "author": {
     "name": "Soofi XYZ"
   },
@@ -49,6 +49,7 @@
     "./agents-claude/gallade.md",
     "./agents-claude/hoopa.md",
     "./agents-claude/hypno.md",
+    "./agents-claude/inkay.md",
     "./agents-claude/jirachi.md",
     "./agents-claude/kangaskhan.md",
     "./agents-claude/kecleon.md",
@@ -61,6 +62,7 @@
     "./agents-claude/lucario.md",
     "./agents-claude/machamp.md",
     "./agents-claude/magnezone.md",
+    "./agents-claude/malamar.md",
     "./agents-claude/meditite.md",
     "./agents-claude/meowth.md",
     "./agents-claude/metagross.md",

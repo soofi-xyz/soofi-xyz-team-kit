@@ -1,0 +1,60 @@
+{
+  "channels": [
+    "direct"
+  ],
+  "description": "Extraction builder. Build, maintain or fix the Extraction product: the extraction-1 configuration API, document reads through Connect, OCR through its Amazon Textract adapter, one stored result per document, the run ledger, page and cost limits and packaging. Use Inkay for configuring extractions on an existing deployment.",
+  "hosts": [],
+  "library_skills": [
+    {
+      "name": "apply-engineering-guidelines",
+      "version": "1.0.0-sha256-d3011aab3ed7aa8d"
+    },
+    {
+      "name": "build-extraction-product",
+      "version": "1.0.0-sha256-cb1e284b33b9cac9"
+    },
+    {
+      "name": "build-marketplace-puller",
+      "version": "1.0.0-sha256-0fb8850b217a9657"
+    },
+    {
+      "name": "build-product-deployer",
+      "version": "1.0.0-sha256-3fa430481c021390"
+    },
+    {
+      "name": "build-saas-marketplace",
+      "version": "1.0.0-sha256-364e2fefd959860f"
+    },
+    {
+      "name": "configure-deploy-product",
+      "version": "1.0.0-sha256-bc96327ab015fdaa"
+    },
+    {
+      "name": "configure-extraction-product",
+      "version": "1.0.0-sha256-625c7c0596ef79e1"
+    },
+    {
+      "name": "guide-product-work",
+      "version": "1.0.0-sha256-3650be9bcf50e96d"
+    },
+    {
+      "name": "operate-marketplace",
+      "version": "1.0.0-sha256-15bf4f21ef17429a"
+    }
+  ],
+  "limits": {
+    "max_cost_usd": 10,
+    "max_turns": 100
+  },
+  "model": "sonnet",
+  "name": "malamar",
+  "repositories": [],
+  "run_repositories": {
+    "max": 5,
+    "permissions": {
+      "contents": "write",
+      "pull_requests": "write"
+    }
+  },
+  "version": "1.211.0"
+}
