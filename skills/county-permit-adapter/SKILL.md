@@ -249,7 +249,12 @@ snapshot exists. Mark a source with weaker meaning `optionalSource: true` with a
 
 Artifact layout: `data/artifacts/permits/<county>/<jobId>/{raw,extracted,status}/…`.
 Accela date-window backfills also write a vendor-specific `permit-lists/` dir beside
-them.
+them. For Console visibility before Atlas publication, also register every discovered or
+blocked source in `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv`
+and write `<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json`
+(`source_key`, `status`, `records`, optional `state`, `properties`, `min_date`/`max_date`,
+`note`, `updated_at`) at each milestone before running `county-coverage-autopush.sh`
+([`../use-oracle/reference/pipeline-reporting.md`](../use-oracle/reference/pipeline-reporting.md)).
 
 **Date-window backfill (Accela).** Accela list searches cap at ~100 results per query, so
 harvest permit LISTS by date window with binary splitting; workers truncate after page 1

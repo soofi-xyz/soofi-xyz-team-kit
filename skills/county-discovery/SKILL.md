@@ -226,6 +226,11 @@ Procedure per county:
 4. Reuse/build a harvester per vendor via the `county-permit-adapter` skill (one adapter
    serves every jurisdiction on that vendor — the leverage that makes 25k-60k tractable).
 5. Bank the catalog (commit + push with the findings doc).
+6. Register every discovered and blocked permit source in
+   `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv` and regenerate
+   `report/permit-sources.json` per
+   [`../use-oracle/reference/pipeline-reporting.md`](../use-oracle/reference/pipeline-reporting.md)
+   so the Console **Permits by source** tab tracks every source from discovery onward.
 
 Catalog more than building-permit portals: trade permits, issued-permit reports, older
 datasets, and state or regional records each get a row. The source types and the order to

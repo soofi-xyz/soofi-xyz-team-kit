@@ -108,7 +108,12 @@ Then apply the [hygiene](#hygiene) rules before anything is counted or published
 ## Sources
 
 Catalog every source with its issuer, `source_role`, earliest record date and a sample
-count, as `county-discovery` requires.
+count, as `county-discovery` requires. Register every discovered and blocked permit source
+in `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv`, and write
+`<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json` at each
+milestone (`in_progress`, `mined`, `packed`, `uploaded`, `blocked`) before pushing coverage
+per [`pipeline-reporting.md`](./pipeline-reporting.md) so the Console **Permits by source**
+tab reflects local progress before Atlas publication.
 
 - **Assessor or appraiser copy.** A secondary copy: use it for discovery, cross-checks,
   and jurisdictions readiness records as `issuer_portal_minable: false`. Where it sits

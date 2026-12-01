@@ -98,6 +98,14 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
   validated count with stage "Mining (in progress)". Push by hand at milestones (pilot,
   each 10% of the seed or finished chunk, CAR packed, upload read back) and run the
   County coverage workflow; Local still trails a push by about an hour.
+- Register every discovered and blocked permit source in
+  `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv` (regenerating
+  `report/permit-sources.json` with `python3 county-coverage/permit_sources_sql.py`), and
+  write `<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json`
+  (`source_key`, `status`, `records`, optional `state`, `properties`, `min_date`/`max_date`,
+  `note`, `updated_at`) at every permit-source milestone before pushing coverage so local
+  progress appears on the Console **Permits by source** tab before Atlas publication
+  (`pipeline-reporting.md`).
 - Leave stage 1 only when the mined count is within 2% of the official parcel count or the
   gap's cause is written down. Stop and alert a Prism Team Member when the data is only
   for sale, needs a purchase, form or records request, hits a lexicon gap, or the gap is
@@ -167,7 +175,10 @@ separate, and stop. Do not continue into the pipeline below.
    state and regional records, then a measured linking pass. It names the runtime
    command for each step (`runtime/bin/permit-bulk.mjs`: bulk collectors, linked
    snapshot with a link rule on every record). Access rules stay in
-   `use-oracle/reference/source-access.md`. Preserve raw
+   `use-oracle/reference/source-access.md`. Register every discovered and blocked permit
+   source in `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv` and
+   update `<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json` at each
+   milestone (`use-oracle/reference/pipeline-reporting.md`). Preserve raw
    contacts,
    unmatched permits, folio identity, source provenance, and tombstones. When a
    permit prints a license number, use that license number, the person name, and
@@ -294,7 +305,8 @@ separate, and stop. Do not continue into the pipeline below.
 
 - New county or full re-ingest: claim it in Asana, then `onboard-county` and this
   pipeline.
-- Pipeline stage, Console coverage, parcel-count registration, or Atlas PR reviewers:
+- Pipeline stage, Console coverage, parcel-count and permit-source registration, local
+  per-source permit progress, or Atlas PR reviewers:
   `use-oracle/reference/pipeline-reporting.md`.
 - Moving a run to another machine: `county-ingest-run` §5.
 - Refused, challenged, or slow source, or a known vendor (qPublic, Accela, …):
@@ -388,6 +400,7 @@ Every status report and every hand-off also gives the person, as printed by
 `npm run status`: the Restate UI link `http://127.0.0.1:<RESTATE_ADMIN_PORT>/ui` (default
 9070); the SSH tunnel to open it from another machine
 (`ssh -N -L <port>:127.0.0.1:<port> <user>@<host>`); the parcels-left query
-(`sys_vqueue_meta`, `county-ingest-run` §3); and the Console Pipeline tab
+(`sys_vqueue_meta`, `county-ingest-run` §3); the Console Pipeline tab
 <https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-pipeline-table#/data-mining>
-(shared view, refreshed hourly).
+(shared view, refreshed hourly); and for permit work, the Console Permits by source tab
+<https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-permit-sources-table#/data-mining>.
