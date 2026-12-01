@@ -37,6 +37,7 @@ Build → Marketplace → Deploy path before claiming the migration is complete.
 | Console / Chandelure, Vivillon | Own application, revision and publication API semantics and author application manifests (kind `application`; see [Console application payloads](#console-application-payloads)); own the API semantics for apps, component packs and design-system configuration and author them (target kinds; see [Console app, component-pack and design-system payloads](#console-app-component-pack-and-design-system-payloads)) |
 | Access / Aegislash, Doublade | Own application API semantics and author application documents (bundle kind pending; see [Access application payloads](#access-application-payloads)) |
 | Inference / Beheeyem, Elgyem | Own configuration API and version semantics and author `inference-1` configurations (see [Inference configuration payloads](#inference-configuration-payloads)) |
+| Extraction / Malamar, Inkay | Own configuration API and version semantics and author `extraction-1` configurations (bundle kind pending; see [Extraction configuration payloads](#extraction-configuration-payloads)) |
 | Enact / Zoroark, Zorua | Own agent API and version semantics and author agent directories (see [Enact agent payloads](#enact-agent-payloads)) |
 | Rule / Gallade, Meditite | Own selection, candidate-scope and projection configuration semantics (no bundle kind until Rule has an API; see [Products without a bundle kind](#products-without-a-bundle-kind)) |
 
@@ -384,6 +385,32 @@ for where they are installed. Paths below are relative to
   version again, which makes it current. Report retirement as unsupported.
 - Installing a configuration starts no run and calls no model.
 
+## Extraction configuration payloads
+
+Target contract: Build's `CONFIGURATION_KINDS` and Deploy's adapters do not yet include
+`extraction`, and Extraction's API is requested build scope. Malamar ships the API below
+first; then Tinkaton adds the kind and Corviknight the adapter, following the deployed API
+where it differs. See
+[the Extraction status table](../../guide-product-work/reference/iterations/extraction.md#status).
+Paths are relative to `https://<shared domain>/extraction`, with the shared `x-api-key`.
+
+- **Bundle entry:** `product: "extraction"`, `kind: "configuration"`, `source` an
+  `extraction-1` JSON file. Its `name` is the logical identity and its `version` (semver)
+  the immutable revision; Build rejects a repeated `name` and validates the document
+  against Extraction's schema without calling Extraction.
+- **Dependencies:** the Connect partner configuration and flow the document names are
+  referenced, not owned. Order them before the Extraction entry through `dependsOn` when
+  the same bundle carries them.
+- **Apply:** `GET /configurations/{name}?version=<version>`, then
+  `PUT /configurations/{name}`: `201 CREATED`, `200 UPDATED` (new version or rollback to a
+  saved one), `200 UNCHANGED`; `400` invalid and `409 VERSION_CONFLICT` (changed content
+  under a saved version: the bundle must publish a new version) fail the install.
+- **Read back:** `GET /configurations/{name}` must return the bundle's version with
+  byte-identical canonical content; report `name` and `version` in the run result.
+- **Retire or restore:** Extraction has no delete; restoring an earlier release saves its
+  version again, which makes it current. Report retirement as unsupported.
+- Installing a configuration starts no run, starts no Connect job and calls no OCR engine.
+
 ## Enact agent payloads
 
 Product `enact`, kind `agent`: Deploy's adapter (prismteam-ai/deploy#85) and Build's kind
@@ -488,6 +515,8 @@ Before merging, check what the install will replace:
   as `activationsEnabled` (see
   [Parameter placeholders](#parameter-placeholders)), never a committed literal.
 - An Inference configuration becomes the current version for runs, including over
+  one a configurer saved directly.
+- An Extraction configuration becomes the current version for runs, including over
   one a configurer saved directly.
 - An Enact agent version becomes current for runs, including over one saved directly; a
   version already saved with other content fails the install until the bundle publishes a new

@@ -15,7 +15,7 @@
       ]
     }
   },
-  "kit_version": "0.210.0",
+  "kit_version": "0.211.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -30,7 +30,7 @@
       "digest": "sha256:6c085deb9c95bd7176e818d7a646252fb4a4f771ff2c76d77231cfa3a1d82c3d",
       "encoded_bytes": 54178,
       "files": 13,
-      "reason": "used by 63 packaged agents",
+      "reason": "used by 65 packaged agents",
       "stored_bytes": 52800,
       "used_by": [
         "abra",
@@ -55,6 +55,7 @@
         "espeon",
         "gallade",
         "hypno",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -66,6 +67,7 @@
         "lucario",
         "machamp",
         "magnezone",
+        "malamar",
         "meditite",
         "meowth",
         "metagross",
@@ -260,6 +262,19 @@
       ],
       "version": "1.0.0-sha256-bbb5566574a38951"
     },
+    "build-extraction-product": {
+      "bytes": 8475,
+      "digest": "sha256:0be2b274cdb3a1e3252a845c0bf7db78d6ce839f07f25dc127fb2d9703e00357",
+      "encoded_bytes": 9203,
+      "files": 1,
+      "reason": "used by 2 packaged agents",
+      "stored_bytes": 9044,
+      "used_by": [
+        "inkay",
+        "malamar"
+      ],
+      "version": "1.0.0-sha256-cb1e284b33b9cac9"
+    },
     "build-frontend-backends": {
       "bytes": 31530,
       "digest": "sha256:735097e4128017d36eca8bac79ffe9b2c6c9054cb669e926cb4db8037f75e80e",
@@ -322,7 +337,7 @@
       "digest": "sha256:663f328931276bb3109a329058677cc7c3440fecfbc43aae757de4a8f9e0ec93",
       "encoded_bytes": 33286,
       "files": 8,
-      "reason": "used by 41 packaged agents",
+      "reason": "used by 43 packaged agents",
       "stored_bytes": 32459,
       "used_by": [
         "aegislash",
@@ -340,6 +355,7 @@
         "elgyem",
         "espeon",
         "gallade",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -347,6 +363,7 @@
         "klink",
         "klinklang",
         "lapras",
+        "malamar",
         "meditite",
         "metang",
         "regigigas",
@@ -387,12 +404,12 @@
       "version": "1.0.0-sha256-32d3921384648fba"
     },
     "build-product-deployer": {
-      "bytes": 61406,
-      "digest": "sha256:58d6d8dbd745322fe79e0d340aa785291aae069bf7f57154b63477bb93b8f3f5",
-      "encoded_bytes": 63955,
+      "bytes": 63533,
+      "digest": "sha256:11020c6300ed2d91fb05e2d6f09f4512c4984f6605ca5af57d68f21ae90860e6",
+      "encoded_bytes": 66152,
       "files": 5,
-      "reason": "used by 41 packaged agents",
-      "stored_bytes": 62829,
+      "reason": "used by 43 packaged agents",
+      "stored_bytes": 64989,
       "used_by": [
         "aegislash",
         "arceus",
@@ -409,6 +426,7 @@
         "elgyem",
         "espeon",
         "gallade",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -416,6 +434,7 @@
         "klink",
         "klinklang",
         "lapras",
+        "malamar",
         "meditite",
         "metang",
         "regigigas",
@@ -436,7 +455,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-6d6f46054a803430"
+      "version": "1.0.0-sha256-3fa430481c021390"
     },
     "build-rag-systems": {
       "bytes": 34725,
@@ -484,7 +503,7 @@
       "digest": "sha256:0b7c7f0de474bedc22665c6233882932fa26a2ffe2a1a3291ef5300b44b3c5e6",
       "encoded_bytes": 6932,
       "files": 2,
-      "reason": "used by 41 packaged agents",
+      "reason": "used by 43 packaged agents",
       "stored_bytes": 6798,
       "used_by": [
         "aegislash",
@@ -502,6 +521,7 @@
         "elgyem",
         "espeon",
         "gallade",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -509,6 +529,7 @@
         "klink",
         "klinklang",
         "lapras",
+        "malamar",
         "meditite",
         "metang",
         "regigigas",
@@ -655,7 +676,7 @@
       "digest": "sha256:09b505df763ac5483d2d45285eecae177f683e2b80e46120097445260cdf2dbe",
       "encoded_bytes": 9358,
       "files": 1,
-      "reason": "used by 41 packaged agents",
+      "reason": "used by 43 packaged agents",
       "stored_bytes": 9204,
       "used_by": [
         "aegislash",
@@ -673,6 +694,7 @@
         "elgyem",
         "espeon",
         "gallade",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -680,6 +702,7 @@
         "klink",
         "klinklang",
         "lapras",
+        "malamar",
         "meditite",
         "metang",
         "regigigas",
@@ -740,6 +763,19 @@
         "torterra"
       ],
       "version": "1.0.0-sha256-172c09d5e0815fca"
+    },
+    "configure-extraction-product": {
+      "bytes": 6728,
+      "digest": "sha256:200f30382ddb73ed36256a66e69861fa58f8c669797ca43ceac1a46b16ca4a6c",
+      "encoded_bytes": 7570,
+      "files": 1,
+      "reason": "used by 2 packaged agents",
+      "stored_bytes": 7399,
+      "used_by": [
+        "inkay",
+        "malamar"
+      ],
+      "version": "1.0.0-sha256-625c7c0596ef79e1"
     },
     "configure-inference-product": {
       "bytes": 9301,
@@ -865,12 +901,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 293772,
-      "digest": "sha256:c189b9e1edbb22d81d7037c215beb3fb71d47db2de80cc99f55a492a7ee10879",
-      "encoded_bytes": 309613,
-      "files": 25,
-      "reason": "used by 41 packaged agents",
-      "stored_bytes": 300921,
+      "bytes": 301445,
+      "digest": "sha256:653d8aa9efb1e5b1e6ffd46c87c239b06de4577410fa052123acd0617efcc839",
+      "encoded_bytes": 317650,
+      "files": 26,
+      "reason": "used by 43 packaged agents",
+      "stored_bytes": 308768,
       "used_by": [
         "aegislash",
         "arceus",
@@ -887,6 +923,7 @@
         "elgyem",
         "espeon",
         "gallade",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -894,6 +931,7 @@
         "klink",
         "klinklang",
         "lapras",
+        "malamar",
         "meditite",
         "metang",
         "regigigas",
@@ -914,7 +952,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-f717b1324b4c4f6b"
+      "version": "1.0.0-sha256-867cd5fa101c8f3b"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
@@ -980,7 +1018,7 @@
       "digest": "sha256:df57ccf9cb5bfda82a11b45c014070b66da4b8a015ad6bf51356a4d77fb5d083",
       "encoded_bytes": 46571,
       "files": 5,
-      "reason": "used by 41 packaged agents",
+      "reason": "used by 43 packaged agents",
       "stored_bytes": 45402,
       "used_by": [
         "aegislash",
@@ -998,6 +1036,7 @@
         "elgyem",
         "espeon",
         "gallade",
+        "inkay",
         "jirachi",
         "kangaskhan",
         "kecleon",
@@ -1005,6 +1044,7 @@
         "klink",
         "klinklang",
         "lapras",
+        "malamar",
         "meditite",
         "metang",
         "regigigas",

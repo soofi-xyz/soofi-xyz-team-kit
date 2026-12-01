@@ -1269,6 +1269,28 @@
       "iterationGuide": "skills/guide-product-work/reference/iterations/inference.md"
     },
     {
+      "id": "extraction",
+      "name": "Extraction",
+      "legacyNames": [],
+      "sourceRows": [],
+      "status": "assigned",
+      "summary": "Extraction reads configured documents through Connect, sends the chosen pages to an OCR engine (Amazon Textract first) and stores one text result per document for later steps to interpret.",
+      "agents": {
+        "build": "malamar",
+        "configure": "inkay"
+      },
+      "skills": {
+        "build": "build-extraction-product",
+        "configure": "configure-extraction-product"
+      },
+      "notes": [
+        "Added on 2026-12-01 as the first product of the mortgage document pipeline; no spreadsheet row is claimed. Malamar builds the service; Inkay writes, bundles and tests extraction-1 configurations through its API.",
+        "Extraction holds no source-specific code and interprets nothing: where documents come from, which pages are read and which engine reads them are configuration. Connect owns the partner reads, Inference the interpretation of the text, Transform the lexicon mapping and System the flow that chains them.",
+        "The iteration guide's Status table is the only record of what is merged, installed and planned; bundles use product `extraction`, kind `configuration`. Nothing is built as of 2026-12-01."
+      ],
+      "iterationGuide": "skills/guide-product-work/reference/iterations/extraction.md"
+    },
+    {
       "id": "enact",
       "name": "Enact",
       "legacyNames": [],
