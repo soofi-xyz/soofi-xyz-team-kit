@@ -104,8 +104,12 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
   write `<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json`
   (`source_key`, `status`, `records`, optional `state`, `properties`, `min_date`/`max_date`,
   `note`, `updated_at`) at every permit-source milestone before pushing coverage so local
-  progress appears on the Console **Permits by source** tab before Atlas publication
-  (`pipeline-reporting.md`).
+  progress appears on the Console **Permits by source** tab before Atlas publication.
+  Do the same for mortgage recorder sources in `data/mortgage-sources.csv` (regenerating
+  `report/mortgage-sources.json` with `python3 county-coverage/mortgage_sources_sql.py`)
+  and `<DATA_DIR>/artifacts/mortgage-sources/<county>/<source_key>/progress.json`
+  (`documents_downloaded`, `documents_extracted`, `index_records`) so document counts
+  surface on the Console **Mortgages by source** tab (`pipeline-reporting.md`).
 - Leave stage 1 only when the mined count is within 2% of the official parcel count or the
   gap's cause is written down. Stop and alert a Prism Team Member when the data is only
   for sale, needs a purchase, form or records request, hits a lexicon gap, or the gap is
@@ -402,5 +406,8 @@ Every status report and every hand-off also gives the person, as printed by
 (`ssh -N -L <port>:127.0.0.1:<port> <user>@<host>`); the parcels-left query
 (`sys_vqueue_meta`, `county-ingest-run` §3); the Console Pipeline tab
 <https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-pipeline-table#/data-mining>
-(shared view, refreshed hourly); and for permit work, the Console Permits by source tab
-<https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-permit-sources-table#/data-mining>.
+(shared view, refreshed hourly); and for permit or mortgage work, the Console Permits by source
+<https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-permit-sources-table#/data-mining>
+or Mortgages by source
+<https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-mortgage-sources-table#/data-mining>
+tab.

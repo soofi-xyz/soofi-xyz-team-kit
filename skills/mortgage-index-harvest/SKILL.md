@@ -194,3 +194,12 @@ Report per county: command and job id, portal total vs records, ready/failed win
 doc types harvested, the earliest year with data, known gaps, and for blocked counties
 the request drafted and who must send it. Never report a county complete from a run in
 progress.
+
+Also register every discovered or blocked county recorder in
+`prismteam-ai/meet-backfill-progress-report` `data/mortgage-sources.csv` (regenerating
+`report/mortgage-sources.json`) and update
+`<DATA_DIR>/artifacts/mortgage-sources/<county>/<source_key>/progress.json`
+(`index_records`, `documents_downloaded`, `documents_extracted`, `status`, dates, `note`)
+before pushing coverage per
+[`../use-oracle/reference/pipeline-reporting.md`](../use-oracle/reference/pipeline-reporting.md)
+so document counts appear on the Console **Mortgages by source** tab.

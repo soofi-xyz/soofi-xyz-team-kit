@@ -206,9 +206,55 @@ Update `progress.json` at every permit-source milestone (start, each significant
 `mined`, `packed`, `uploaded`, or `blocked`), then run `county-coverage-autopush.sh` and
 `gh workflow run county-coverage.yml -R prismteam-ai/meet-backfill-progress-report`. The
 workflow publishes the updated CSVs and triggers a `permit-sources` report refresh so the
-Console's **Permits by source** tab shows `Local rows`, local status badges (`Local (in progress)`,
-`Local (mined)`, `Local (packed)`, `Local (uploaded)`, `Blocked (local)`), and the **Local**
-filter pill before Atlas publication.
+Console's **Permits by source** tab shows `Permits extracted`, `Local rows`, local status badges
+(`Local (in progress)`, `Local (mined)`, `Local (packed)`, `Local (uploaded)`, `Blocked (local)`),
+and the **Local** filter pill before Atlas publication.
+
+### Mortgage sources catalog (`data/mortgage-sources.csv`) and document progress (`progress.json`)
+
+The Console's **Mortgages by source** tab (`mortgage-sources` report) tracks every county's
+Clerk/Recorder mortgage source — active portals, CAPTCHA/login-blocked portals, and
+custodian-only/records-request counties — with **Documents** downloaded, **Extracted**,
+**Index records**, **Doc coverage %**, and **In Persist** loan counts.
+
+1. **Register every discovered or blocked recorder source** in
+   `prismteam-ai/meet-backfill-progress-report` `data/mortgage-sources.csv` (13 columns):
+   `fips,source_key,source_name,vendor,doc_types,portal_url,index_access,document_access,blocker_reason,verified_at,target_from_date,target_to_date,notes`
+   - `index_access`: `active` | `blocked_captcha` | `blocked_login` | `custodian_only` | `unavailable`.
+   - `document_access`: `free_pdf` | `free_png` | `blocked_captcha` | `blocked_login` | `paid_only` | `custodian_only` | `unavailable`.
+   - `blocker_reason`: required whenever `index_access != active` or `document_access` is not `free_pdf`/`free_png`; blank when both are freely accessible. Never use semicolons `;`.
+   - Regenerate and validate before opening the PR:
+     ```bash
+     python3 county-coverage/mortgage_sources_sql.py
+     python3 county-coverage/mortgage_sources_sql.py --check
+     python3 -m unittest discover -s county-coverage/tests
+     node --test 'tests/**/*.test.mjs'
+     ```
+2. **Write per-source mortgage document & index progress** on the mining/sync machine at:
+   ```text
+   <DATA_DIR>/artifacts/mortgage-sources/<county>/<source_key>/progress.json
+   ```
+   ```json
+   {
+     "source_key": "duval-acclaim",
+     "state": "FL",
+     "status": "downloading",
+     "index_records": 1510741,
+     "documents_downloaded": 53457,
+     "documents_extracted": 1200,
+     "min_date": "2025-01-01",
+     "max_date": "2026-11-26",
+     "note": "2025-2026 PDFs stored in S3",
+     "updated_at": "2026-12-01T09:00:00Z"
+   }
+   ```
+   - `status`: `in_progress` | `indexed` | `downloading` | `downloaded` | `extracting` | `extracted` | `loaded` | `blocked`.
+   - Omitted numeric counters (`index_records`, `documents_downloaded`, `documents_extracted`) are
+     preserved across machines during merge, so an index machine and an S3 document-count machine
+     do not overwrite each other. Existing `artifacts/mortgage-index` / `artifacts/mortgage-window`
+     runs also surface automatically.
+   - Push with `county-coverage-autopush.sh` and `gh workflow run county-coverage.yml -R prismteam-ai/meet-backfill-progress-report`
+     (which triggers a `mortgage-sources` refresh right after uploading changed CSVs).
 
 ## In every status and required report
 
@@ -217,4 +263,4 @@ flag when the Console lags the Restate status or the file counts by more than ab
 hour (`monitoring-county-ingestion`). Give it beside the Restate hand-off block from
 `npm run status` (`county-ingest-run/reference/full-run-flow-control.md`): the Restate UI
 link, the SSH tunnel, the parcels-left query, the Console Pipeline tab link, and (for permit
-work) the Console Permits by source tab link.
+or mortgage work) the Console Permits by source or Mortgages by source tab link.
