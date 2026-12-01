@@ -7,7 +7,7 @@
   "library_skills": [
     {
       "name": "use-elephant-mcp",
-      "version": "1.0.0-sha256-c48e108e8af00c39"
+      "version": "1.0.0-sha256-e7b0a778ae7a3f0e"
     }
   ],
   "limits": {
@@ -27,5 +27,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.209.0"
+  "version": "1.211.0"
 }

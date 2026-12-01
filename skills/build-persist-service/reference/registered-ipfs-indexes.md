@@ -5,11 +5,11 @@ format `atlas-index-v1`), copy the Parquet data they name into an install-owned
 S3 bucket after checking every byte against its CID, and later answer read-only
 queries over that copy through REST and MCP. It ships in three Persist PRs:
 
-| Part | Persist PR | State on 2026-11-11 |
+| Part | Persist PR | State |
 | --- | --- | --- |
-| Install setting, registration in the MCP configuration, pure Atlas reader and CID checks | #458 | Merged to `main` |
-| Scheduled sync into the index bucket | #461 (`feat/registered-ipfs-index-sync`) | Open |
-| DuckDB query function, REST routes and MCP tools `list_indexes`, `describe_index`, `query_index` | #463 (`feat/registered-ipfs-index-query`) | Open |
+| Install setting, registration in the MCP configuration, pure Atlas reader and CID checks | #458 | Merged |
+| Scheduled sync into the index bucket + per-scope activation & publication events | #461, #531 | Merged |
+| Athena v3 / Glue catalog infra, sync reconciler, Athena query cutover (DuckDB removed), and `index_reader_roles` per-grant isolation | #556, #557, #558, #561, #563 | Merged & live in soofi-safavi |
 
 This is implementation guidance, not evidence of deployed support. Check the
 target revision before claiming any part exists. The full rules live in the
@@ -59,20 +59,20 @@ publisher's `index.json`.
 
 | Request | Answer |
 | --- | --- |
-| More than 10 registrations, or an `index_uri` that is not `s3://<bucket>/<key>` with a key of at most 1,024 bytes of S3's safe characters in segments that are not empty, `.` or `..` | `400` on any install (schema) |
-| A well-formed registration while the feature is off | `501 RegisteredIpfsIndexesNotEnabledError` (`registrationIssues`) |
-| A repeated `name`, an `index_uri` outside the install's index bucket, or one inside `persist-registered-ipfs-indexes/` (#463) | `400` listing every issue (`registrationIssues`) |
+| More than 10 registrations, more than 5 `index_reader_roles` on `PUT`, or an `index_uri` that is not `s3://<bucket>/<key>` with a key of at most 1,024 bytes of S3's safe characters in segments that are not empty, `.` or `..` | `400` on any install (schema) |
+| A well-formed registration while the feature is off | Stored dormant without syncing or querying (`GET` returns it; queries answer `501 RegisteredIpfsIndexesNotEnabledError`) |
+| A repeated `name`, an `index_uri` outside the install's index bucket (while on), or one inside `persist-registered-ipfs-indexes/` | `400` listing every issue (`registrationIssues`) |
 
-- `501`, not `400`: no change to the request helps until the install names its
-  index bucket.
-- Never give `indexes` a default. The configuration's version is the sha256 of
-  the stored document, so the field must stay absent while nothing is
-  registered (an empty list is stored as absent). A default would change the
-  version of every existing configuration on its next save.
-- Turning the feature off does not delete stored registrations. `GET` still
-  returns them and the next `PUT` must omit `indexes`. Anything that acts on a
-  registration calls `registeredIpfsIndexesInstall` first and checks the
-  registration against today's index bucket again, because the bucket can
+- Never give `indexes` or `index_reader_roles` a default. The configuration's
+  version is the sha256 of the stored document, so absent fields must stay
+  absent while empty.
+- Pre-upgrade stored documents with 6–20 `index_reader_roles` remain decodable
+  (`McpConfigurationDocument`, `MAX_STORED_INDEX_READER_ROLES = 20`) while
+  `PUT /persist/mcp/configuration` enforces `MAX_INDEX_READER_ROLES = 5`
+  (`McpConfigurationWriteDocument` + `indexReaderRoleIssues`).
+- Turning the feature off does not delete stored registrations. Anything that
+  acts on a registration calls `registeredIpfsIndexesInstall` first and checks
+  the registration against today's index bucket again, because the bucket can
   change between deploys.
 
 ## Untrusted gateways and CID checks
@@ -176,154 +176,129 @@ once and activated last, nothing written when unchanged, a lying gateway, a
 part that cannot be verified, a wrong-size cached part, 429 retry and
 fall-through, a stalled download, the deadline, and an oversized index.
 
-## Query (#463)
+## Query (Athena v3 — #556, #557, #561, #563)
 
-`lambda/registered-ipfs-index-query/` is the only code that holds DuckDB
-(`@duckdb/node-api`). `lib/registered-ipfs-index-query.ts` builds the query
-function inside `underCondition`: 5-minute timeout, 10,240 MB ephemeral
-storage, `s3:GetObject` only under `persist-registered-ipfs-indexes/*`, no
-write, and `lambda:InvokeFunction` on it for the REST handler and the MCP
-function.
+DuckDB and native binaries have been completely removed. Queries run through
+**Amazon Athena v3 (Trino)** over the install's AWS Glue Data Catalog, backed
+by a thin query Lambda (`lambda/registered-ipfs-index-query/`,
+`lib/registered-ipfs-index-query.ts`: 512 MiB memory, 512 MiB `/tmp`, 40 s
+timeout backstop, `reservedConcurrentExecutions: 4`, standard `bundlingFor`).
+
+### Glue catalog reconciliation (`lambda/registered-ipfs-index-sync/catalogReconcile.ts`)
+
+- After syncing registrations, the sync Lambda reconciles the base Glue
+  database (`persiststack_registered_ipfs_indexes` or install-namespaced
+  equivalent) plus one isolated Glue database `${baseDb}__g_<16hex>` per
+  canonical `index_reader_roles` grant (`desiredRoleGrants`: every non-empty
+  subset across at most 5 roles, at most 31 databases).
+- For scoped databases, filter source snapshots and `pending_scopes` through
+  the grant **before** schema election (`planScopedCatalog`) so ungranted
+  partitions never leak columns or quarantine granted scopes.
+- Writes content-addressed symlink manifests (`athena/manifests/...`), writes
+  `index_scopes` snapshots (`_meta/index_scopes/...` and
+  `_meta/grants/<16hex>/index_scopes/...`), deletes obsolete `${baseDb}__g_*`
+  databases, and publishes `_meta/catalog-applied.json` (`state: "applied"`,
+  `generation`, `bucket`, `registrations`, `applied_grant_hashes`) only after
+  all Glue mutations succeed.
+- AWS Glue runtime rules:
+  - In `SearchTablesCommand`, omit `Comparator` on `Key: "DatabaseName"` (Glue
+    rejects `Comparator` on non-time fields) and omit `ResourceShareType` so
+    only the local catalog is scanned (1 RPC instead of 9 empty federation
+    pages).
+  - In `REGISTERED_IPFS_INDEX_SYNC_GLUE_ACTIONS`
+    (`lib/registered-ipfs-index-athena.ts`), grant `glue:UpdatePartition`,
+    `glue:CreatePartition`, and `glue:DeletePartition` alongside
+    `glue:BatchCreatePartition` and `glue:BatchDeletePartition` (Glue's
+    `BatchUpdatePartition` API checks `glue:UpdatePartition` at runtime).
+  - `glue:DeleteDatabase` on `${baseDb}__g_*` requires
+    `userDefinedFunction/<db>__g_*/*` in addition to `catalog`, `database`,
+    and `table` ARNs.
+  - If a pre-upgrade stored MCP config has 6–20 `index_reader_roles`, keep the
+    base all-index catalog reconciling (`state: "applied"`,
+    `applied_grant_hashes: []`) and drop scoped DBs so unscoped queries stay
+    available while scoped queries return 503.
 
 ### Callers
 
-- The REST handler and the MCP function invoke it through `invoker.ts`. They
-  learn its name only from `REGISTERED_IPFS_INDEX_QUERY_FUNCTION_NAME`, which
-  exists only under `PersistRegisteredIpfsIndexesEnabled`. Without it the
-  invoker answers `501 RegisteredIpfsIndexesNotEnabledError` and the MCP tools
-  are hidden from `tools/list` and refuse a call.
-- REST (`lambda/routes/registered-ipfs-indexes.router.ts`, on the IAM API and
-  the shared domain): `GET /persist/registered-ipfs-indexes` (LIST),
-  `GET /persist/registered-ipfs-indexes/{name}?scope=&table=` (DESCRIBE) and
-  `POST /persist/registered-ipfs-indexes/{name}/query` with
-  `{ sql, scopes?, max_rows? }` (QUERY). MCP (`lambda/mcp/registered-ipfs-indexes.ts`):
-  `list_indexes`, `describe_index`, `query_index`.
-- The protocol (`protocol.ts`) bounds `sql` at 20,000 characters, `scopes` at
-  50 (`STATE/county/data_group`, for example `FL/baker/county`) and `max_rows`
-  at 1 to 1,000.
-- Statuses: `404` unknown name, `409` registered but no version active yet,
-  `400` bad request, refused SQL, over the read cap or rows over 4 MiB, `422`
-  query failed or ran past 20 s, `502` the copy could not be read, `501`
-  feature off. The invoker waits 28 s and answers `503` on a timeout, an
-  unreachable function or all 4 query slots in use.
+- The REST handler and the MCP function invoke the query Lambda through
+  `invoker.ts`. They learn its name only from
+  `REGISTERED_IPFS_INDEX_QUERY_FUNCTION_NAME`, which exists only under
+  `PersistRegisteredIpfsIndexesEnabled`. Without it the route answers `501`
+  and `query_index` is hidden from `tools/list` and refuses calls.
+- REST (`lambda/routes/registered-ipfs-indexes.router.ts`): single route
+  `POST /persist/registered-ipfs-indexes/query` (`{ sql, max_rows? }`).
+- MCP (`lambda/mcp/registered-ipfs-indexes.ts`): single tool `query_index`
+  (caps `max_rows` by `configuration.limits.max_rows`). Discovery uses SQL:
+  `SHOW TABLES`, `DESCRIBE <table>`, `SHOW PARTITIONS <table>`,
+  `SELECT * FROM index_scopes`.
+- Merged data tables are partitioned by
+  `(atlas_index, atlas_state, atlas_county, atlas_data_group)` and expose
+  `"$path"` for per-file part CIDs.
 
-### No `httpfs`
+### Read-only and per-grant isolation (AWS IAM + Athena WorkGroup; zero SQL parsing)
 
-DuckDB never touches S3 or the network, and no `httpfs` extension ships. The
-function downloads the parts a query reads from the copy prefix into
-`/tmp/registered-ipfs-indexes/<name>/<cid>.parquet` (named by CID, so valid
-forever; least recently used removed beyond 8 GiB) and DuckDB reads those
-local files.
+1. Enforced Athena v3 WorkGroup (`lib/registered-ipfs-index-athena.ts`) with
+   `ManagedQueryResultsConfiguration: { Enabled: true }`,
+   `EnforceWorkGroupConfiguration: true`, `BytesScannedCutoffPerQuery` (10 GiB
+   default), and `ResultReuseByAgeConfiguration: { Enabled: false }`.
+2. Exact 4 Athena IAM actions (`StartQueryExecution`, `GetQueryExecution`,
+   `GetQueryResults`, `StopQueryExecution`) scoped to the workgroup ARN.
+3. Read-only Glue IAM (`GetDatabase`, `GetTable`, `GetTables`, `GetPartition`,
+   `GetPartitions`, `BatchGetPartition`) — never `glue:GetDatabases`, never
+   Glue writes, never `lakeformation:GetDataAccess`.
+4. S3 read-only: `s3:GetObject` scoped strictly to
+   `${indexBucketArn}/persist-registered-ipfs-indexes/*`, unconditioned
+   `s3:ListBucket` + `s3:GetBucketLocation` on `${indexBucketArn}`, plus an
+   explicit `Deny` on `s3:Put*` and `s3:Delete*` for `Resource: "*"`.
+5. Dedicated `ScopedRole` (`lib/registered-ipfs-index-query.ts`, assumed by
+   the query Lambda role) with Glue strictly on `${baseDb}__g_*` (never the
+   base DB). On every scoped request (`grant` + `grant_role_ids`), `handler.ts`
+   assumes `ScopedRole` with a compact inline STS session policy
+   (`buildScopedSessionPolicy`, <= 2,048 chars; fails closed with
+   `QueryRefusedError` instead of widening S3 access) locked to
+   `database/${scopedDb}`, `table/${scopedDb}/*`, and granted S3 prefixes.
+6. Pre-query and pre-return admission checks (`athenaQuery.ts`) verify
+   `_meta/catalog-applied.json` (`state === "applied"`, bucket,
+   `registrations`, `applied_grant_hashes`, generation) and recompute the
+   caller's own grant from `grant_role_ids` against live `index_reader_roles`
+   so mid-query role changes or scope swaps refuse to return rows (`503`).
+7. One end-to-end 25 s deadline covers admission, start, polling, pagination,
+   and pre-return recheck, cancelling via `StopQueryExecution` in an Effect
+   finalizer (`504 QueryTimedOutError`). `Rows[0]` is skipped only on page 1
+   of `StatementType === "DML"`; `BIGINT` values stay decimal strings; rows
+   are trimmed whole-row against the caller's exact wire budget (`mcp` 1 MB,
+   `rest` 4 MiB, `400 QueryLimitError` if metadata/row 1 alone exceeds it);
+   raw `StateChangeReason` is logged privately and S3 URIs, ARNs, bucket
+   names, and account IDs are redacted from returned errors.
 
-### Three safety layers, all required
+### Tests
 
-1. `checkReadOnlySql` (`sqlPolicy.ts`) reads DuckDB's own `json_serialize_sql`
-   tree: exactly one statement; only SELECT, set-operation and CTE nodes; only
-   base tables, joins, subqueries and `VALUES` as sources; every table one of
-   the index's (or a CTE) and unqualified. No table functions. It runs on the
-   SQL and again on every wrapper the engine builds around it (`columnsSql`,
-   `boundedSql`).
-2. Each query gets a fresh in-memory DuckDB with no extension install or
-   autoload. Views are created, then `allowed_directories` is set to the
-   index's local folder, `enable_external_access = false` and
-   `lock_configuration = true`. These settings alone still allow `COPY`,
-   `ATTACH` and `glob` inside the allowed folder, which is why layer 1 exists.
-3. The function's role can only `s3:GetObject` under
-   `persist-registered-ipfs-indexes/*` and writes nothing.
+- Do not assert synthesized CloudFormation in tests (`Template.fromStack` /
+  `aws-cdk-lib/assertions`); unit-test pure helpers in `lib/` and `lambda/`
+  directly (`test/lib/registered-ipfs-index-athena.test.ts`,
+  `test/lib/nag-suppressions.test.ts`,
+  `test/registered-ipfs-index-sync/catalogReconcile.test.ts`,
+  `test/registered-ipfs-index-query/athenaQuery.test.ts`,
+  `test/registered-ipfs-index-query/index-reader-grant.test.ts`,
+  `test/mcp/index-reader.test.ts`).
 
-### Reads, limits and source
+## Live evidence (soofi-safavi, 2026-12-01)
 
-- Every table view adds `atlas_scope` (`STATE/county/data_group`). A query
-  names its scopes, or reads every scope when it names none.
-- It is refused before any download when the parts of the tables it reads
-  exceed 6 GiB. At most 1,000 rows (`truncated` says more were there) and
-  4 MiB of row JSON (see Bounds); DuckDB is interrupted after 20 s.
-- Reads use only the active version (`active.json`).
-- Every answer carries `source`: the index name, `index_uri`, `index_cid`,
-  `generated_from`, `activated_at` and, per scope read, `archive_cid`,
-  `schema_cid`, `table_list_cid`, `published_at` and the part CIDs of only the
-  tables the query read.
-- A first query on a large scope can spend most of the caller's 28 s
-  downloading. The function's own 5-minute timeout lets the download finish,
-  so the next request on that instance reads locally.
+Baseline after cutting over to Athena v3 (#556, #557, #561, #563):
 
-### Bounds (#469)
-
-What one query may spend is bounded in three places. Keep all three.
-
-- **Concurrency.** The query function reserves
-  `REGISTERED_IPFS_INDEX_QUERY_CONCURRENCY` (4) executions; each may hold
-  3 GB of memory and 10 GB of local copies. When Lambda throttles
-  (`TooManyRequestsException`), the invoker answers `503` "Every registered
-  IPFS index query slot is in use (4 at once); retry shortly", not the generic
-  "could not reach".
-- **Answer size, in one run.** Never build the rows and then measure them:
-  one wide row (`string_agg` over a table, `repeat`) exhausts memory first.
-  `runReadOnlyQuery` reads the columns alone with `columnsSql` (`… LIMIT 0`),
-  then runs the caller's SQL **once** inside `boundedSql`, which numbers each
-  row (`row_number() OVER ()`), sizes it as JSON
-  (`strlen(CAST(to_json(row) AS VARCHAR))`), keeps a running total over the
-  first `maxRows` rows and has DuckDB empty (`NULL`) every row past
-  `maxRowBytes` (4 MiB) or past `maxRows` before handing chunks to Node. A row
-  whose running total passed the limit refuses the answer
-  (`QueryRefusedError`, 400) without being converted. The escaped total is
-  still checked once more in `catalog.ts`.
-  - Measure and return the same rows. A first version sized the rows in one
-    run and fetched them in a second; a query with `random()` (or any order
-    that is not fixed) could be sized small and fetched large. Never split the
-    measurement from the read.
-  - The row alias `registered_ipfs_index_query` is reserved: a selected column
-    of that name would be sized instead of the row, so `columnsSql` refuses
-    it before any row is read.
-  - Read each row's values from the struct **by column name**, never with
-    `Object.values`: JavaScript enumerates integer-like keys (a column named
-    `"0"`) first. DuckDB already renames repeated columns (`x`, `x_1`), so the
-    names from `columnsSql` match the struct's keys.
-  - Close every streamed result on every way out (`withStream`, then
-    `closeSync()`), so an early refusal does not leave native memory to
-    finalization.
-- **`describe_index` reads.** Describing a table downloads its first part for
-  the columns; refuse it (`IndexRequestError`, 400) before downloading when
-  that part alone exceeds the 6 GiB read cap, as queries already were.
-
-Known cosmetic gap: DuckDB binder errors (`422 QueryFailedError`) quote the
-wrapped SQL, including `registered_ipfs_index_query`; trim the wrapper from the
-message if a caller finds it confusing.
-
-### Tests that pass on CI
-
-- Size oversized-row tests for CI runners: vitest's default is 5 s, and the
-  bounded read sizes every row in DuckDB. Use rows a few times the limit
-  (5 MB against a 1 MiB limit), not 50 MB, and give the test its own timeout.
-- Repeat a refusal test several times (8, twice libuv's 4 threads), then run
-  a normal query: closing DuckDB under a running query can block a worker
-  thread for good.
-- Do not assert synthesized CloudFormation in tests (the repository's test
-  guideline, which CodeRabbit enforces); review grants and settings such as
-  `reservedConcurrentExecutions` in the construct itself.
-
-### DuckDB packaging (the #456 spike)
-
-Bundle `@duckdb/node-api` as the #456 spike proved: esbuild copies the
-`duckdb.node` addon (`loader: { ".node": "copy" }`), `libduckdb.so` sits
-beside it, and `pnpm.supportedArchitectures` in `package.json` installs the
-linux-arm64 binding on every build host. Keep DuckDB out of every other
-function.
-
-## Live evidence (soofi-safavi, 2026-11-12)
-
-The first install with the feature on. Use these numbers as the baseline when
-judging a change.
-
-- First copy of Elephant's Atlas (38 scopes, 28 counties, 382 Parquet parts,
-  about 3 GB): one 8.5-minute run verified 381 parts; the last answered HTTP
-  429 on all four public gateways and was fetched by the next scheduled run,
-  which reported `Activated`.
-- Queries through the REST route: Travis County property count 1.6 s on a
-  first read, a three-table Travis join 1.8 s, a `GROUP BY atlas_scope` over
-  all 38 scopes 1.8 s. Far inside the 28 s the callers wait.
-- A `COPY` was refused with `400 QueryRefusedError`, and `tools/list` showed
-  the three tools as read-only.
+- Full Elephant Atlas sync + Glue reconciliation: 49 tables, 1,770 queryable
+  table-scopes (948,821,363 total rows) across both base
+  (`persiststack_registered_ipfs_indexes`) and scoped
+  (`persiststack_registered_ipfs_indexes__g_28fe50baaae75563`) databases;
+  incremental `BatchUpdatePartition` reconcile of 14 updated partitions took
+  41.5 s / 238 MB.
+- Live Athena v3 queries via `RegisteredIpfsIndexQueryFunction`:
+  - Unscoped `SHOW TABLES`: 325 ms (0 bytes scanned).
+  - Unscoped `SELECT COUNT(*), SUM(rows) FROM index_scopes WHERE queryable = true`:
+    575 ms (`1770` scopes, `948,821,363` rows).
+  - Scoped `index_reader_roles` (`ScopedRole` + STS inline session policy)
+    `index_scopes`: 582 ms; `property` count for `TX/harris/county`:
+    `1,628,388` rows in 1,148 ms (0 bytes scanned via Parquet footers).
 
 ## Image re-pin after any `lambda/` change
 

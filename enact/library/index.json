@@ -15,7 +15,7 @@
       ]
     }
   },
-  "kit_version": "0.209.0",
+  "kit_version": "0.211.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -235,17 +235,17 @@
       "version": "1.0.0-sha256-ee91d9fd03681778"
     },
     "build-console-product": {
-      "bytes": 190074,
-      "digest": "sha256:71cd56c87e46de1d322ed024d91c7b8bed05ec1ff10297ed0f0160c4992977c4",
-      "encoded_bytes": 197110,
+      "bytes": 190079,
+      "digest": "sha256:cca9f741b2617af17d027d06345572c71152636789e0219cc5432bb0a5fbe96c",
+      "encoded_bytes": 197121,
       "files": 6,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 193755,
+      "stored_bytes": 193762,
       "used_by": [
         "chandelure",
         "vivillon"
       ],
-      "version": "1.0.0-sha256-75cdf7337de2f3c1"
+      "version": "1.0.0-sha256-b0025ad6cbba0d9c"
     },
     "build-documentation-product": {
       "bytes": 24372,
@@ -370,12 +370,12 @@
       "version": "1.0.0-sha256-0fb8850b217a9657"
     },
     "build-persist-service": {
-      "bytes": 257151,
-      "digest": "sha256:d04e621c490b707d898763286432a09ca5f647d81d2b9ab168943653fae64f8f",
-      "encoded_bytes": 266692,
+      "bytes": 256839,
+      "digest": "sha256:a6eb99bc352a8a70e13818afef537def6a6a3f7a434482910dbda4e1825f69ba",
+      "encoded_bytes": 266352,
       "files": 9,
       "reason": "used by 6 packaged agents",
-      "stored_bytes": 261882,
+      "stored_bytes": 261554,
       "used_by": [
         "bronzong",
         "bronzor",
@@ -384,7 +384,7 @@
         "silvally",
         "uxie"
       ],
-      "version": "1.0.0-sha256-6464540aaf6e9e74"
+      "version": "1.0.0-sha256-32d3921384648fba"
     },
     "build-product-deployer": {
       "bytes": 61406,
@@ -770,18 +770,18 @@
       "version": "1.0.0-sha256-9622ac3184dcd088"
     },
     "configure-persist-product": {
-      "bytes": 77654,
-      "digest": "sha256:281b3f3d9aaa60d654a302d99eaae2e79125dbd2ea6bad4188b3358e588a6eee",
-      "encoded_bytes": 83371,
+      "bytes": 80205,
+      "digest": "sha256:89938a0630be3905884ee029fa20d602a7bbea08523d6e53b97d5a09e2d86cb8",
+      "encoded_bytes": 86077,
       "files": 11,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 80611,
+      "stored_bytes": 83223,
       "used_by": [
         "bronzong",
         "bronzor",
         "uxie"
       ],
-      "version": "1.0.0-sha256-e9fe1a396bc81a1a"
+      "version": "1.0.0-sha256-198c30d07afcf546"
     },
     "configure-report-product": {
       "bytes": 11000,
@@ -865,12 +865,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 293241,
-      "digest": "sha256:32e04c113ff2b0f3785d22eb0a60023b1569afd1a350237e0ddc22ed2a79b587",
-      "encoded_bytes": 309076,
+      "bytes": 293772,
+      "digest": "sha256:c189b9e1edbb22d81d7037c215beb3fb71d47db2de80cc99f55a492a7ee10879",
+      "encoded_bytes": 309613,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 300388,
+      "stored_bytes": 300921,
       "used_by": [
         "aegislash",
         "arceus",
@@ -914,7 +914,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-4491d51cbb0b3d51"
+      "version": "1.0.0-sha256-f717b1324b4c4f6b"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
@@ -1070,17 +1070,17 @@
       "version": "1.0.0-sha256-87ab458ae63bbb54"
     },
     "use-elephant-mcp": {
-      "bytes": 17670,
-      "digest": "sha256:4d04f4b801446b623b68333cb38bb684b053d959f480895489ac1c8aad635d50",
-      "encoded_bytes": 19161,
+      "bytes": 17788,
+      "digest": "sha256:bbaf1fe3c7949f4a1260c6eea7ed5df0532881f4089f32495905bf2d7024bc76",
+      "encoded_bytes": 19289,
       "files": 4,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 18616,
+      "stored_bytes": 18738,
       "used_by": [
         "donphan",
         "watchog"
       ],
-      "version": "1.0.0-sha256-c48e108e8af00c39"
+      "version": "1.0.0-sha256-e7b0a778ae7a3f0e"
     },
     "use-neutral-lexicon": {
       "bytes": 1316400,
