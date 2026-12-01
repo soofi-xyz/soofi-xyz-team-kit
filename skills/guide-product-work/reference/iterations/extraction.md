@@ -16,7 +16,7 @@ It reads documents through Connect, calls Amazon Textract, and stores one result
 document. It interprets nothing: deciding what the text means belongs to Inference, and
 shaping it into lexicon records belongs to Transform.
 
-| Piece | Depends on | Deliver and exercise | AWS inspection |
+| Feature ID / usable capability | Dependency | Builder increment / configurer exercise | AWS inspection and acceptance |
 | --- | --- | --- | --- |
 | `configuration` — validate, save and read `extraction-1` configurations | Shared API domain | Deliver `POST /extraction/configurations/validate`, `PUT /extraction/configurations/{name}` (201 `CREATED`; 200 `UPDATED` or `UNCHANGED`; 409 `VERSION_CONFLICT` for changed content under a saved version), `GET /extraction/configurations[/{name}]` and `GET /extraction/health`. Exercise a valid document, an invalid one and a changed document under a saved version. | Read the configuration record and the API access log for the three outcomes. |
 | `source-read` — fetch named documents through Connect | Configuration; a Connect partner configuration and a flow that copies named objects | Deliver the reader: start the configured Connect flow as a job for the keys a run names, read a manifest for the document identifier, digest and page files when one is configured, and follow the job to its landed objects. Exercise a PDF document, a page-image document and a document named without a manifest. | Read the Connect job and the reader's log line with counts; confirm no document bytes in logs. |

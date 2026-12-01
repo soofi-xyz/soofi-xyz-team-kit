@@ -901,12 +901,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 295179,
-      "digest": "sha256:4284d05109a65739e4aa3c41cd254a6fb403c1a8711709fe838d784df21dcdcc",
-      "encoded_bytes": 311220,
-      "files": 25,
+      "bytes": 301445,
+      "digest": "sha256:653d8aa9efb1e5b1e6ffd46c87c239b06de4577410fa052123acd0617efcc839",
+      "encoded_bytes": 317650,
+      "files": 26,
       "reason": "used by 43 packaged agents",
-      "stored_bytes": 302402,
+      "stored_bytes": 308768,
       "used_by": [
         "aegislash",
         "arceus",
@@ -952,7 +952,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-3650be9bcf50e96d"
+      "version": "1.0.0-sha256-867cd5fa101c8f3b"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
