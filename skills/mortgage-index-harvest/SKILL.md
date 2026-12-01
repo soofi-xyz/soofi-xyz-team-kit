@@ -9,8 +9,8 @@ The Mortgage data group lists every recorded mortgage instrument for a county fr
 official records index: instrument number, recording date, book/page, borrowers
 (grantors), lender and nominee (grantees), legal description and the portal's own record
 id. Loan amounts, note dates and riders usually live only in the document image and come
-from a later extraction step. Linking to `property` and `person` and loading into
-Persist are separate steps.
+from a later extraction step. Link each record to its parcel from the index first
+(section 3c); linking to `person` and loading into Persist are separate steps.
 
 Read `skills/use-oracle/reference/source-access.md` before probing any recorder.
 Accepting a site disclaimer needs the operator's yes, once per site. Never solve,
@@ -129,6 +129,23 @@ as the loan amount).
 - **At scale:** a **Bedrock batch job** with the same prompts (~50% cheaper, high throughput);
   run the MERS pass as a second batch over only the `needs_review` records.
 
+## 3c. Parcel links from the index (before any document)
+
+Link every index record to a parcel from the index row, then read documents only for what
+is left. The full method, rules and measurements are in
+[`reference/parcel-linking.md`](reference/parcel-linking.md).
+
+- Use the county's Atlas `county` group as the parcel spine: parcels, subdivision text,
+  deed instrument numbers and situs addresses. Resolve printed folios through the
+  statewide cadastral `ALT_KEY`.
+- Link by the deed recorded within ±2 instruments, accepted only when the mortgage's own
+  lot, block and subdivision agree, and by lot + block + subdivision. Link only when all
+  evidence names one parcel; record the methods and every unlinked reason.
+- Expect about 70% linked at about 96% accuracy (Hillsborough, 2026). Condo units,
+  section/township/range legals and references to other instruments stay unlinked.
+- Verify a sample against documents before trusting a county's links. Fetch documents for
+  unlinked records only when the operator asks for document work.
+
 ## 4. Known traps
 
 - **Texas offset cap.** publicsearch.us rejects any offset at or beyond 10,000
@@ -191,8 +208,9 @@ the parcel spine for linking once the index arrives.
 ## 7. Report
 
 Report per county: command and job id, portal total vs records, ready/failed windows,
-doc types harvested, the earliest year with data, known gaps, and for blocked counties
-the request drafted and who must send it. Never report a county complete from a run in
+doc types harvested, the earliest year with data, known gaps, parcel links by rule and
+unlinked records by reason (section 3c), and for blocked counties the request drafted
+and who must send it. Never report a county complete from a run in
 progress.
 
 Also register every discovered or blocked county recorder in
