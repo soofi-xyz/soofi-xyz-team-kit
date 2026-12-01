@@ -47,8 +47,8 @@ work becomes `FAILED_EXHAUSTED` with an owner and exact recovery action while in
 tracks continue.
 
 **Vendor terms.** Login or a “public user” role is authentication, not permission to
-automate. If terms prohibit harvesting, stop and file a records request
-(`reference/request-routing.md`).
+automate. If terms prohibit harvesting, stop and record the source as blocked
+(`terms-forbid`). Do not file a records request.
 
 **CAPTCHA is a lease.** Never solve, OCR, or bypass CAPTCHA. Never persist cookies or
 tokens. A human-completed challenge authorizes only that browser session. Reloading often

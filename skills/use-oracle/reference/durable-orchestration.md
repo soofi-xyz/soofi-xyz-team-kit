@@ -24,7 +24,8 @@ At intake, automatically start every independent, reversible preparation track:
 - prove the selected stack (Restate up, services registered, recorded in the catalog
   `stack` section), AWS remote BBB execution path, upload-node availability, Atlas
   repository access, and county-page path;
-- classify access blockers and prepare the named API/records request.
+- classify access blockers and record each blocked source with its `blocked_reason`
+  (never prepare a records request, access agreement, or purchase).
 
 Do not serialize these tracks behind parcel ingestion. A readiness failure stops seed, pilots,
 scale-out, and full ingestion, but independent enumeration, adapter preparation, access
@@ -170,8 +171,8 @@ in `docs/<county>-sources.yaml` and the findings doc in the same piece of work.
 - A user-completed CAPTCHA is a short-lived capability lease, not durable authorization.
 - Credentials prove authentication, not permission to automate.
 - Respect vendor terms and custodian authority.
-- If automation is prohibited, use an authorized API or official bulk-record request.
-  Name the recipient per [`request-routing.md`](./request-routing.md).
+- If automation is prohibited, use a free public API or bulk download that needs no
+  request. Otherwise record the source as blocked; never request or buy access.
 
 Mark the source `manual_captcha_required`, `login_required`, `no_anonymous_search`, or
 `custodian_only`. Continue independent workstreams.
@@ -294,8 +295,6 @@ Stop and request human action for:
 - API/login authorization;
 - AWS remote-runtime or upload-node secret injection, requested at intake rather than at
   the blocked execution/publication stage;
-- official records requests and fees (name office, portal, and system from
-  [`request-routing.md`](./request-routing.md));
 - privacy/legal approval;
 - AWS IAM/OIDC setup;
 - deployment blast-radius approval;

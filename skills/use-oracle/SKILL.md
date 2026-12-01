@@ -126,8 +126,8 @@ Run these stages in order:
    record. If DBPR returns no match, write no contractor, person, or license. Do
    not persist a contractor copied from the permit. Do not wait for a statewide
    relationship extract before reading permits that already carry a license.
-   Require that extract only for historical qualification when the permit has no
-   license number. Map a DBPR match with `property_improvement_has_contractor`
+   Never request that extract; qualify a permit with no license number only from
+   DBPR's free public downloads. Map a DBPR match with `property_improvement_has_contractor`
    (`property_improvement` → `company`), `contractor_has_license`
    (`company` → `license`; `license_identifier` on class `license`), and
    `contractor_has_person` (`company` → `person`; `first_name` and `last_name`;
@@ -160,8 +160,8 @@ Run these stages in order:
    audit the county's mortgage doc-type codes first, harvest its official records index
    in resumable, count-checked date windows (`mortgage-index-harvest` for publicsearch.us
    counties, `mortgage-window-harvest` for API and form portals), store source documents
-   in private S3 with `mortgage-documents`, and never automate past a CAPTCHA; route
-   those counties to a records request.
+   in private S3 with `mortgage-documents`, and never automate past a CAPTCHA; record
+   those counties as blocked. Never request or buy their records.
 
 Preserve these run contracts:
 
