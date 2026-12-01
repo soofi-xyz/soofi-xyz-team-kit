@@ -145,10 +145,13 @@ is left. The full method, rules and measurements are in
 - Link by the deed recorded within ±2 instruments, accepted only when the mortgage's own
   lot, block and subdivision agree, and by lot + block + subdivision. Link only when all
   evidence names one parcel; record the methods and every unlinked reason.
-- Expect about 70% linked at about 96% accuracy (Hillsborough, 2026). Condo units,
-  section/township/range legals and references to other instruments stay unlinked.
+- Expect about 70% linked at about 98% accuracy (Hillsborough 2019–2026: 72.9% of 415,781
+  records; 152 of 155 document checks confirmed). Condo units, section/township/range
+  legals and references to other instruments stay unlinked.
 - Verify a sample against documents before trusting a county's links. Fetch documents for
   unlinked records only when the operator asks for document work.
+- For a backfill, follow section 8 of the reference: S3 index windows, the county's Atlas
+  tables joined locally, a verification sample per year, and a load straight to Persist.
 
 ## 3d. Live progress to the shared S3 store
 
