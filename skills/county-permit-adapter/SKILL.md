@@ -148,6 +148,10 @@ When deep permit enrichment exceeds local single-IP bandwidth (e.g. 500k+ permit
    differs from the permit portal's format (punctuation, separators, numeric-only).
 2. **Permit list extraction** — record numbers, types, statuses, detail links; write a
    permit-list JSON to the artifact dir.
+   Many portals' result lists show only the record number (sometimes type or status)
+   and no dates. Keep the detail link for every row and always run step 3 for each one;
+   a list-only harvest is incomplete, and a row is undated only after its detail page
+   was opened and showed no date.
 3. **Detail capture** — per permit: raw HTML + extracted JSON (status, dates, work
    location, description, contractors, inspections, fees, related records). Extract
    everything visible; fields without a lexicon home stay in the payload (see

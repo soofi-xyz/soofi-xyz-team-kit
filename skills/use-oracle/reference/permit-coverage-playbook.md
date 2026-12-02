@@ -130,6 +130,11 @@ tab reflects local progress before Atlas publication.
   properties). Never fetch the blocked live site. Record the archived URL and capture
   date as the source. The `document-list` collector contacts only the Archive for such a
   line and keeps the original URL, capture timestamp and digest in its manifest.
+- **Search results that show only the permit number.** Many portals list the permit
+  number, and at most its type or status, and keep the dates and details on a separate
+  page behind each result's link. Open the detail page of every result and take the
+  dates from it; a harvest of the list alone makes dated permits look undated. Check
+  one result's detail page on the first sample of every source.
 - **Search by each property's own address** when a city offers a search form and no list
   (Apex). This is the slowest route; size it first.
 - **Neighbouring issuers.** A parcel on a county line can be permitted by the next
@@ -213,7 +218,7 @@ For every rule:
 
 ## Not possible in Oracle yet
 
-Checked at kit 0.212.0 by searching `skills/use-oracle/runtime/`. A technique listed here
+Checked at kit 0.214.0 by searching `skills/use-oracle/runtime/`. A technique listed here
 needs a reviewed, versioned county tool, or must be reported as not done. Remove a line
 when the runtime gains the capability.
 

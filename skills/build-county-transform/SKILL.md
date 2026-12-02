@@ -126,6 +126,9 @@ Custom transforms are allowed and common for sources the CLI cannot reach. They 
 
 Branch and PR against `github.com/elephant-xyz/Counties-trasform-scripts` under
 `<county>/`, opened as soon as the samples pass, one PR per source or logical change.
+Folder layout, what never goes in, and the later pushes for fetchers, linking and pipeline
+scripts are in
+[`../use-oracle/reference/county-code-collection.md`](../use-oracle/reference/county-code-collection.md).
 Include:
 
 - the transform: `handler.js` package, the five scripts, or the custom code with its
