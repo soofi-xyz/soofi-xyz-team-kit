@@ -9,7 +9,7 @@
  * `status/<parcelKey>.json`, which says for every harvested permit whether it
  * is linked to the requested parcel or unlinked, with a reason.
  */
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 import { permitProfileRegistry } from "../../src/counties/permit-profiles.mjs";
@@ -18,10 +18,12 @@ import { routePermitJurisdiction } from "../../src/permits/normalization.mjs";
 import { artifactPaths } from "../../src/permits/storage.mjs";
 import {
   loadPermitRoutingHook,
+  countyState,
   resolveEligibilityPolicy,
   resolvePermitAdapterOptions,
 } from "./county-config.ts";
 import { gate } from "./limits.ts";
+import { archivePrepare, newestTime, type LocalFile } from "./prepare-archive.ts";
 import { type Eligibility, FILES, writeEligibility } from "./parcel-steps.ts";
 import {
   atomicWriteJson,
@@ -281,6 +283,66 @@ export async function harvestOneParcel(req: {
     );
   }
   return status;
+}
+
+/**
+ * Archive one finished harvest to the prepare bucket, whatever its status
+ * (done, blocked, failed) or mode (live adapter or bulk-linked): the raw
+ * response as `permits-<jurisdiction>/properties/<parcelKey>/`, then its
+ * extracted records and status files as `…/derived/properties/<parcelKey>/`.
+ * Names are relative to the permit job folder. Content-addressed: a retry or
+ * an unchanged re-harvest uploads nothing. Null when nothing was fetched
+ * (not eligible, no profile, unrouted).
+ */
+export async function archivePermitHarvest(status: PermitParcelStatus): Promise<string | null> {
+  const jurisdiction = status.jurisdictionKey;
+  if (!jurisdiction || !status.artifacts.raw) return null;
+  const rawPath = dataPath(status.artifacts.raw);
+  if (!(await exists(rawPath))) return null;
+  const jobDir = paths.permitsJob(status.county, status.jobId);
+  const local = async (absolute: string): Promise<LocalFile | null> => {
+    const info = await stat(absolute).catch(() => null);
+    if (!info?.isFile()) return null;
+    const name = path.relative(jobDir, absolute).split(path.sep).join("/");
+    return { name, path: absolute, bytes: info.size, mtimeMs: info.mtimeMs };
+  };
+  const raw = (await local(rawPath))!;
+  const mode = (await readJsonIfExists<{ mode?: string }>(rawPath).catch(() => null))?.mode ?? "live";
+  const target = {
+    state: countyState(status.county),
+    county: status.county,
+    source: `permits-${jurisdiction}`,
+    parcelId: status.parcel_id,
+  };
+  const common = {
+    run: status.jobId,
+    localPath: relativeToData(jobDir),
+    harvestStatus: status.harvestStatus,
+    harvestMode: mode,
+    notes: `permit parcel identifier ${status.requestedParcelIdentifier ?? status.parcel_id}`,
+  };
+  const source = await archivePrepare({ ...target, kind: "properties" }, [raw], {
+    ...common,
+    capturedAt: new Date(raw.mtimeMs).toISOString(),
+    tool: `permit adapter ${status.adapterKey ?? jurisdiction}${mode === "live" ? "" : ` (${mode})`}`,
+  });
+  const derived = (
+    await Promise.all(
+      [status.artifacts.extracted, status.artifacts.status]
+        .filter((relative): relative is string => Boolean(relative))
+        .map((relative) => local(dataPath(relative)))
+        .concat(local(paths.permitStatus(status.county, status.jobId, status.parcel_id))),
+    )
+  ).filter((file): file is LocalFile => file !== null);
+  if (derived.length > 0) {
+    await archivePrepare({ ...target, kind: "derived" }, derived, {
+      ...common,
+      capturedAt: newestTime(derived),
+      tool: "oracle runtime permit harvest",
+      derivedFrom: [source.prefix],
+    });
+  }
+  return source.prefix;
 }
 
 /** Ledger record for a permit status (stage "permits"). */

@@ -43,9 +43,10 @@ the runtime as well and link it from the county README.
 - Credentials, tokens, cookies, session files, or the paths of files that hold them.
 - Machine paths and user names. Read locations from environment variables and list them
   in the README.
-- Scraped data beyond the small fixtures above. Reference larger captures by artifact
-  path.
-- Archives, tables, logs and run state.
+- Scraped data beyond the small fixtures above. Captures live in the prepare archive
+  ([`prepare-archive.md`](./prepare-archive.md)); reference them by their
+  `s3://elephant-oracle-prepare/…` prefix.
+- Archives, tables, logs and run state (they go to the prepare archive).
 
 Before each commit, search the staged files for home-directory paths, key-like strings
 and environment files, and remove what is found.

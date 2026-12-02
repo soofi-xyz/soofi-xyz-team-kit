@@ -106,6 +106,10 @@ images need a County Clerk login. Full history is tens of millions of documents 
 tens of terabytes: agree the scope (covered properties, recent years, first pages) before
 a large run.
 
+Documents and index windows an Oracle county miner downloads are archived in
+`s3://elephant-oracle-prepare` under `recorder-<vendor>`, per
+[`../use-oracle/reference/prepare-archive.md`](../use-oracle/reference/prepare-archive.md).
+
 ## 3b. Field extraction (documents → loan records)
 
 Decided and measured on 1,000 documents with document-derived ground truth, hand-verified
