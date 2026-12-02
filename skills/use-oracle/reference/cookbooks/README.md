@@ -17,5 +17,10 @@ pitfalls. Trimming and parsing rules for every HTML source:
 [`../../../build-county-transform/reference/html-capture-and-parsing.md`](../../../build-county-transform/reference/html-capture-and-parsing.md). General rules live in
 [`../source-access.md`](../source-access.md).
 
+Working county code for each vendor is listed in `VENDORS.md` of
+`elephant-xyz/Counties-trasform-scripts`
+([`../county-code-collection.md`](../county-code-collection.md)); start from it before
+writing a new fetcher.
+
 Add a recipe when a second county on the same vendor is likely (Accela Citizen Access,
 Cloudpermit, iWorQ, OpenGov, SagesGov, Tyler EnerGov are the next candidates).
