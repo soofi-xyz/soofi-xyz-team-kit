@@ -117,6 +117,9 @@ jobs:
       - name: Check build-system-product contract
         run: python3 scripts/test-build-system-product-contract.py
 
+      - name: Test mortgage-to-parcel link rules
+        run: python3 skills/mortgage-index-harvest/scripts/test_link_mortgage_parcels.py
+
       - name: Check product ownership and guided acceptance
         run: |
           python3 scripts/test-product-catalog.py
