@@ -36,33 +36,35 @@ Read [the map's Status table](../skills/guide-product-work/reference/iterations/
 
 ## Console design-system rules
 
-Apply these to every component, gallery entry and review scene. The full rules, accepted exceptions and per-component decisions are `docs/design-review-rules.md` and `docs/design-review-checklist.md` in `prismteam-ai/console` ([pull requests 85](https://github.com/prismteam-ai/console/pull/85) and [103](https://github.com/prismteam-ai/console/pull/103), design system 1.54.0); read them before changing a component's look, and record any new exception there.
+Apply these to every component, gallery entry and review scene. The full rules, accepted exceptions and per-component decisions are `docs/design-review-rules.md` and `docs/design-review-checklist.md` in `prismteam-ai/console` ([pull requests 85](https://github.com/prismteam-ai/console/pull/85), [103](https://github.com/prismteam-ai/console/pull/103) and [108](https://github.com/prismteam-ai/console/pull/108), design system 1.54.0, extended in 1.56.0); read them before changing a component's look, and record any new exception there. Before creating a component, read `docs/component-style-guide.md` there too: the principles and decisions inferred from Miranda's reviews, with a pre-flight checklist to run before showing it.
 
 **Color: one meaning per color**
 - Iris (`primary`, `iris-text`): what can be changed or selected, the current step, progress, the primary action and the text channel. Blue-purple `iris-line`: the email channel and thin lines.
 - Brand green (`go`): go only (cleared, delivered, paid, on schedule); never done, decoration or a number that went up. Yellow-gold (`wait`): waiting on a person. Crimson (`stop`/`destructive`): legal stop, failure, error, opt-out. No brand orange in data UI. Teal: people in charts and diagrams.
 - Use light gray for lower hierarchy or disabled only; gray is never data. Draw low or other steps as light steps of the same hue, and neutral scales as steps of iris.
-- Done is not go: done steps iris outline, current solid iris, planned light outline.
+- Done is not go: done steps iris outline, current solid iris, planned light outline. Boxes that hold text (`ProcessRow`) put done steps on the light iris wash with a light iris outline and the current step on the same wash with a strong iris outline.
 - Let a tone name a category, never a direction. Never use color as the only cue.
 - Use saturated fills and outlines with darker text; a badge is darker text with a saturated outline and no fill.
 - Keep channels in their color by kind (text iris, email blue-purple) and status colors for statuses only.
-- Give hover and active states a light purple wash (`accent`), never gray. A selected mark glows in its own color, with no outline.
+- Give hover and active states a light purple wash (`accent`), never gray. Put a chosen row, column, bar, bin or stage on a rounded light purple wash (a hovered one on a lighter wash), its own fill untouched; a mark too small for that (a `HeatStrip` cell) gets a rounded wash ring. No glow, checkmark or outline on a chosen mark.
 - Mark a filled-in value (`FilledText`, the SMS and email previews, a deciding word in a thread) with the light iris wash (`iris-mark`), never yellow; red marks only a missing value.
 - In a conversation, draw the user's own messages light purple (`sent`) and the other side's gray (`received`).
-- Draw a page with the visitor's changes (`SectionDots`) and the current page in an app's navigation, with its section's icon, in iris. Keep other section icons neutral; never give sections spectrum tones.
+- Draw the current page in an app's navigation in iris. An `AppNav` section may carry a section tone (solar, sky, mint, violet, ember, shade), drawn as a washed tile behind its icon with its label in ink; without one its icon is neutral. `SectionDots` marks only the current point: visitors click through demos, so their changes aren't tracked.
 - Keep a status that is not cleared, waiting or stopped neutral: give `CaseCard` a `statusTone` only when the status means one of those.
 
 **Shape**
 - Use rounded squares from the radius tokens, not circles; the Spinner ring is the only exception.
 - Round every chart mark; keep joins sharp; round a bar only at its free end.
-- Bend connectors with rounded elbows, 1px `iris-line`, touching both ends and reaching every child.
+- Bend connectors with rounded elbows, 1px `iris-line` (1.5px for Timeline rails and loops and a flow's writes), touching both ends and reaching every child; split branches close to the node they leave, so no line floats free.
+- End a line that shows direction in an arrowhead centred on it, 3px short of what it points at.
+- Write a line's words as plain muted 12px text with the key word semibold, never a badge: above a line running across, centred on a line running down with the line broken around them. `FlowDiagram` lines say what they do ("reads allowed hours", "writes holds", "doesn't touch"), so it has no key and only the step doing the work is filled.
 - Let badges hug their content; let a long badge wrap onto more lines rather than cut its words.
 
 **Hierarchy and type**
 - Make labels lighter or smaller than values; give tables three levels.
 - Put secondary facts and supporting text (a card's aside, item and page descriptions) directly under the title (4px), never pushed to the far end.
 - Put a status badge beside the name of what it describes, never in a row of action buttons; when it cannot sit there, have it name its subject.
-- Use sentence case, except uppercase buttons and eyebrows. Never truncate or ellipsize.
+- Use sentence case, except uppercase buttons and eyebrows. Never truncate or ellipsize; the one exception is `ChannelBeam`'s stage labels on a phone, which wrap at spaces and stop at two lines with the full name on hover.
 - Scale a name shown in place of a logo (`LogoRow`) down as it lengthens, to a 12px floor, so it never outweighs the logos beside it.
 - In a narrow list (`Inbox`), put a row's status on its own line under the message, not beside the sender.
 - Render text as HTML at 12–13px or larger, never scaled inside SVG. Keep line height at 1.2 or less (large headings 1.1–1.15) with `text-wrap: pretty`.
@@ -73,13 +75,16 @@ Apply these to every component, gallery entry and review scene. The full rules, 
 - Never draw outside the container. Pad equally on every side (Empty and Drawer are accepted exceptions).
 - On phones keep content 16px from the screen edge and make 44px touch targets from invisible hit areas, not taller rows.
 - Share chart baselines. Check 390, 768 and 1280 widths under both token sets.
+- Let a diagram read by direction (`FlowDiagram`) narrow its boxes and then stack top to bottom rather than slide; take its width from its container, never from its drawing.
 
 **Controls**
 - Keep table row actions compact: 32px, 44px below narrow.
 - Place buttons left or centered, never right; no `justify` end or between for actions.
-- Show focus as the design system's soft iris glow (`--focus-glow`), never a hard ring of your own; no glow where a wash shows focus (menu items, options, search fields). Open dialogs with focus on the dialog itself.
-- Use a tertiary button (underlined iris text, no icon) for minor actions such as Clear filters, and a link with an arrow for navigation. Alerts and toasts act with the arrow link (black text, underline in the alert's tone), never an iris button.
+- Show focus as the design system's soft iris glow (`--focus-glow`), never a hard ring of your own; no glow where a wash shows focus (menu items, options, search fields). A field (input, textarea, select, combobox, date picker, page field, in-sentence field) instead turns its outline brand iris with a tight glow (`--focus-glow-tight`); an invalid one keeps its red outline. Open dialogs with focus on the dialog itself.
+- Use a tertiary button (underlined iris text, no icon) for minor actions such as Clear filters, and a link with an arrow for navigation, its arrow moving 2px the way it points on hover or focus. A link inside a sentence (`Link inline`) is underlined iris text with no arrow. Alerts and toasts act with the arrow link (black text, underline in the alert's tone), never an iris button.
 - Close dialogs, sheets and drawers with an X in the top-right corner, never a footer Close button.
+- Make Play, Pause and Reset 32px iris icon buttons with no outline, Play and Pause filled and looking the same playing or paused; show Reset (a refresh icon) only when there is something to reset.
+- Keep in-sentence fields (`InlineSelect`, `InlineNumber`) on a light hairline with a compact open list, and keep a gap between lines that hold them so fields never overlap. Keep a select's value vertically centred.
 - Make tooltips solid ink with paper text. Keep overlays flat: border plus backdrop, no drop shadow.
 
 **Navigation**
