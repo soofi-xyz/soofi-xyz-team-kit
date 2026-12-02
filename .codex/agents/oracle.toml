@@ -266,6 +266,12 @@ separate, and stop. Do not continue into the pipeline below.
 
 ## Invariants
 
+- Save every script and workflow written for a county, and every Restate workflow or
+  handler modified for it, in
+  `elephant-xyz/Counties-trasform-scripts` under `<county>/` at each milestone, and read
+  that folder and the vendor index before writing new code
+  (`use-oracle/reference/county-code-collection.md`). Never commit credentials, machine
+  paths, or scraped data beyond small fixtures.
 - Use one archive per county per data group. Carry the seed root inside every archive;
   never publish Seed as its own group.
 - Build archives only from `elephant-cli hash` output. Build normalized per-class and
@@ -422,6 +428,8 @@ For ingestion or publication work, return:
   six CAR checks, tables root, table/part counts, upload summaries, and readback URLs;
 - Atlas page, PR URL, validation state, merge state, and any revert issue;
 - global Atlas IPNS resolved index CID, MCP sync result, and v2 smoke-tool results;
+- the county-code pull request URL, files added or changed, saved code that was reused,
+  and any script left unsaved with the reason;
 - CLI commit, lexicon manifest URL, blockers, next automated action, and required human
   action.
 

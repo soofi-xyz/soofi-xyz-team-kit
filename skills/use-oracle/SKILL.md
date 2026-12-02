@@ -68,6 +68,9 @@ CLI-exported tables are the MCP/public source.
     when a county's permit coverage is low or you plan its permit sources: the ordered
     checklist, source types, link rules, hygiene, the runtime command for each
     (`runtime/bin/permit-bulk.mjs`), and what the runtime cannot do yet
+15. [`reference/county-code-collection.md`](./reference/county-code-collection.md): read
+    the county's saved code before writing new code, and save every script and workflow
+    written during the run.
 
 ## Choose the ingestion stack
 
