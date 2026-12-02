@@ -51,18 +51,30 @@ a numeric field is zero-padded (`000012` is block `12`).
    window from ±1 to ±3 tripled the disagreements, because the neighbour belonged to
    another closing.
 2. **Legal description.** Parse `L <lot> [B <block>] <subdivision>` (also `LOT`, `BLK`,
-   a leading `PT`). Candidates are parcels whose lot and block match and whose subdivision
-   text shares a significant word with the index subdivision (or spells it within 0.8
-   similarity). When several remain, keep the one sharing the most phase and unit tokens;
-   if still tied, leave it unlinked.
+   a leading `PT`). Delete apostrophes before splitting names into words (`KING'S` →
+   `KINGS`), and drop plat words that are not names (`SUBD`, `ADDN`, `REVISED`,
+   `CORRECTED MAP`, `ETAL`, `UNIT`, `PH`, …). Candidates are parcels whose lot and block
+   match and whose subdivision text shares a word with the index name. A word matches when
+   it is the same word, a clerk abbreviation of it (`VILL`/`VILLAGE` as a 3+ letter prefix;
+   `HGTS`/`HEIGHTS`, `PK`/`PARK`, `TWNHMS`/`TOWNHOMES` with the same first and last letter
+   and letters in order — so `TR` is not `TERRACE`), or spelled within 0.8 similarity.
+   The index name's first word, its distinctive name, must match; when both names have two
+   or more words, two must match (`KINGS FOREST` is not `KINGS LAKE`, `OAKHURST PARK` is
+   not `PARK VILLAGE`). When several candidates remain, keep the one sharing the most
+   tokens, with ordinals unified (`FIRST` = `1ST`) and a word the county cut at 30
+   characters (`ADDITI`) counting for the whole word; if still tied, leave it unlinked.
+   `scripts/link_mortgage_parcels.py` implements these rules and
+   `scripts/test_link_mortgage_parcels.py` holds a case for each.
 3. **Combine.** One parcel from all evidence: link it and record the methods. Two different
    parcels: leave unlinked with the reason. Store the evidence with every link.
 
 Flag a link for a document check instead of trusting it when the legal is a part lot
 (`PT L`, `L 12 PT L 11`), names several lots, or matched a subdivision only by a near
-spelling. Both wrong links in the sample were of this kind: a part-lot legal, and a clerk
-who keyed `B 5 … PH 202` where the document says Block S, Phase 2D2. No deed-adjacency
-link was wrong.
+spelling. Almost every wrong link found came from the legal-description rule: part-lot
+and several-lot legals (half of all wrong links), a clerk typo in the lot or block, and a
+shared common word (`OAKHURST PARK` → `PARK VILLAGE`, `RIVERBEND` → `RIVER`) — the
+distinctive-word, plat-word and abbreviation rules above remove the last kind. One
+both-rules link was wrong in 400 checked documents; no deed-only link was.
 
 Do not attempt an index link for condominium units (`UNIT`, `#236 … CONDO`), section /
 township / range legals, `SILD` or `INST #…` references to another instrument, or blank
@@ -84,17 +96,25 @@ Report the roll's last sale date with every run.
 | Either rule (2026-06-01) | 70% |
 | Both rules linked, same parcel | 93 of 93 |
 | Index links confirmed by the document | 56 of 58 (46 of 48 in a random 100) |
+| Every Hillsborough index record in S3, 2019-01..2026-12-01 (416,167), `scripts/link_mortgage_parcels.py` | 75.2% linked; 71–78% each year |
+| Both rules linked (137,029), same parcel | 99.7% (465 disagreements left unlinked) |
+| Fresh random links, 2022–2026, never used to tune the rules (36 documents) | 34 right, 2 wrong (94%) |
+| Earlier checks, 2022–2026 (165 documents) | 164 right, 1 wrong |
+| Links added by the 2026-12-02 rules (new documents) | 27 right, 2 wrong |
+| Records where the 2026-12-01 and 2026-12-02 rules chose different parcels (about 1,000) | 13 right, 8 wrong; these stay hard |
 
-On an ordinary day expect about 70 of 100 mortgages linked from the index, about 96% of
-them right.
+The rules were tuned on one 100-document sample and measured on a second one they had
+never seen. Expect about 75 of 100 mortgages linked from the index in any year, about 95%
+of them right (94–99% across the samples). The person-review sample (section 7) is still
+required before a load.
 
 ## 6. Verifying with documents and the document fallback
 
 Use documents as the answer key for a sample, and as the fallback for unlinked records
 only when the operator asks for it. Take documents from the private S3 document store
-(`documents/<ST>/<county>/<year>/<instrument>/`) when they are already there; otherwise
-fetch them from the vendor (Hillsborough: about 85 s each; 4 workers gave 156 documents
-an hour with no errors).
+(`documents/<ST>/<county>/<year>/<instrument>/`) when they are already there (about 2.6 s
+each, one at a time); otherwise fetch them from the vendor (Hillsborough: about 85 s each;
+4 workers gave 156 documents an hour with no errors).
 
 - Hillsborough documents are scanned images with no text layer. Read pages 1–4 as images
   (`gpt-6.1-terra` in production, section 3b of `SKILL.md`). The property address is in
@@ -121,3 +141,38 @@ Per county: index records, links by rule, unlinked by reason, roll freshness, th
 sample (size, confirmed, wrong with reasons) and how many documents the unlinked rest would
 need, with the time that takes at the measured rate. Keep the kit's rule: a person reviews a
 random sample of 30 linked records per county before any bulk load.
+
+## 8. Backfill a county
+
+Run the whole history in one pass on one machine; the rules above do not change. Measured
+on Hillsborough, 2019-01..2026-12-01: 416,167 records linked in about 10 minutes on a laptop
+with `scripts/link_mortgage_parcels.py --index '<windows glob>' --atlas <dir> --out <dir>`
+(Python 3 with `duckdb`; later `--index` globs win for the same portal record).
+
+1. **Index.** Use the county's index windows already in the private S3 bucket
+   (`indexes/<county>/<jobId>/<from>-<to>.jsonl`, `elephant.mortgage-index.v1`) and harvest
+   only the missing years with `mortgage-window-harvest` (section 1 of `SKILL.md`).
+   Deduplicate on the portal's own record id.
+2. **Parcel spine.** Read the county group's `property`, `deed` and `address` tables
+   (part CIDs from the index scopes, `part_cids`) from a public IPFS gateway, check the
+   Parquet magic and byte size against the scope, and join them locally (DuckDB). Do not
+   page a whole county through the query tool: it returns 1,000 rows per call.
+3. **Link.** Apply section 3 to every record. Write one row per mortgage: instrument,
+   recording date, rule(s), parcel, flag, unlinked reason. Store it with the run, not in Git.
+4. **Verify by era.** Draw a random sample of links per year and check it against documents
+   from S3. Report confirmed, wrong with the reason, and unclear. When you change a rule,
+   measure it on documents that were not used to make the change.
+5. **Unlinked records.** Report them by reason. Hillsborough left 103,186 (25%): several
+   candidate parcels 23,985, section/township/range 19,366, no parcel found 19,015, other
+   legal forms 18,083, condo unit 12,366, blank legal 5,660, other instrument 3,704, no
+   subdivision name 542, rules disagree 465. Read documents for them only when the operator
+   asks (section 6).
+6. **Load.** Mortgage data goes straight to Persist (`/persist/validate`,
+   `/persist/ingest`), never to Filebase, IPFS or Atlas
+   (`use-oracle/reference/pipeline-reporting.md`). Load a county only after the person-review
+   sample passes.
+7. **Keep it current.** Link each new index window the same way. The clerk keys the legal
+   description 1–2 weeks after recording (on 2026-12-02 only 14 of 390 records from the last
+   five days had one), so re-harvest the last three weeks on every update. The deed rule
+   fills in once the roll shows the sale (about 2–3 months later in Hillsborough); re-run it
+   for the recent months when the roll refreshes.

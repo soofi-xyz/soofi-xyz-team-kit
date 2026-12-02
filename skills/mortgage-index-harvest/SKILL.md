@@ -145,10 +145,14 @@ is left. The full method, rules and measurements are in
 - Link by the deed recorded within ±2 instruments, accepted only when the mortgage's own
   lot, block and subdivision agree, and by lot + block + subdivision. Link only when all
   evidence names one parcel; record the methods and every unlinked reason.
-- Expect about 70% linked at about 96% accuracy (Hillsborough, 2026). Condo units,
+- Expect about 75% linked at about 95% accuracy (Hillsborough 2019–2026: 75.2% of 416,167
+  records; 34 of 36 fresh random links and 164 of 165 earlier checks confirmed by the
+  document). Run `scripts/link_mortgage_parcels.py`; do not rewrite the rules. Condo units,
   section/township/range legals and references to other instruments stay unlinked.
 - Verify a sample against documents before trusting a county's links. Fetch documents for
   unlinked records only when the operator asks for document work.
+- For a backfill, follow section 8 of the reference: S3 index windows, the county's Atlas
+  tables joined locally, a verification sample per year, and a load straight to Persist.
 
 ## 3d. Live progress to the shared S3 store
 
