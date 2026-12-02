@@ -3,8 +3,8 @@
  * the same code runs inside Restate (`ctx.run` + `CountyLedger` calls) and in
  * unit tests (a recording fake).
  *
- * capture → transform → validate → write ready marker → record to ledger →
- * eligibility. Per-parcel conditions (dead, invalid, failed) are RECORDED and
+ * capture → archive source → transform → validate → write ready marker →
+ * record to ledger → eligibility → archive derived files. Per-parcel conditions (dead, invalid, failed) are RECORDED and
  * returned, never thrown: a throw would reject the sibling parcels awaited in
  * the same chunk window. Only invalid requests throw a TerminalError.
  */
@@ -17,6 +17,7 @@ import { countyGate } from "./limits.ts";
 import { prepareArchiveEnabled } from "./prepare-archive.ts";
 import {
   archiveParcelCapture,
+  archiveParcelDerived,
   captureParcel,
   markDead,
   markFailed,
@@ -71,6 +72,17 @@ export function parseParcelRequest(value: unknown): ParcelRequest {
 export async function processParcel(io: StepIO, req: ParcelRequest): Promise<ParcelOutcome> {
   const dir = paths.parcelDir(req.county, req.jobId, req.parcel_id);
   const parcel_id = req.parcel_id;
+  // Prepare archive (on unless PREPARE_ARCHIVE=off): the source download after
+  // capture, everything else in the parcel folder once the outcome is written.
+  const archiving = prepareArchiveEnabled();
+  let sourcePrefix: string | null = null;
+  const archiveSource = async (mechanism: string) => {
+    if (archiving) sourcePrefix = await io.run("archive-capture", () => archiveParcelCapture(req, dir, mechanism));
+  };
+  const finish = async <T extends ParcelOutcome>(outcome: T): Promise<T> => {
+    if (archiving) await io.run("archive-derived", () => archiveParcelDerived(req, dir, sourcePrefix));
+    return outcome;
+  };
   await io.record({ parcel_id, stage: "capture", status: "pending" });
 
   // 1. Raw capture (plug-in or elephant-cli prepare), gated per county.
@@ -83,13 +95,13 @@ export async function processParcel(io: StepIO, req: ParcelRequest): Promise<Par
       status === "dead" ? markDead(req, dir, captured.reason) : markFailed(req, dir, captured.reason),
     );
     await io.record({ parcel_id, stage: "capture", status, reason: captured.reason });
-    return { parcel_id, status, reason: captured.reason };
+    // A plug-in may have kept the page it judged gone: archive whatever is there.
+    await archiveSource("none");
+    return finish({ parcel_id, status, reason: captured.reason });
   }
 
-  // 1b. Every capture goes to the prepare archive bucket (on unless PREPARE_ARCHIVE=off).
-  if (prepareArchiveEnabled()) {
-    await io.run("archive-capture", () => archiveParcelCapture(req, dir, captured.mechanism));
-  }
+  // 1b. Every capture goes to the prepare archive bucket.
+  await archiveSource(captured.mechanism);
 
   // 2. Transform from the stored capture; skipped when capture hash + version match.
   const transformed = await io.run("transform", async () => {
@@ -102,7 +114,7 @@ export async function processParcel(io: StepIO, req: ParcelRequest): Promise<Par
   if (transformed.status !== "transformed") {
     await io.run("record-failed", () => markFailed(req, dir, transformed.reason));
     await io.record({ parcel_id, stage: "transform", status: "failed", reason: transformed.reason });
-    return { parcel_id, status: "failed", reason: transformed.reason };
+    return finish({ parcel_id, status: "failed", reason: transformed.reason });
   }
 
   // 3. Validate, fail closed.
@@ -113,7 +125,7 @@ export async function processParcel(io: StepIO, req: ParcelRequest): Promise<Par
     const reason = `validation-failed: ${validation.errorCount} finding(s)`;
     await io.run("record-invalid", () => markInvalid(req, dir, validation));
     await io.record({ parcel_id, stage: "validate", status: "invalid", reason });
-    return { parcel_id, status: "invalid", reason };
+    return finish({ parcel_id, status: "invalid", reason });
   }
 
   // 4. Ready marker (validated hash + version + CLI identity).
@@ -146,10 +158,10 @@ export async function processParcel(io: StepIO, req: ParcelRequest): Promise<Par
     const written = await writeEligibility(req, dir);
     return { eligible: written.eligible };
   });
-  return {
+  return finish({
     parcel_id,
     status: "ready",
     eligible: eligibility.eligible,
     transformedHash: transformed.transformedHash,
-  };
+  });
 }

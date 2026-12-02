@@ -71,17 +71,20 @@ CLI-exported tables are the MCP/public source.
 15. [`reference/county-code-collection.md`](./reference/county-code-collection.md): read
     the county's saved code before writing new code, and save every script and workflow
     written during the run.
-16. [`reference/prepare-archive.md`](./reference/prepare-archive.md): the S3 bucket every
-    download goes to, its layout, and how to backfill it.
+16. [`reference/prepare-archive.md`](./reference/prepare-archive.md): the S3 bucket all
+    county data goes to, its layout, and how to backfill it.
 
-## Prepare archive (every download)
+## Prepare archive (all county data)
 
-Every file downloaded from a source goes to **`s3://elephant-oracle-prepare`** (Prism AWS
-account `008402584743`, us-east-1). That is where the data must be, not only the mining machine, Git or
-Filebase. The runtime archives appraisal captures and live permit responses itself. Upload
-recipe captures, bulk downloads and every `permit-bulk collect` folder with
-`npm run archive -- upload`, and backfill older local data with
-`npm run archive -- backfill`. The layout, receipt fields, the permit paths and the
+All data Oracle produces for a county goes to **`s3://elephant-oracle-prepare`** (Prism
+AWS account `008402584743`, us-east-1): raw downloads, everything derived from them
+(transform output, extracted permits, snapshots, publish dirs, groups, seeds, run state,
+logs) and recorder indexes and documents. Only secrets and incomplete temp files stay out.
+That is where the data must be, not only the mining machine, Git or Filebase. The runtime
+archives parcel folders and every finished permit harvest itself. Upload recipe captures,
+bulk downloads, every `permit-bulk collect` folder and recorder downloads with
+`npm run archive -- upload`, and run `npm run archive -- backfill` at the end of every run
+and for older local data. The layout, receipt fields, the permit and recorder paths and the
 backfill steps are in [`reference/prepare-archive.md`](reference/prepare-archive.md).
 Never mine with `PREPARE_ARCHIVE=off`.
 

@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import type { LedgerRecordInput } from "../services/lib/ledger-state.ts";
 import { parseParcelRequest, processParcel, type StepIO } from "../services/lib/parcel-flow.ts";
+import { setPrepareArchiveClient } from "../services/lib/prepare-archive.ts";
 import { normalizeSourceRequest, seedCsvColumns } from "../services/lib/source-request.ts";
 import { exists, paths, safeKeyPart } from "../services/lib/storage.ts";
 import { COUNTY, createSandbox, JOB, type Sandbox } from "./services-helpers.ts";
@@ -319,5 +320,47 @@ export async function capture(input, ctx) {
     expect(safeKeyPart("12-345-678")).toBe("12-345-678");
     expect(safeKeyPart("12 345/678")).not.toBe(safeKeyPart("12_345_678"));
     expect(safeKeyPart("..")).toMatch(/^_.*-[a-f0-9]{12}$/);
+  });
+
+  it("archives the source files after capture and the rest of the folder at the end", async () => {
+    const objects = new Map<string, string>();
+    setPrepareArchiveClient({
+      async send(command: { constructor: { name: string }; input: { Key: string; Body?: unknown } }) {
+        if (command.constructor.name === "HeadObjectCommand") {
+          if (objects.has(command.input.Key)) return {};
+          throw Object.assign(new Error("missing"), { $metadata: { httpStatusCode: 404 } });
+        }
+        objects.set(command.input.Key, Buffer.isBuffer(command.input.Body) ? command.input.Body.toString() : "");
+        return {};
+      },
+    } as never);
+    process.env.PREPARE_ARCHIVE = "on";
+    process.env.COUNTY_STATE_TESTCOUNTY = "FL";
+    try {
+      const io = recorder();
+      const outcome = await processParcel(io, request("P-ARCH"));
+      expect(outcome.status).toBe("ready");
+      expect(io.steps).toEqual(["capture", "archive-capture", "transform", "validate", "mark-ready", "eligibility", "archive-derived"]);
+      const receipts = [...objects.entries()]
+        .filter(([key]) => key.endsWith("/receipt.json"))
+        .map(([, body]) => JSON.parse(body));
+      const source = receipts.find((receipt) => receipt.kind === "properties");
+      const derived = receipts.find((receipt) => receipt.kind === "derived");
+      expect(source.files.map((file: { name: string }) => file.name)).toEqual(["capture.zip"]);
+      expect(derived.files.map((file: { name: string }) => file.name)).toEqual(
+        expect.arrayContaining(["ready.json", "transformed.zip", "eligibility.json"]),
+      );
+      expect(derived).toMatchObject({
+        source: "appraisal",
+        parcelId: "P-ARCH",
+        run: JOB,
+        localPath: `artifacts/appraisal/${COUNTY}/${JOB}/P-ARCH`,
+        derivedFrom: [`prepare/fl/${COUNTY}/appraisal/properties/P-ARCH/${source.captureId}`],
+      });
+    } finally {
+      process.env.PREPARE_ARCHIVE = "off";
+      delete process.env.COUNTY_STATE_TESTCOUNTY;
+      setPrepareArchiveClient(null);
+    }
   });
 });

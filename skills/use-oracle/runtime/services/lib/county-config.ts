@@ -20,6 +20,7 @@ import { pathToFileURL } from "node:url";
 
 import AdmZip from "adm-zip";
 
+import { MORTGAGE_PROFILES } from "../../src/counties/mortgage-profiles.mjs";
 import { permitProfileRegistry } from "../../src/counties/permit-profiles.mjs";
 import { countyEnv, countyOnlyEnv, envFlag, RUNTIME_DIR } from "./config.ts";
 import { normalizeSourceRequest, type SourceRequest } from "./source-request.ts";
@@ -111,16 +112,19 @@ async function firstExisting(candidates: string[]): Promise<string | null> {
 
 /**
  * Lowercase two-letter state of a county, for the prepare archive key:
- * `COUNTY_STATE_<COUNTY>`, else the county permit profile's `stateCode`.
+ * `COUNTY_STATE_<COUNTY>`, else the county permit profile's `stateCode`,
+ * else its mortgage profile's `state`.
  */
 export function countyState(county: string): string {
   const registry = permitProfileRegistry as {
     countyKeys: readonly string[];
     require(county: string): { stateCode: string };
   };
+  const mortgage = (MORTGAGE_PROFILES as Record<string, { state?: string } | undefined>)[county];
   const state =
     countyOnlyEnv("COUNTY_STATE", county) ??
-    (registry.countyKeys.includes(county) ? registry.require(county).stateCode : undefined);
+    (registry.countyKeys.includes(county) ? registry.require(county).stateCode : undefined) ??
+    mortgage?.state;
   if (!state) {
     throw new Error(`no state for ${county}: set COUNTY_STATE_${county.toUpperCase().replaceAll("-", "_")}=<two letters>`);
   }
