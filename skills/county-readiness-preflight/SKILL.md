@@ -62,8 +62,10 @@ failure modes, not a list of special counties:
    `IngestChunk`, `Parcel`, `CountyLedger`, `PermitFeed`, `PermitHarvest`,
    `PublishGroup`) are registered.
 5. **Blocked, custodian-only, and manual-only permit rows need a `blocked_reason`**
-   (`paid`, `request-only`, `captcha`, `login`, `terms-forbid`, `unreachable`, `not-published`,
-   or `adapter-pending` (free public source, scraper not finished)) and are left out. Any row that plans a `records_request`, `purchase`,
+   (`paid`, `request-only` (including access that waits on someone approving an application,
+   API app, or key), `captcha`, `login` (no free self-serve account shows everyone's records),
+   `terms-forbid`, `unreachable`, `not-published`, or `adapter-pending` (free public source,
+   scraper not finished)) and are left out. Any row that plans a `records_request`, `purchase`,
    or `access_agreement` is BLOCKED: Oracle never buys data or mines data that has to be
    requested.
 6. **A secondary copy is not the permit source.** An appraisal district, assessor, state

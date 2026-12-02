@@ -58,7 +58,8 @@ clears pager state; resume needs the original result session, not a fresh checkb
 
 **Official API vs public site.** The documented API needs a bearer token and approved use.
 Public category pages are a different source (`bbb-public-browser` or equivalent). Do not
-claim API coverage for a site scrape.
+claim API coverage for a site scrape. An API whose key or app needs someone's approval is
+`request-only`: never apply for it or wait for it; mine the public site instead.
 
 **Cloudflare vs operator laptop.** Plain HTTP from a cloud IP often gets 403. Run the
 existing headless-browser harvester on approved remote compute with US egress (an AWS job

@@ -49,13 +49,24 @@ read `skills/use-oracle/reference/operating-in-vm.md`.
 ## Free, public data only
 
 Mine only data that anyone can get from a public source, for free, without asking for it.
-These two rules are absolute: no operator approval, deadline, or coverage gap overrides them.
+These rules are absolute: no operator approval, deadline, or coverage gap overrides them.
 
 - **Never pay for data.** Do not buy, license, or subscribe to a dataset, bulk file, feed,
   document, index, or API, and do not quote, price, or offer a purchase as an option.
 - **Never mine data that has to be requested.** Do not draft, file, or send a public-records,
   open-records, or FOIA request, a data-request form, an access agreement, or a request for
   an API key or integration, and do not offer one as an option.
+- **Never request access and wait for it.** Skip any source that only opens after someone
+  approves an application: a developer or API app that an agency or vendor must approve
+  (for example an Accela Construct API app waiting for agency access), an API key or token
+  issued on request, a data-sharing or partner program, or an account that a person must
+  activate by hand. Do not apply, do not wait, and do not keep a plan that depends on the
+  approval. Record the source with `blocked_reason: request-only` and move on.
+- **Free accounts and logins are allowed.** A free, self-serve account that works as soon as
+  it is created (sign up, confirm the email, sign in) is fine when it shows the public
+  records themselves, such as a permit search across the whole city, and not only your own
+  applications. The operator creates the account and types its credentials; never create it,
+  type a password, or print a credential yourself.
 - A source that is only for sale or only available on request is blocked. Record it with
   `blocked_reason: paid` or `blocked_reason: request-only`, leave it out, keep mining the
   free public sources, and report it as blocked. Do not wait for it.
