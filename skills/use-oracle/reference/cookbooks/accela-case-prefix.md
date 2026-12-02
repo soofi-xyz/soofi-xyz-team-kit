@@ -63,4 +63,10 @@ node bin/permit-bulk.mjs collect --collector accela-case-prefix \
   --base-url https://aca-prod.accela.com --agency <AGENCY> --series <prefix> \
   --years 2012,2013 --out <dir> [--module Building] [--detail] \
   [--detail-status "Issued,Final"]
+npm run archive -- upload --state <st> --county <slug> --source permits-<jurisdiction key> \
+  --kind bulk --dir <dir> --tool "permit-bulk collect accela-case-prefix" \
+  --notes "agency=<AGENCY> series=<prefix> years=2012,2013"
 ```
+
+Archive every finished `--out` folder to the prepare archive
+([`../prepare-archive.md`](../prepare-archive.md)).

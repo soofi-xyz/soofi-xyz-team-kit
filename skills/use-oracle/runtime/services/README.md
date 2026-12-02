@@ -115,6 +115,33 @@ publish/<county>/<jobId>/<group>/                                               
 `<parcelKey>` is the parcel id when it is filesystem-safe, otherwise a
 sanitized form with a short hash suffix.
 
+## Prepare archive (S3)
+
+All county data also goes to `s3://elephant-oracle-prepare` (Prism account
+`008402584743`, us-east-1; `services/lib/prepare-archive.ts`): downloads and
+everything derived from them. Only secrets and temp files stay out.
+
+```
+prepare/<state>/<county>/appraisal/properties/<parcelKey>/<captureId>/                capture.zip, page.*, capture-receipt.json
+prepare/<state>/<county>/appraisal/derived/properties/<parcelKey>/<captureId>/        transformed.zip, markers, meta
+prepare/<state>/<county>/permits-<j>/properties/<parcelKey>/<captureId>/              raw/<j>/<key>.json
+prepare/<state>/<county>/permits-<j>/derived/properties/<parcelKey>/<captureId>/      extracted/…, status/…
+prepare/<state>/<county>/<source>/{bulk,derived}/<captureId>/                         npm run archive -- upload | backfill
+prepare/<state>/<county>/recorder-<vendor>/documents/<instrument>/<captureId>/        recorder documents
+(each with receipt.json)
+```
+
+`Parcel.process` runs `archive-capture` after every capture (including a reused
+one; repeats are no-ops) and `archive-derived` once the parcel's outcome is
+written. `PermitHarvest` runs `archive` after every finished harvest, whatever
+its status or mode (live or bulk-linked). The state comes from
+`COUNTY_STATE_<COUNTY>`, the permit profile's `stateCode` or the mortgage
+profile's `state`. `PREPARE_ARCHIVE=off` disables all three (tests only).
+`npm run archive -- backfill --county <slug>` archives everything else under
+`DATA_DIR` (publish, groups, seeds, runs, logs, snapshots, recorder data; logic
+in `services/lib/prepare-backfill.ts`). Layout, receipt and backfill:
+`../../reference/prepare-archive.md`.
+
 ## Per-county settings
 
 Capture: `src/counties/<county>/capture.mjs` exporting `capture(input, ctx)`

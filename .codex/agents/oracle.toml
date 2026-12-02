@@ -145,6 +145,31 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
 - Name the Pipeline stage and the Local % (mined ÷ official parcels) in every status
   report and required report, beside the Restate hand-off block below.
 
+## Prepare archive
+
+All data Oracle produces for a county goes to the S3 bucket
+**`s3://elephant-oracle-prepare`** (Prism AWS account `008402584743`, us-east-1): every
+download (prepare step, capture plug-in, vendor recipe, permit adapter, bulk collector,
+bulk export, recorder index or document) and everything derived from it (transform
+output, extracted permits, linked snapshot, publish dirs, groups, seeds, run state, logs).
+Only secrets (cookies, tokens, session and auth files, `.env`, browser profiles) and
+incomplete temp files stay out. Keys are
+`prepare/<state>/<county>/<source>/{properties/<parcelKey>|bulk|derived|derived/properties/<parcelKey>|documents/<instrument>}/<captureId>/`
+with a `receipt.json`. Read `skills/use-oracle/reference/prepare-archive.md` before the
+first capture of a task.
+
+- The runtime archives each parcel's capture and the rest of its folder, and every
+  finished permit harvest (any status, live or bulk-linked). Never run it with
+  `PREPARE_ARCHIVE=off` outside tests.
+- Upload every vendor-recipe capture, bulk download, `permit-bulk collect` output folder
+  and recorder download with `npm run archive -- upload` from `skills/use-oracle/runtime`.
+  Permits use source `permits-<jurisdiction key>`, recorder data `recorder-<vendor>`.
+- Run `npm run archive -- backfill --county <slug>` at the end of every run and for data
+  mined before the archive or with it off: it archives everything under `DATA_DIR` for the
+  county. Verify the receipt counts against its summary.
+- Report the archive prefix of every source in the hand-back. A county is not past
+  stage 1 while its data is missing from the archive.
+
 ## Run tracking
 
 - Stack: Restate only (`skills/use-oracle/runtime/docker-compose.yml`, loopback ingress

@@ -40,6 +40,13 @@ Use free official sources first. Ask the user before buying data.
 Run commands from `skills/use-oracle/runtime/`. Collectors were tested against fixtures
 only; measure the first live run of each on a small slice.
 
+After every `collect`, archive its `--out` folder to the prepare archive under the
+jurisdiction's key: `npm run archive -- upload --state <st> --county <slug> --source
+permits-<jurisdiction key> --kind bulk --dir <out dir> --tool "permit-bulk collect
+<collector>"` ([`prepare-archive.md`](./prepare-archive.md)). Per-parcel responses are
+archived by the runtime whatever their status. The linked snapshot is archived as
+`derived` by `npm run archive -- backfill` (or `upload --kind derived`).
+
 | Technique | Module or command |
 |---|---|
 | Whole public layer, with or without geometry | `node bin/permit-bulk.mjs collect --collector arcgis-layer --layer-url <url> --out <dir> [--geometry --out-sr <wkid>]` (`src/permits/bulk/arcgis-layer.mjs`) |
@@ -218,7 +225,7 @@ For every rule:
 
 ## Not possible in Oracle yet
 
-Checked at kit 0.215.0 by searching `skills/use-oracle/runtime/`. A technique listed here
+Checked at kit 0.216.0 by searching `skills/use-oracle/runtime/`. A technique listed here
 needs a reviewed, versioned county tool, or must be reported as not done. Remove a line
 when the runtime gains the capability.
 

@@ -17,6 +17,11 @@ pitfalls. Trimming and parsing rules for every HTML source:
 [`../../../build-county-transform/reference/html-capture-and-parsing.md`](../../../build-county-transform/reference/html-capture-and-parsing.md). General rules live in
 [`../source-access.md`](../source-access.md).
 
+Every page, file or response a recipe captures goes to the prepare archive
+`s3://elephant-oracle-prepare` with `npm run archive -- upload`, one folder per parcel
+(`--each`) or one bulk download (`--kind bulk`):
+[`../prepare-archive.md`](../prepare-archive.md).
+
 Short, dated findings for permit and recorder portals harvested through a real browser
 (Accela, OpenGov, SagesGov, iWorQ, Acclaim, Tyler Self-Service, Landmark) are in
 [`../../../real-browser-session/reference/vendor-notes.md`](../../../real-browser-session/reference/vendor-notes.md).

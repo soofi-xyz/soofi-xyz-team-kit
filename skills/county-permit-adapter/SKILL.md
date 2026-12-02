@@ -236,7 +236,10 @@ snapshot exists. Mark a source with weaker meaning `optionalSource: true` with a
   `Retry-After`, resumes from its receipts, and exits 3 on a login redirect, CAPTCHA,
   challenge page or refusal. Access rules:
   [`../use-oracle/reference/source-access.md`](../use-oracle/reference/source-access.md).
-- **Prepare rows**: map each collector's output to NDJSON rows of
+  Archive every `--out` folder to `s3://elephant-oracle-prepare` as a `bulk` capture of
+  source `permits-<jurisdiction key>`
+  ([`../use-oracle/reference/prepare-archive.md`](../use-oracle/reference/prepare-archive.md)).
+- **Prepare rows** (county code): map each collector's output to NDJSON rows of
   `preparedPermitRowSchema` (`src/permits/bulk/snapshot.mjs`): `id`, `sourceUrl`, and
   where printed `permitNumber`, `permitType`, `status`, `issued`, `applied`, `finaled`,
   `opened`, `completed`, `closed`, `address`, `zip`, `parcel`, `point` (`[x, y]`),

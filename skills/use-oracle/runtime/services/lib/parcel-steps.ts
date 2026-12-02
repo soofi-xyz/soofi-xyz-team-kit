@@ -25,6 +25,7 @@ import {
   captureTimeoutMs,
   type CaptureOutcome,
   countyDisplayName,
+  countyState,
   loadCapturePlugin,
   resolveEligibilityPolicy,
   resolvePrepareConfig,
@@ -33,6 +34,7 @@ import {
 } from "./county-config.ts";
 import {
   atomicWriteJson,
+  dataPath,
   exists,
   promote,
   readJsonIfExists,
@@ -40,6 +42,7 @@ import {
   sha256File,
   temporaryPathFor,
 } from "./storage.ts";
+import { archivePrepare, newestTime, walkFiles } from "./prepare-archive.ts";
 import { seedCsvColumns, type SourceRequest } from "./source-request.ts";
 import { captureSourceRequest, listDataGroups, mergeTransformedZips, readZipJson } from "./zip.ts";
 
@@ -245,6 +248,96 @@ export async function captureParcel(req: ParcelRequest, dir: string): Promise<Ca
     mechanism: prepare.mechanism,
     skipped: false,
   };
+}
+
+/**
+ * The parcel folder's source download: `capture.zip`, the untrimmed page a
+ * capture plug-in keeps beside it (`page.*`) and its `capture-receipt.json`.
+ * Everything else in the folder is derived (transform output, markers, meta).
+ */
+export function isAppraisalSourceFile(name: string): boolean {
+  return name === FILES.capture || name === "capture-receipt.json" || /^page\.[^/]+$/.test(name);
+}
+
+/** The capture's source request; null for a ZIP without one or a damaged ZIP. */
+function sourceRequestOf(zipPath: string) {
+  try {
+    return captureSourceRequest(zipPath);
+  } catch {
+    return null;
+  }
+}
+
+function parcelLocalPath(dir: string): string {
+  return path.relative(dataPath(), dir).split(path.sep).join("/");
+}
+
+/**
+ * Archive the parcel's source files to the prepare bucket as
+ * `appraisal/properties/<parcelKey>/` (`prepare-archive.ts`). Content-addressed,
+ * so a retry or a re-run of an unchanged capture is a no-op. Returns the
+ * capture's key prefix, or null when the folder holds no source file.
+ */
+export async function archiveParcelCapture(
+  req: ParcelRequest,
+  dir: string,
+  mechanism: string,
+): Promise<string | null> {
+  const { files } = await walkFiles(dir);
+  const source = files.filter((entry) => isAppraisalSourceFile(entry.name));
+  if (source.length === 0) return null;
+  const capture = source.find((entry) => entry.name === FILES.capture);
+  const archived = await archivePrepare(
+    {
+      state: countyState(req.county),
+      county: req.county,
+      source: "appraisal",
+      kind: "properties",
+      parcelId: req.parcel_id,
+    },
+    source,
+    {
+      capturedAt: new Date((capture ?? source[0]!).mtimeMs).toISOString(),
+      tool: mechanism === "existing" ? "oracle runtime capture" : `oracle runtime capture (${mechanism})`,
+      request: capture ? (sourceRequestOf(capture.path) as Record<string, unknown> | null) : null,
+      run: req.jobId,
+      localPath: parcelLocalPath(dir),
+    },
+  );
+  return archived.prefix;
+}
+
+/**
+ * Archive everything else in the parcel folder (transform output, markers,
+ * meta, findings) as `appraisal/derived/properties/<parcelKey>/`. Secrets and
+ * temp files never leave the machine. Null when there is nothing to archive.
+ */
+export async function archiveParcelDerived(
+  req: ParcelRequest,
+  dir: string,
+  sourcePrefix: string | null,
+): Promise<string | null> {
+  const { files } = await walkFiles(dir);
+  const derived = files.filter((entry) => !isAppraisalSourceFile(entry.name));
+  if (derived.length === 0) return null;
+  const archived = await archivePrepare(
+    {
+      state: countyState(req.county),
+      county: req.county,
+      source: "appraisal",
+      kind: "derived",
+      parcelId: req.parcel_id,
+    },
+    derived,
+    {
+      capturedAt: newestTime(derived),
+      tool: "oracle runtime parcel flow",
+      run: req.jobId,
+      localPath: parcelLocalPath(dir),
+      derivedFrom: [sourcePrefix ?? "appraisal"],
+    },
+  );
+  return archived.prefix;
 }
 
 /**
