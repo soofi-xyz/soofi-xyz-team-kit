@@ -15,7 +15,7 @@
     },
     {
       "name": "build-persist-service",
-      "version": "1.0.0-sha256-6464540aaf6e9e74"
+      "version": "1.0.0-sha256-32d3921384648fba"
     },
     {
       "name": "build-product-deployer",
@@ -31,7 +31,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-4491d51cbb0b3d51"
+      "version": "1.0.0-sha256-f717b1324b4c4f6b"
     },
     {
       "name": "operate-marketplace",
@@ -52,5 +52,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.204.0"
+  "version": "1.214.0"
 }

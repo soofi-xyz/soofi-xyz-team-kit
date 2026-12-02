@@ -17,9 +17,10 @@ is the official DBPR license-detail URL, not the permit page and not the Sunbiz
 download page. The Sunbiz company detail URL rule stays: `search.sunbiz.org` by
 document number, not the bulk file. Do not wait for a statewide relationship extract
 before reading permits that already carry a license. Do not build the whole
-license–company graph from the bulk file and then harvest. Require the missing
-public-records extract only for historical qualification when the permit has no
-license number.
+license–company graph from the bulk file and then harvest. Never request DBPR's
+relationship/history extract (Oracle does not mine data that has to be requested). For
+a permit with no license number, use only DBPR's free public downloads; without free
+public history, write no contractor, person, or license for it.
 
 Write `property_improvement_has_contractor` from `property_improvement` to `company`.
 The contractor is the company, not a separate class. Write `contractor_has_license`
@@ -72,13 +73,12 @@ On every ingest or re-ingest, fail the gate unless the snapshot is all of:
 5. able to support the permit attribution dates in scope.
 
 Emit exactly one result: `adequate_reuse`, `adequate_acquired`, or `inadequate`.
-An inadequate relationship-history result enqueues the public-records extract and
-blocks historical qualification for permits that omit a license number. It does not
+An inadequate relationship-history result leaves historical qualification undone for
+permits that omit a license number; do not request an extract to fill it. It does not
 block reading permits that already print a license number; look those up on the
 official license-detail record first. If a current bulk file lacks relationship
-history, it is not adequate for historical attribution; obtain the official
-relationship/history extract through DBPR public records. Require that extract only
-when the permit has no license number.
+history, it is not adequate for historical attribution; record the gap as
+`request-only` and leave those permits without a contractor.
 
 ## 2. Acquire official DBPR records
 
@@ -88,16 +88,10 @@ Start at the official Construction Industry Public Records page:
 
 Use its current **Construction** licensee download and layout/readme. DBPR describes the
 download as weekly, comma/quote-delimited ASCII and warns that its public file excludes
-some status classes. Record that boundary. For missing qualifiers, qualified-business
-relationships, status classes, or relationship history, submit a request through the
-official DBPR Open Government public-records portal:
-
-`https://www2.myfloridalicense.com/open-government/`
-
-Name the recipient and scope as: Florida DBPR, Construction Industry Licensing Board;
-contractor licenses, licensees/qualifiers, qualified businesses, statuses, and effective
-relationship dates for the requested ingest window. Do not broaden beyond public,
-necessary identity fields.
+some status classes. Record that boundary. Do not request missing qualifiers,
+qualified-business relationships, status classes, or relationship history through DBPR's
+Open Government records portal: data that has to be requested is not mined. Record them
+as a `request-only` gap.
 
 Download at a conservative rate with no parallel requests. Stage the operator-selected
 official file privately:
@@ -189,4 +183,5 @@ dates, counts, quarantines, relationship-window coverage, supported records writ
 adequacy result, gap codes, and the next automated action. Read permits that already
 print a license number through the official license-detail lookup without waiting for
 this extract. Historical qualification of permits with no license number proceeds
-only after `adequate_reuse` or `adequate_acquired`.
+only after `adequate_reuse` or `adequate_acquired` from free public downloads; it is
+never acquired by request.

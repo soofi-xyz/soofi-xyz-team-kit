@@ -6,18 +6,18 @@ index"; "index" alone means a derived index.
 
 A registered IPFS index is an index document published on IPFS (today
 Elephant's Atlas, format `atlas-index-v1`). Every 15 minutes Persist reads the
-install's copy of its `index.json` and, when it changed, copies the Parquet
-files it names from public IPFS gateways into the install's index bucket,
-checking each against its CID. REST routes under
-`/persist/registered-ipfs-indexes` and the MCP tools `list_indexes`,
-`describe_index` and `query_index` answer read-only SQL over that checked copy
-with DuckDB, and name the CIDs every answer came from.
+install's copy of its `index.json`, copies the Parquet files it names from
+IPFS gateways into the install's index bucket while verifying every byte against
+its CID, and reconciles an AWS Glue Data Catalog (base database plus isolated
+per-grant databases for `index_reader_roles`). `POST /persist/registered-ipfs-indexes/query`
+and the single MCP tool `query_index` answer read-only Amazon Athena v3 (Trino)
+SQL over that catalog (`SHOW TABLES`, `DESCRIBE <table>`,
+`SELECT * FROM index_scopes`, and merged data tables).
 
-Confirm the target revision first: the install must run a Persist release
-with registration (#458), the sync (#461), the query routes and tools (#463)
-and the query bounds (#469). All four were released on 2026-11-12, and the
-feature has been live in soofi-safavi since then. An install on an older
-bundle needs a Persist upgrade first; send a missing piece to `conkeldurr`.
+Confirm the target revision first: the install must run a Persist release at or
+after the Athena v3 cutover (#556, #557, #561, #563 — live in soofi-safavi on
+2026-12-01). An install on an older bundle needs a Persist upgrade first; send
+a missing piece to `conkeldurr`.
 Builder detail: [the builder reference](../../build-persist-service/reference/registered-ipfs-indexes.md).
 
 ## 1. Prepare the index bucket
@@ -71,9 +71,11 @@ Deploy run or Puller subscription `configuration` (work with Skarmory):
 - A SOC direct deploy (`bin/app.ts`) has no such setting and is always off;
   hand that to Conkeldurr. Marketplace review installs pass no parameters, so
   they are off too.
-- Turning it on adds the sync function, its schedule, role and log group, the
-  query function (reserved concurrency 4), its role and log group, and the
-  invoke grants for the REST and MCP functions. Nothing else changes.
+- Turning it on adds the Glue database and enforced Athena v3 WorkGroup, the
+  sync function (with its schedule, role, log group and CloudWatch alarms), the
+  query function (reserved concurrency 4, dedicated `ScopedRole`, role and log
+  group), and the invoke grants for the REST and MCP functions. Nothing else
+  changes.
 
 On a Puller subscription:
 
@@ -92,8 +94,9 @@ On a Puller subscription:
   the attempt is `SUCCEEDED` (about 10 minutes in soofi-safavi).
 - Check the result read-only: the `PersistStack` parameter
   `PersistRegisteredIpfsIndexBucketName` equals the bucket, the stack lists
-  the `RegisteredIpfsIndexSync*` and `RegisteredIpfsIndexQuery*` resources,
-  and `GET /persist/registered-ipfs-indexes` answers `200 {"indexes": []}`.
+  the `RegisteredIpfsIndexAthena*`, `RegisteredIpfsIndexSync*` and
+  `RegisteredIpfsIndexQuery*` resources, and before any index has synced,
+  `POST /persist/registered-ipfs-indexes/query` answers `409 IndexNotSyncedError`.
 
 ## 3. Register the index
 
@@ -131,8 +134,9 @@ sent: `indexes` added, `saved_queries` count and every other field unchanged.
 | `index_uri`: `s3://<bucket>/<key>`, key at most 1,024 bytes, no empty, `.` or `..` segment, no trailing `/` | `400` |
 | `index_uri` not under `persist-registered-ipfs-indexes/` | `400` |
 | At most 10 registrations | `400` |
-| `index_uri` in the install's index bucket | `400` naming the bucket |
-| Feature off | `501 RegisteredIpfsIndexesNotEnabledError` |
+| `index_uri` in the install's index bucket (while feature is on) | `400` naming the bucket |
+| `index_reader_roles`: at most 5 roles on `PUT`, unique `role_id`, every named index registered in `indexes` | `400` |
+| Feature off | Well-formed `indexes` store dormant without syncing or querying; queries answer `501 RegisteredIpfsIndexesNotEnabledError` |
 
 The `PUT` does not check that the index file exists; the sync does. Never send
 `"indexes": []`; omit the field when nothing is registered.
@@ -163,16 +167,23 @@ The `PUT` does not check that the index file exists; the sync does. Never send
 Have the person inspect, with their own AWS access, the index bucket under
 `persist-registered-ipfs-indexes/<name>/`:
 
-- `active.json`: `name`, `index_cid`, `version_key`, `activated_at`. It is
-  written last.
-- `versions/<index cid>.json`: the manifest named in `version_key`, with each
-  scope (state, county, data group, FIPS, CIDs, `published_at`) and its tables
-  and part keys.
+- `active.json`: `name`, `index_cid`, `version_key`, `activated_at`, `complete`.
+  It is written last.
+- `versions/<index cid>.json` (or `.partial-*.json`): the manifest named in
+  `version_key`, with each scope (state, county, data group, FIPS, CIDs,
+  `published_at`) and its tables and part keys.
 - `parts/<cid>.parquet`: one object per part CID.
+- `persist-registered-ipfs-indexes/_meta/catalog-applied.json`: written by the
+  sync Lambda's Glue reconciler once base and per-grant scoped Glue databases
+  converge. Confirm `state: "applied"`, matching `registrations`, and expected
+  `applied_grant_hashes` (one 16-hex hash per non-empty subset of configured
+  `index_reader_roles`).
 
 And the sync function's logs (the function in the Persist stack under
 `RegisteredIpfsIndexSync`): one `Registered IPFS index sync` line per
-registration per run, with `outcome` and `name`.
+registration per run (`outcome` and `name`), followed by one
+`Registered IPFS index catalog reconcile` line (`catalogState`: `applied`,
+`unchanged`, `deferred`, or `failed`).
 
 | `outcome` | Meaning | Next step |
 | --- | --- | --- |
@@ -187,79 +198,87 @@ read) logs `RegisteredIpfsIndexSyncError`; send it to Conkeldurr with the log.
 
 ## 6. Query the copy
 
-Once a registration is `Activated`, read it through the API (or the matching
-MCP tools). Ask before running anything heavy; a query reads only the active
-version.
+Once a registration is `Activated` and `_meta/catalog-applied.json` reports
+`state: "applied"`, read it through `POST /persist/registered-ipfs-indexes/query`
+(or the single MCP tool `query_index`). Both run read-only Amazon Athena v3
+(Trino) SQL over the install's Glue catalog.
 
 ```bash
-# Registrations and the active version of each (active is null until the first copy is checked)
-curl -sS -H "x-api-key: $PRISM_API_KEY" "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes"
-
-# Scopes (STATE/county/data_group) with their tables, rows and bytes
-curl -sS -H "x-api-key: $PRISM_API_KEY" "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/elephant_atlas"
-
-# One table's columns, optionally in one scope
-curl -sS -H "x-api-key: $PRISM_API_KEY" \
-  "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/elephant_atlas?scope=FL/baker/county&table=address"
-
-# One read-only SELECT; every table has the column atlas_scope
+# Discover tables
 curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/json' \
-  -d '{"sql":"SELECT atlas_scope, count(*) AS n FROM address GROUP BY ALL ORDER BY 1","scopes":["FL/baker/county"],"max_rows":100}' \
-  "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/elephant_atlas/query"
+  -d '{"sql":"SHOW TABLES","max_rows":100}' \
+  "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/query"
+
+# Discover registered indexes, scopes, row/byte counts, queryable status, and CID provenance
+curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/json' \
+  -d '{"sql":"SELECT index_name, state, county, data_group, table_name, status, queryable, rows, index_cid, archive_cid, table_list_cid FROM index_scopes WHERE index_name = \u0027elephant_atlas\u0027 LIMIT 50","max_rows":50}' \
+  "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/query"
+
+# Inspect columns of one table
+curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/json' \
+  -d '{"sql":"DESCRIBE address","max_rows":200}' \
+  "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/query"
+
+# Query merged table data (filter by partition columns atlas_index, atlas_state, atlas_county, atlas_data_group)
+curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/json' \
+  -d '{"sql":"SELECT atlas_state, atlas_county, COUNT(*) AS n FROM address WHERE atlas_index = \u0027elephant_atlas\u0027 AND atlas_state = \u0027FL\u0027 AND atlas_county = \u0027baker\u0027 AND atlas_data_group = \u0027county\u0027 GROUP BY 1, 2","max_rows":100}' \
+  "https://$PRISM_DOMAIN/persist/registered-ipfs-indexes/query"
 ```
 
-`address` and `FL/baker/county` are examples; take real table and scope names
-from the describe answers.
+`address` and `FL/baker/county` are examples; take real table, column, and
+scope names from `SHOW TABLES`, `DESCRIBE <table>`, and `index_scopes`.
 
-- `sql` is one `SELECT` of at most 20,000 characters over the index's tables
-  by name. CTEs, joins and aggregates work; other statements, table functions
-  and other names are refused. `scopes` (at most 50) limits what is read; all
-  scopes when omitted. `max_rows` is 1 to 1,000 (1,000 by default);
-  `truncated: true` means more rows were there.
-- The answer is `{ ok: true, data: { columns, rows, truncated, source } }`.
-  Read `source` as the citation: `index_cid` is the index version the rows came
-  from (match it with `active.json`), `generated_from` and `activated_at` date
-  it, and each entry of `source.scopes` gives that scope's `archive_cid`,
-  `schema_cid`, `table_list_cid`, `published_at` and, per table read, the
-  Parquet `part_cids`. Quote these with any figure you report.
-- A first query on a large scope downloads its Parquet parts into the query
-  function and can take most of the 28 s the API waits, or exceed it (`503`).
-  Repeat it: the download carries on and the next request on that instance
-  reads locally. Name fewer scopes to keep it small.
+- `sql` is one read-only Athena v3 (Trino) SQL statement of at most 20,000
+  characters (`SELECT`, `WITH`, `SHOW TABLES`, `DESCRIBE <table>`,
+  `SHOW PARTITIONS <table>`, `EXPLAIN`). `max_rows` is 1 to 1,000 (1,000 by
+  default; MCP also caps by `configuration.limits.max_rows`); `truncated: true`
+  means more rows exist or the response byte cap was reached.
+- The answer is `{ ok: true, data: { columns, rows, truncated, stats } }`,
+  where `stats` reports `query_execution_id`, `data_scanned_bytes`, and
+  `engine_execution_ms`. `BIGINT` values are returned as decimal strings for
+  JSON safety, and `NULL` stays `null` distinct from `""`.
+- Cite provenance from `index_scopes` (`index_cid`, `archive_cid`,
+  `table_list_cid`, `published_at`, `activated_at`) and, when per-file part
+  CIDs are needed, select `"$path"` (each part key ends in `<cid>.parquet`).
+- Partner-scoped Access callers holding an `index_reader_roles` `role_id` reach
+  `/persist/mcp` with only `query_index`, automatically executed against their
+  isolated Glue database (`${baseDb}__g_<16hex>`) via `ScopedRole` + an inline
+  STS session policy. If a pre-upgrade stored config has 6–20 roles, unscoped
+  all-index queries stay up while scoped queries return `503` until reduced to
+  at most 5 roles via `PUT /persist/mcp/configuration`.
 
 | Status | Meaning | Next step |
 | --- | --- | --- |
-| `404` | No registration has that name. | Check `GET /persist/registered-ipfs-indexes`. |
-| `409` | Registered, but no version has been copied and checked yet. | Wait for the sync; check its `outcome` (step 5). |
-| `400` | The request is malformed, the SQL was refused, a scope or table is unknown, or the tables read exceed 6 GiB. | Fix the SQL, or name fewer scopes. |
-| `400` (`QueryRefusedError`, "The rows would take more than … bytes of JSON") | The rows passed the 4 MiB answer limit. | Select fewer columns or rows, or aggregate. |
-| `400` ("… that name is reserved") | A selected column is named `registered_ipfs_index_query`. | Rename the column. |
-| `422` | DuckDB failed on the query or it ran longer than 20 s. | Filter or aggregate more. The message quotes the wrapped SQL; the part after `FROM (` is the caller's. |
+| `409` (`IndexNotSyncedError`) | No registered IPFS indexes have finished syncing into the Athena catalog yet. | Wait for sync and check `_meta/catalog-applied.json` (step 5). |
+| `400` (`QueryRefusedError` / `QueryLimitError`) | Malformed request, write/DDL refused by IAM/WorkGroup, 10 GiB scan cap hit, or row 1/metadata exceeds the response byte cap (4 MiB REST / 1 MB MCP). | Filter by partition columns, select fewer columns, or aggregate. |
+| `422` (`QueryFailedError`) | Athena SQL syntax/binding/runtime error. | Check table/column names with `SHOW TABLES` and `DESCRIBE <table>`. |
 | `501` | The feature is off on this install. | Step 2. |
-| `503` "Every registered IPFS index query slot is in use" | 4 queries are already running. | Retry shortly. |
-| `502` / `503` | The copy could not be read, or the query function failed, timed out or was unreachable. | Repeat once; send a persistent one to Conkeldurr with the request id. |
+| `503` (`RegisteredIpfsIndexUnavailableError`) | Catalog is reconciling/failed, registrations or `index_reader_roles` drifted mid-query, or all 4 query slots are busy. | Retry shortly; if persistent, inspect `_meta/catalog-applied.json` and sync logs. |
+| `504` (`QueryTimedOutError`) | Query exceeded the 25 s deadline (cancelled via `StopQueryExecution`). | Narrow `atlas_index`/`atlas_state`/`atlas_county`/`atlas_data_group` filters or aggregate further. |
 
 ### Querying Elephant's Atlas
 
-- Scopes are `STATE/county/data_group`. Property data is in
-  `<ST>/<county>/county`; **permits are the `property_improvement` table in
-  the separate `<ST>/<county>/property_improvement` scope** (Travis County: 1.99
-  million permits on 237,540 properties); some counties also have
-  `property_management`.
+- Merged data tables are partitioned by
+  `(atlas_index, atlas_state, atlas_county, atlas_data_group)`. Always filter
+  on these partition columns to keep Athena scans fast and small. Property data
+  is in `atlas_data_group = 'county'`; **permits are the `property_improvement`
+  table in `atlas_data_group = 'property_improvement'`**, and some counties
+  also publish `property_management`.
 - Entities carry `cid` and `property_cid`; relationship tables
   (`property_has_address`, `property_has_sales_history`, …) join through
-  `from_cid` and `to_cid`. Take column names from `describe_index` with
-  `table`; do not guess.
-- Dates are `VARCHAR` (`2011-04-07`): use `left(date, 4)` or
+  `from_cid` and `to_cid`. Take column names from `DESCRIBE <table>`; do not
+  guess.
+- Dates are `VARCHAR` (`2011-04-07`): use `substr(date, 1, 4)` or
   `try_cast(date AS DATE)`, not `year(date)`.
 - Some sources do not publish every field. Texas does not disclose sale
   prices, so Travis `purchase_price_amount` is empty; say so rather than
   reporting a null median as a finding.
 - `source_http_request` on each record is the exact request to the county's
-  source (for Travis permits, Austin's open-data portal); cite it with the
-  part CIDs when a person asks where a figure came from.
-- Expect 1 to 2 s per query once parts are local (see the builder reference's
-  live evidence).
+  source (for Travis permits, Austin's open-data portal); cite it alongside
+  `index_scopes` CIDs when a person asks where a figure came from.
+- Typical Athena queries finish in under 1–2 s (e.g. `SHOW TABLES` ~325 ms,
+  `index_scopes` ~575 ms, county `COUNT(*)` ~1.1 s with 0 bytes scanned via
+  Parquet footers).
 
 ## 7. Keep the copy current
 
@@ -292,10 +311,11 @@ own copy step.
 ## 8. Turn it off
 
 Empty the parameter through the same Deploy `configuration`
-(`{ "PersistRegisteredIpfsIndexBucketName": "" }`). The sync function and its
-schedule and the query function are removed; the query routes answer `501`
-and the MCP tools disappear. Stored registrations stay: `GET` still returns them, and
-the next `PUT` must omit `indexes` or it gets `501`. The copy in the bucket is
+(`{ "PersistRegisteredIpfsIndexBucketName": "" }`). The Athena WorkGroup, Glue
+database, sync function/schedule, and query function are removed;
+`POST /persist/registered-ipfs-indexes/query` answers `501` and `query_index`
+disappears from MCP. Stored registrations stay: `GET` still returns them
+dormant without syncing or querying. The copy in the bucket is
 not deleted; removing it is the bucket owner's decision. On a Puller
 subscription the `PATCH` still sends every other key. Unset the Atlas
 variables too (or the publish keeps uploading to a bucket nobody reads).

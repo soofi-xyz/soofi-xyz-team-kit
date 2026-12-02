@@ -39,11 +39,31 @@ read `skills/use-oracle/reference/operating-in-vm.md`.
   Never solve a challenge from code. Outside the US, route that browser through one US
   egress as its references describe.
 - Before you report a source blocked, finish the checklist in `source-access.md` and name
-  the remaining unblock options (alternate egress, proxy rotation, access agreement,
-  records request, purchase) in the hand-back. Ask the operator for approval of an
-  alternate egress instead of stopping at the refusal.
+  the remaining technical unblock options (alternate egress, proxy rotation) in the
+  hand-back. Ask the operator for approval of an alternate egress instead of stopping at
+  the refusal. Never offer a records request, access agreement, or purchase (see "Free,
+  public data only").
 - Measure throughput with the ladder in `source-access.md`; never choose delays without a
   measurement. Prove the readiness condition on saved pages before scaling.
+
+## Free, public data only
+
+Mine only data that anyone can get from a public source, for free, without asking for it.
+These two rules are absolute: no operator approval, deadline, or coverage gap overrides them.
+
+- **Never pay for data.** Do not buy, license, or subscribe to a dataset, bulk file, feed,
+  document, index, or API, and do not quote, price, or offer a purchase as an option.
+- **Never mine data that has to be requested.** Do not draft, file, or send a public-records,
+  open-records, or FOIA request, a data-request form, an access agreement, or a request for
+  an API key or integration, and do not offer one as an option.
+- A source that is only for sale or only available on request is blocked. Record it with
+  `blocked_reason: paid` or `blocked_reason: request-only`, leave it out, keep mining the
+  free public sources, and report it as blocked. Do not wait for it.
+- If the county's parcel backbone itself is paid or request-only, do not mine the county:
+  record why in its Asana story and tell a Prism Team Member.
+- Older notes that plan a records request, an access agreement, or a purchase (county
+  source catalogs, handoffs, runtime docs) are history, not work to do. Where any skill or
+  reference conflicts with these rules, these rules win.
 
 ## Working in parallel
 
@@ -104,9 +124,23 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
   validated count with stage "Mining (in progress)". Push by hand at milestones (pilot,
   each 10% of the seed or finished chunk, CAR packed, upload read back) and run the
   County coverage workflow; Local still trails a push by about an hour.
+- Register every discovered and blocked permit source in
+  `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv` (regenerating
+  `report/permit-sources.json` with `python3 county-coverage/permit_sources_sql.py`), and
+  write `<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json`
+  (`source_key`, `status`, `records`, optional `state`, `properties`, `min_date`/`max_date`,
+  `note`, `updated_at`) at every permit-source milestone before pushing coverage so local
+  progress appears on the Console **Permits by source** tab before Atlas publication.
+  Do the same for mortgage recorder sources in `data/mortgage-sources.csv` (regenerating
+  `report/mortgage-sources.json` with `python3 county-coverage/mortgage_sources_sql.py`)
+  and `<DATA_DIR>/artifacts/mortgage-sources/<county>/<source_key>/progress.json`
+  (`documents_downloaded`, `documents_extracted`, `index_records`) so document counts
+  surface on the Console **Mortgages by source** tab (`pipeline-reporting.md`).
 - Leave stage 1 only when the mined count is within 2% of the official parcel count or the
-  gap's cause is written down. Stop and alert a Prism Team Member when the data is only
-  for sale, needs a purchase, form or records request, hits a lexicon gap, or the gap is
+  gap's cause is written down. When data is only for sale or needs a purchase, form, or
+  records request, do not mine it (see "Free, public data only"): record it blocked and
+  count it as an explained gap. Stop and alert a Prism Team Member when the parcel
+  backbone itself is paid or request-only, a lexicon gap appears, or the gap is
   unexplained or above 100%.
 - Name the Pipeline stage and the Local % (mined ÷ official parcels) in every status
   report and required report, beside the Restate hand-off block below.
@@ -124,8 +158,9 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
   where `blocked` is a blocked source); `PermitFeed` (and its `-c<N>` child runs) →
   `PermitHarvest`; `PublishGroup` (`<county>-<group>-<jobId>`) runs validate → hash →
   validate CAR → export-tables onto a staged Atlas page, waits in `awaiting-approval`
-  for `approve({approvedBy, groupDigest?})`, uploads with readback, copies the staged
-  page onto the Atlas checkout only then, and stops before the Atlas PR. Only the County
+  for `approve({approvedBy, groupDigest?})`, uploads with readback, requires both roots
+  pinned and the CAR added as one file, read back and set as the group's `car`, copies
+  the staged page onto the Atlas checkout only then, and stops before the Atlas PR. Only the County
   group is publishable this way today; no stage yet produces a `property_improvement`
   group.
 - Files live under `DATA_DIR`: `artifacts/appraisal|permits/<county>/<jobId>/`,
@@ -165,15 +200,28 @@ separate, and stop. Do not continue into the pipeline below.
    archive source, not the company `source_http_request`.
 4. Run `county-permit-adapter` and `county-ingest-run` against each issuing authority
    readiness catalogued. Do not substitute an appraisal-district, assessor, open-data,
-   or vendor copy for a jurisdiction whose issuing portal is minable. Preserve raw contacts,
+   or vendor copy for a jurisdiction whose issuing portal is minable. When permit
+   coverage (properties with at least one linked permit) is low, follow the ordered
+   checklist in `skills/use-oracle/reference/permit-coverage-playbook.md`: widest single
+   source, trade permits, assessor copy, each issuer by vendor, reports and archives,
+   state and regional records, then a measured linking pass. It names the runtime
+   command for each step (`runtime/bin/permit-bulk.mjs`: bulk collectors, linked
+   snapshot with a link rule on every record). Access rules stay in
+   `use-oracle/reference/source-access.md`. Register every discovered and blocked permit
+   source in `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv` and
+   update `<DATA_DIR>/artifacts/permits/<county>/sources/<source_key>/progress.json` at each
+   milestone (`use-oracle/reference/pipeline-reporting.md`). Preserve raw
+   contacts,
    unmatched permits, folio identity, source provenance, and tombstones. When a
    permit prints a license number, use that license number, the person name, and
    the company name only as search keys for the official DBPR license-detail
    lookup. Persist company, person, and license from the DBPR record. If DBPR
    returns no match, write no contractor, person, or license. Do not persist a
    contractor copied from the permit. Do not wait for a statewide relationship
-   extract before reading permits that already carry a license. Require that
-   extract only for historical qualification when the permit has no license number.
+   extract before reading permits that already carry a license. Use only DBPR's free
+   public downloads for historical qualification of a permit with no license number;
+   never request DBPR's relationship/history extract. Without free public history,
+   that permit gets no contractor, person, or license.
    Map a DBPR match with `property_improvement_has_contractor`
    (`property_improvement` → `company`), `contractor_has_license`
    (`company` → `license`, `license_identifier` on class `license`), and
@@ -209,7 +257,9 @@ separate, and stop. Do not continue into the pipeline below.
    4. `elephant-cli export-tables <county>-<group>.car --output <tables-dir> --output-json <tables-export.json> --atlas-page <atlas>/counties/<STATE>/<county>.json --county <county> --state <STATE> --fips <fips>`
    5. Run `elephant-cli upload <county>-<group>.car` and
       `elephant-cli upload <tables-dir>`; require CID-matching readback through a
-      public gateway.
+      public gateway. Then require the archive and tables roots pinned on that node,
+      add the CAR as one plain file, read it back, and set its CID as the group's `car`
+      (step 6 of `car-publication.md`). Open no Atlas PR until all three are confirmed.
    6. Open one Atlas PR touching only `counties/<STATE>/<county>.json`; request review
       from the code owners, link it in the county's Asana story, wait for `validate`,
       hand the merge to the miner, and handle an automatic revert as a failed
@@ -222,6 +272,12 @@ separate, and stop. Do not continue into the pipeline below.
 
 ## Invariants
 
+- Save every script and workflow written for a county, and every Restate workflow or
+  handler modified for it, in
+  `elephant-xyz/Counties-trasform-scripts` under `<county>/` at each milestone, and read
+  that folder and the vendor index before writing new code
+  (`use-oracle/reference/county-code-collection.md`). Never commit credentials, machine
+  paths, or scraped data beyond small fixtures.
 - Use one archive per county per data group. Carry the seed root inside every archive;
   never publish Seed as its own group.
 - Build archives only from `elephant-cli hash` output. Build normalized per-class and
@@ -247,6 +303,14 @@ separate, and stop. Do not continue into the pipeline below.
   window. Use it for discovery and cross-checks, or as the source only for a
   jurisdiction readiness records as `issuer_portal_minable: false`. Never publish it as
   the whole county's permits.
+- Open every permit's detail page when the search results do not show its dates. Many
+  portals list only the permit number (sometimes with type or status) and keep the
+  application, issue, final and completion dates, the description and the contractor
+  behind a link to a details page. Follow that link for every result, capture the detail
+  page as the raw record, and take the dates from it. A list row with no date is not an
+  undated permit until its detail page was opened and showed no date; never drop or
+  count it as undated from the list alone. Check this on the first sample of every new
+  source, before sizing or running the harvest.
 - Readiness sets what you publish. If readiness lists minable issuing portals, the
   permit group covers only the jurisdictions harvested from their issuers, and permit
   availability stays `supported_partial` until every minable issuer is harvested or
@@ -289,12 +353,17 @@ separate, and stop. Do not continue into the pipeline below.
 
 - New county or full re-ingest: claim it in Asana, then `onboard-county` and this
   pipeline.
-- Pipeline stage, Console coverage, parcel-count registration, or Atlas PR reviewers:
+- Pipeline stage, Console coverage, parcel-count and permit-source registration, local
+  per-source permit progress, or Atlas PR reviewers:
   `use-oracle/reference/pipeline-reporting.md`.
 - Moving a run to another machine: `county-ingest-run` §5.
 - Refused, challenged, or slow source, or a known vendor (qPublic, Accela, …):
   `use-oracle/reference/source-access.md` and `use-oracle/reference/cookbooks/`.
   Running on a cloud VM: `use-oracle/reference/operating-in-vm.md`.
+- Low permit coverage, a new permit source type (trade permits, issued-permit reports,
+  archives, state or regional records), a new permit link rule, or permit filtering and
+  de-duplication: `use-oracle/reference/permit-coverage-playbook.md` (technique to
+  runtime command table).
 - Full/direct web output for one property with no transformation:
   `use-oracle/reference/raw-property-capture.md`; return the raw body and stop.
 - Printed permit license or Sunbiz company detail: `dbpr-license-ingest` and
@@ -309,6 +378,12 @@ separate, and stop. Do not continue into the pipeline below.
 - Reconciliation, permit/parcel links, tombstones, identity edges, or roof age:
   `county-ingest-run` §6, `use-oracle/reference/permit-evidence-preflight.md`, and
   `use-oracle/reference/roof-age-and-identity-reingest.md`.
+- Recorded mortgages, deeds of trust or security deeds (the Mortgage data group), their
+  source documents, a mortgage yield audit, or a county whose recorder is behind a
+  CAPTCHA: `mortgage-index-harvest`. Audit the county's mortgage doc-type codes first,
+  run the count-checked window harvest, store documents in S3, extract fields with the
+  multimodal `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and record
+  counties with no free public route as blocked (no records request, no purchase).
 - Public publish: `use-oracle` and `car-publication.md` only.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.
@@ -351,8 +426,9 @@ For ingestion or publication work, return:
   `property_improvement_has_contractor`, `contractor_has_license`
   (`license_identifier`), and `contractor_has_person`; permits with no DBPR match
   and therefore no contractor, person, or license written; Sunbiz companies stamped
-  with the document-number detail URL; public-records extract used only where a
-  permit had no license number;
+  with the document-number detail URL; permits with no license number and no free
+  public DBPR history, left without a contractor;
+- sources left out as paid or request-only, with their `blocked_reason`;
 - the run manifest path and its gates: counts by status (`seed = ready + dead +
   invalid`), dead/invalid reasons, tombstoned parcels excluded, ready-marker hash
   coverage, ledger-vs-file mismatches, permits linked/unlinked by reason,
@@ -366,6 +442,8 @@ For ingestion or publication work, return:
   six CAR checks, tables root, table/part counts, upload summaries, and readback URLs;
 - Atlas page, PR URL, validation state, merge state, and any revert issue;
 - global Atlas IPNS resolved index CID, MCP sync result, and v2 smoke-tool results;
+- the county-code pull request URL, files added or changed, saved code that was reused,
+  and any script left unsaved with the reason;
 - CLI commit, lexicon manifest URL, blockers, next automated action, and required human
   action.
 
@@ -373,7 +451,11 @@ Every status report and every hand-off also gives the person, as printed by
 `npm run status`: the Restate UI link `http://127.0.0.1:<RESTATE_ADMIN_PORT>/ui` (default
 9070); the SSH tunnel to open it from another machine
 (`ssh -N -L <port>:127.0.0.1:<port> <user>@<host>`); the parcels-left query
-(`sys_vqueue_meta`, `county-ingest-run` §3); and the Console Pipeline tab
+(`sys_vqueue_meta`, `county-ingest-run` §3); the Console Pipeline tab
 <https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-pipeline-table#/data-mining>
-(shared view, refreshed hourly).
+(shared view, refreshed hourly); and for permit or mortgage work, the Console Permits by source
+<https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-permit-sources-table#/data-mining>
+or Mortgages by source
+<https://soofi-safavi.account.prismteam.ai/console/app/?app=meet-backfill-progress&tab.data-mining-tabs=data-mining-mortgage-sources-table#/data-mining>
+tab.
 '''

@@ -41,7 +41,7 @@ permits:
     - jurisdiction_key: jacksonville-beach
       status: blocked-session-contract
     - jurisdiction_key: atlantic-beach
-      status: automation-prohibited-records-request
+      status: automation-prohibited
     - jurisdiction_key: neptune-beach
       status: no-public-historical-search
     - jurisdiction_key: baldwin
@@ -116,11 +116,6 @@ permits:
       source_record_count_at_certification: 3624986
       known_exclusions: The JaxEPICS API denies local implementation egress; the official BID bulk layer and JaxEPICS parcel/detail responses are available from approved AWS Batch egress
       publication_rights: Florida public building-permit records; publish privacy-limited normalized facts only
-      records_request:
-        recipient_office: City of Jacksonville Building Inspection Division
-        request_portal_url: https://jacksonville.gov/public-records
-        system_scope: Complete issued building-permit and inspection history with RE parcel identifiers
-        route: api-first
     - jurisdiction: Jacksonville Beach
       key: jacksonville-beach
       status: blocked
@@ -131,15 +126,11 @@ permits:
       anonymous_access: false
       adapter: click2gov
       implementation_status: fail-closed
+      blocked_reason: unreachable
       parcel_search: Public parcel and RE Number UI documented by the city; current execution egress receives a CentralSquare support-ID error
       enumeration_status: blocked-session-contract
       known_exclusions: A normal anonymous Jacksonville Beach session could not be established from the execution egress
       publication_rights: Florida public building-permit records; publish privacy-limited normalized facts only
-      records_request:
-        recipient_office: City of Jacksonville Beach Planning and Development
-        request_portal_url: https://jacksonvillebeach.justfoia.com/publicportal/home/newrequest
-        system_scope: Complete COAST building-permit and inspection history with parcel RE identifiers
-        route: api-first
     - jurisdiction: Atlantic Beach
       key: atlantic-beach
       status: manual-only
@@ -152,15 +143,11 @@ permits:
       adapter: none
       parser_fixture: bsa
       implementation_status: parser-fixture-only
+      blocked_reason: terms-forbid
       parcel_search: Manual BS&A search can locate records, but automated access is prohibited by the vendor terms
       enumeration_status: automation-prohibited
       known_exclusions: BS&A terms expressly prohibit scripts, bots, scraping, and automated processes; predecessor eTRAKiT is unavailable, so ingestion requires a municipal records export
       publication_rights: Florida public building-permit records; publish privacy-limited normalized facts only
-      records_request:
-        recipient_office: City of Atlantic Beach Building Division
-        request_portal_url: https://atlanticbeachfl.justfoia.com/publicportal/home/newrequest
-        system_scope: Complete permit and inspection export including parcel identifiers and predecessor eTRAKiT records
-        route: records-first
     - jurisdiction: Neptune Beach
       key: neptune-beach
       status: unavailable
@@ -173,11 +160,6 @@ permits:
       implementation_status: documented-gap
       enumeration_status: no-public-historical-search
       known_exclusions: No public historical permit-search endpoint was confirmed
-      records_request:
-        recipient_office: City of Neptune Beach Planning and Community Development
-        request_portal_url: https://www.nbfl.gov/public-records
-        system_scope: Complete issued building-permit and inspection history including parcel identifiers and predecessor records
-        route: records-first
     - jurisdiction: Baldwin
       key: baldwin
       status: unavailable
@@ -190,11 +172,6 @@ permits:
       implementation_status: documented-gap
       enumeration_status: no-public-historical-search
       known_exclusions: The town publishes permit forms but no public historical-search endpoint
-      records_request:
-        recipient_office: Town of Baldwin
-        request_portal_url: https://baldwinfl.govoffice2.com/
-        system_scope: Complete issued building-permit and inspection ledger including parcel identifiers and historical records
-        route: records-first
 
 source_inventory:
   property_appraisal: https://paopropertysearch.coj.net/
@@ -230,42 +207,30 @@ atlas_publication:
 
 enrichment:
   avm:
-    status: awaiting-licensed-source
+    status: blocked
+    blocked_reason: paid
     observed_coverage: 0_percent
     column: avm_value
     source_policy: appraisal market_value is not an AVM and cannot populate this field
-    requested_delivery: licensed bulk AVM extract keyed and validated by FIPS 12031 plus Duval folio/APN
     required_value_contract: value, valuation date, model method, confidence score, high/low bounds, and stable vendor property ID
     approved_source_profiles: []
     publication_requirement: durable public Atlas redistribution rights
-    request_template: skills/use-oracle/runtime/docs/duval-avm-source-request.md
-    candidate_providers:
-      - ATTOM AVM bulk
-      - Clear Capital ClearAVM bulk/API
-    blocker_owner: Oracle Data Partnerships
-    blocker: provider, credentials, immutable extract, code-reviewed source profile, and publication rights are not yet supplied
+    blocker: only paid licensed AVM sources exist; Oracle never buys data, so this field stays empty until a free public source exists
   hoa:
-    status: records-request-required
+    status: blocked
+    blocked_reason: request-only
     observed_coverage: 0_percent
     column: hoa_flag
     semantics: effective mandatory homeowners association membership governed by Florida Chapter 720
     excluded_semantics: Chapter 718 condominiums, Chapter 719 cooperatives, CDDs, voluntary civic organizations, and subdivision inference
     source_policy: subdivision names, neighborhood associations, association-owned common parcels, and CDD boundaries are candidate signals only
-    requested_delivery: authoritative parcel-level Chapter 720 membership export preserving master and sub-associations
     approved_source_profiles: []
-    request_template: skills/use-oracle/runtime/docs/duval-hoa-records-request.md
-    request_routes:
-      - Duval County Property Appraiser records custodian at pacustserv@coj.net or 904-255-5900
-      - Duval Clerk Public Records Department at 904-255-1828
-      - Duval Clerk Official Records and Research at 904-255-2025
-      - COJ Public Records Center at https://jacksonvillefl.govqa.us/WEBAPP/_rs/
     evaluated_sources:
       - Florida DBPR condominium and managing-entity records
       - City of Jacksonville subdivision property search
       - City of Jacksonville neighborhood-association GIS
       - Duval Clerk Official Records search
-    blocker_owner: Oracle Data Partnerships
-    blocker: no reviewed parcel-level membership export, code-approved source profile, effectiveness history, publication permission, or authoritative negative coverage has been supplied
+    blocker: parcel-level Chapter 720 membership is available only on request; Oracle never mines data that has to be requested, so this field stays empty until a free public source exists
   bbb:
     status: published-and-donphan-verified
     source_access_status: accessible

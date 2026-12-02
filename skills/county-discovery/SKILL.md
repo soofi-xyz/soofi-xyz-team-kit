@@ -37,6 +37,12 @@ Write findings to `skills/use-oracle/runtime/docs/<county>-county-findings.md`. 
    URL, bulk-download availability, and whether the operator wants it in scope. Lee
    shipped with two beyond appraisal+permits (Sunbiz, BBB); treat that as the baseline to
    offer, not the ceiling.
+   For mortgages, record the recorder/clerk official-records portal and vendor, whether
+   it lists documents by type and recording date, its result cap, its earliest indexed
+   year, every mortgage doc-type code it uses (including corrected, supplemental and
+   pre-conversion codes such as `PRE D/T`), whether document images are free and how,
+   and any disclaimer, CAPTCHA, login or terms that forbid automation. Then follow
+   `mortgage-index-harvest`.
    For HOA discovery, record whether the clerk/official-records index exposes a structured
    plat or declaration name linked to the exact parcel identifier. Use appraisal
    `subdivision` first when it is a clean community name; use clerk/OR only when that field
@@ -160,6 +166,11 @@ For every page type (search results, detail page, each tab):
 4. Document per source: required session/bootstrap steps, endpoints + required
    headers/params, which artifacts need a real browser vs a modified plain request, and
    the performance/concurrency measurements that support or reject full ingestion.
+5. Compare a search-results row with the detail page of the same permit. When the
+   results show only the permit number (or number, type and status) and the dates,
+   description or contractor sit behind the result's link, record the source as
+   `detail_page_required` with the detail URL pattern, and size the harvest as one
+   search plus one detail request per permit.
 
 This inventory feeds `build-county-transform` — fields missed here become silent
 coverage gaps later.
@@ -220,6 +231,16 @@ Procedure per county:
 4. Reuse/build a harvester per vendor via the `county-permit-adapter` skill (one adapter
    serves every jurisdiction on that vendor — the leverage that makes 25k-60k tractable).
 5. Bank the catalog (commit + push with the findings doc).
+6. Register every discovered and blocked permit source in
+   `prismteam-ai/meet-backfill-progress-report` `data/permit-sources.csv` and regenerate
+   `report/permit-sources.json` per
+   [`../use-oracle/reference/pipeline-reporting.md`](../use-oracle/reference/pipeline-reporting.md)
+   so the Console **Permits by source** tab tracks every source from discovery onward.
+
+Catalog more than building-permit portals: trade permits, issued-permit reports, older
+datasets, and state or regional records each get a row. The source types and the order to
+try them are in
+[`../use-oracle/reference/permit-coverage-playbook.md`](../use-oracle/reference/permit-coverage-playbook.md).
 
 ## Reference example
 

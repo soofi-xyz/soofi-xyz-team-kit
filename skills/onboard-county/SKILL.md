@@ -22,7 +22,8 @@ Ask once, then execute approved stages without repeated confirmation:
    relationship extract before reading those permits.
 4. Local Restate or bundled AWS execution. Verify selected AWS identity and region when
    AWS is chosen; fall back to local only with operator agreement.
-5. US egress and any login, CAPTCHA, records-request, or custodian constraints.
+5. US egress and any login, CAPTCHA, paid, request-only, or custodian constraints. Paid
+   and request-only sources are blocked, never bought or requested.
 6. Restate stack: compose project and ports (`COMPOSE_PROJECT_NAME`,
    `RESTATE_INGRESS_PORT`, `RESTATE_ADMIN_PORT`) and admin URL, or an existing stack to
    reuse.
@@ -41,8 +42,8 @@ whose projected acquisition exceeds 48 hours.
 Produce validated lexicon records with exact source-request provenance; reconcile them
 by folio from the `CountyLedger` and artifact files into a durable run manifest; stamp each Sunbiz company from its document-number detail URL;
 resolve a printed permit license through official DBPR license detail before writing
-any contractor, person, or license; require the public-records relationship extract
-before historical qualification of permits that omit a license number; preserve
+any contractor, person, or license; qualify permits that omit a license number only
+from free public DBPR history, never a requested extract; preserve
 unmatched evidence; calculate roof-age lineage; add enrichment separately; and,
 when publication is authorized, register each data group through the single Atlas
 publication sequence.
@@ -75,14 +76,15 @@ registry, or publication input; publication reads validated group directories.
    `license`), and `contractor_has_person` (`company` → `person`, `first_name` and
    `last_name`; no license field on the person). Relationship objects are only
    `from` and `to`. Do not wait for a statewide relationship extract before reading
-   permits that already carry a license. Require that extract only for historical
-   qualification when the permit has no license number. Still require an official,
-   dated, reconciled snapshot covering licenses, qualifiers, qualified-business
-   relationships, status, and effective dates before that historical path.
+   permits that already carry a license. Never request that extract. Before
+   historical qualification of a permit with no license number, require an official,
+   dated, reconciled snapshot from DBPR's free public downloads covering licenses,
+   qualifiers, qualified-business relationships, status, and effective dates; without
+   one, that permit gets no contractor.
 7. **Permit adapter:** `county-permit-adapter`. Build may overlap discovery. Harvest
    of permits that print a license number uses the DBPR license-detail lookup and
    does not wait for the statewide relationship extract. Historical qualification of
-   permits with no license number may not precede that extract's adequacy.
+   permits with no license number needs adequate free public DBPR history.
 8. **Pilot:** `county-ingest-run` with about 25 representative parcels. Verify
    residential skip, permit-less, permit detail/contact, and failure paths.
 9. **Feasibility:** project full duration. Above 48 hours, ask whether to continue,

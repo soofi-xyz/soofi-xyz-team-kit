@@ -33,6 +33,7 @@ validate group
   → validate CAR
   → export normalized tables and Atlas page
   → upload CAR and tables with readback
+  → confirm both pins; add the CAR as one file, read it back, set `car`
   → Atlas county-page PR
   → merge
   → verify global Atlas IPNS
@@ -63,6 +64,13 @@ CLI-exported tables are the MCP/public source.
     cloud VM or runner
 13. [`reference/pipeline-reporting.md`](./reference/pipeline-reporting.md) for the team's
     six pipeline stages, the Asana claim, and Console coverage reporting
+14. [`reference/permit-coverage-playbook.md`](./reference/permit-coverage-playbook.md)
+    when a county's permit coverage is low or you plan its permit sources: the ordered
+    checklist, source types, link rules, hygiene, the runtime command for each
+    (`runtime/bin/permit-bulk.mjs`), and what the runtime cannot do yet
+15. [`reference/county-code-collection.md`](./reference/county-code-collection.md): read
+    the county's saved code before writing new code, and save every script and workflow
+    written during the run.
 
 ## Choose the ingestion stack
 
@@ -113,14 +121,16 @@ Run these stages in order:
    (`sunbiz:<documentNumber>:company`). Do not write
    `https://dos.fl.gov/sunbiz/other-services/data-downloads/` onto the company.
 4. **Permits:** `county-permit-adapter`, `county-ingest-run`, then permit evidence
-   preflight. When a permit prints a license number, use that license number, the
+   preflight. When coverage is low, work through
+   [`reference/permit-coverage-playbook.md`](./reference/permit-coverage-playbook.md)
+   in order. When a permit prints a license number, use that license number, the
    person name, and the company name only as search keys for the official DBPR
    license-detail lookup. Persist company, person, and license from the DBPR
    record. If DBPR returns no match, write no contractor, person, or license. Do
    not persist a contractor copied from the permit. Do not wait for a statewide
    relationship extract before reading permits that already carry a license.
-   Require that extract only for historical qualification when the permit has no
-   license number. Map a DBPR match with `property_improvement_has_contractor`
+   Never request that extract; qualify a permit with no license number only from
+   DBPR's free public downloads. Map a DBPR match with `property_improvement_has_contractor`
    (`property_improvement` → `company`), `contractor_has_license`
    (`company` → `license`; `license_identifier` on class `license`), and
    `contractor_has_person` (`company` → `person`; `first_name` and `last_name`;
@@ -147,6 +157,14 @@ Run these stages in order:
    paid-cost truth; never use `actual_dip`. Require the full-cohort shadow run to
    improve both coverage and NetSuite error before publishing through Atlas. Run
    BBB, places, AVM, and roof age as applicable.
+
+7. **Mortgages:** For the Mortgage data group (recorded mortgages, deeds of trust,
+   security deeds), follow [`../mortgage-index-harvest/SKILL.md`](../mortgage-index-harvest/SKILL.md):
+   audit the county's mortgage doc-type codes first, harvest its official records index
+   in resumable, count-checked date windows (`mortgage-index-harvest` for publicsearch.us
+   counties, `mortgage-window-harvest` for API and form portals), store source documents
+   in private S3 with `mortgage-documents`, and never automate past a CAPTCHA; record
+   those counties as blocked. Never request or buy their records.
 
 Preserve these run contracts:
 
@@ -188,12 +206,17 @@ validate CAR → export-tables durably, then wait in phase `awaiting-approval`. 
 supplied digest must match) or `reject({reason})`; both are refused in any other phase.
 Before approval, `export-tables --atlas-page` writes only a STAGED copy of the county
 page (`status().atlasPage.staged`, under `data/publish/<county>/<jobId>/<group>/atlas/`);
-the given Atlas checkout is untouched. After approval it uploads with readback, then
-copies the staged page onto `atlasPage` — and fails if that checkout page changed after
-export (rerun under a new key). It rejects group `seed`. It stops before the Atlas PR;
+the given Atlas checkout is untouched. After approval it uploads with readback (an upload
+without readback evidence fails), then in phase `verifying-uploads` requires the archive
+and tables roots pinned on the node, adds the CAR as one file, reads it back and writes
+its CID as the group's `car` on the staged page, and only then copies the staged page onto
+`atlasPage` — and fails if that checkout page changed after export (rerun under a new
+key). A pin or readback still missing after `PUBLISH_PIN_WAIT_MS` retries that step. It rejects group `seed`. It stops before the Atlas PR;
 open the PR yourself as below. Today only the County group (or another
 appraisal-transform group) is publishable this way: no Restate stage yet turns permit
-artifacts into a `property_improvement` group, nor emits official identity edges.
+artifacts into a `property_improvement` group, nor emits official identity edges. For a
+county with a linked bulk snapshot, `bin/permit-bulk.mjs improvement-group` writes that
+group's files from the snapshot (file-level; validate and publish them yourself).
 
 ```bash
 curl localhost:8080/PublishGroup/<county>-<group>-<jobId>/run/send --json \
@@ -241,9 +264,23 @@ example. A local node is acceptable only for development unless it remains publi
 reachable through Atlas merge. Require archive-root and tables-root readback before the
 PR.
 
+Then add the archive CAR as one plain file and set it as the group's `car` (step 6 of
+[`car-publication.md`](./reference/car-publication.md#command-sequence-once-per-data-group)).
+This is required. Without `car`, Atlas `validate` assembles the archive shard by shard
+from the gateway, and a large archive's cold blocks arrive slowly enough to exceed the
+6-hour job limit; a 952k-property county did. Never open the Atlas PR until every upload
+is confirmed complete:
+
+- archive root and tables root listed by `pin/ls` on the node (or `Pinning-Status:
+  pinned` for an S3 `import=car` upload); a returned upload request is not a finished pin
+- the CAR file added and pinned, its first bytes read back through the gateway equal to
+  the local file's
+- the page carrying `cid`, `schema`, `tables` and `car` for the group
+
 ## Register and verify
 
-1. Confirm only `counties/<STATE>/<county>.json` changed in the Atlas clone.
+1. Confirm only `counties/<STATE>/<county>.json` changed in the Atlas clone, the uploads
+   above are confirmed, and every changed group carries `car`.
 2. Open branch `publish/<state>-<county>`.
 3. Create one PR per county, request review from the code owners, link it in the
    county's Asana story, and wait for `validate`.

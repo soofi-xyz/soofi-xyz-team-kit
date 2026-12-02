@@ -14,10 +14,10 @@ approved browser profile (section 3). Then read the symptom, not the guess:
 | `Failed to connect … Couldn't connect to server` within ~100 ms, on 443 and 80, while the county's main website loads | The county firewall refuses this egress, usually because it is a hosting/datacenter ASN | Retry through an alternate egress (section 2). Do not record "down" or "firewalled" without that retry |
 | Timeout after many seconds | Source slow, overloaded, or silently dropping | Retry later and once through an alternate egress before calling it down |
 | 403 with `Just a moment…` / `Performing security verification` / `cf-ray` | Cloudflare managed challenge | Approved browser profile (section 3). A plain `curl` 403 here proves nothing about the data |
-| Visible CAPTCHA, Turnstile widget, reCAPTCHA checkbox, or login wall | Interactive challenge | Retry once in the operator's own headed browser with their real profile ([`real-browser-session`](../../real-browser-session/SKILL.md)); invisible checks often pass there. If a checkbox remains, the operator ticks it by hand and automation waits; never solve it from code. Otherwise record it as blocked and route a records request or an access agreement |
+| Visible CAPTCHA, Turnstile widget, reCAPTCHA checkbox, or login wall | Interactive challenge | Retry once in the operator's own headed browser with their real profile ([`real-browser-session`](../../real-browser-session/SKILL.md)); invisible checks often pass there. If a checkbox remains, the operator ticks it by hand and automation waits; never solve it from code. Otherwise record it as blocked and leave it out. No records request, access agreement, or purchase |
 | Visible challenge or endless "Searching…" only under Playwright/headless, while a normal browser on the same IP works | The portal judges the browser, not the IP | [`real-browser-session`](../../real-browser-session/SKILL.md). Changing egress will not fix it |
 | 403 / "Access Denied" / blank page only from a non-US egress | Geo-block | US egress. Check with `curl -s https://ipinfo.io/json` (look at `country` **and** `org`) |
-| 403 from every egress and every browser, no challenge page | Deliberate block or terms restriction | Stop. Records request |
+| 403 from every egress and every browser, no challenge page | Deliberate block or terms restriction | Stop. Record it as blocked (`request-only` or `paid` when that is the only way in) and leave it out |
 
 A US IP does not rule out the first row. Cloud VMs and CI runners egress from hosting
 providers, and county firewalls often refuse those ranges outright. A fast connection
@@ -139,5 +139,8 @@ Report blocked only after all of these, and name them in the hand-back:
 - [ ] For a challenge: the operator's own browser with their real profile tried
       ([`real-browser-session`](../../real-browser-session/SKILL.md)).
 - [ ] Alternate egress tried, or the operator asked for approval to try it.
-- [ ] Remaining options named for the operator: alternate egress, proxy rotation, access
-      agreement, records request, purchase.
+- [ ] Remaining technical options named for the operator: alternate egress, proxy
+      rotation. Never offer an access agreement, records request, or purchase: Oracle
+      mines only free, public data that does not have to be requested.
+- [ ] `blocked_reason` recorded (`paid`, `request-only`, `captcha`, `login`,
+      `terms-forbid`, `unreachable`, `not-published`, or `adapter-pending` (free public source, scraper not finished)).

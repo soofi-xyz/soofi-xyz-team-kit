@@ -3,8 +3,14 @@
  *
  *   validate group → hash → validate CAR → export-tables (--atlas-page on a
  *   staged copy under data/publish/…/atlas/) → wait for approval (durable
- *   promise) → upload CAR + tables with readback → copy the staged page onto
- *   the given Atlas checkout path (only if that page is unchanged since export).
+ *   promise) → upload CAR + tables with readback → require both roots pinned →
+ *   add the CAR as one plain file, pin it, read it back and write its CID as
+ *   the group's `car` on the staged page → copy the staged page onto the given
+ *   Atlas checkout path (only if that page is unchanged since export).
+ *
+ * Nothing reaches the Atlas checkout until every upload is confirmed: without
+ * `car`, the Atlas gate assembles a large archive shard by shard through the
+ * gateway, which can outlast its job limit.
  *
  * It stops before the Atlas PR: the PR, merge, global IPNS check and MCP sync
  * stay a human/agent step per `use-oracle`. Publication reads only the
@@ -12,19 +18,22 @@
  * immutable group digest computed before validation.
  */
 import { createHash } from "node:crypto";
-import { mkdir, readdir, stat } from "node:fs/promises";
+import { mkdir, open, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 import { TerminalError } from "@restatedev/restate-sdk";
 
 import { cliErrorText, cliIdentity, type CliIdentity, isTransientCliFailure, runElephantCli } from "./cli.ts";
+import { type IpfsNode, ipfsNode } from "./ipfs-node.ts";
 import {
   assertCounty,
   assertJobId,
   assertPublishableGroup,
   atomicCopy,
+  atomicWriteJson,
   exists,
   paths,
+  readJson,
   readJsonIfExists,
   removeIfExists,
   resolveUnderData,
@@ -52,6 +61,7 @@ export type PublishPhase =
   | "exporting-tables"
   | "awaiting-approval"
   | "uploading"
+  | "verifying-uploads"
   | "applying-atlas-page"
   | "uploaded"
   | "rejected"
@@ -71,6 +81,8 @@ export type PublishState = {
     applied: boolean;
   };
   uploads?: { car: UploadSummary; tables: UploadSummary };
+  /** The archive as one plain file: the Atlas page's `car`. */
+  carFile?: CarFile;
   decision?: Decision;
   cli?: { version: string | null; commit: string | null };
   error?: string;
@@ -82,6 +94,8 @@ export type UploadSummary = {
   verified: boolean;
   summary: string;
 };
+
+export type CarFile = { cid: string; gatewayUrl: string; size: number; checkedBytes: number };
 
 export type PublishIO = {
   run<T>(name: string, action: () => Promise<T>): Promise<T>;
@@ -169,11 +183,15 @@ function summarizeUpload(json: Record<string, unknown> | null): UploadSummary {
   const safe = Object.fromEntries(
     Object.entries(json ?? {}).filter(([key, value]) => !SECRETISH.test(key) && typeof value !== "object"),
   );
-  const verifiedField = json?.verified ?? json?.ok ?? json?.readback;
+  const cid = pick("cid", "root", "root_cid", "rootCid");
+  const gatewayUrl = pick("gatewayUrl", "gateway_url", "url");
+  // Fail closed: an explicit verdict wins; without one, only the gateway URL
+  // Elephant CLI 2 reports after hashing the root bytes it read back counts.
+  const verdict = json?.verified ?? json?.ok ?? json?.readback;
   return {
-    cid: pick("cid", "root", "root_cid", "rootCid"),
-    gatewayUrl: pick("gatewayUrl", "gateway_url", "url"),
-    verified: verifiedField === undefined ? true : verifiedField === true,
+    cid,
+    gatewayUrl,
+    verified: verdict === undefined ? cid !== null && gatewayUrl !== null : verdict === true,
     summary: JSON.stringify(safe).slice(0, 2000),
   };
 }
@@ -234,7 +252,21 @@ async function gateFailure(io: PublishIO, gateName: string, message: string): Pr
   throw new TerminalError(`${gateName} failed: ${message}`);
 }
 
-export async function runPublish(io: PublishIO, req: PublishRequest, identity?: CliIdentity) {
+/** The first `length` bytes of a local file. */
+async function fileHead(file: string, length: number): Promise<Buffer> {
+  const handle = await open(file, "r");
+  try {
+    const buffer = Buffer.alloc(length);
+    const { bytesRead } = await handle.read(buffer, 0, length, 0);
+    return buffer.subarray(0, bytesRead);
+  } finally {
+    await handle.close();
+  }
+}
+
+const READBACK_BYTES = 64 * 1024;
+
+export async function runPublish(io: PublishIO, req: PublishRequest, identity?: CliIdentity, node?: IpfsNode) {
   const outDir = paths.publish(req.county, req.jobId, req.group);
   const carPath = path.join(outDir, `${req.county}-${req.group}.car`);
   const tablesDir = path.join(outDir, "tables");
@@ -382,7 +414,7 @@ export async function runPublish(io: PublishIO, req: PublishRequest, identity?: 
     if (result.code !== 0) throw new Error(`upload CAR failed: ${cliErrorText(result)}`);
     return summarizeUpload(result.json);
   });
-  if (!uploadCar.verified || (uploadCar.cid && !sameCid(uploadCar.cid, hashed.root))) {
+  if (!uploadCar.verified || !sameCid(uploadCar.cid, hashed.root)) {
     await gateFailure(io, "upload-car", `readback did not match archive root ${hashed.root}`);
   }
   const uploadTables = await io.run("upload-tables", async () => {
@@ -393,13 +425,64 @@ export async function runPublish(io: PublishIO, req: PublishRequest, identity?: 
     if (result.code !== 0) throw new Error(`upload tables failed: ${cliErrorText(result)}`);
     return summarizeUpload(result.json);
   });
-  if (!uploadTables.verified || (uploadTables.cid && exported.root && !sameCid(uploadTables.cid, exported.root))) {
+  if (!uploadTables.verified || !uploadTables.cid || (exported.root && !sameCid(uploadTables.cid, exported.root))) {
     await gateFailure(io, "upload-tables", `readback did not match tables root ${exported.root}`);
   }
-  // 7. Apply the staged Atlas page to the real checkout, only after approval
+  const tablesRoot = uploadTables.cid as string;
+
+  // 7. Confirm the uploads before the page: both roots pinned on the node, and
+  //    the archive as one plain file (Atlas `car`) added, pinned and read back.
+  //    A pin or a gateway answer still missing after the wait throws, so the
+  //    step is retried; bytes that differ fail closed.
+  io.setState({ phase: "verifying-uploads", uploads: { car: uploadCar, tables: uploadTables } });
+  const ipfs = node ?? ipfsNode();
+  await io.run("verify-pins", async () => {
+    for (const [what, cid] of [["archive root", hashed.root as string], ["tables root", tablesRoot]] as const) {
+      if (!(await ipfs.pinned(cid))) throw new Error(`${what} ${cid} is not pinned on the node yet`);
+    }
+    return true;
+  });
+  // Added once; a readback or pin still missing retries only the next step.
+  const cid = await io.run("add-car-file", () => ipfs.addFile(carPath));
+  const carFile = await io.run("read-back-car-file", async () => {
+    const size = (await stat(carPath)).size;
+    const checkedBytes = Math.min(size, READBACK_BYTES);
+    const served = await ipfs.firstBytes(cid, checkedBytes);
+    if (!served) throw new Error(`the gateway does not serve the CAR file ${cid} yet`);
+    if (!(await ipfs.pinned(cid))) throw new Error(`CAR file ${cid} is not pinned on the node yet`);
+    const local = await fileHead(carPath, checkedBytes);
+    const matches = Buffer.compare(local, Buffer.from(served.bytes)) === 0 && (served.total === null || served.total === size);
+    return { cid, gatewayUrl: served.gatewayUrl, size, checkedBytes, matches };
+  });
+  if (!carFile.matches) {
+    await gateFailure(io, "car-file", `the gateway serves other bytes for ${carFile.cid} than ${carPath}`);
+  }
+  const car: CarFile = {
+    cid: carFile.cid,
+    gatewayUrl: carFile.gatewayUrl,
+    size: carFile.size,
+    checkedBytes: carFile.checkedBytes,
+  };
+  io.setState({ carFile: car });
+  const linked = await io.run("link-car-file", async () => {
+    if (!(await exists(stagedAtlasPage))) return { ok: false, error: "export-tables wrote no Atlas page", sha256: null };
+    const page = await readJson<{ groups?: Record<string, { cid?: string; car?: string }> }>(stagedAtlasPage);
+    const entries = Object.values(page.groups ?? {}).filter((entry) => sameCid(entry.cid ?? null, hashed.root));
+    if (entries.length !== 1) {
+      const error = `the staged page has ${entries.length} groups with cid ${hashed.root}, expected one`;
+      return { ok: false, error, sha256: null };
+    }
+    entries[0]!.car = car.cid;
+    await atomicWriteJson(stagedAtlasPage, page);
+    return { ok: true, error: "", sha256: await sha256File(stagedAtlasPage) };
+  });
+  if (!linked.ok) await gateFailure(io, "link-car-file", linked.error);
+  const stagedSha256 = linked.sha256 ?? exported.atlasStaged;
+
+  // 8. Apply the staged Atlas page to the real checkout, only after approval
   //    and verified readback, and only if the checkout page is unchanged since
   //    export (otherwise rerun so the entry is computed on the current page).
-  io.setState({ phase: "applying-atlas-page", uploads: { car: uploadCar, tables: uploadTables } });
+  io.setState({ phase: "applying-atlas-page" });
   const applied = await io.run("apply-atlas-page", async () => {
     const current = (await exists(req.atlasPage)) ? await sha256File(req.atlasPage) : null;
     if (current !== exported.atlasBase) {
@@ -416,7 +499,7 @@ export async function runPublish(io: PublishIO, req: PublishRequest, identity?: 
       target: req.atlasPage,
       staged: stagedAtlasPage,
       baseSha256: exported.atlasBase,
-      stagedSha256: exported.atlasStaged,
+      stagedSha256,
       applied: true,
     },
   });
@@ -427,7 +510,8 @@ export async function runPublish(io: PublishIO, req: PublishRequest, identity?: 
     blocks: hashed.blocks,
     tablesRoot: exported.root,
     uploads: { car: uploadCar, tables: uploadTables },
+    carFile: car,
     atlasPage: req.atlasPage,
-    next: "open one Atlas PR touching only the county page (use-oracle)",
+    next: "open one Atlas PR touching only the county page (use-oracle): archive, tables and CAR file are pinned and read back",
   };
 }
