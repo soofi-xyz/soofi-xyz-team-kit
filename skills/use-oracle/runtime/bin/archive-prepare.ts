@@ -32,8 +32,9 @@ const USAGE = `npm run archive -- upload --state <st> --county <slug> --source <
     [--parallel <n>] [--concurrency <n>] [--max-files <n>] [--dry-run]
 
 npm run archive -- backfill --county <slug> [--state <st>] [--job <jobId>]
-    [--only <area|kind>,...]   areas: ${BACKFILL_AREAS.join(",")}
-                               kinds: ${PREPARE_KINDS.join(",")}
+    [--areas <area>,...]       ${BACKFILL_AREAS.join(",")}
+    [--kinds <kind>,...]       ${PREPARE_KINDS.join(",")}
+    [--only <area|kind>,...]   shorthand for both; "bulk" there means the area
     [--recorder-vendor <slug>] [--logs-dir <dir>]
     [--parallel <n>] [--concurrency <n>] [--max-files <n>] [--dry-run]
   Default: every area and kind under DATA_DIR for the county.
@@ -97,13 +98,21 @@ async function main(): Promise<number> {
     return ctx.summary.failed.length > 0 ? 1 : 0;
   }
 
+  const isArea = (item: string): item is BackfillArea => BACKFILL_AREAS.includes(item as BackfillArea);
+  const isKind = (item: string): item is PrepareKind => PREPARE_KINDS.includes(item as PrepareKind);
   const only = list(flags.only);
-  const unknown = only.filter(
-    (item) => !BACKFILL_AREAS.includes(item as BackfillArea) && !PREPARE_KINDS.includes(item as PrepareKind),
-  );
-  if (unknown.length > 0) throw new Error(`--only: unknown ${unknown.join(", ")}\n${USAGE}`);
-  const areas = only.filter((item): item is BackfillArea => BACKFILL_AREAS.includes(item as BackfillArea));
-  const kinds = only.filter((item): item is PrepareKind => PREPARE_KINDS.includes(item as PrepareKind));
+  const areaFlag = list(flags.areas);
+  const kindFlag = list(flags.kinds);
+  const unknown = [
+    ...only.filter((item) => !isArea(item) && !isKind(item)).map((item) => `--only ${item}`),
+    ...areaFlag.filter((item) => !isArea(item)).map((item) => `--areas ${item}`),
+    ...kindFlag.filter((item) => !isKind(item)).map((item) => `--kinds ${item}`),
+  ];
+  if (unknown.length > 0) throw new Error(`unknown ${unknown.join(", ")}\n${USAGE}`);
+  // "bulk" is both an area (DATA_DIR/bulk/<county>/) and a kind. In --only it means the
+  // area, so `--only bulk` does not also drop every non-bulk capture; use --kinds bulk for the kind.
+  const areas = [...areaFlag, ...only.filter(isArea)];
+  const kinds = [...kindFlag, ...only.filter((item) => isKind(item) && !isArea(item))];
   const ctx = archiveContext({
     ...common,
     state: flags.state ?? countyState(flags.county),
