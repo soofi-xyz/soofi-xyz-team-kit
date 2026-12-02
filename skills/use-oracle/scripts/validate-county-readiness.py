@@ -32,8 +32,22 @@ PERMIT_CLASSIFICATIONS = {
     "custodian-only",
 }
 UNCLASSIFIED = {"needs-review", None, "", "unclassified"}
-REQUEST_REQUIRED_STATUSES = {"blocked", "custodian-only", "manual-only"}
-VALID_REQUEST_ROUTES = {"api-first", "records-first"}
+BLOCKED_REASON_STATUSES = {"blocked", "custodian-only", "manual-only"}
+# Oracle mines only free, public data that does not have to be requested. A source that
+# is only for sale (`paid`) or only available on request (`request-only`) is recorded as
+# blocked and left out; it is never bought or requested.
+BLOCKED_REASONS = {
+    "paid",
+    "request-only",
+    "captcha",
+    "login",
+    "terms-forbid",
+    "unreachable",
+    "not-published",
+    "adapter-pending",
+}
+# Keys that plan to buy or request data. Their presence on any row blocks readiness.
+PLANNED_ACQUISITION_KEYS = ("records_request", "purchase", "access_agreement")
 GEOMETRY_NULL_POLICY = {"acknowledged", "none"}
 CENTRAL_PORTAL_KINDS = {
     "central-submission",
@@ -65,7 +79,7 @@ SAFE_PREPARATION_ACTIONS = [
     "Continue bounded source and jurisdiction enumeration",
     "Continue adapter fingerprinting, scaffolds, fixtures, and bounded tests",
     "Continue AWS BBB runtime, Restate stack, upload-node, and Atlas PR readiness",
-    "Prepare named API or records requests for blocked sources",
+    "Record blocked sources with their blocked_reason and leave them out (never request or buy data)",
 ]
 REQUIRED_SERVICES = [
     "Parcel",
@@ -221,16 +235,12 @@ def _approved(catalog: dict, gate: str) -> dict | None:
     return None
 
 
-def _records_request_complete(row: dict) -> bool:
-    req = row.get("records_request")
-    if not isinstance(req, dict):
-        return False
-    office = str(req.get("recipient_office") or "").strip()
-    scope = str(req.get("system_scope") or "").strip()
-    route = str(req.get("route") or "").strip()
-    portal = str(req.get("request_portal_url") or "").strip()
-    email = str(req.get("request_email") or "").strip()
-    return bool(office and scope and route in VALID_REQUEST_ROUTES and (portal or email))
+def _blocked_reason_valid(row: dict) -> bool:
+    return str(row.get("blocked_reason") or "").strip() in BLOCKED_REASONS
+
+
+def _plans_acquisition(row: dict) -> bool:
+    return any(row.get(key) not in (None, "", {}, []) for key in PLANNED_ACQUISITION_KEYS)
 
 
 def _as_number(value) -> float | None:
@@ -372,7 +382,8 @@ def evaluate(catalog: dict, probe: dict | None = None) -> dict:
     unclassified = []
     missing_history_flag = []
     central_as_history = []
-    missing_request = []
+    missing_reason = []
+    planned_acquisition = []
     invalid_role = []
     secondary_as_history = []
     secondary_over_minable = []
@@ -393,8 +404,10 @@ def evaluate(catalog: dict, probe: dict | None = None) -> dict:
         kind = str(row.get("portal_kind") or "").strip().lower()
         if kind in CENTRAL_PORTAL_KINDS and row.get("historical_records") is True:
             central_as_history.append(name)
-        if status in REQUEST_REQUIRED_STATUSES and not _records_request_complete(row):
-            missing_request.append(name)
+        if status in BLOCKED_REASON_STATUSES and not _blocked_reason_valid(row):
+            missing_reason.append(name)
+        if _plans_acquisition(row):
+            planned_acquisition.append(name)
         role = row.get("source_role")
         if role is not None and role not in SOURCE_ROLES:
             invalid_role.append(name)
@@ -426,9 +439,17 @@ def evaluate(catalog: dict, probe: dict | None = None) -> dict:
             "central-submission/onestop/supplemental portals treated as historical records: "
             + ", ".join(central_as_history)
         )
-    if missing_request:
+    if missing_reason:
         permit_reasons.append(
-            "records_request missing or incomplete for: " + ", ".join(missing_request)
+            "blocked_reason missing or invalid ("
+            + ", ".join(sorted(BLOCKED_REASONS))
+            + ") for: "
+            + ", ".join(missing_reason)
+        )
+    if planned_acquisition:
+        permit_reasons.append(
+            "planned records request, access agreement, or purchase (Oracle mines only free, public data that does not have to be requested; remove it and record blocked_reason): "
+            + ", ".join(planned_acquisition)
         )
     if invalid_role:
         permit_reasons.append(
@@ -451,7 +472,7 @@ def evaluate(catalog: dict, probe: dict | None = None) -> dict:
                 "permit",
                 "BLOCKED",
                 "; ".join(permit_reasons),
-                "Enumerate every incorporated, unincorporated, delegated, and predecessor jurisdiction; classify each; catalog records_request for blocked/custodian/manual-only rows; do not treat a county one-stop or application portal as complete municipal history; harvest each issuing authority instead of an appraisal-district, assessor, open-data, or vendor copy",
+                "Enumerate every incorporated, unincorporated, delegated, and predecessor jurisdiction; classify each; record blocked_reason for blocked/custodian/manual-only rows and never plan a records request or purchase; do not treat a county one-stop or application portal as complete municipal history; harvest each issuing authority instead of an appraisal-district, assessor, open-data, or vendor copy",
             )
         )
     elif permit_exception and permit_reasons:
@@ -661,6 +682,36 @@ def run_self_test() -> int:
     errors: list[str] = []
     cases = [
         (
+            "blocked-with-reason-passes.yaml",
+            0,
+            lambda report: (
+                _expect(
+                    _gate_status(report, "permit") == "PASS",
+                    "a request-only source recorded as blocked and left out must PASS permit",
+                    errors,
+                ),
+                _expect(report["seed_allowed"] is True, "a recorded blocked source must not forbid seed", errors),
+            ),
+        ),
+        (
+            "planned-request-or-purchase-blocks.yaml",
+            1,
+            lambda report: (
+                _expect(
+                    _gate_status(report, "permit") == "BLOCKED",
+                    "a planned records request must BLOCK permit",
+                    errors,
+                ),
+                _expect(
+                    "planned records request, access agreement, or purchase"
+                    in _gate_evidence(report, "permit"),
+                    "permit evidence must name the planned records request",
+                    errors,
+                ),
+                _expect(report["seed_allowed"] is False, "a planned records request must forbid seed", errors),
+            ),
+        ),
+        (
             "material-gis-assessed-discrepancy.yaml",
             1,
             lambda report: (
@@ -773,7 +824,7 @@ def run_self_test() -> int:
             ),
         ),
         (
-            "blocked-without-request-route.yaml",
+            "blocked-without-reason.yaml",
             1,
             lambda report: (
                 _expect(
@@ -781,19 +832,19 @@ def run_self_test() -> int:
                         gate["gate"] == "permit" and gate["status"] == "BLOCKED"
                         for gate in report["gates"]
                     ),
-                    "blocked jurisdiction without records_request must BLOCK permit",
+                    "blocked jurisdiction without blocked_reason must BLOCK permit",
                     errors,
                 ),
                 _expect(
                     any(
-                        "records_request missing or incomplete" in gate["evidence"]
+                        "blocked_reason missing or invalid" in gate["evidence"]
                         for gate in report["gates"]
                         if gate["gate"] == "permit"
                     ),
-                    "permit evidence must name incomplete records_request",
+                    "permit evidence must name the missing blocked_reason",
                     errors,
                 ),
-                _expect(report["seed_allowed"] is False, "missing records_request must forbid seed", errors),
+                _expect(report["seed_allowed"] is False, "missing blocked_reason must forbid seed", errors),
                 _expect(
                     report["preparation_allowed"] is True,
                     "readiness block must allow independent preparation",

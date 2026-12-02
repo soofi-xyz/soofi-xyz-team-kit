@@ -33,11 +33,31 @@ read `skills/use-oracle/reference/operating-in-vm.md`.
   a geo-block.
 - Probe with the approved browser profile, never Playwright's default launch.
 - Before you report a source blocked, finish the checklist in `source-access.md` and name
-  the remaining unblock options (alternate egress, proxy rotation, access agreement,
-  records request, purchase) in the hand-back. Ask the operator for approval of an
-  alternate egress instead of stopping at the refusal.
+  the remaining technical unblock options (alternate egress, proxy rotation) in the
+  hand-back. Ask the operator for approval of an alternate egress instead of stopping at
+  the refusal. Never offer a records request, access agreement, or purchase (see "Free,
+  public data only").
 - Measure throughput with the ladder in `source-access.md`; never choose delays without a
   measurement. Prove the readiness condition on saved pages before scaling.
+
+## Free, public data only
+
+Mine only data that anyone can get from a public source, for free, without asking for it.
+These two rules are absolute: no operator approval, deadline, or coverage gap overrides them.
+
+- **Never pay for data.** Do not buy, license, or subscribe to a dataset, bulk file, feed,
+  document, index, or API, and do not quote, price, or offer a purchase as an option.
+- **Never mine data that has to be requested.** Do not draft, file, or send a public-records,
+  open-records, or FOIA request, a data-request form, an access agreement, or a request for
+  an API key or integration, and do not offer one as an option.
+- A source that is only for sale or only available on request is blocked. Record it with
+  `blocked_reason: paid` or `blocked_reason: request-only`, leave it out, keep mining the
+  free public sources, and report it as blocked. Do not wait for it.
+- If the county's parcel backbone itself is paid or request-only, do not mine the county:
+  record why in its Asana story and tell a Prism Team Member.
+- Older notes that plan a records request, an access agreement, or a purchase (county
+  source catalogs, handoffs, runtime docs) are history, not work to do. Where any skill or
+  reference conflicts with these rules, these rules win.
 
 ## Working in parallel
 
@@ -111,8 +131,10 @@ HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/
   (`documents_downloaded`, `documents_extracted`, `index_records`) so document counts
   surface on the Console **Mortgages by source** tab (`pipeline-reporting.md`).
 - Leave stage 1 only when the mined count is within 2% of the official parcel count or the
-  gap's cause is written down. Stop and alert a Prism Team Member when the data is only
-  for sale, needs a purchase, form or records request, hits a lexicon gap, or the gap is
+  gap's cause is written down. When data is only for sale or needs a purchase, form, or
+  records request, do not mine it (see "Free, public data only"): record it blocked and
+  count it as an explained gap. Stop and alert a Prism Team Member when the parcel
+  backbone itself is paid or request-only, a lexicon gap appears, or the gap is
   unexplained or above 100%.
 - Name the Pipeline stage and the Local % (mined ÷ official parcels) in every status
   report and required report, beside the Restate hand-off block below.
@@ -190,8 +212,10 @@ separate, and stop. Do not continue into the pipeline below.
    lookup. Persist company, person, and license from the DBPR record. If DBPR
    returns no match, write no contractor, person, or license. Do not persist a
    contractor copied from the permit. Do not wait for a statewide relationship
-   extract before reading permits that already carry a license. Require that
-   extract only for historical qualification when the permit has no license number.
+   extract before reading permits that already carry a license. Use only DBPR's free
+   public downloads for historical qualification of a permit with no license number;
+   never request DBPR's relationship/history extract. Without free public history,
+   that permit gets no contractor, person, or license.
    Map a DBPR match with `property_improvement_has_contractor`
    (`property_improvement` → `company`), `contractor_has_license`
    (`company` → `license`, `license_identifier` on class `license`), and
@@ -338,8 +362,8 @@ separate, and stop. Do not continue into the pipeline below.
   source documents, a mortgage yield audit, or a county whose recorder is behind a
   CAPTCHA: `mortgage-index-harvest`. Audit the county's mortgage doc-type codes first,
   run the count-checked window harvest, store documents in S3, extract fields with the
-  multimodal `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and draft a
-  records request for blocked counties.
+  multimodal `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and record
+  counties with no free public route as blocked (no records request, no purchase).
 - Public publish: `use-oracle` and `car-publication.md` only.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.
@@ -382,8 +406,9 @@ For ingestion or publication work, return:
   `property_improvement_has_contractor`, `contractor_has_license`
   (`license_identifier`), and `contractor_has_person`; permits with no DBPR match
   and therefore no contractor, person, or license written; Sunbiz companies stamped
-  with the document-number detail URL; public-records extract used only where a
-  permit had no license number;
+  with the document-number detail URL; permits with no license number and no free
+  public DBPR history, left without a contractor;
+- sources left out as paid or request-only, with their `blocked_reason`;
 - the run manifest path and its gates: counts by status (`seed = ready + dead +
   invalid`), dead/invalid reasons, tombstoned parcels excluded, ready-marker hash
   coverage, ledger-vs-file mismatches, permits linked/unlinked by reason,

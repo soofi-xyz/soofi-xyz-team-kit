@@ -66,7 +66,7 @@ any gate is `BLOCKED`. This applies when `onboard-county` is invoked directly.
 
 At intake, automatically begin bounded source/jurisdiction enumeration, adapter
 fingerprinting and implementation scaffolds, AWS remote BBB execution setup, stack
-proof, upload-node and Atlas-PR readiness checks, and named records-request preparation. These
+proof, upload-node and Atlas-PR readiness checks, and blocked-source recording. These
 independent preparation tracks continue while a readiness gate is blocked; bulk traversal
 and pilots do not.
 
@@ -147,9 +147,11 @@ not a roster of special counties:
 - Determine result caps, pagination behavior, date boundaries, record-type partitions, session
   requirements, and anonymous-access limits before scaling.
 - Blocked or unavailable jurisdictions must remain visible in coverage.
-- For `blocked`, `custodian-only`, and `manual-only` rows, catalog `records_request` with
-  `recipient_office`, `system_scope`, `route` (`api-first` or `records-first`), and a
-  portal URL or email (`reference/request-routing.md`).
+- For `blocked`, `custodian-only`, and `manual-only` rows, record `blocked_reason`
+  (`paid`, `request-only`, `captcha`, `login`, `terms-forbid`, `unreachable`, `not-published`,
+  or `adapter-pending` (free public source, scraper not finished)) and leave the row out of harvest. Never catalog a records request,
+  access agreement, or purchase as a route: Oracle mines only free, public data that
+  does not have to be requested.
 
 ### Stack readiness gate
 
@@ -217,7 +219,8 @@ The validator fails (`exit 1`) when:
 - The `stack` section is missing, `orchestrator` is not `restate`, `services_registered` is
   not true, or `verified_at` is missing
 - `stack.publication.in_scope` is true without `stack.publication.upload_node`
-- A blocked / custodian-only / manual-only jurisdiction lacks `records_request`
+- A blocked / custodian-only / manual-only jurisdiction lacks a valid `blocked_reason`
+- Any jurisdiction plans a `records_request`, `purchase`, or `access_agreement`
 - A secondary permit copy is marked `historical_records: true`, or is planned as a
   jurisdiction's source while that jurisdiction's issuing portal is minable or unproven
 - BBB `expected_count` copies an advertised listing total without a page-cap acknowledgment
@@ -347,7 +350,9 @@ evidence for the county being ingested.
 | `fixtures/readiness/unified-portal-not-municipal-history.yaml` | County one-stop is not municipal permit history |
 | `fixtures/readiness/secondary-copy-not-permit-source.yaml` | An appraisal-district or other secondary copy is not the permit source while issuer portals are minable |
 | `fixtures/readiness/ready-minimal.yaml` | PASS |
-| `fixtures/readiness/blocked-without-request-route.yaml` | Blocked/custodian/manual-only rows need `records_request` |
+| `fixtures/readiness/blocked-without-reason.yaml` | Blocked/custodian/manual-only rows need `blocked_reason` |
+| `fixtures/readiness/blocked-with-reason-passes.yaml` | A request-only source recorded as blocked passes |
+| `fixtures/readiness/planned-request-or-purchase-blocks.yaml` | A planned records request or purchase blocks |
 | `fixtures/readiness/advertised-listing-count-is-not-harvestable.yaml` | Advertised BBB listings are not `expected_count` without a page-cap acknowledgment |
 | `fixtures/readiness/stack-ready-publication-in-scope.yaml` | PASS — Restate stack proven, publication in scope with an upload node |
 | `fixtures/readiness/stack-missing.yaml` | No `stack` section; BLOCKED |

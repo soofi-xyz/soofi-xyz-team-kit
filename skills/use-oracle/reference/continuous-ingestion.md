@@ -131,8 +131,8 @@ recovery action, and continue independent workstreams.
   assembles group directories from ready parcels, and enqueues the CAR/table/Atlas-PR
   preparation sequence (`PublishGroup`).
 - A readiness block prevents seed, pilots, adapter scale-out, and full ingestion, but keeps
-  bounded enumeration, adapter implementation/fixtures, access remediation, records-request
-  preparation, and publication readiness active.
+  bounded enumeration, adapter implementation/fixtures, access remediation, blocked-source
+  recording, and publication readiness active.
 - Public publication requires the authorized Atlas scope and any required privacy approval.
   Once authorized, continue through CLI upload/readback, Atlas PR, merge wait, global IPNS,
   and MCP sync without inventing a second publisher.

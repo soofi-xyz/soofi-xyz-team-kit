@@ -1,6 +1,6 @@
 ---
 name: county-readiness-preflight
-description: "Fail-closed county readiness validator. Use before county-seed-data, county-ingest-run, onboard-county, or any pilot or full ingest. At the start of every new county, validates skills/use-oracle/runtime/docs/<county>-sources.yaml for GIS vs tax-roll, permit-jurisdiction classification, secondary permit copies, the Restate stack proof, records-request recipients, and BBB advertised-count traps."
+description: "Fail-closed county readiness validator. Use before county-seed-data, county-ingest-run, onboard-county, or any pilot or full ingest. At the start of every new county, validates skills/use-oracle/runtime/docs/<county>-sources.yaml for GIS vs tax-roll, permit-jurisdiction classification, secondary permit copies, the Restate stack proof, blocked-source reasons, and BBB advertised-count traps."
 ---
 
 # County Readiness Preflight
@@ -61,10 +61,11 @@ failure modes, not a list of special counties:
    `<restate_admin_url>/services` and BLOCKS unless all seven services (`CountyIngest`,
    `IngestChunk`, `Parcel`, `CountyLedger`, `PermitFeed`, `PermitHarvest`,
    `PublishGroup`) are registered.
-5. **Blocked, custodian-only, and manual-only permit rows need a complete
-   `records_request`.** Name the recipient office, portal or email, system/date scope,
-   and `api-first` or `records-first`. “Request a bulk export” without a recipient is
-   BLOCKED.
+5. **Blocked, custodian-only, and manual-only permit rows need a `blocked_reason`**
+   (`paid`, `request-only`, `captcha`, `login`, `terms-forbid`, `unreachable`, `not-published`,
+   or `adapter-pending` (free public source, scraper not finished)) and are left out. Any row that plans a `records_request`, `purchase`,
+   or `access_agreement` is BLOCKED: Oracle never buys data or mines data that has to be
+   requested.
 6. **A secondary copy is not the permit source.** An appraisal district, assessor, state
    open-data mirror, or vendor aggregate holds only part of what each city issues, often
    without license numbers or fees and over a short window. Mark it `source_role:
@@ -129,7 +130,9 @@ Fixtures are named by **failure mode**. They must keep passing
 | `fixtures/readiness/unified-portal-not-municipal-history.yaml` | County one-stop is not complete municipal permit history |
 | `fixtures/readiness/secondary-copy-not-permit-source.yaml` | Appraisal-district or other secondary copy is not the permit source |
 | `fixtures/readiness/ready-minimal.yaml` | PASS — seed and ingest allowed |
-| `fixtures/readiness/blocked-without-request-route.yaml` | Blocked/custodian/manual-only rows need a complete `records_request` |
+| `fixtures/readiness/blocked-without-reason.yaml` | Blocked/custodian/manual-only rows need a `blocked_reason` |
+| `fixtures/readiness/blocked-with-reason-passes.yaml` | A request-only source recorded as blocked and left out passes |
+| `fixtures/readiness/planned-request-or-purchase-blocks.yaml` | A planned records request, access agreement, or purchase blocks |
 | `fixtures/readiness/advertised-listing-count-is-not-harvestable.yaml` | BBB advertised listing total is not `expected_count` without a page cap |
 | `fixtures/readiness/stack-ready-publication-in-scope.yaml` | PASS — Restate stack proven, publication in scope with an upload node |
 | `fixtures/readiness/stack-missing.yaml` | Missing `stack` section blocks |
@@ -146,7 +149,8 @@ Separate "the official source is unreachable from this egress" from "no official
 exists". For the first, the next action is the checklist in
 [`source-access.md`](../use-oracle/reference/source-access.md#6-before-you-report-a-source-blocked)
 (classify, follow redirects, approved browser profile, alternate egress with operator
-approval), not a records request. File a records request only when the data is not
-published or every route is exhausted. Automatically continue source enumeration, bounded adapter
-work, access remediation, request preparation, and publication-readiness checks from
+approval). Never file a records request or buy access: when the data is not published,
+is only for sale, or every free route is exhausted, record the source as blocked with its
+`blocked_reason` and leave it out. Automatically continue source enumeration, bounded adapter
+work, access remediation, blocked-source recording, and publication-readiness checks from
 `next_automated_actions`; do not wait for another user message.
