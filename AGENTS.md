@@ -101,8 +101,10 @@ Follow these conventions whenever you touch files in this repo.
   [`skills/use-oracle/scripts/oracle-paths.sh`](./skills/use-oracle/scripts/oracle-paths.sh)),
   never from the caller's `cwd`.
 - Never commit `.env*` (other than `.env.example`), `node_modules/`, `downloads/`, or any
-  generated capture/Parquet/ZIP artifact. A real captured HTML page, ZIP, or Parquet shard
-  belongs on Filebase/IPFS, referenced by public URL — not in Git.
+  generated capture/Parquet/ZIP artifact. A real captured HTML page, CSV, JSON or ZIP
+  belongs in the prepare archive `s3://elephant-oracle-prepare`
+  ([`skills/use-oracle/reference/prepare-archive.md`](./skills/use-oracle/reference/prepare-archive.md));
+  published CARs and tables belong on Filebase/IPFS — neither goes in Git.
 - Run `python3 scripts/check-plugin-clean-room.py` before creating a PR that touches
   `skills/use-oracle/runtime/` or any operator-facing install instructions. It scans tracked
   content for secrets, prohibited source-repo installs, oversized generated artifacts, and

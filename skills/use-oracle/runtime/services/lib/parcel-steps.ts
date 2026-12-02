@@ -8,7 +8,7 @@
  * before regenerating, `ready.json` is written only after validation passes,
  * and dead/invalid/failed remove `ready.json` and `eligibility.json`.
  */
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 import AdmZip from "adm-zip";
@@ -25,6 +25,7 @@ import {
   captureTimeoutMs,
   type CaptureOutcome,
   countyDisplayName,
+  countyState,
   loadCapturePlugin,
   resolveEligibilityPolicy,
   resolvePrepareConfig,
@@ -40,6 +41,7 @@ import {
   sha256File,
   temporaryPathFor,
 } from "./storage.ts";
+import { archivePrepare } from "./prepare-archive.ts";
 import { seedCsvColumns, type SourceRequest } from "./source-request.ts";
 import { captureSourceRequest, listDataGroups, mergeTransformedZips, readZipJson } from "./zip.ts";
 
@@ -245,6 +247,35 @@ export async function captureParcel(req: ParcelRequest, dir: string): Promise<Ca
     mechanism: prepare.mechanism,
     skipped: false,
   };
+}
+
+/**
+ * Archive the stored capture to the prepare bucket (`prepare-archive.ts`).
+ * Content-addressed, so a retry or a re-run of an unchanged capture is a no-op.
+ */
+export async function archiveParcelCapture(
+  req: ParcelRequest,
+  dir: string,
+  mechanism: string,
+): Promise<string> {
+  const capture = file(dir, "capture");
+  const { mtime } = await stat(capture);
+  const archived = await archivePrepare(
+    {
+      state: countyState(req.county),
+      county: req.county,
+      source: "appraisal",
+      kind: "properties",
+      parcelId: req.parcel_id,
+    },
+    [{ name: "capture.zip", path: capture }],
+    {
+      capturedAt: mtime.toISOString(),
+      tool: mechanism === "existing" ? "oracle runtime capture" : `oracle runtime capture (${mechanism})`,
+      request: captureSourceRequest(capture) as Record<string, unknown> | null,
+    },
+  );
+  return `s3://${archived.bucket}/${archived.prefix}/`;
 }
 
 /**

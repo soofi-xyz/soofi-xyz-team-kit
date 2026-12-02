@@ -20,6 +20,7 @@ import { pathToFileURL } from "node:url";
 
 import AdmZip from "adm-zip";
 
+import { permitProfileRegistry } from "../../src/counties/permit-profiles.mjs";
 import { countyEnv, countyOnlyEnv, envFlag, RUNTIME_DIR } from "./config.ts";
 import { normalizeSourceRequest, type SourceRequest } from "./source-request.ts";
 import { dataPath, exists, promote, sha256File, temporaryPathFor } from "./storage.ts";
@@ -106,6 +107,24 @@ async function firstExisting(candidates: string[]): Promise<string | null> {
     if (await exists(candidate)) return candidate;
   }
   return null;
+}
+
+/**
+ * Lowercase two-letter state of a county, for the prepare archive key:
+ * `COUNTY_STATE_<COUNTY>`, else the county permit profile's `stateCode`.
+ */
+export function countyState(county: string): string {
+  const registry = permitProfileRegistry as {
+    countyKeys: readonly string[];
+    require(county: string): { stateCode: string };
+  };
+  const state =
+    countyOnlyEnv("COUNTY_STATE", county) ??
+    (registry.countyKeys.includes(county) ? registry.require(county).stateCode : undefined);
+  if (!state) {
+    throw new Error(`no state for ${county}: set COUNTY_STATE_${county.toUpperCase().replaceAll("-", "_")}=<two letters>`);
+  }
+  return state.toLowerCase();
 }
 
 /** `palm-beach` → `Palm Beach` unless COUNTY_NAME_<COUNTY> says otherwise. */

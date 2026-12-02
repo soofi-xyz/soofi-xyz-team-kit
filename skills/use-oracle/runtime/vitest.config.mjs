@@ -4,6 +4,8 @@ export default defineConfig({
   test: {
     globals: false,
     environment: "node",
+    // Unit tests never write to the prepare archive bucket.
+    env: { PREPARE_ARCHIVE: "off" },
     include: ["tests/**/*.test.{mjs,ts}"],
     exclude: ["**/node_modules/**"],
     testTimeout: 30000,

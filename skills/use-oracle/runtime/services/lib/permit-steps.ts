@@ -18,10 +18,12 @@ import { routePermitJurisdiction } from "../../src/permits/normalization.mjs";
 import { artifactPaths } from "../../src/permits/storage.mjs";
 import {
   loadPermitRoutingHook,
+  countyState,
   resolveEligibilityPolicy,
   resolvePermitAdapterOptions,
 } from "./county-config.ts";
 import { gate } from "./limits.ts";
+import { archivePrepare, prepareArchiveEnabled } from "./prepare-archive.ts";
 import { type Eligibility, FILES, writeEligibility } from "./parcel-steps.ts";
 import {
   atomicWriteJson,
@@ -75,6 +77,7 @@ type HarvestStatus = {
   status: "done" | "failed" | "blocked" | "unrouted";
   parcelIdentifier: string;
   jurisdictionKey: string;
+  completedAt?: string;
 };
 
 type HarvestResult = { status: HarvestStatus; records: HarvestRecord[]; failures: HarvestFailure[] };
@@ -243,6 +246,7 @@ export async function harvestOneParcel(req: {
     status: string;
   };
   const raw = await readJsonIfExists<{
+    mode?: string;
     references?: Array<{ sourceRecordId: string; permitNumber?: string | null }>;
     failures?: HarvestFailure[];
   }>(files.raw);
@@ -274,6 +278,26 @@ export async function harvestOneParcel(req: {
     },
   });
   await atomicWriteJson(statusPath, status);
+  // The portal response is this parcel's permit download: archive it under
+  // permits-<jurisdiction>. A bulk-linked read is skipped: its source files
+  // are archived once as a bulk capture (reference/prepare-archive.md).
+  if (prepareArchiveEnabled() && harvested.status === "done" && raw && raw.mode !== "bulk-linked") {
+    await archivePrepare(
+      {
+        state: countyState(req.county),
+        county: req.county,
+        source: `permits-${harvested.jurisdictionKey}`,
+        kind: "properties",
+        parcelId: req.parcel_id,
+      },
+      [{ name: "raw.json", path: files.raw }],
+      {
+        capturedAt: harvested.completedAt ?? new Date().toISOString(),
+        tool: `permit adapter ${adapterKey ?? harvested.jurisdictionKey}`,
+        notes: `permit parcel identifier ${harvested.parcelIdentifier}`,
+      },
+    );
+  }
   if (transientFailures > 0) {
     // Never record a transient failure as done: retry with backoff, then pause.
     throw new TransientPermitError(

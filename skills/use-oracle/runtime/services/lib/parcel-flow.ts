@@ -14,7 +14,9 @@ import { cliIdentity } from "./cli.ts";
 import { resolveTransformConfig } from "./county-config.ts";
 import type { LedgerRecordInput } from "./ledger-state.ts";
 import { countyGate } from "./limits.ts";
+import { prepareArchiveEnabled } from "./prepare-archive.ts";
 import {
+  archiveParcelCapture,
   captureParcel,
   markDead,
   markFailed,
@@ -82,6 +84,11 @@ export async function processParcel(io: StepIO, req: ParcelRequest): Promise<Par
     );
     await io.record({ parcel_id, stage: "capture", status, reason: captured.reason });
     return { parcel_id, status, reason: captured.reason };
+  }
+
+  // 1b. Every capture goes to the prepare archive bucket (on unless PREPARE_ARCHIVE=off).
+  if (prepareArchiveEnabled()) {
+    await io.run("archive-capture", () => archiveParcelCapture(req, dir, captured.mechanism));
   }
 
   // 2. Transform from the stored capture; skipped when capture hash + version match.

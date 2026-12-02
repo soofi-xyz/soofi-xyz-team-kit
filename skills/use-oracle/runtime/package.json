@@ -42,6 +42,7 @@
     "reconcile": "node --env-file-if-exists=.env bin/reconcile-county.mjs",
     "enqueue": "node --env-file-if-exists=.env bin/enqueue-parcels.ts",
     "enqueue:permits": "node --env-file-if-exists=.env bin/enqueue-permits.ts",
+    "archive": "node --env-file-if-exists=.env bin/archive-prepare.ts",
     "status": "node --env-file-if-exists=.env bin/oracle-status.ts",
     "ramp": "node --env-file-if-exists=.env bin/ramp-scope.ts",
     "scope-cap": "node --env-file-if-exists=.env bin/scope-cap.ts",
