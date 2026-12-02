@@ -23,10 +23,12 @@ import { countyLedger } from "./ledger.ts";
 import { envInt } from "./lib/config.ts";
 import { IDEMPOTENCY_RETENTION_MS } from "./lib/flow-control.ts";
 import {
+  archivePermitHarvest,
   buildEligibleIndex,
   harvestOneParcel,
   permitLedgerRecord,
 } from "./lib/permit-steps.ts";
+import { prepareArchiveEnabled } from "./lib/prepare-archive.ts";
 import { assertCounty, assertJobId, dataPath } from "./lib/storage.ts";
 
 const MINUTE = 60_000;
@@ -79,6 +81,12 @@ export const permitHarvest = restate.service({
       const status = await ctx.run("harvest", () =>
         harvestOneParcel({ county: req.county, jobId: req.jobId, parcel_id: req.parcel_id }),
       );
+      // Every finished harvest (done, blocked, failed; live or bulk-linked) goes
+      // to the prepare archive as its own step, so an upload retry never
+      // refetches the portal (reference/prepare-archive.md).
+      if (prepareArchiveEnabled()) {
+        await ctx.run("archive", () => archivePermitHarvest(status));
+      }
       await ctx
         .objectClient(countyLedger, `${req.county}-${req.jobId}`)
         .record(permitLedgerRecord(status));
