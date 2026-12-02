@@ -48,9 +48,11 @@ stage 3.
 ## Mine exit check and stops
 
 Leave stage 1 only when the mined count is within 2% of the official parcel count, or the
-cause of the gap is written down in the county findings. Stop and alert a Prism Team Member
-when the data is only for sale, needs a purchase, form or records request, hits a lexicon
-gap, or the count gap is unexplained or above 100% of the official count.
+cause of the gap is written down in the county findings. Data that is only for sale or
+needs a purchase, form, or records request is never mined: record it blocked with
+`blocked_reason: paid` or `request-only` and count it as an explained gap. Stop and alert a
+Prism Team Member when the parcel backbone itself is paid or request-only, a lexicon gap
+appears, or the count gap is unexplained or above 100% of the official count.
 
 ## How the Console sees progress
 
@@ -149,6 +151,7 @@ Columns (15, in exact order):
 - `access_status`: `active` | `blocked_captcha` | `blocked_login` | `custodian_only` | `unavailable`.
   `blocker_reason` is required when `access_status != active` and must be blank when `active`.
 - `source_type`: `city_portal` | `county_portal` | `county_gis` | `open_data` | `file_archive` | `assessor_page` | `records_request` | `other`.
+  A `records_request` source is registered as blocked only; Oracle never files the request.
 - `harvest_mode`: `date_desc` | `bulk` | `per_parcel` | `file_archive` | `unknown`;
   `date_basis`: `issue` | `application` | `completion` | `any` | `none`.
 - `target_from_date` / `target_to_date`: ISO `YYYY-MM-DD` (leave `target_to_date` blank for
@@ -214,7 +217,7 @@ and the **Local** filter pill before Atlas publication.
 
 The Console's **Mortgages by source** tab (`mortgage-sources` report) tracks every county's
 Clerk/Recorder mortgage source — active portals, CAPTCHA/login-blocked portals, and
-custodian-only/records-request counties — with **Documents** downloaded, **Extracted**,
+custodian-only, paid or request-only counties (recorded as blocked, never requested or bought) — with **Documents** downloaded, **Extracted**,
 **Index records**, **Doc coverage %**, and **In Persist** loan counts.
 
 1. **Register every discovered or blocked recorder source** in

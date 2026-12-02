@@ -15,8 +15,8 @@ from a later extraction step. Link each record to its parcel from the index firs
 Read `skills/use-oracle/reference/source-access.md` before probing any recorder.
 Accepting a site disclaimer needs the operator's yes, once per site. Never solve,
 bypass or automate past a CAPTCHA (visible or invisible reCAPTCHA v2/v3) and never
-scrape a site whose terms forbid robots: route those counties to a records request or a
-data purchase (section 6).
+scrape a site whose terms forbid robots: record those counties as blocked (section 6).
+Never request or buy their records.
 
 ## 1. Commands
 
@@ -193,17 +193,19 @@ Before a full run, and whenever a yield looks low:
 
 ## 6. Counties behind a CAPTCHA, paywall or terms
 
-Do not automate these. Write the request and hand it to the operator to send.
+Do not automate these, and do not request or buy their records: Oracle mines only free,
+public data that does not have to be requested. Record each as blocked on the Console
+**Mortgages by source** tab and move on.
 
-| County | Block | Route |
+| County | Block | `blocked_reason` |
 |---|---|---|
-| Wake NC | reCAPTCHA v2 on rodrecords.wake.gov | Public records request (wakecounty.nextrequest.com; cc rodindexing@wake.gov) for a DEED OF TRUST index export plus a recurring extract |
-| Clark NV | Invisible reCAPTCHA v3 on every Acclaim search | Recorder daily Official Records Index FTP feed plus a backfile quote (RecWeb@ClarkCountyNV.gov), or a JustFOIA request |
-| Cobb GA | Invisible reCAPTCHA v3 on the clerk's LandmarkWeb search | Georgia Open Records request to GSCCCA, or to the Cobb clerk |
-| Fulton, Gwinnett GA | GSCCCA only; terms forbid robots and compiling data | One Open Records request to GSCCCA (AG Opinion 2012-5) for counties 33, 60, 67, instrument SECURITY DEED |
+| Wake NC | reCAPTCHA v2 on rodrecords.wake.gov | `captcha` |
+| Clark NV | Invisible reCAPTCHA v3 on every Acclaim search; bulk index is a paid feed | `captcha`, `paid` |
+| Cobb GA | Invisible reCAPTCHA v3 on the clerk's LandmarkWeb search | `captcha` |
+| Fulton, Gwinnett GA | GSCCCA only; terms forbid robots and compiling data | `terms-forbid` |
 
-For a new county, the free parcel files (Wake `RealEstData`, Clark Assessor files) give
-the parcel spine for linking once the index arrives.
+If a free public index route appears later (no request, no fee), mine it then; the free
+parcel files (Wake `RealEstData`, Clark Assessor files) give the parcel spine for linking.
 
 ## 7. Report
 
