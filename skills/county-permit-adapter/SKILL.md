@@ -296,6 +296,15 @@ service's inactivity/abort timeouts raised (`durable-workflow-builder` rule 3) o
 vendor work split into journaled search → list → detail steps so no single `ctx.run`
 exceeds the window.
 
+### Portals that judge the browser
+
+When a permit portal passes in a normal browser but challenges Playwright or headless
+Chrome (OpenGov Turnstile, invisible reCAPTCHA, a reCAPTCHA checkbox per search), do not
+build the vendor module on a launched browser. Harvest it as a bulk snapshot through a
+the operator's own headed browser and real profile, as
+[`real-browser-session`](../real-browser-session/SKILL.md) describes, and link the snapshot
+with `PERMIT_BULK_DIR_<COUNTY>`. Never solve a challenge from code; the operator ticks it.
+
 ## Testing before a full run
 
 - Unit-test the module with vitest against captured fixture HTML/JSON from
