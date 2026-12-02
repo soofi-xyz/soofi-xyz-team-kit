@@ -297,6 +297,14 @@ separate, and stop. Do not continue into the pipeline below.
   window. Use it for discovery and cross-checks, or as the source only for a
   jurisdiction readiness records as `issuer_portal_minable: false`. Never publish it as
   the whole county's permits.
+- Open every permit's detail page when the search results do not show its dates. Many
+  portals list only the permit number (sometimes with type or status) and keep the
+  application, issue, final and completion dates, the description and the contractor
+  behind a link to a details page. Follow that link for every result, capture the detail
+  page as the raw record, and take the dates from it. A list row with no date is not an
+  undated permit until its detail page was opened and showed no date; never drop or
+  count it as undated from the list alone. Check this on the first sample of every new
+  source, before sizing or running the harvest.
 - Readiness sets what you publish. If readiness lists minable issuing portals, the
   permit group covers only the jurisdictions harvested from their issuers, and permit
   availability stays `supported_partial` until every minable issuer is harvested or

@@ -166,6 +166,11 @@ For every page type (search results, detail page, each tab):
 4. Document per source: required session/bootstrap steps, endpoints + required
    headers/params, which artifacts need a real browser vs a modified plain request, and
    the performance/concurrency measurements that support or reject full ingestion.
+5. Compare a search-results row with the detail page of the same permit. When the
+   results show only the permit number (or number, type and status) and the dates,
+   description or contractor sit behind the result's link, record the source as
+   `detail_page_required` with the detail URL pattern, and size the harvest as one
+   search plus one detail request per permit.
 
 This inventory feeds `build-county-transform` — fields missed here become silent
 coverage gaps later.
