@@ -258,6 +258,14 @@ custodian-only, paid or request-only counties (recorded as blocked, never reques
      runs also surface automatically.
    - Push with `county-coverage-autopush.sh` and `gh workflow run county-coverage.yml -R prismteam-ai/meet-backfill-progress-report`
      (which triggers a `mortgage-sources` refresh right after uploading changed CSVs).
+3. **Live fleet counts go to S3, not git.** The local `progress.json` above and this git
+   catalog are the reviewed registry and per-machine artifact. For the live per-county-year
+   download/harvest counts that the Console **Data Mining** dashboard aggregates across many
+   operators at once, write the shared S3 progress store
+   (`s3://elephant-mortgage-documents-904370092316/progress/<county>-<year>.json`, each
+   harvester overwriting its own county-year key) — see
+   `../../mortgage-index-harvest/reference/progress-store.md`. Git/PRs are reserved for
+   reviewed code and config, not high-frequency operational counts.
 
 ## In every status and required report
 

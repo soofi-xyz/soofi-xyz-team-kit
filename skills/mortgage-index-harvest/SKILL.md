@@ -146,6 +146,29 @@ is left. The full method, rules and measurements are in
 - Verify a sample against documents before trusting a county's links. Fetch documents for
   unlinked records only when the operator asks for document work.
 
+## 3d. Live progress to the shared S3 store
+
+Many operators mine different counties on different machines at once. So one Console **Data
+Mining** dashboard can aggregate the whole fleet, each harvester writes **one small JSON per
+county-year** to a deterministic key in the same bucket that holds the documents:
+
+```text
+s3://elephant-mortgage-documents-904370092316/progress/<county>-<year>.json
+```
+
+with at least `{ county, year, downloaded, indexTotal, lastUpdatedUtc, owner }` (`owner` =
+the operator/machine). Each update **overwrites its own county-year key** (a plain
+PutObject), so concurrent harvesters on different counties never conflict — no shared file,
+no merge, no race. Write it periodically during a run (piggyback on `worker-run.sh`'s
+5-minute log-sync, or every ~10%) and once on completion. The dashboard lists only the tiny
+`progress/` prefix and aggregates, instead of a slow full LIST of the `documents/` tree.
+
+This is the **live operational feed only**; the reviewed source catalog and published stage
+coverage still go by PR to `prismteam-ai/meet-backfill-progress-report` (section 7). Local-
+only `progress.json` can't be read across machines, and git/PRs are for reviewed code and
+config, not high-frequency counts. Full convention, schema, rejected alternatives and the
+tooling follow-up: [`reference/progress-store.md`](reference/progress-store.md).
+
 ## 4. Known traps
 
 - **Texas offset cap.** publicsearch.us rejects any offset at or beyond 10,000
@@ -222,4 +245,6 @@ Also register every discovered or blocked county recorder in
 (`index_records`, `documents_downloaded`, `documents_extracted`, `status`, dates, `note`)
 before pushing coverage per
 [`../use-oracle/reference/pipeline-reporting.md`](../use-oracle/reference/pipeline-reporting.md)
-so document counts appear on the Console **Mortgages by source** tab.
+so document counts appear on the Console **Mortgages by source** tab. That git catalog is
+the reviewed registry; for the live per-county-year counts the **Data Mining** dashboard
+aggregates across the fleet, write the shared S3 progress store instead (section 3d).
