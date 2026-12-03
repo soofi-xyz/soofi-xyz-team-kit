@@ -35,7 +35,7 @@ attaches a new `callback.task_token` nor resends the reply. So:
 
 ## Wait in rounds
 
-Templates are capped at `TimeoutSeconds` 86400, and a `Batch` item inherits it.
+Templates are capped at `TimeoutSeconds` 604800 (7 days), and a `Batch` item inherits it.
 Await a person in rounds shorter than the run: each round is a fresh Connect job
 (round and redrive count in the transaction id) whose poll ends with
 `PollExhausted` before the step's `TimeoutSeconds`. Treat `PollExhausted` and

@@ -619,7 +619,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 11613,
+      "bytes": 11936,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 666235,
+      "library_pinned_bytes": 667380,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3713,7 +3713,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 666235,
+      "library_pinned_bytes": 667380,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -4141,13 +4141,13 @@
       "references": []
     },
     "build-system-product": {
-      "bytes": 100102,
+      "bytes": 100539,
       "files": 26,
       "flags": {
         "python3": [
           "skills/build-system-product/SKILL.md:253",
-          "skills/build-system-product/reference/contracts.md:112",
-          "skills/build-system-product/reference/contracts.md:113",
+          "skills/build-system-product/reference/contracts.md:117",
+          "skills/build-system-product/reference/contracts.md:118",
           "skills/build-system-product/reference/mock-scenarios.md:52",
           "skills/build-system-product/reference/worked-example-sale-availability.md:11"
         ]
@@ -4440,7 +4440,7 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 46552,
+      "bytes": 47241,
       "files": 9,
       "flags": {
         "python3": [
