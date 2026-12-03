@@ -103,10 +103,46 @@ and by year.
 5. **Human review:** a person checks a random 30 linked records per county, per evidence
    tier, before any bulk load. Fix and re-run on failure.
 
-## 7. Where the output goes
+## 7. End-to-end flow per mortgage
 
-Team direction, 2026-12-03: mortgage metadata goes through this transform and then the
-normal publication path, built as its own deterministic System (harvest → transform →
-publish → Persist), not inside an Oracle run. Until the System and the lexicon gaps in
-section 5 are in place, stop after validation and the review, and report. Do not start
-Persist loads.
+Once a county's harvest and matching rules are chosen (`transaction-harvest.md` §2–3) and
+its transform passes section 6, every mortgage runs through the same five steps. The unit
+is **one recorded mortgage (one instrument)**, not a property: a property can carry many
+mortgages, and some mortgages never link to a property. A county run is this flow over
+every mortgage in a date window; each new day of recordings flows through it the same way.
+
+Every step is idempotent. It writes its output to a fixed key, records what it was built
+from, and skips when that record still matches, so a run can stop and resume anywhere,
+and a re-run changes only what changed.
+
+| Step | Input | Output (fixed key) | Skip when |
+|---|---|---|---|
+| 1. Index | The county's clerk sources, every field on the inventory | The mortgage's clerk row and its closing documents (deed and others), in the run's date-window files `enrich/<county>/<run>/…` | The window file is ready and its sha256 matches |
+| 2. Store | Step 1 rows; `documents/<ST>/<county>/<year>/<instrument>/` | PDF in S3 already: back up `index.json` once to `index-backups/…`, add `clerk` + `transaction`, keep every original key. PDF absent: download `document.pdf` and write the same full `index.json` | `index.json` carries this run's `parserVersion` |
+| 3. Transform | `index.json` + the county's Atlas tables at a pinned CID + the transform version | `transform/<ST>/<county>/<year>/<instrument>/records.json` (lexicon `loan`, and `property_has_loan` when linked) and `link.json` (decided parcel or unlinked reason, methods, evidence, conflicts, and the sha256 of the inputs) | The inputs sha256 in `link.json` equals sha256(`index.json`) + Atlas CID + transform version |
+| 4. Validate | `records.json` | `validation.json` beside it (no error rows, lexicon manifest version) | It already passed for the same `records.json` sha256 |
+| 5. Persist | `records.json` | `persist.json` beside it (validate and ingest responses, content sha256, time) | `persist.json` shows the same content sha256 ingested |
+
+Rules for the flow:
+
+- **Unlinked mortgages still flow.** They emit a `loan` without `property_has_loan`, and
+  `link.json` keeps the reason. When Atlas is refreshed or a rule improves, re-run step 3;
+  only mortgages whose inputs changed rebuild.
+- **Never write back into the clerk record.** The parcel lives only in step 3's output.
+- **Persist is append-only.** Existing vertices cannot gain properties, so a correction is a
+  new vertex or edge, never an edit. `property_has_loan` targets the Persist property that
+  the Atlas parcel already loaded.
+- **Per-run summary:** `transform/<ST>/<county>/_runs/<run>.json` with counts per step
+  (indexed, enriched, downloaded, skipped, linked by method, unlinked by reason, validated,
+  ingested), the Atlas CID and its last sale date.
+- **Progress:** keep writing `progress/<county>-<year>.json` (`SKILL.md` §3d).
+
+Who runs which steps:
+
+- **Oracle** runs steps 1–4 for a county on the miner's machine or a worker, then reports
+  and stops. It does not run step 5.
+- **The mortgage System**, a deterministic flow built with the System product (Zygarde
+  builds the flow, Celebi configures the outcome), runs all five steps on a schedule,
+  including step 5. Persist loads are released by a Prism Team Member, as for county data.
+  Until that System exists and the lexicon gaps in section 5 are closed, nothing is
+  loaded.
