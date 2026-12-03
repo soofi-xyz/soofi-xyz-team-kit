@@ -69,7 +69,8 @@
     }
   },
   "s3_buckets": [
-    "oracle-prepare"
+    "oracle-prepare",
+    "system-repair"
   ],
   "secrets": [
     "PRISM_API_KEY"
