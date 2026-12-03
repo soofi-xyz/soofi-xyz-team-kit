@@ -13,9 +13,9 @@ only. (Reading documents for loan terms is a separate step: `SKILL.md` section 3
 
 | Input | What | Where |
 |---|---|---|
-| Enriched `index.json` | One per mortgage, with `clerk` and `transaction` sections ([`transaction-harvest.md`](transaction-harvest.md) §4) | `s3://<bucket>/documents/<ST>/<county>/<year>/<instrument>/index.json` |
+| Enriched `index.json` | One per mortgage, with `clerk` and `transaction` sections ([`transaction-harvest.md`](transaction-harvest.md) §6) | `s3://<bucket>/documents/<ST>/<county>/<year>/<instrument>/index.json` |
 | Atlas county tables | `property`, `parcel`, `address`, `deed`, `sales_history`, `property_has_sales_history`, `sales_history_has_deed`, and `person`, `company`, `sales_history_has_person`, `sales_history_has_company` where the county has them | The county group's published tables CID (Atlas index → `groups.county.tables`), fetched through a public gateway or `elephant-cli export-tables` |
-| County profile | Instrument-key parser, name stop-lists, legal parser variant, closing rule | `counties/<county>/mortgage-link.json` (or the transform's config) |
+| County profile | Instrument-key parser, name stop-lists, legal parser variant, and the closing and matching rules chosen by measurement ([`transaction-harvest.md`](transaction-harvest.md) §3) | `counties/<county>/mortgage-link.json` (or the transform's config) |
 
 Record the Atlas tables CID and the roll's last sale date in every run's output.
 Mortgages recorded after that date cannot link through a deed until Atlas is refreshed.

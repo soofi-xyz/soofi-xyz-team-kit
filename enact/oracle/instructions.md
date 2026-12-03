@@ -421,9 +421,12 @@ separate, and stop. Do not continue into the pipeline below.
   `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and record counties
   with no free public route as blocked (no records request, no purchase).
 - Linking mortgages to parcels or building the mortgage transform:
-  `mortgage-index-harvest` §3c and §3e. Link from a property field or the deed from the
-  same closing (transaction id, or neighbour whose buyer is the borrower); never from a
-  name alone or the plain neighbouring deed; never by reading the document.
+  `mortgage-index-harvest` §3c and §3e. For each county, first discover every field its
+  clerk site publishes and choose the matching rule by measuring the candidates yourself;
+  the team's per-county findings are the starting recommendation, not the answer. Link
+  from a property field or the deed from the same closing (transaction id, or neighbour
+  whose buyer is the borrower); never from a name alone or the plain neighbouring deed;
+  never by reading the document.
 - Public publish: `use-oracle` and `car-publication.md` only.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.

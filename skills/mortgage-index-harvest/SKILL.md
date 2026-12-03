@@ -193,20 +193,24 @@ tooling follow-up: [`reference/progress-store.md`](reference/progress-store.md).
 Decided 2026-12-03; restart every covered county this way. Full method:
 [`reference/transaction-harvest.md`](reference/transaction-harvest.md).
 
-1. **Harvest the closing.** Pull the mortgage and every document that can share its
-   closing (deeds always), keeping every field the portal returns. Each county's closing
-   rule and deed doc-type codes are in that reference's section 3.
-2. **Skip what is stored, enrich it anyway.** If
+1. **Discover, then choose.** Before harvesting a county, walk every public route of
+   its clerk site and write a field inventory (section 2 of that reference), then test
+   the candidate matching signals on a two-week sample and adopt only rules at 96%
+   agreement or better (section 3). The team's per-county findings (section 5) are the
+   starting recommendation and the result to beat, not a substitute for your own check.
+2. **Harvest the closing.** Pull the mortgage and every document that can share its
+   closing (deeds always), keeping every field on the inventory.
+3. **Skip what is stored, enrich it anyway.** If
    `documents/<ST>/<county>/<year>/<instrument>/` exists, do not download the document:
    back up its `index.json` to `index-backups/…`, then add the `clerk` and `transaction`
    sections, keeping every original key. Otherwise download it and write the same full
    `index.json`.
-3. **Transform: match and convert.** One deterministic script per county reads the
+4. **Transform: match and convert.** One deterministic script per county reads the
    enriched `index.json` files and the county's Atlas tables (pinned by CID), links each
    mortgage through the evidence ladder, and writes lexicon `loan` and `property_has_loan`
    records plus a link record per mortgage. How to build and prove it:
    [`reference/mortgage-transform.md`](reference/mortgage-transform.md).
-4. **Publish as a System.** Harvest → transform → publication → Persist is built as its
+5. **Publish as a System.** Harvest → transform → publication → Persist is built as its
    own deterministic System, not inside an Oracle run. Until it exists and the lexicon
    gaps are closed, stop after validation and the 30-record review.
 

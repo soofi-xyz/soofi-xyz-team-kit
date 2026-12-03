@@ -11,8 +11,13 @@ is **not downloaded again**, but its `index.json` is still **enriched** with eve
 the harvest brings back. A document we already have and one downloaded today end with the
 same full `index.json`.
 
-Fit every step to the county's own metadata. There is no universal rule: section 3 says
-what identifies a closing in each county.
+There is no universal rule. For every county, discover what its clerk publishes
+(section 2) and choose the matching rule by measuring it (section 3) yourself, before any
+harvest. Section 5 records what the team found on 2026-12-03 for each covered county: use
+it as the starting recommendation and the result to beat, then confirm or overturn it with
+your own discovery and measurement. Never copy it unchecked: portals change, and a field
+nobody found yet can beat it (Hillsborough's receipt number turned up in a legacy endpoint
+after the first harvest had missed it).
 
 ## 1. Why: what plain deed ±1 gets wrong
 
@@ -48,19 +53,74 @@ Rules that follow:
 - **The same minute is not enough.** Unrelated closings share a minute (Tarrant
   D225107813: a deed at +1 in the same minute, different buyer).
 - About 30–40% of mortgages are refinances, HELOCs or second mortgages with no deed in
-  their closing. Only a property field (section 4, step 1) links them.
+  their closing. Only a property field (a printed parcel number, the address or the legal) links
+  them.
 
-## 2. Flow per county
+## 2. Discover every field the clerk publishes
+
+Do this for every county before harvesting, and again when a portal changes. The goal is a
+**field inventory**: every field the public site exposes for mortgages and deeds, where it
+lives, and whether the harvester keeps it. Then harvest everything on that inventory.
+
+1. **Walk every public route**, in the real browser where the site needs one, one tab at
+   a time, at the usual pace:
+   - the search results grid, every column (not only the ones the harvester parses);
+   - the document detail page;
+   - the site's own background data calls (open the browser's network log: the JSON or
+     XHR behind the grid and the detail page often carries more than the page shows);
+   - other search modes (by name, book/page, date, doc type, parcel, legal);
+   - legacy, keyword or custom-query endpoints the site still serves (the clerk's own
+     pages call them, for example for a "released through" banner);
+   - cross-reference, "related documents" and marginal-reference links;
+   - free daily or bulk index files.
+2. **Look for these first**, because they decide how a mortgage can be linked:
+   - a transaction, receipt, package, batch, e-recording submission or envelope id shared
+     by documents recorded together;
+   - the recording time (to the second, the minute, or date only);
+   - a parcel, PIN, account or folio number, and the property address;
+   - structured legal: lot, block, subdivision, section, unit, plat or map book and page;
+   - every party with its role (all borrowers, not only the first), and the submitter or
+     return-to name.
+3. **Write the inventory** in the county's notes: field, example value, route, fill rate
+   on a sample day, kept or dropped. Extend the harvester to keep every field on it,
+   raw, next to the normalized fields.
+
+Stay inside the access rules: accept a disclaimer only with the operator's yes (once per
+site), never touch a CAPTCHA or challenge, never open document images to find metadata,
+stop on HTTP 403/429.
+
+## 3. Choose the matching rule by measurement
+
+1. **Take a sample:** about two weeks of recordings, all mortgages and all deeds, every
+   field from the inventory.
+2. **List the candidate signals** the inventory allows: a shared transaction or receipt
+   id; a deed next to the mortgage whose buyer is the borrower (within ±1, ±3, ±5); the
+   same recording time; the same submitter; a printed parcel number; the property address;
+   lot, block and subdivision against Atlas; the borrower as Atlas owner (confirmation
+   only).
+3. **Measure each candidate** against an independent signal it does not use (a printed
+   parcel number, or the mortgage's own legal or address matched to Atlas): coverage (the
+   share of mortgages it places) and agreement (the share it places on the same parcel as
+   the independent signal). Hand-check a few disagreements: often the independent signal
+   is the one that is wrong (spelling variants, replats, parent parcels).
+4. **Adopt a rule only at 96% agreement or better.** Order the adopted rules strongest
+   first, and record the measurements, the sample dates and the rejected candidates in
+   the county's notes. Compare with section 5: if you found less than the team did, find
+   out why before running.
+5. **Never adopt**, whatever they score: a borrower name on its own, the plain
+   neighbouring deed on its own, or the same minute on its own.
+
+## 4. Flow per county
 
 1. **Harvest the closing.** Pull the clerk's metadata for the mortgage and for every
    document that can share its closing: deeds always (warranty, special warranty,
    quitclaim, certificate of title, deed with doc stamps), and the other documents the
-   portal ties to the same transaction when it has a transaction id. Keep **every field**
-   the portal returns, raw, next to the normalized fields. Do not drop ids the current
-   normalizers drop (publicsearch `rsId`, `createdAt`, party types, `returnAddress`;
-   Mecklenburg's extra parties; Harris `outlot`).
-2. **Build each mortgage's closing** with the county rule in section 3. Record how it was
-   found (`transactionId` or `adjacent+buyer=borrower`), the transaction id when there is
+   portal ties to the same transaction when it has a transaction id. Keep **every field
+   on the county's inventory** (section 2), raw, next to the normalized fields. Do not drop
+   ids the current normalizers drop (publicsearch `rsId`, `createdAt`, party types,
+   `returnAddress`; Mecklenburg's extra parties; Harris `outlot`).
+2. **Build each mortgage's closing** with the rule you chose in section 3. Record how it
+   was found (`transactionId` or `adjacent+buyer=borrower`), the transaction id when there is
    one, and every related document.
 3. **Check the document store** for `documents/<ST>/<county>/<year>/<instrument>/`:
    - **Present:** do not download. Back up the current `index.json` once to
@@ -70,8 +130,7 @@ Rules that follow:
      `parserVersion` so the job is resumable.
    - **Absent:** download the document as before and write the same full `index.json`.
 4. **Transform** the enriched `index.json` files into lexicon records, linking each
-   mortgage to its parcel through the evidence ladder in section 4. How to build that
-   script: [`mortgage-transform.md`](mortgage-transform.md).
+   mortgage to its parcel through the evidence ladder. How to build that script: [`mortgage-transform.md`](mortgage-transform.md).
 
 Run clerk calls where the clerk answers (Duval and Hillsborough time out from outside the
 US: use a US EC2 worker with instance-initiated terminate; publicsearch.us needs the real
@@ -79,7 +138,10 @@ browser per `real-browser-session`). Pace at 1.5–2 s, save each date window to
 as it is fetched, resume by skipping saved windows, and stop on HTTP 403/429 or any
 challenge page.
 
-## 3. What identifies a closing, per county
+## 5. What we found per county (recommendations to re-verify)
+
+Starting points from the team's 2026-12-03 discovery and measurements. Re-run sections 2
+and 3 for each county; adopt these only once your own sample confirms them.
 
 | County | Transaction id? | Closing rule | Data to harvest beyond the mortgage |
 |---|---|---|---|
@@ -99,7 +161,7 @@ Maricopa's API answers HTTP 403 `"Document is blocked"` for some single restrict
 documents. Treat it as a stop until the operator decides whether a single blocked
 document may be skipped.
 
-## 4. The `index.json` after enrichment
+## 6. The `index.json` after enrichment
 
 ```json
 {
@@ -133,7 +195,7 @@ Enrichment already done (2026-12-03): Hillsborough 283,393 of 283,398 (`clerk` o
 Duval 245,034 in progress (`clerk` from the detail page and grid); Tarrant 2,391 of
 about 44,000. No county has a `transaction` section yet.
 
-## 5. Status and gaps per county (2026-12-03)
+## 7. Status and gaps per county (2026-12-03)
 
 | County | Index-only link rate today | Next |
 |---|---|---|
