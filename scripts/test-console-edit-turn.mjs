@@ -123,15 +123,33 @@ const lockfileText = (version, variant = "") => {
   ].join("\n");
 };
 
-// Stands in for `pnpm add -E --ignore-scripts <package>@<version>` against the environment's
-// registry: pins the package in package.json, writes the lockfile pnpm would (or the refused one
-// PNPM_VARIANT names) and installs the stand-in check.
+// Stands in for Build's `pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile` (which
+// answers 404 when PNPM_INSTALL_404 is set) and for `pnpm add -E --ignore-scripts <package>@<version>`
+// against the environment's registry: pins the package in package.json, writes the lockfile pnpm
+// would (or the refused one PNPM_VARIANT names) and installs the stand-in check.
 const PNPM = `#!/usr/bin/env node
 const fs = require("node:fs");
 const args = process.argv.slice(2);
+if (!process.env.PNPM_VIA_COREPACK) {
+  console.error("pnpm stand-in: run through corepack pnpm@10.14.0, not the sandbox's own pnpm");
+  process.exit(4);
+}
 fs.appendFileSync(process.env.PNPM_LOG, args.join(" ") + "\\n");
+const installCheck = () => {
+  fs.mkdirSync("node_modules/.bin", { recursive: true });
+  fs.copyFileSync(process.env.CONSOLE_APP_SOURCE, "node_modules/.bin/console-app");
+  fs.chmodSync("node_modules/.bin/console-app", 0o755);
+};
+if (args.join(" ") === "install --frozen-lockfile --ignore-scripts --ignore-pnpmfile") {
+  if (process.env.PNPM_INSTALL_404) {
+    console.error("ERR_PNPM_FETCH_404 GET @prism/console-app-kit: Not Found - 404");
+    process.exit(1);
+  }
+  installCheck();
+  process.exit(0);
+}
 if (args[0] !== "add" || args[1] !== "-E" || args[2] !== "--ignore-scripts" || args.length !== 4) {
-  console.error("pnpm stand-in: only add -E --ignore-scripts <package>@<version>");
+  console.error("pnpm stand-in: only Build's install, or add -E --ignore-scripts <package>@<version>");
   process.exit(2);
 }
 const at = args[3].lastIndexOf("@");
@@ -141,9 +159,21 @@ manifest.dependencies[name] = version;
 fs.writeFileSync("package.json", JSON.stringify(manifest, null, 2) + "\\n");
 const lockfileText = ${lockfileText.toString()};
 fs.writeFileSync("pnpm-lock.yaml", lockfileText(version, process.env.PNPM_VARIANT));
-fs.mkdirSync("node_modules/.bin", { recursive: true });
-fs.copyFileSync(process.env.CONSOLE_APP_SOURCE, "node_modules/.bin/console-app");
-fs.chmodSync("node_modules/.bin/console-app", 0o755);
+installCheck();
+`;
+
+// Stands in for corepack: runs the pnpm stand-in only for the pnpm Build uses, so a turn that
+// reached for another pnpm fails here as a newer pnpm's release-age policy would fail it there.
+const COREPACK = `#!/usr/bin/env node
+const { spawnSync } = require("node:child_process");
+const path = require("node:path");
+const [tool, ...args] = process.argv.slice(2);
+if (tool !== "pnpm@10.14.0") {
+  console.error("corepack stand-in: only pnpm@10.14.0, not " + tool);
+  process.exit(3);
+}
+const pnpm = spawnSync(path.join(__dirname, "pnpm"), args, { stdio: "inherit", env: { ...process.env, PNPM_VIA_COREPACK: "1" } });
+process.exit(pnpm.status ?? 1);
 `;
 
 class World {
@@ -158,6 +188,7 @@ class World {
     this.pnpmLog = path.join(this.root, "pnpm.log");
     this.bin = path.join(this.root, "bin");
     write(path.join(this.bin, "pnpm"), PNPM, 0o755);
+    write(path.join(this.bin, "corepack"), COREPACK, 0o755);
     write(path.join(this.root, "console-app"), CONSOLE_APP, 0o755);
     writeFileSync(this.pnpmLog, "");
     this.clone = path.join(this.root, "work", "clone");
@@ -214,6 +245,7 @@ class World {
       PNPM_LOG: this.pnpmLog,
       CONSOLE_APP_SOURCE: path.join(this.root, "console-app"),
       PNPM_VARIANT: this.pnpmVariant ?? "",
+      PNPM_INSTALL_404: this.install404 ? "1" : "",
       HOME: this.home,
       GIT_CONFIG_NOSYSTEM: "1",
       GIT_TERMINAL_PROMPT: "0",
@@ -773,6 +805,32 @@ test("begin refuses a branch that does not descend from the installed commit", a
 
 const KIT = "@prism/console-app-kit";
 const pins = (w, rev, file = "package.json") => JSON.parse(w.git(w.clone, "show", `${rev}:${w.appRoot}/${file}`)).dependencies[KIT];
+
+test("PASS: install runs Build's install with Build's pnpm through corepack, and the gate's check then runs", async (t) => {
+  const w = await world(t);
+  await w.begin({ install: false });
+  const installed = await w.turn(["install"]);
+  assert.equal(installed.status, 0, installed.stderr);
+  assert.deepEqual(installed.json, { installed: true, pnpm: "pnpm@10.14.0" });
+  assert.deepEqual(readFileSync(w.pnpmLog, "utf8").trim().split("\n"), ["install --frozen-lockfile --ignore-scripts --ignore-pnpmfile"]);
+
+  write(w.app("src/app.tsx"), 'export default function App() {\n  return "Installed";\n}\n');
+  w.commit("Edit after install");
+  const pushed = await w.turn(["push"]);
+  assert.equal(pushed.status, 0, pushed.stderr);
+  assert.deepEqual(w.checks(), ["check"], "console-app check ran from what install put in place");
+});
+
+test("BLOCK: install that answers 404 for the kit fails, says the kit bump recovers it, and changes nothing", async (t) => {
+  const w = await world(t);
+  await w.begin({ install: false });
+  w.install404 = true;
+  const refused = await w.turn(["install"]);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.stderr, /ERR_PNPM_FETCH_404/);
+  assert.match(refused.stderr, /a 404 for @prism\/console-app-kit above is the one failure the kit bump recovers from/);
+  assert.equal(w.git(w.clone, "status", "--porcelain"), "");
+});
 
 test("PASS: a 1.34.0 kit pin the registry lacks is bumped to the registry's kit by bump-kit, pushed, and carried by later turns", async (t) => {
   const w = await world(t);

@@ -45,8 +45,12 @@ guess one: answer `NEEDS-INFO` (below) naming what is missing.
    committed or not, is dropped. It prints `{ branch, startSha, baseSha, appRoot, dir }`:
    `startSha` is the commit the turn started from (`null` on the first turn) and
    `appRoot` the app's folder in the repository.
-2. **Install.** In `<dir>/<appRoot>`, install the dependencies exactly as the lockfile
-   pins them (`pnpm install --frozen-lockfile`). The sandbox already resolves
+2. **Install.** Run `node <skill>/scripts/edit-turn.mjs install`. It installs the
+   app's dependencies exactly as the lockfile pins them, the way Build does
+   (`pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile`), with Build's
+   pnpm through corepack (`corepack pnpm@10.14.0`). Never install with another pnpm,
+   `npx pnpm`, `corepack enable` or npm: a newer pnpm refuses a package published in
+   the last day, so it refuses a kit released that day. The sandbox already resolves
    `@prism/*` from the environment's `prism` registry with a read token: never run
    `aws codeartifact login` or write a registry file. When the install answers 404
    for the app's pinned `@prism/console-app-kit`, make
@@ -93,12 +97,12 @@ the repository pins another on purpose. The version is the text after
 `published here is`; the registry's other packages, such as packs, are versioned on
 their own and never take it.
 
-This step is only for recovering from that 404. When `pnpm install --frozen-lockfile`
+This step is only for recovering from that 404. When `edit-turn.mjs install`
 succeeds, the app's kit is in the registry: make no bump, whatever the prompt says,
 and go on with the turn as usual.
 
 Only when the app's `package.json` pins `@prism/console-app-kit` to an exact version
-**and** `pnpm install --frozen-lockfile` failed with 404 for it, take
+**and** `edit-turn.mjs install` failed with 404 for it, take
 `<kit_version>` from that prompt line, never guessed. When the prompt has no
 `- @prism (prism)` line, or has one that does not name `@prism/console-app-kit` and a
 version (a bare `- @prism (prism)`: the registry has no kit yet, and then no line of the
@@ -111,8 +115,8 @@ purpose" in this sense: the registry cannot install it. Otherwise run in the clo
 node <skill>/scripts/edit-turn.mjs bump-kit --kit-version <kit_version>
 ```
 
-It runs `pnpm add -E --ignore-scripts @prism/console-app-kit@<kit_version>` in
-`<appRoot>` (the kit and `console-app` need no install scripts; Build installs apps
+It runs `pnpm add -E --ignore-scripts @prism/console-app-kit@<kit_version>` with the
+same pinned pnpm as `install` in `<appRoot>` (the kit and `console-app` need no install scripts; Build installs apps
 the same way) and accepts the result only when:
 
 - `package.json` changed only in the kit pin, and no other tracked file changed;
