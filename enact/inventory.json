@@ -2296,8 +2296,8 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 552891,
-      "files": 58,
+      "bytes": 570607,
+      "files": 60,
       "flag_counts": {
         "aws-profile": 6,
         "curl": 21,
@@ -4651,8 +4651,8 @@
       ]
     },
     "mortgage-index-harvest": {
-      "bytes": 32184,
-      "files": 3,
+      "bytes": 49900,
+      "files": 5,
       "flags": {
         "aws-profile": [
           "skills/mortgage-index-harvest/SKILL.md:42"
