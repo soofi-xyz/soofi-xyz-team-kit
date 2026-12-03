@@ -44,6 +44,18 @@ Read [batch concurrency](reference/batch-concurrency.md) before writing a `Batch
 state: the default of 4, a fixed `MaxConcurrency`, or `MaxConcurrency.$` from an
 invocation input, and how each is validated.
 
+## Batch repair with Enact (`FixWithAgent`)
+
+Read [batch repair with Enact](reference/batch-fix-with-agent.md) before adding
+`FixWithAgent` to a `Batch` state: raise template `TimeoutSeconds` (up to
+604800 s) above `AgentTimeoutSeconds` (default 28800 s), omit
+`ToleratedFailurePercentage` or set it to `100`, keep `States.*` out of
+`FixWithAgent.Context`, use `$$.Execution.Input.batchAttempt` for per-attempt
+idempotency keys, set `ResultsFormat: "OUTPUTS_JSONL"` for large batches, and
+verify the four environment prerequisites (`EnactNotifySigningSecretArn`,
+`PUT /enact/notify-hosts`, `EnactS3ReadRoleArn` + `PUT /enact/s3-buckets`, and
+the agent's `s3_buckets`).
+
 ## Failures and redrive
 
 Read [failures and redrive](reference/failures-and-redrive.md) before writing a
@@ -56,7 +68,7 @@ and a failed run is resumed with `POST /invocations/{id}/redrive`.
 Read [human waits](reference/human-waits.md) before a template waits on a person
 or on a Connect job: chain products step to step with no event hand-offs, never
 retry a `WaitForCallback` Connect step on timeout or 5xx, change its transaction
-id on redrive, and await in rounds under the 86400 s run cap.
+id on redrive, and await in rounds under the 604800 s (7-day) run cap.
 
 ## Invocation errors
 

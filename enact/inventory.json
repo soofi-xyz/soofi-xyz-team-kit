@@ -619,10 +619,10 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 11613,
+      "bytes": 11936,
       "files": 1,
       "flag_counts": {
-        "aws-profile": 1,
+        "aws-profile": 2,
         "curl": 3,
         "gh": 10,
         "python3": 11
@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 666235,
+      "library_pinned_bytes": 672262,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -2691,7 +2691,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 104298,
+      "bytes": 104656,
       "files": 9,
       "flag_counts": {
         "aws-profile": 69,
@@ -2729,7 +2729,7 @@
       ],
       "readonly": false,
       "requires_mcp": [],
-      "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in system MCP tools and read-only S3 profile oracle-prepare; no external remote MCP server is required.",
+      "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in system MCP tools and read-only S3 profiles oracle-prepare and system-repair; no external remote MCP server is required.",
       "secret_env_mentions": [
         "AWS_SESSION_TOKEN",
         "MARKETPLACE_API_KEY",
@@ -3705,7 +3705,7 @@
       "bytes": 22815,
       "files": 1,
       "flag_counts": {
-        "aws-profile": 1,
+        "aws-profile": 2,
         "curl": 3,
         "gh": 10,
         "python3": 11
@@ -3713,7 +3713,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 666235,
+      "library_pinned_bytes": 672262,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3752,8 +3752,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.219.2",
-  "kit_version": "0.219.2",
+  "enact_version": "1.219.3",
+  "kit_version": "0.219.3",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4141,13 +4141,13 @@
       "references": []
     },
     "build-system-product": {
-      "bytes": 100102,
+      "bytes": 100539,
       "files": 26,
       "flags": {
         "python3": [
           "skills/build-system-product/SKILL.md:253",
-          "skills/build-system-product/reference/contracts.md:112",
-          "skills/build-system-product/reference/contracts.md:113",
+          "skills/build-system-product/reference/contracts.md:117",
+          "skills/build-system-product/reference/contracts.md:118",
           "skills/build-system-product/reference/mock-scenarios.md:52",
           "skills/build-system-product/reference/worked-example-sale-availability.md:11"
         ]
@@ -4440,9 +4440,12 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 46552,
-      "files": 9,
+      "bytes": 51907,
+      "files": 10,
       "flags": {
+        "aws-profile": [
+          "skills/configure-system-product/reference/batch-fix-with-agent.md:33"
+        ],
         "python3": [
           "skills/configure-system-product/SKILL.md:31"
         ]

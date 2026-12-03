@@ -80,9 +80,14 @@ A `Batch` runs at most 4 items at once unless it sets `MaxConcurrency` (1 to
 For `MaxConcurrency.$` the compiler writes `$.steps.<Batch>.concurrency` at the
 batch's name (4 when the value is missing or null), checks it there and fails
 that state itself with `System.InvalidMaxConcurrency`, then runs
-`<Batch>.System.Map` with `MaxConcurrencyPath`. Step Functions caps a state name
-at 80 characters and a System step name is up to 64, so keep a new generated
-suffix to 16 characters.
+`<Batch>.System.Map` with `MaxConcurrencyPath`. A `Batch` may also set
+`FixWithAgent` to inspect failed items into `repair/<Step>/<mapRunId>/`, wake an
+Enact agent on `.waitForTaskToken` via HMAC-verified `POST /enact-callbacks/{callbackId}`,
+and reprocess only failed items with `$$.Execution.Input.batchAttempt` up to
+`MaxLoops` times (templates allow `TimeoutSeconds` up to 604800 s); see
+[batch repair with Enact](../../configure-system-product/reference/batch-fix-with-agent.md).
+Step Functions caps a state name at 80 characters and a System step name is up
+to 64, so keep a new generated suffix to 16 characters.
 
 Compiled state machines contain no `Fail` state, so a redrive
 (`POST /invocations/{id}/redrive`, Step Functions' `RedriveExecution`) resumes at
