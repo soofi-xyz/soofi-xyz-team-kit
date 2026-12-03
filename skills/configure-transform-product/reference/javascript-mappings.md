@@ -191,8 +191,9 @@ with `transaction.json` like:
 ```
 
 Use `s3Uri` for large reference tables instead of inlining them per transaction.
-Until `scripts/transform_api.py` supports `module` bodies and the transaction
-route, use the API directly as above and hand helper support to Kecleon.
+You can also validate, register (`--activate`), read back (`get --root`), and
+invoke `POST /transform/transactions` (`transaction`) directly with
+`skills/configure-transform-product/scripts/transform_api.py`.
 
 Inspect the returned `mapping` identity and digest, `counts` and `graph`, then
 check the document with Persist's `POST /persist/validate` before any ingest. For

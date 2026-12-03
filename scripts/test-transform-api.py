@@ -160,6 +160,92 @@ class TransformApiTests(unittest.TestCase):
         with mock.patch.dict("os.environ", {}, clear=True), self.assertRaises(SystemExit):
             transform_api.main(["list", "alpha-to-canon"])
 
+    def test_elephant_module_validate_register_activate_and_compare(self):
+        with tempfile.TemporaryDirectory() as elephant_root:
+            handler_src = "export async function handler() {}\n"
+            elephant_rule = {
+                "id": "county-archive-to-elephant-county",
+                "version": "1.0.0",
+                "status": "ENABLED",
+                "engine": "elephant",
+                "from": "county-archive",
+                "to": "elephant-county",
+                "inputs": [{"table": "archive", "format": "zip"}],
+                "output": {
+                    "shape": "merkle-dag",
+                    "format": "elephant-car",
+                    "options": {"dataGroup": "County"},
+                },
+                "module": {"path": "handler.js", "sha256": "0" * 64},
+            }
+            vdir = Path(elephant_root) / "mappings" / elephant_rule["id"] / "1.0.0"
+            vdir.mkdir(parents=True)
+            (vdir / "mapping.json").write_text(json.dumps(elephant_rule))
+            (vdir / "handler.js").write_text(handler_src)
+
+            digest = hashlib.sha256(handler_src.encode()).hexdigest()
+            code, calls, _ = self.run_cli(["validate", elephant_root])
+            self.assertEqual(code, 0)
+            self.assertEqual(calls[0][:2], ("POST", "https://api.example/v1/transform/mappings/validate"))
+            self.assertEqual(calls[0][3]["module"], {"handler.js": handler_src})
+            self.assertEqual(calls[0][3]["rule"]["module"]["sha256"], digest)
+            self.assertNotIn("queries", calls[0][3])
+
+            code, calls, _ = self.run_cli(["register", elephant_root, "--activate"], status=201)
+            self.assertEqual(code, 0)
+            self.assertEqual(
+                calls[0][:2],
+                ("PUT", "https://api.example/v1/transform/mappings/county-archive-to-elephant-county/versions/1.0.0"),
+            )
+            self.assertIs(calls[0][3]["activate"], True)
+            self.assertEqual(calls[0][3]["module"], {"handler.js": handler_src})
+
+            stored_rule = json.loads(json.dumps(elephant_rule))
+            stored_rule["module"]["sha256"] = digest
+            registered_payload = {
+                "ok": True,
+                "data": {
+                    "mapping_id": elephant_rule["id"],
+                    "version": "1.0.0",
+                    "rule": stored_rule,
+                    "files": [
+                        {
+                            "path": "mapping.json",
+                            "sha256": hashlib.sha256(
+                                json.dumps(stored_rule, separators=(",", ":")).encode()
+                            ).hexdigest(),
+                        },
+                        {"path": "handler.js", "sha256": digest},
+                    ],
+                },
+            }
+            code, _, result = self.run_cli(
+                ["get", elephant_rule["id"], "1.0.0", "--root", elephant_root],
+                responses=[(200, registered_payload)],
+            )
+            self.assertEqual(code, 0)
+            self.assertEqual(
+                [(r["path"], r["result"]) for r in result["comparison"]],
+                [("mapping.json", "content matches"), ("handler.js", "content matches")],
+            )
+
+    def test_transaction_subcommand(self):
+        tx_file = Path(self.tmp.name) / "tx.json"
+        tx_file.write_text(
+            json.dumps(
+                {
+                    "contractVersion": 3,
+                    "from": "county-archive",
+                    "to": "elephant-county",
+                    "inputs": {"archive": {"s3Uri": "s3://bucket/county/1.zip"}},
+                }
+            )
+        )
+        code, calls, _ = self.run_cli(["transaction", str(tx_file), "--transaction-id", "tx-1"])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls[0][:2], ("POST", "https://api.example/v1/transform/transactions"))
+        self.assertEqual(calls[0][3]["transaction_id"], "tx-1")
+
 
 if __name__ == "__main__":
     unittest.main()
