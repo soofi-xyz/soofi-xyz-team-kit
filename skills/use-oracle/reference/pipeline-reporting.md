@@ -32,8 +32,8 @@ stage 3.
   four at once. Oracle does not start loads.
 - **Side lane:** HOA data goes straight to Persist through `/persist/validate` and
   `/persist/ingest`; it never goes to Filebase, IPFS or Atlas. Mortgage data is not a side
-  lane: it is its own data group and runs these six stages like county data
-  (`mortgage-index-harvest/reference/mortgage-transform.md`).
+  lane: it is its own data group and runs stages 1–4 like county data, ending at the Atlas
+  publication (`mortgage-index-harvest/reference/mortgage-transform.md`).
 
 ## Before mining
 

@@ -213,10 +213,10 @@ Decided 2026-12-03; restart every covered county this way. Full method:
    property's directory with the property's seed. How:
    [`reference/mortgage-transform.md`](reference/mortgage-transform.md).
 5. **Publish like a county.** Run the `car-publication.md` sequence once for the mortgage
-   group and the six stages of `pipeline-reporting.md`: Local → IPFS → Atlas PR → IPNS →
-   Persist → Metrics. Oracle runs stages 1–3; a Prism Team Member releases the Persist
-   load. Until the lexicon's loan publication edges land, stop after the transform PR,
-   validation and the 30-record review.
+   group through stages 1–4 of `pipeline-reporting.md`: Local → IPFS → Atlas PR → IPNS.
+   The mortgage pipeline ends at the Atlas publication. Until the lexicon's loan
+   publication edges land, stop after the transform PR, validation and the 30-record
+   review.
 
 ## 4. Known traps
 

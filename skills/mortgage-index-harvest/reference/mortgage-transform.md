@@ -9,7 +9,7 @@ the pipeline is special to mortgages. Use the same skills and references the cou
 |---|---|---|
 | Build the transform | [`build-county-transform`](../../build-county-transform/SKILL.md): the loop, the output contract, validation, coverage proof, replay, the transform PR | Inputs, matching and lexicon mapping (sections 1–5 below) |
 | Publish | [`use-oracle/reference/car-publication.md`](../../use-oracle/reference/car-publication.md), once for the mortgage group | Section 6 below |
-| Report and hand over | [`use-oracle/reference/pipeline-reporting.md`](../../use-oracle/reference/pipeline-reporting.md): the six stages, the same rules | Section 7 below |
+| Report | [`use-oracle/reference/pipeline-reporting.md`](../../use-oracle/reference/pipeline-reporting.md): stages 1–4, the same rules | Section 7 below |
 
 The transform does two things in one deterministic script: it **matches** each recorded
 mortgage to an Atlas parcel, and it **converts** the mortgage into lexicon records inside
@@ -144,19 +144,15 @@ evidence method. Fix and re-run on failure.
 
 ## 7. Stages, owners and the current block
 
-The six stages of `pipeline-reporting.md` apply unchanged: **Local** (harvest, enrich,
-transform, validate, CAR, tables) → **IPFS** → **GitHub · Atlas** → **GitHub · IPNS** →
-**Persist · MCP** → **Persist · Metrics**. Oracle runs stages 1–3 and the miner merges the
-Atlas PR once `validate` is green; the publish job does stage 4; a Prism Team Member
-releases the Persist load (`atlas-county-persist-load`) and metrics. In every status report
-name the stage, mortgages indexed vs the portal's count, and mortgages linked ÷ indexed.
+Stages 1–4 of `pipeline-reporting.md` apply unchanged: **Local** (harvest, enrich,
+transform, validate, CAR, tables) → **IPFS** → **GitHub · Atlas** → **GitHub · IPNS**.
+Oracle runs stages 1–3 and the miner merges the Atlas PR once `validate` is green; the
+publish job does stage 4. The mortgage pipeline ends there: the group counts as published
+when the global IPNS index carries it. In every status report name the stage, mortgages
+indexed vs the portal's count, and mortgages linked ÷ indexed.
 
 **Blocked until the lexicon is ready.** Publishing the mortgage group needs its data-group
 schema and publication edges in the lexicon (`county_publication_has_loan`,
 `declared_loan_count`, and `loan_has_file` for the PDF link; lexicon PR #219). Until they
 land, stop after the transform PR, validation and the 30-record review, and report the gap
 as a lexicon blocker.
-
-Persist already holds about 456,000 `loan` vertices from an earlier direct load (Duval and
-Hillsborough), some linked to parent parcels. Do not load over them; Persist only appends,
-so corrections need a plan agreed with a Prism Team Member.
