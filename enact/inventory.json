@@ -689,7 +689,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 779312,
+      "library_pinned_bytes": 781027,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3253,7 +3253,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 779312,
+      "library_pinned_bytes": 781027,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3700,8 +3700,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.216.0",
-  "kit_version": "0.216.0",
+  "enact_version": "1.217.0",
+  "kit_version": "0.217.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4208,7 +4208,7 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 72564,
+      "bytes": 74241,
       "files": 3,
       "flags": {},
       "omitted": [],
