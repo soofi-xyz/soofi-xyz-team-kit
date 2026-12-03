@@ -23,10 +23,8 @@ links a record to a parcel is the legal description and the instrument number.
 
 ## 2. Parcel spine
 
-Use the county's published Atlas `county` group: the Persist index query tool
-(`query_index`, read-only Athena over registered Atlas indexes) or tables from
-`elephant-cli export-tables`. Always filter `atlas_state`, `atlas_county` and
-`atlas_data_group = 'county'`.
+Use the county's published Atlas `county` group: its tables, from the county page in
+Atlas or `elephant-cli export-tables`, pinned by CID.
 
 - `property.parcel_identifier` and `property.property_legal_description_text` (for
   Hillsborough this is the subdivision name, cut at 30 characters).

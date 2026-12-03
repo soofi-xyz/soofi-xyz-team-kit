@@ -2,8 +2,9 @@
 
 The publication unit is **one Content Addressable aRchive per county per data group**.
 The appraisal transform's output directory yields the `county` archive; the permit
-pipeline's yields `property_improvement`; HOA, corporate registry, and places each yield
-their own. Each archive holds every lexicon block the CLI hashed for that group, rooted at
+pipeline's yields `property_improvement`; the mortgage pipeline yields the mortgage group
+(`mortgage-index-harvest/reference/mortgage-transform.md`); HOA, corporate registry, and
+places each yield their own. Each archive holds every lexicon block the CLI hashed for that group, rooted at
 a county index block. A finished county is a set of such archives, each registered as one
 group entry on the county's page in Atlas. This reference is the exact command sequence,
 the facts it relies on, the registration flow, and the evidence to keep. The archive

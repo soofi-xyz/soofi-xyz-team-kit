@@ -2296,7 +2296,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 578995,
+      "bytes": 578923,
       "files": 60,
       "flag_counts": {
         "aws-profile": 6,
@@ -2306,8 +2306,8 @@
       },
       "instruction_flags": {
         "python3": [
-          "instructions.md:140",
-          "instructions.md:146"
+          "instructions.md:139",
+          "instructions.md:145"
         ]
       },
       "invalid_paths": [],
@@ -3752,8 +3752,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.219.1",
-  "kit_version": "0.219.1",
+  "enact_version": "1.219.2",
+  "kit_version": "0.219.2",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4651,7 +4651,7 @@
       ]
     },
     "mortgage-index-harvest": {
-      "bytes": 57889,
+      "bytes": 57579,
       "files": 5,
       "flags": {
         "aws-profile": [
@@ -4815,7 +4815,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 386971,
+      "bytes": 387263,
       "files": 41,
       "flags": {
         "aws-profile": [
@@ -4829,8 +4829,8 @@
           "skills/use-oracle/SKILL.md:238",
           "skills/use-oracle/SKILL.md:241",
           "skills/use-oracle/SKILL.md:242",
-          "skills/use-oracle/reference/car-publication.md:69",
-          "skills/use-oracle/reference/car-publication.md:78",
+          "skills/use-oracle/reference/car-publication.md:70",
+          "skills/use-oracle/reference/car-publication.md:79",
           "skills/use-oracle/reference/cookbooks/qpublic.md:27",
           "skills/use-oracle/reference/operating-in-vm.md:8",
           "skills/use-oracle/reference/operating-in-vm.md:27",
@@ -4842,25 +4842,25 @@
           "skills/use-oracle/reference/source-access.md:20"
         ],
         "gh": [
-          "skills/use-oracle/reference/car-publication.md:236",
-          "skills/use-oracle/reference/car-publication.md:238",
+          "skills/use-oracle/reference/car-publication.md:237",
+          "skills/use-oracle/reference/car-publication.md:239",
           "skills/use-oracle/reference/county-code-collection.md:10",
-          "skills/use-oracle/reference/pipeline-reporting.md:88",
-          "skills/use-oracle/reference/pipeline-reporting.md:91",
-          "skills/use-oracle/reference/pipeline-reporting.md:112",
-          "skills/use-oracle/reference/pipeline-reporting.md:210",
-          "skills/use-oracle/reference/pipeline-reporting.md:259"
+          "skills/use-oracle/reference/pipeline-reporting.md:90",
+          "skills/use-oracle/reference/pipeline-reporting.md:93",
+          "skills/use-oracle/reference/pipeline-reporting.md:114",
+          "skills/use-oracle/reference/pipeline-reporting.md:212",
+          "skills/use-oracle/reference/pipeline-reporting.md:261"
         ],
         "python3": [
-          "skills/use-oracle/reference/pipeline-reporting.md:85",
-          "skills/use-oracle/reference/pipeline-reporting.md:125",
-          "skills/use-oracle/reference/pipeline-reporting.md:126",
-          "skills/use-oracle/reference/pipeline-reporting.md:165",
-          "skills/use-oracle/reference/pipeline-reporting.md:166",
+          "skills/use-oracle/reference/pipeline-reporting.md:87",
+          "skills/use-oracle/reference/pipeline-reporting.md:127",
+          "skills/use-oracle/reference/pipeline-reporting.md:128",
           "skills/use-oracle/reference/pipeline-reporting.md:167",
-          "skills/use-oracle/reference/pipeline-reporting.md:231",
-          "skills/use-oracle/reference/pipeline-reporting.md:232",
+          "skills/use-oracle/reference/pipeline-reporting.md:168",
+          "skills/use-oracle/reference/pipeline-reporting.md:169",
           "skills/use-oracle/reference/pipeline-reporting.md:233",
+          "skills/use-oracle/reference/pipeline-reporting.md:234",
+          "skills/use-oracle/reference/pipeline-reporting.md:235",
           "skills/use-oracle/reference/readiness-and-completeness.md:60",
           "skills/use-oracle/reference/self-contained-ingestion.md:108",
           "skills/use-oracle/scripts/validate-county-readiness.py:1"
