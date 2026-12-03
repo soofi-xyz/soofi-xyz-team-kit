@@ -68,8 +68,16 @@
       "pull_requests": "write"
     }
   },
+  "s3_buckets": [
+    "oracle-prepare"
+  ],
   "secrets": [
     "PRISM_API_KEY"
   ],
+  "system": {
+    "flows": [
+      "*"
+    ]
+  },
   "version": "1.217.0"
 }
