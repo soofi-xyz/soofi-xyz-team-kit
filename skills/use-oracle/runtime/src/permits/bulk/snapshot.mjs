@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
+import { createReadStream, createWriteStream } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createInterface } from "node:readline";
+import { once } from "node:events";
 import path from "node:path";
 
 import { z } from "zod";
@@ -392,7 +395,20 @@ export async function buildLinkedPermitSnapshot({
         a.parcel_identifier.localeCompare(b.parcel_identifier) ||
         a.sourceRecordId.localeCompare(b.sourceRecordId),
     );
-    const body = `${records.map((record) => JSON.stringify(record)).join("\n")}\n`;
+    // stream the file instead of one joined string (V8 string limit);
+    // same bytes, same sha256.
+    const dir = path.join(outDir, key);
+    await mkdir(dir, { recursive: true });
+    const hash = createHash("sha256");
+    const out = createWriteStream(path.join(dir, "linked-permits.jsonl"));
+    for (let i = 0; i < records.length; i += 1) {
+      const line = `${JSON.stringify(records[i])}${i < records.length - 1 ? "\n" : ""}`;
+      hash.update(line);
+      if (!out.write(line)) await once(out, "drain");
+    }
+    hash.update("\n");
+    out.end("\n");
+    await once(out, "finish");
     const recordsBySource = {};
     const recordsByLinkRule = {};
     const parcelSet = new Set();
@@ -403,14 +419,11 @@ export async function buildLinkedPermitSnapshot({
       parcelSet.add(record.parcel_identifier);
       allParcels.add(record.parcel_identifier);
     }
-    const dir = path.join(outDir, key);
-    await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, "linked-permits.jsonl"), body);
     const summary = {
       jurisdictionKey: key,
       routeKey: "primary",
       adapterKey: "bulk-snapshot",
-      snapshotSha256: createHash("sha256").update(body).digest("hex"),
+      snapshotSha256: hash.digest("hex"),
       completedAt,
       detailFingerprintVersion: "bulk-snapshot-v1",
       records: records.length,
@@ -427,10 +440,15 @@ export async function buildLinkedPermitSnapshot({
       recordsByLinkRule,
     };
   }
-  await writeFile(
-    path.join(outDir, "unlinked.jsonl"),
-    unlinked.map((row) => JSON.stringify(row)).join("\n") + (unlinked.length ? "\n" : ""),
-  );
+  {
+    // stream unlinked.jsonl; same bytes.
+    const out = createWriteStream(path.join(outDir, "unlinked.jsonl"));
+    for (const row of unlinked) {
+      if (!out.write(`${JSON.stringify(row)}\n`)) await once(out, "drain");
+    }
+    out.end();
+    await once(out, "finish");
+  }
   const summary = {
     schemaVersion: "elephant.permit-bulk-snapshot-summary.v1",
     countyKey,
@@ -457,7 +475,9 @@ export async function buildLinkedPermitSnapshot({
 }
 
 async function* ndjsonRows(filePath) {
-  for (const line of (await readFile(filePath, "utf8")).split("\n")) {
+  // read line by line instead of one readFile string (V8 string limit).
+  const lines = createInterface({ input: createReadStream(filePath, "utf8"), crlfDelay: Infinity });
+  for await (const line of lines) {
     if (line.trim()) yield JSON.parse(line);
   }
 }
