@@ -2289,8 +2289,60 @@
       "wave_reason": "retained specialist (default)"
     },
     "oracle": {
-      "wave": "stays-local",
-      "wave_reason": "enact/config.json stays_local"
+      "assumptions": [
+        "aws-profile",
+        "curl",
+        "gh",
+        "python3"
+      ],
+      "blocked_by": [],
+      "bytes": 549289,
+      "files": 58,
+      "flag_counts": {
+        "aws-profile": 6,
+        "curl": 21,
+        "gh": 8,
+        "python3": 14
+      },
+      "instruction_flags": {
+        "python3": [
+          "instructions.md:134",
+          "instructions.md:140"
+        ]
+      },
+      "invalid_paths": [],
+      "kit_model": "gpt-5.5-high",
+      "library_pinned_bytes": 0,
+      "library_skills": [],
+      "mcp_servers": [],
+      "model": "opus",
+      "needs_secrets": [],
+      "needs_secrets_source": "none declared",
+      "omitted_files": [],
+      "own_skills": [
+        "build-county-transform",
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "real-browser-session",
+        "use-oracle"
+      ],
+      "readonly": false,
+      "requires_mcp": [],
+      "requires_mcp_reason": "Oracle on Enact uses Enact's built-in browser and system MCP tools plus read-only S3 profile oracle-prepare; no external remote MCP server is required.",
+      "secret_env_mentions": [
+        "FIRECRAWL_API_KEY",
+        "IPFS_API_TOKEN",
+        "OPENAI_API_KEY"
+      ],
+      "skills": [
+        "build-county-transform",
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "real-browser-session",
+        "use-oracle"
+      ],
+      "wave": "3",
+      "wave_reason": "retained specialist (default)"
     },
     "oranguru": {
       "assumptions": [
@@ -2639,7 +2691,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 102733,
+      "bytes": 104298,
       "files": 9,
       "flag_counts": {
         "aws-profile": 69,
@@ -2677,7 +2729,7 @@
       ],
       "readonly": false,
       "requires_mcp": [],
-      "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. No mcp__ tool reference and no instruction that calls an MCP server.",
+      "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in system MCP tools and read-only S3 profile oracle-prepare; no external remote MCP server is required.",
       "secret_env_mentions": [
         "AWS_SESSION_TOKEN",
         "MARKETPLACE_API_KEY",
@@ -3705,6 +3757,7 @@
   "mcp_allow_list": [
     "enact",
     "browser",
+    "system",
     "persist"
   ],
   "skills": {
@@ -3852,6 +3905,16 @@
         "apply-engineering-guidelines",
         "configure-console-product",
         "guide-product-work"
+      ]
+    },
+    "build-county-transform": {
+      "bytes": 34571,
+      "files": 7,
+      "flags": {},
+      "omitted": [],
+      "references": [
+        "migrate-elephant-cli-v2",
+        "use-oracle"
       ]
     },
     "build-documentation-product": {
@@ -4573,6 +4636,33 @@
       "omitted": [],
       "references": []
     },
+    "migrate-elephant-cli-v2": {
+      "bytes": 13639,
+      "files": 1,
+      "flags": {
+        "curl": [
+          "skills/migrate-elephant-cli-v2/SKILL.md:56"
+        ]
+      },
+      "omitted": [],
+      "references": [
+        "build-county-transform",
+        "use-oracle"
+      ]
+    },
+    "mortgage-index-harvest": {
+      "bytes": 28726,
+      "files": 3,
+      "flags": {
+        "aws-profile": [
+          "skills/mortgage-index-harvest/SKILL.md:37"
+        ]
+      },
+      "omitted": [],
+      "references": [
+        "use-oracle"
+      ]
+    },
     "operate-connect-configurations": {
       "bytes": 43041,
       "files": 4,
@@ -4637,6 +4727,24 @@
       },
       "omitted": [],
       "references": []
+    },
+    "real-browser-session": {
+      "bytes": 45940,
+      "files": 5,
+      "flags": {
+        "curl": [
+          "skills/real-browser-session/SKILL.md:31",
+          "skills/real-browser-session/SKILL.md:154",
+          "skills/real-browser-session/SKILL.md:283",
+          "skills/real-browser-session/reference/prism-tailscale-us-machine.md:99",
+          "skills/real-browser-session/reference/us-egress-proxy.md:83",
+          "skills/real-browser-session/reference/vendor-notes.md:64"
+        ]
+      },
+      "omitted": [],
+      "references": [
+        "use-oracle"
+      ]
     },
     "responsive-design-tests": {
       "bytes": 86264,
@@ -4705,6 +4813,64 @@
       "flags": {},
       "omitted": [],
       "references": []
+    },
+    "use-oracle": {
+      "bytes": 387603,
+      "files": 41,
+      "flags": {
+        "aws-profile": [
+          "skills/use-oracle/reference/prepare-archive.md:216",
+          "skills/use-oracle/reference/prepare-archive.md:217",
+          "skills/use-oracle/reference/prepare-archive.md:299",
+          "skills/use-oracle/reference/prepare-archive.md:301",
+          "skills/use-oracle/reference/prepare-archive.md:303"
+        ],
+        "curl": [
+          "skills/use-oracle/SKILL.md:238",
+          "skills/use-oracle/SKILL.md:241",
+          "skills/use-oracle/SKILL.md:242",
+          "skills/use-oracle/reference/car-publication.md:69",
+          "skills/use-oracle/reference/car-publication.md:78",
+          "skills/use-oracle/reference/cookbooks/qpublic.md:27",
+          "skills/use-oracle/reference/operating-in-vm.md:8",
+          "skills/use-oracle/reference/operating-in-vm.md:27",
+          "skills/use-oracle/reference/operating-in-vm.md:34",
+          "skills/use-oracle/reference/operating-in-vm.md:37",
+          "skills/use-oracle/reference/operating-in-vm.md:64",
+          "skills/use-oracle/reference/source-access.md:9",
+          "skills/use-oracle/reference/source-access.md:16",
+          "skills/use-oracle/reference/source-access.md:20"
+        ],
+        "gh": [
+          "skills/use-oracle/reference/car-publication.md:236",
+          "skills/use-oracle/reference/car-publication.md:238",
+          "skills/use-oracle/reference/county-code-collection.md:10",
+          "skills/use-oracle/reference/pipeline-reporting.md:88",
+          "skills/use-oracle/reference/pipeline-reporting.md:91",
+          "skills/use-oracle/reference/pipeline-reporting.md:112",
+          "skills/use-oracle/reference/pipeline-reporting.md:210",
+          "skills/use-oracle/reference/pipeline-reporting.md:259"
+        ],
+        "python3": [
+          "skills/use-oracle/reference/pipeline-reporting.md:85",
+          "skills/use-oracle/reference/pipeline-reporting.md:125",
+          "skills/use-oracle/reference/pipeline-reporting.md:126",
+          "skills/use-oracle/reference/pipeline-reporting.md:165",
+          "skills/use-oracle/reference/pipeline-reporting.md:166",
+          "skills/use-oracle/reference/pipeline-reporting.md:167",
+          "skills/use-oracle/reference/pipeline-reporting.md:231",
+          "skills/use-oracle/reference/pipeline-reporting.md:232",
+          "skills/use-oracle/reference/pipeline-reporting.md:233",
+          "skills/use-oracle/reference/readiness-and-completeness.md:60",
+          "skills/use-oracle/reference/self-contained-ingestion.md:108",
+          "skills/use-oracle/scripts/validate-county-readiness.py:1"
+        ]
+      },
+      "omitted": [],
+      "references": [
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest"
+      ]
     },
     "use-rotom": {
       "bytes": 3281,

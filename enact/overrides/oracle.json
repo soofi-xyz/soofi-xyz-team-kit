@@ -1,0 +1,27 @@
+{
+  "manifest": {
+    "limits": {
+      "max_cost_usd": 25,
+      "max_turns": 250
+    },
+    "s3_buckets": [
+      "oracle-prepare"
+    ],
+    "system": {
+      "flows": [
+        "*"
+      ]
+    },
+    "tools": [
+      "browser"
+    ]
+  },
+  "requires_mcp": [],
+  "requires_mcp_reason": "Oracle on Enact uses Enact's built-in browser and system MCP tools plus read-only S3 profile oracle-prepare; no external remote MCP server is required.",
+  "appendix": [
+    "**Prepare archive on Enact.** Read prepared county captures and derived outputs from `s3://elephant-oracle-prepare/prepare/` using `aws --profile oracle-prepare s3 ...` (or `AWS_PROFILE=oracle-prepare aws s3 ...`). This profile is strictly read-only; do not attempt S3 writes from the sandbox.",
+    "**System pipelines on Enact.** Run county get/prepare/transform/Filebase pipelines through `mcp__system__system_start_invocation` (always pass a deterministic `idempotency_key` up to 128 characters, such as `<state>-<county>-<stage>-<date>`, and reuse the returned key if retrying after a timeout) and inspect progress/results with `mcp__system__system_get_invocation_status`.",
+    "**Runtime directory omitted.** `skills/use-oracle/runtime/` is omitted from the Enact package to stay within Enact's file limit; when a task needs the runtime codebase, clone its repository through git rather than expecting it under `.claude/skills/use-oracle/runtime/`.",
+    "**Time limit.** Check remaining seconds with `echo $((ENACT_RUN_DEADLINE_EPOCH - $(date +%s)))` before starting long county stages. Before the 7-hour run deadline, checkpoint outputs, push any branch commits, and record in-flight System `invocationId`s in your handoff instead of letting the run stop mid-step."
+  ]
+}

@@ -79,7 +79,7 @@ function mapModel(kitModel, config) {
   return config.default_model;
 }
 
-function listSkillFiles(name) {
+function listSkillFiles(name, excludes = []) {
   const rel = `skills/${name}`;
   let files;
   try {
@@ -97,8 +97,16 @@ function listSkillFiles(name) {
       });
     files = walk(rel).filter((p) => !p.split("/").includes("node_modules") && !p.endsWith(".DS_Store"));
   }
+  const prefixes = excludes.map((p) => `${rel}/${p}`);
   // .gitkeep only keeps an empty folder in git; Enact refuses dot-file paths.
-  return files.filter((p) => existsSync(path.join(root, p)) && path.basename(p) !== ".gitkeep").sort();
+  return files
+    .filter(
+      (p) =>
+        existsSync(path.join(root, p)) &&
+        path.basename(p) !== ".gitkeep" &&
+        !prefixes.some((prefix) => p.startsWith(prefix)),
+    )
+    .sort();
 }
 
 function referencedSkills(text, allowSibling, known) {
@@ -199,6 +207,14 @@ function appendix(manifest, skills, info, override) {
       "Enact's read-only `figma` MCP tools when the person who started this run saved their own Figma token (`mcp__figma__whoami`, `get_metadata`, `get_design_context`, `get_screenshot`, `get_comments`; each takes a Figma URL; load them with ToolSearch before the first call). Without that token the run has no `figma` tools",
     );
   }
+  if ((manifest.system?.flows ?? []).length) {
+    const scope = manifest.system.flows.includes("*")
+      ? "any flow in the configured Prism System"
+      : manifest.system.flows.map((f) => `\`${f}\``).join(", ");
+    tools.push(
+      `Enact's \`system\` MCP server (\`mcp__system__system_start_invocation\`, \`mcp__system__system_get_invocation_status\`; load them with ToolSearch before the first call) to start and inspect ${scope} without holding System's API key inside the sandbox`,
+    );
+  }
   if (info.mcpServers.length) {
     tools.push(
       `the remote MCP ${info.mcpServers.length === 1 ? "server" : "servers"} ${info.mcpServers.map((s) => `\`${s}\` (\`mcp__${s}__…\`)`).join(", ")}, which Enact registers in every turn (load their tools with ToolSearch before the first call)`,
@@ -207,6 +223,11 @@ function appendix(manifest, skills, info, override) {
   lines.push(
     `- **Tools.** You have ${tools.join(" and ")}. No other MCP server is connected unless this run also has Enact's own \`enact\` server. Other kit agents are not installed in the sandbox: where the text above hands work to another agent, and this run has the \`enact\` server with that agent's \`ask_<agent>\` tool (\`mcp__enact__ask_<agent>\`, with \`-\` in the name as \`_\`), you may ask it and use its result; otherwise do that part yourself only when it is inside this request, and otherwise name the agent in your result for the person to run.`,
   );
+  if ((manifest.s3_buckets ?? []).length) {
+    lines.push(
+      `- **S3 buckets (read-only).** Enact configures read-only AWS profiles in \`~/.aws\` for ${manifest.s3_buckets.map((b) => `\`${b}\``).join(", ")} and refreshes their short-lived credentials during long turns. Read them with \`aws --profile <name> s3 ...\` or \`AWS_PROFILE=<name> aws s3 ...\` (in Python \`boto3\`, pass \`profile_name="<name>"\` to \`boto3.Session\` so Bedrock env credentials do not win). Never print credential files or values.`,
+    );
+  }
   if (info.requiresMcp.length) {
     lines.push(
       `- **Required MCP.** This agent's work depends on ${info.requiresMcp.map((s) => `\`${s}\``).join(", ")}. When such a server is not connected, say so in your result and stop rather than reaching the data another way.`,
@@ -304,7 +325,7 @@ function build() {
     const secrets = new Set();
     let refs = new Set();
     let description = "";
-    for (const rel of listSkillFiles(name)) {
+    for (const rel of listSkillFiles(name, config.skill_excludes?.[name] ?? [])) {
       const buf = readFileSync(path.join(root, rel));
       let text;
       try {
