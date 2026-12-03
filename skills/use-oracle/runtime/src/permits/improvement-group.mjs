@@ -1,4 +1,6 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { access, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { createInterface } from "node:readline";
 import path from "node:path";
 
 import { normalizedPermitRecordSchema } from "./contracts.mjs";
@@ -79,10 +81,15 @@ export function parcelDirectoryName(parcelIdentifier) {
   return String(parcelIdentifier).replace(/[^A-Za-z0-9._-]/g, "_");
 }
 
+/**
+ * The County group's identity files, under the names its transform writes them
+ * (`build-county-transform/reference/output-contract.md`). The Seed root links
+ * `./address_has_parcel.json`, so that file keeps its name here.
+ */
 export const SEED_IDENTITY_FILES = Object.freeze([
   "parcel.json",
   "address.json",
-  "relationship_address_parcel.json",
+  "address_has_parcel.json",
   "property.json",
 ]);
 
@@ -138,14 +145,15 @@ export async function readSnapshotByParcel(bulkDir, { excludeSources = [] } = {}
   const excluded = new Set(excludeSources);
   for (const entry of await readdir(bulkDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    let text;
+    // read line by line instead of one readFile string (V8 string limit).
+    const file = path.join(bulkDir, entry.name, "linked-permits.jsonl");
     try {
-      text = await readFile(path.join(bulkDir, entry.name, "linked-permits.jsonl"), "utf8");
+      await access(file);
     } catch (error) {
       if (error?.code === "ENOENT") continue;
       throw error;
     }
-    for (const line of text.split("\n")) {
+    for await (const line of createInterface({ input: createReadStream(file, "utf8"), crlfDelay: Infinity })) {
       if (!line.trim()) continue;
       const record = JSON.parse(line);
       if (excluded.has(record.sourcePayload?.sourceKey)) continue;
