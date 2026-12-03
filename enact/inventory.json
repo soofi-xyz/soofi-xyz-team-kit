@@ -2639,13 +2639,13 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 93175,
-      "files": 8,
+      "bytes": 102733,
+      "files": 9,
       "flag_counts": {
         "aws-profile": 69,
-        "curl": 8,
+        "curl": 9,
         "gh": 18,
-        "python3": 53
+        "python3": 57
       },
       "instruction_flags": {},
       "invalid_paths": [],
@@ -4392,12 +4392,13 @@
       ]
     },
     "configure-transform-product": {
-      "bytes": 52721,
-      "files": 7,
+      "bytes": 62279,
+      "files": 8,
       "flags": {
         "curl": [
           "skills/configure-transform-product/reference/configuration-api.md:114",
           "skills/configure-transform-product/reference/configuration-api.md:117",
+          "skills/configure-transform-product/reference/elephant-mappings.md:189",
           "skills/configure-transform-product/reference/javascript-mappings.md:173"
         ],
         "python3": [
@@ -4411,6 +4412,10 @@
           "skills/configure-transform-product/reference/configuration-api.md:103",
           "skills/configure-transform-product/reference/configuration-api.md:104",
           "skills/configure-transform-product/reference/configuration-api.md:105",
+          "skills/configure-transform-product/reference/elephant-mappings.md:177",
+          "skills/configure-transform-product/reference/elephant-mappings.md:178",
+          "skills/configure-transform-product/reference/elephant-mappings.md:179",
+          "skills/configure-transform-product/reference/elephant-mappings.md:192",
           "skills/configure-transform-product/scripts/transform_api.py:1"
         ]
       },
