@@ -10,6 +10,7 @@ at a time, grouped by vendor (playbook step 4,
 | [`sources.json`](./sources.json) | Every issuer: vendor, collector, tenant, status (`harvested`, `blocked`, `not_built`, `no_public_source`), history start, the 2026-11 counts, blockers and unblock options |
 | [`classify.mjs`](./classify.mjs) | Permit type / status → lexicon `improvement_type`, `improvement_action`, `improvement_status`; the `notImprovementTerms` list |
 | [`plan.template.json`](./plan.template.json) | Snapshot plan for the harvested issuers; copy it beside the run's `parcel-index.csv` and `rows/` |
+| [`scripts/`](./scripts/README.md) | The 2026-11 and 2026-12 run scripts: collect, normalize, match, build and verify the group, upload, report catalog rows, and archive to `s3://elephant-oracle-prepare` |
 
 ## Re-mine
 
