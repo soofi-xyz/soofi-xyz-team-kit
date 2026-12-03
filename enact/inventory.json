@@ -2296,7 +2296,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 548657,
+      "bytes": 552891,
       "files": 58,
       "flag_counts": {
         "aws-profile": 6,
@@ -2306,8 +2306,8 @@
       },
       "instruction_flags": {
         "python3": [
-          "instructions.md:134",
-          "instructions.md:140"
+          "instructions.md:138",
+          "instructions.md:144"
         ]
       },
       "invalid_paths": [],
@@ -3752,8 +3752,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.218.1",
-  "kit_version": "0.218.1",
+  "enact_version": "1.219.0",
+  "kit_version": "0.219.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4651,11 +4651,11 @@
       ]
     },
     "mortgage-index-harvest": {
-      "bytes": 28726,
+      "bytes": 32184,
       "files": 3,
       "flags": {
         "aws-profile": [
-          "skills/mortgage-index-harvest/SKILL.md:37"
+          "skills/mortgage-index-harvest/SKILL.md:42"
         ]
       },
       "omitted": [],

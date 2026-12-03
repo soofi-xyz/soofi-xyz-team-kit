@@ -44,12 +44,17 @@ a numeric field is zero-padded (`000012` is block `12`).
 
 ## 3. Link rules, strongest first
 
-1. **Deed recorded next to the mortgage.** Look for an Atlas deed whose instrument number
-   is within ±2 of the mortgage's (in the sample, 556 of 594 hits were the instrument
-   immediately before). Accept its parcel only when the mortgage's own lot, block and
-   subdivision agree with that parcel. Never take the nearest deed blindly: widening the
-   window from ±1 to ±3 tripled the disagreements, because the neighbour belonged to
-   another closing.
+1. **Deed from the same closing.** Take the deed the clerk recorded in the mortgage's own
+   closing: the same transaction id where the clerk has one (Duval `TransactionId`,
+   Hillsborough receipt number), else
+   a deed next to the mortgage whose buyer is the borrower. Its Atlas parcel is the link.
+   Never take the nearest deed blindly: a refinance has no deed of its own, so its
+   neighbour belongs to another closing. Plain ±1 agreed with the property field only
+   55–86% across nine counties; the same-closing deed agreed 96.7–100%
+   ([`transaction-harvest.md`](transaction-harvest.md) §1). Where no closing can be built
+   yet, accept a neighbouring deed only when the mortgage's own lot, block and subdivision
+   agree with its parcel (in the Hillsborough sample, 556 of 594 hits were the instrument
+   immediately before; widening from ±1 to ±3 tripled the disagreements).
 2. **Legal description.** Parse `L <lot> [B <block>] <subdivision>` (also `LOT`, `BLK`,
    a leading `PT`). Candidates are parcels whose lot and block match and whose subdivision
    text shares a significant word with the index subdivision (or spells it within 0.8
@@ -57,6 +62,10 @@ a numeric field is zero-padded (`000012` is block `12`).
    if still tied, leave it unlinked.
 3. **Combine.** One parcel from all evidence: link it and record the methods. Two different
    parcels: leave unlinked with the reason. Store the evidence with every link.
+4. **Never link on a name alone.** A borrower who is the Atlas owner of one property can
+   still be buying a second one, and common names collide: name-only links agreed with the
+   legal description 81% of the time in Hillsborough. A name may confirm another
+   evidence; it never places a mortgage by itself.
 
 Flag a link for a document check instead of trusting it when the legal is a part lot
 (`PT L`, `L 12 PT L 11`), names several lots, or matched a subdivision only by a near

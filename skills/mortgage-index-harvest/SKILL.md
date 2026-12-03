@@ -1,6 +1,6 @@
 ---
 name: mortgage-index-harvest
-description: "Harvest a county's recorded mortgages (deeds of trust, security deeds) from the Clerk/Recorder official records index as resumable, count-checked date windows, with the per-county source, doc-type codes and known traps for the covered counties. Use when building or running the Mortgage data group, adding a county's mortgage source, auditing mortgage yields, or deciding how to get mortgages from a county behind a CAPTCHA or paywall."
+description: "Harvest a county's recorded mortgages (deeds of trust, security deeds) from the Clerk/Recorder official records index as resumable, count-checked date windows, together with the deeds recorded in the same closing, enrich each stored document's index.json, and build the transform that matches each mortgage to its Atlas parcel and converts it to the lexicon. Covers per-county sources, doc-type codes, closing rules and known traps. Use when building or running the Mortgage data group, adding a county's mortgage source, linking mortgages to parcels, auditing mortgage yields, or deciding how to get mortgages from a county behind a CAPTCHA or paywall."
 metadata: {"author":"elephant-xyz"}
 ---
 # Mortgage Index Harvest
@@ -9,8 +9,13 @@ The Mortgage data group lists every recorded mortgage instrument for a county fr
 official records index: instrument number, recording date, book/page, borrowers
 (grantors), lender and nominee (grantees), legal description and the portal's own record
 id. Loan amounts, note dates and riders usually live only in the document image and come
-from a later extraction step. Link each record to its parcel from the index first
-(section 3c); linking to `person` and loading into Persist are separate steps.
+from a later extraction step.
+
+Harvest **closings, not just mortgages** (section 3e): the deed recorded with a purchase
+mortgage names its property, and Atlas has that deed's parcel. Enrich the `index.json` of
+every document already in the store instead of downloading it again. A county transform
+then matches each mortgage to its parcel and converts it to the lexicon. Never link from a
+borrower name alone or from the plain neighbouring deed (section 3c).
 
 Read `skills/use-oracle/reference/source-access.md` before probing any recorder.
 Accepting a site disclaimer needs the operator's yes, once per site. Never solve,
@@ -142,13 +147,23 @@ is left. The full method, rules and measurements are in
 - Use the county's Atlas `county` group as the parcel spine: parcels, subdivision text,
   deed instrument numbers and situs addresses. Resolve printed folios through the
   statewide cadastral `ALT_KEY`.
-- Link by the deed recorded within ±2 instruments, accepted only when the mortgage's own
-  lot, block and subdivision agree, and by lot + block + subdivision. Link only when all
-  evidence names one parcel; record the methods and every unlinked reason.
-- Expect about 70% linked at about 96% accuracy (Hillsborough, 2026). Condo units,
-  section/township/range legals and references to other instruments stay unlinked.
-- Verify a sample against documents before trusting a county's links. Fetch documents for
-  unlinked records only when the operator asks for document work.
+- Link from a property field first: a printed parcel number, the property address, or
+  lot + block + subdivision naming exactly one parcel.
+- Otherwise link through the **deed from the same closing**: the clerk's transaction id
+  where one exists (Duval `TransactionId`, Hillsborough receipt number), else a deed next
+  to the mortgage whose buyer is the borrower.
+  It agreed with the property field 96.7–100% in every county measured; the plain
+  neighbouring deed agreed 55–86%, because a refinance's neighbour is someone else's
+  closing. Per-county rules and measurements:
+  [`reference/transaction-harvest.md`](reference/transaction-harvest.md).
+- Never load a link from a borrower name alone or from a plain neighbouring deed. Keep them
+  as candidates. Link only when all strong evidence names one parcel; record the methods
+  and every unlinked reason.
+- Match from clerk metadata and Atlas only; never read a document to place it. Condo units,
+  section/township/range legals and references to other instruments usually stay unlinked
+  unless a closing deed places them.
+- A person reviews a random 30 linked records per county, per evidence tier, before any
+  bulk load.
 
 ## 3d. Live progress to the shared S3 store
 
@@ -172,6 +187,28 @@ coverage still go by PR to `prismteam-ai/meet-backfill-progress-report` (section
 only `progress.json` can't be read across machines, and git/PRs are for reviewed code and
 config, not high-frequency counts. Full convention, schema, rejected alternatives and the
 tooling follow-up: [`reference/progress-store.md`](reference/progress-store.md).
+
+## 3e. Closing harvest, enrichment and the transform
+
+Decided 2026-12-03; restart every covered county this way. Full method:
+[`reference/transaction-harvest.md`](reference/transaction-harvest.md).
+
+1. **Harvest the closing.** Pull the mortgage and every document that can share its
+   closing (deeds always), keeping every field the portal returns. Each county's closing
+   rule and deed doc-type codes are in that reference's section 3.
+2. **Skip what is stored, enrich it anyway.** If
+   `documents/<ST>/<county>/<year>/<instrument>/` exists, do not download the document:
+   back up its `index.json` to `index-backups/…`, then add the `clerk` and `transaction`
+   sections, keeping every original key. Otherwise download it and write the same full
+   `index.json`.
+3. **Transform: match and convert.** One deterministic script per county reads the
+   enriched `index.json` files and the county's Atlas tables (pinned by CID), links each
+   mortgage through the evidence ladder, and writes lexicon `loan` and `property_has_loan`
+   records plus a link record per mortgage. How to build and prove it:
+   [`reference/mortgage-transform.md`](reference/mortgage-transform.md).
+4. **Publish as a System.** Harvest → transform → publication → Persist is built as its
+   own deterministic System, not inside an Oracle run. Until it exists and the lexicon
+   gaps are closed, stop after validation and the 30-record review.
 
 ## 4. Known traps
 
@@ -237,10 +274,11 @@ parcel files (Wake `RealEstData`, Clark Assessor files) give the parcel spine fo
 ## 7. Report
 
 Report per county: command and job id, portal total vs records, ready/failed windows,
-doc types harvested, the earliest year with data, known gaps, parcel links by rule and
-unlinked records by reason (section 3c), and for blocked counties the request drafted
-and who must send it. Never report a county complete from a run in
-progress.
+doc types harvested (mortgages and deeds), the earliest year with data, known gaps,
+`index.json` files enriched vs skipped vs downloaded, parcel links by method and evidence
+tier, agreement between independent methods, unlinked records by reason (section 3c), the
+Atlas tables CID and its last sale date, and for blocked counties the block recorded.
+Never report a county complete from a run in progress.
 
 Also register every discovered or blocked county recorder in
 `prismteam-ai/meet-backfill-progress-report` `data/mortgage-sources.csv` (regenerating
