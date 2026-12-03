@@ -23,10 +23,10 @@ directly.
 
 | Route | Body | Result |
 | --- | --- | --- |
-| `POST /transform/mappings/validate` | `{rule, queries}` | `200 {mapping_id, version, files: [{path, sha256}]}`; stores nothing |
-| `PUT /transform/mappings/{mapping_id}/versions/{version}` | `{rule, queries}`; javascript: `{rule, module, activate?}` | `201` created; `200` identical content already registered; `409 MappingVersionConflict` for different content. `"activate": true` (javascript only) makes this the version transactions serve and returns `activated_at` |
-| `GET /transform/mappings/{mapping_id}/versions/{version}` | none | `rule`, `files` with `sha256`, `created_at`, `created_by`; `404 MappingNotFound` |
-| `GET /transform/mappings/{mapping_id}/versions` | none | registered versions with `created_at`, `created_by` |
+| `POST /transform/mappings/validate` | spark-sql: `{rule, queries}`; javascript: `{rule, module: {"mapping.js": "<src>"}}`; elephant: `{rule, module: {"handler.js": "<src>"}}` | `200 {mapping_id, version, files: [{path, sha256}]}`; stores nothing |
+| `PUT /transform/mappings/{mapping_id}/versions/{version}` | spark-sql: `{rule, queries}`; javascript/elephant: `{rule, module, activate?}` | `201` created; `200` identical content already registered; `409 MappingVersionConflict` for different content. `"activate": true` (javascript or elephant) makes this the version transactions serve across `{javascript, elephant}` and returns `activated_at` |
+| `GET /transform/mappings/{mapping_id}/versions/{version}` | none | `rule`, `files` with `sha256`, `created_at`, `created_by`, `activated_at?`; `404 MappingNotFound` |
+| `GET /transform/mappings/{mapping_id}/versions` | none | registered versions with `created_at`, `created_by`, `activated_at?` |
 
 `queries` maps each declared query path to its SQL, for example
 `{"queries/vertex-debt.sql": "<sql>"}`. Validation rules:
@@ -53,6 +53,7 @@ return.
 | `POST /transform/runs` | v1 or v2 Transform request, optional `transaction_id` (`^[A-Za-z0-9_-]{1,80}$`) | `202 {run_id, status}`; the same `transaction_id` and body after the run finished returns `200` with the existing run; a different body returns `409 RunConflict` |
 | `GET /transform/runs/{run_id}` | none | `status` `RUNNING`, `AWAITING_APPROVAL` (with `predicted_cost_usd`, `cost_ceiling_usd`), `SUCCEEDED` (`result` is the workflow success envelope), `FAILED`, `TIMED_OUT` or `ABORTED` (with `error`, `cause`); `404 RunNotFound` |
 | `POST /transform/runs/{run_id}/approval` | `{approved, reviewedBy, comment?}` | `200`; `409 NotAwaitingApproval` |
+| `POST /transform/transactions` | `{contractVersion: 3, from, to, inputs: {<table>: {value} \| {s3Uri}}, transaction_id?}` | Synchronous `200` with `graph` / `neptune` / `result` (`javascript`) or `elephant: {layout, propertyCid, rootCid, carS3Uri, hashedZipS3Uri, hashCsvS3Uri, dataGroups}` + `counts` (`elephant`); same `transaction_id` + body replays `200`; different body returns `409 TransactionConflict` |
 
 `transaction_id` becomes the run id and the execution name.
 
@@ -86,7 +87,7 @@ route, so give a test registration a version the bundle will not reuse.
 
 ## Examples
 
-With the helper, which fills each query's `sha256` from the bundle files:
+With the helper, which fills each query's or `module`'s `sha256` from the bundle files:
 
 ```bash
 # The person sets the key in their own profile: export PRISM_API_KEY='<shared x-api-key>'
@@ -94,12 +95,14 @@ export TRANSFORM_API_URL=https://<shared domain>
 H=skills/configure-transform-product/scripts/transform_api.py
 python3 "$H" validate <repo>/transform
 python3 "$H" register <repo>/transform
+python3 "$H" register <repo>/transform --activate   # javascript / elephant transactional mappings
 python3 "$H" get <mapping-id> <version>
 python3 "$H" get <mapping-id> <version> --root <repo>/transform
 python3 "$H" list <mapping-id>
 python3 "$H" start request.json --transaction-id <run-id>
 python3 "$H" status <run-id>
 python3 "$H" approve <run-id> --approve --reviewed-by <name> --comment "<reason>"
+python3 "$H" transaction transaction.json --transaction-id <tx-id>
 ```
 
 The helper needs only the Python standard library and `PRISM_API_KEY`; it calls

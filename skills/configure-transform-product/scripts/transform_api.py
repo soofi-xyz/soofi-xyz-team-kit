@@ -4,15 +4,18 @@
 Subcommands:
   validate <bundle-root>          POST /transform/mappings/validate per mapping version (stores nothing)
   register <bundle-root>          PUT  /transform/mappings/{id}/versions/{version} per mapping version
+                                  (--activate activates javascript/elephant versions for transactions)
   get <mapping-id> <version>      GET  /transform/mappings/{id}/versions/{version}
                                   (--root <bundle-root> compares the local version folder)
   list <mapping-id>               GET  /transform/mappings/{id}/versions
   start <request.json>            POST /transform/runs (v1 or v2 request, optional --transaction-id)
   status <run-id>                 GET  /transform/runs/{run_id}
   approve <run-id>                POST /transform/runs/{run_id}/approval
+  transaction <request.json>      POST /transform/transactions (v3 request, optional --transaction-id)
 
-A bundle root holds mappings/<id>/<version>/mapping.json plus the queries each
-output declares. The base URL is the environment's shared domain,
+A bundle root holds mappings/<id>/<version>/mapping.json plus either the queries
+each output declares (`spark-sql`) or the module file (`mapping.js` for
+`javascript`, `handler.js` for `elephant`). The base URL is the environment's shared domain,
 https://<shared domain>, from --api-url or TRANSFORM_API_URL; routes are called
 under /transform there. The shared key comes from PRISM_API_KEY, is sent as
 x-api-key and is never printed. Every result is printed as JSON on stdout;
@@ -47,8 +50,16 @@ def sha256(text: str) -> str:
 
 
 def load_version(version_dir: Path) -> dict[str, Any]:
-    """Reads one version folder's mapping.json and declared queries, filling in each query's sha256."""
+    """Reads one version folder's mapping.json and declared queries or module, filling in file sha256 digests."""
     rule = json.loads((version_dir / MAPPING_FILE).read_text(encoding="utf-8"))
+    if isinstance(rule.get("module"), dict) or rule.get("engine") in ("javascript", "elephant"):
+        module_meta = rule.get("module")
+        if not isinstance(module_meta, dict) or not isinstance(module_meta.get("path"), str):
+            raise SystemExit(f"{version_dir / MAPPING_FILE} must declare module.path for engine {rule.get('engine')!r}")
+        module_path = module_meta["path"]
+        source = (version_dir / module_path).read_bytes().decode("utf-8")
+        module_meta["sha256"] = sha256(source)
+        return {"rule": rule, "module": {module_path: source}}
     queries: dict[str, str] = {}
     for output in rule.get("outputs", []):
         for query in output.get("queries", []):
@@ -73,7 +84,7 @@ def load_bundle(root: Path) -> list[dict[str, Any]]:
 
 
 def compare_version(version_dir: Path, data: dict[str, Any]) -> list[dict[str, Any]]:
-    """Compares a local version folder with a registered version: mapping.json by content, SQL by sha256."""
+    """Compares a local version folder with a registered version: mapping.json by content, SQL/module by sha256."""
     if not (version_dir / MAPPING_FILE).is_file():
         raise SystemExit(f"no {MAPPING_FILE} under {version_dir}")
     local = load_version(version_dir)
@@ -86,7 +97,8 @@ def compare_version(version_dir: Path, data: dict[str, Any]) -> list[dict[str, A
             "result": "content matches" if rule_match else "content differs",
         }
     ]
-    local_digests = {path: sha256(sql) for path, sql in local["queries"].items()}
+    local_files = local.get("module") if "module" in local else local.get("queries", {})
+    local_digests = {path: sha256(content) for path, content in local_files.items()}
     server_digests = {f["path"]: f["sha256"] for f in data.get("files", []) if f.get("path") != MAPPING_FILE}
     for path in sorted(set(local_digests) | set(server_digests)):
         local_digest, server_digest = local_digests.get(path), server_digests.get(path)
@@ -183,8 +195,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--api-url", help="shared domain base URL, https://<shared domain> (default TRANSFORM_API_URL)")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("validate", "register"):
-        sub.add_parser(name).add_argument("bundle_root", type=Path)
+    sub.add_parser("validate").add_argument("bundle_root", type=Path)
+    register = sub.add_parser("register")
+    register.add_argument("bundle_root", type=Path)
+    register.add_argument(
+        "--activate",
+        action="store_true",
+        help="set activate: true on registered javascript/elephant versions so POST /transform/transactions serves them",
+    )
     get = sub.add_parser("get")
     get.add_argument("mapping_id")
     get.add_argument("version")
@@ -201,6 +219,9 @@ def build_parser() -> argparse.ArgumentParser:
     decision.add_argument("--reject", dest="approved", action="store_false")
     approve.add_argument("--reviewed-by", required=True)
     approve.add_argument("--comment")
+    tx = sub.add_parser("transaction")
+    tx.add_argument("request_file", type=Path, help="JSON v3 synchronous transaction request (javascript or elephant)")
+    tx.add_argument("--transaction-id", help="idempotency key (^[A-Za-z0-9_-]{1,80}$)")
     return parser
 
 
@@ -215,8 +236,11 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "validate":
                 calls.append((label, "POST", "transform/mappings/validate", package["body"]))
             else:
+                body = dict(package["body"])
+                if getattr(args, "activate", False):
+                    body["activate"] = True
                 path = f"transform/mappings/{segment(package['mapping_id'])}/versions/{segment(package['version'])}"
-                calls.append((label, "PUT", path, package["body"]))
+                calls.append((label, "PUT", path, body))
     elif args.command == "get":
         path = f"transform/mappings/{segment(args.mapping_id)}/versions/{segment(args.version)}"
         calls.append((f"{args.mapping_id}@{args.version}", "GET", path, None))
@@ -229,6 +253,11 @@ def main(argv: list[str] | None = None) -> int:
         calls.append((args.transaction_id or "new-run", "POST", "transform/runs", body))
     elif args.command == "status":
         calls.append((args.run_id, "GET", f"transform/runs/{segment(args.run_id)}", None))
+    elif args.command == "transaction":
+        body = json.loads(args.request_file.read_text(encoding="utf-8"))
+        if args.transaction_id:
+            body["transaction_id"] = args.transaction_id
+        calls.append((args.transaction_id or "new-transaction", "POST", "transform/transactions", body))
     else:
         body = {"approved": args.approved, "reviewedBy": args.reviewed_by}
         if args.comment:

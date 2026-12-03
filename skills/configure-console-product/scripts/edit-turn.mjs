@@ -4,6 +4,7 @@
 //
 //   node edit-turn.mjs begin --repository <owner/repo> --app-id <appId> --session-id <sessionId> \
 //                            --base-sha <installed app's commit> [--dir <clone>]
+//   node edit-turn.mjs install [--dir <clone>]   # the app's dependencies, as Build installs them
 //   node edit-turn.mjs bump-kit --kit-version <version> [--dir <clone>]
 //                                                # the one allowed package.json and lockfile change
 //   node edit-turn.mjs check  [--dir <clone>]    # the gate on HEAD, without pushing
@@ -11,10 +12,10 @@
 //   node edit-turn.mjs result [--dir <clone>]    # the turn's result without pushing
 //   node edit-turn.mjs pre-push <remote> <url>   # the git hook `begin` installs; not run by hand
 //
-// `begin`, `bump-kit`, `push` and `result` print one JSON object on stdout; everything else goes to stderr.
-// Exit 0 on success, 1 when the gate or a step refuses. Needs only Node.js and git, and pnpm for
-// `bump-kit`; it reads the GitHub token for the pull request from git's own credential helper and
-// never prints it.
+// `begin`, `install`, `bump-kit`, `push` and `result` print one JSON object on stdout; everything else goes to stderr.
+// Exit 0 on success, 1 when the gate or a step refuses. Needs only Node.js and git, and corepack
+// for `install` and `bump-kit`, which run Build's pnpm (`PNPM`); it reads the GitHub token for the
+// pull request from git's own credential helper and never prints it.
 //
 // Node standard library only.
 import { spawnSync } from "node:child_process";
@@ -34,6 +35,12 @@ const KIT = "@prism/console-app-kit";
 // The lowest kit version any environment's own package registry starts at: a kit bump moves an
 // app's pin up to the registry's kit, which is never below this.
 const MIN_REGISTRY_KIT = "1.49.0";
+// The pnpm Build installs apps with (prismteam-ai/build `packageManager`), run through corepack so
+// a turn never uses whichever pnpm the sandbox happens to have or fetch. A newer pnpm refuses
+// packages published in the last day by default, which refuses a kit an hour after its release.
+const PNPM = ["corepack", "pnpm@10.14.0"];
+// Build's own install of an app: exactly the lockfile, no lifecycle scripts, no pnpm hooks.
+const INSTALL_ARGS = ["install", "--frozen-lockfile", "--ignore-scripts", "--ignore-pnpmfile"];
 const EXACT_VERSION = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
 
 class Refusal extends Error {}
@@ -482,6 +489,18 @@ const kitBumpProblems = (dir, state, sha) => {
   ];
 };
 
+const install = (options) => {
+  const { dir, state } = loadTurn(options.dir);
+  const installed = runVisible(PNPM[0], [...PNPM.slice(1), ...INSTALL_ARGS], { cwd: path.join(dir, state.appRoot) });
+  if (installed.error || installed.status !== 0) {
+    refuse(
+      `pnpm ${INSTALL_ARGS.join(" ")} failed${installed.error ? `: ${installed.error.message}` : ` (exit ${installed.status})`}; ` +
+        `a 404 for ${KIT} above is the one failure the kit bump recovers from`,
+    );
+  }
+  console.log(JSON.stringify({ installed: true, pnpm: PNPM[1] }));
+};
+
 const bumpKit = (options) => {
   const { dir, state } = loadTurn(options.dir);
   const version = options["kit-version"];
@@ -516,7 +535,7 @@ const bumpKit = (options) => {
     refuse(`${message}; ${manifest} and ${lockfile} are back as they were`);
   };
   // The kit and the console-app command need no install scripts; Build installs apps the same way.
-  const added = runVisible("pnpm", ["add", "-E", "--ignore-scripts", `${KIT}@${version}`], { cwd: path.join(dir, state.appRoot) });
+  const added = runVisible(PNPM[0], [...PNPM.slice(1), "add", "-E", "--ignore-scripts", `${KIT}@${version}`], { cwd: path.join(dir, state.appRoot) });
   if (added.error || added.status !== 0) fail(`pnpm add -E --ignore-scripts ${KIT}@${version} failed${added.error ? `: ${added.error.message}` : ` (exit ${added.status})`}`);
 
   const changed = run("git", ["status", "--porcelain", "-z", "--untracked-files=no"], { cwd: dir })
@@ -781,11 +800,12 @@ const main = async () => {
     ),
   });
   if (command === "begin") return begin(values);
+  if (command === "install") return install(values);
   if (command === "bump-kit") return bumpKit(values);
   if (command === "check") return check(values);
   if (command === "push") return push(values);
   if (command === "result") return result(values);
-  refuse(`unknown command ${command ?? "(none)"}: use begin, bump-kit, check, push or result`);
+  refuse(`unknown command ${command ?? "(none)"}: use begin, install, bump-kit, check, push or result`);
 };
 
 try {

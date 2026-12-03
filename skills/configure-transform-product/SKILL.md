@@ -50,6 +50,22 @@ test the built script against independent expectations (and against the pair's
 one transaction. Do not translate SQL, re-implement Lexicon validation or apply
 Neptune CSV escaping. Keep the SQL steps below scoped to SQL mappings.
 
+For one synchronous property/county packaging transaction into a packed Elephant
+Merkle-DAG CAR archive (`property.car`, `hashed.zip`, `hash-results.csv` in S3),
+author an `elephant` mapping (`engine: "elephant"`, `module.path: "handler.js"`,
+`output: { shape: "merkle-dag", format: "elephant-car", options: { dataGroup } }`).
+Read [Elephant mapping authoring](reference/elephant-mappings.md). Verify the
+deployment accepts `engine: "elephant"` and serves `POST /transform/transactions`
+first; route missing support or offline Lexicon schema-cache refreshes to
+Kecleon. Support either a single required `zip` S3 input or structured `parcel`
++ `address` + capture inputs. Write `handler.js` for the strict offline QuickJS
+sandbox (`cheerio`, `node:crypto`, `node:path` only; no network or `node:fs`;
+do not overwrite reserved Seed outputs `address`, `parcel`, or
+`address_has_parcel`), pin `module.sha256`, validate, register (with
+`"activate": true` when multiple transactional versions exist for the pair),
+read back digests, and verify the returned `propertyCid`, `rootCid`, S3
+artifacts, and idempotent replay.
+
 When a run's output goes to another product's bucket, the install must list
 that location in `OutputS3WriteArns`. Otherwise, on an install that sets the
 parameter, the run is rejected before it starts. Ask the installer to set the

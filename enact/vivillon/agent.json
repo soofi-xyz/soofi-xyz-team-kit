@@ -37,7 +37,7 @@
     },
     {
       "name": "configure-console-product",
-      "version": "1.0.0-sha256-152475c76c631e47"
+      "version": "1.0.0-sha256-e50ed4665510247a"
     },
     {
       "name": "configure-deploy-product",
@@ -45,7 +45,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-f717b1324b4c4f6b"
+      "version": "1.0.0-sha256-8aacca828cd4788c"
     },
     {
       "name": "operate-marketplace",
@@ -72,5 +72,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.217.0"
+  "version": "1.219.0"
 }

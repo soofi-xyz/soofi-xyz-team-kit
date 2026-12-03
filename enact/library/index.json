@@ -15,7 +15,7 @@
       ]
     }
   },
-  "kit_version": "0.217.0",
+  "kit_version": "0.219.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -638,17 +638,17 @@
       "version": "1.0.0-sha256-9b419ff3c4c0d09d"
     },
     "configure-console-product": {
-      "bytes": 72564,
-      "digest": "sha256:445c230774c60bfccb36b0734efbc5760d609c9db4d6e4981650935fab563e26",
-      "encoded_bytes": 78074,
+      "bytes": 74241,
+      "digest": "sha256:5602da8726032ab6c6995391db6b7afe9ff56d5025e411e11aabc28b34eebd94",
+      "encoded_bytes": 79841,
       "files": 3,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 75137,
+      "stored_bytes": 76852,
       "used_by": [
         "chandelure",
         "vivillon"
       ],
-      "version": "1.0.0-sha256-152475c76c631e47"
+      "version": "1.0.0-sha256-e50ed4665510247a"
     },
     "configure-deploy-product": {
       "bytes": 8757,
@@ -865,12 +865,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 293772,
-      "digest": "sha256:c189b9e1edbb22d81d7037c215beb3fb71d47db2de80cc99f55a492a7ee10879",
-      "encoded_bytes": 309613,
+      "bytes": 294964,
+      "digest": "sha256:3a3cecf345975f8fe54cf7624df985449f83afe2397dde689db8177a362cdfe8",
+      "encoded_bytes": 310831,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 300921,
+      "stored_bytes": 302122,
       "used_by": [
         "aegislash",
         "arceus",
@@ -914,7 +914,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-f717b1324b4c4f6b"
+      "version": "1.0.0-sha256-8aacca828cd4788c"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
