@@ -30,8 +30,10 @@ stage 3.
   retried hourly by the publish-retry job; an automatic revert is a failed publication.
 - **Stage 5:** a Prism Team Member releases loads into `atlas-county-persist-load`, at most
   four at once. Oracle does not start loads.
-- **Side lane:** HOA and Mortgage data go straight to Persist through `/persist/validate`
-  and `/persist/ingest`. They never go to Filebase, IPFS or Atlas.
+- **Side lane:** HOA data goes straight to Persist through `/persist/validate` and
+  `/persist/ingest`; it never goes to Filebase, IPFS or Atlas. Mortgage data is not a side
+  lane: it is its own data group and runs these six stages like county data
+  (`mortgage-index-harvest/reference/mortgage-transform.md`).
 
 ## Before mining
 

@@ -117,11 +117,11 @@ Follow the team's six-stage pipeline in
 HOA data skips stages 2–4: it goes straight to Persist (`/persist/validate`,
 `/persist/ingest`), never to Filebase, IPFS or Atlas. Mortgage data (decided 2026-12-03)
 goes through a county transform that matches each mortgage to its Atlas parcel and
-converts it to the lexicon, then through a deterministic System built for it
-(`mortgage-index-harvest` §3e). Each mortgage runs index → store or enrich → transform →
-validate → Persist, every step idempotent. Oracle runs the first four steps and stops;
-the System runs Persist. Until that System exists, stop after validation and the
-30-record review; do not start loads.
+converts it to the lexicon as its own data group, built with `build-county-transform` and
+published with `car-publication.md` through the same six stages as county data
+(`mortgage-index-harvest` §3e). Oracle runs stages 1–4; a Prism Team Member releases
+the load. Until the lexicon's loan publication edges land, stop after validation and the
+30-record review.
 
 - Take counties from Opendoor's 500-county schedule. Before mining, claim the county in
   Asana: if someone has a story for it or already mined it, stop; otherwise create or take

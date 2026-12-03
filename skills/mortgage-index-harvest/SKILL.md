@@ -205,17 +205,18 @@ Decided 2026-12-03; restart every covered county this way. Full method:
    back up its `index.json` to `index-backups/…`, then add the `clerk` and `transaction`
    sections, keeping every original key. Otherwise download it and write the same full
    `index.json`.
-4. **Transform: match and convert.** One deterministic script per county reads the
-   enriched `index.json` files and the county's Atlas tables (pinned by CID), links each
-   mortgage through the evidence ladder, and writes lexicon `loan` and `property_has_loan`
-   records plus a link record per mortgage. How to build and prove it:
+4. **Transform: match and convert, the county way.** Mortgages are their own data group,
+   like permits' `property_improvement`. Build the transform with the
+   `build-county-transform` loop and output contract: one deterministic script reads the
+   enriched `index.json` files and the county's Atlas group (pinned by CID), links each
+   mortgage through the evidence ladder, and writes `loan` + `property_has_loan` into each
+   property's directory with the property's seed. How:
    [`reference/mortgage-transform.md`](reference/mortgage-transform.md).
-5. **Run it end to end per mortgage.** Each mortgage goes through index → store or enrich
-   → transform → validate → Persist, every step idempotent with a fixed output key
-   ([`reference/mortgage-transform.md`](reference/mortgage-transform.md) §7). Oracle runs
-   the first four steps and stops; the mortgage System runs all five on a schedule. Until
-   that System exists and the lexicon gaps are closed, stop after validation and the
-   30-record review.
+5. **Publish like a county.** Run the `car-publication.md` sequence once for the mortgage
+   group and the six stages of `pipeline-reporting.md`: Local → IPFS → Atlas PR → IPNS →
+   Persist → Metrics. Oracle runs stages 1–3; a Prism Team Member releases the Persist
+   load. Until the lexicon's loan publication edges land, stop after the transform PR,
+   validation and the 30-record review.
 
 ## 4. Known traps
 
