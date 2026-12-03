@@ -114,8 +114,12 @@ Follow the team's six-stage pipeline in
 5. **Persist · MCP** and 6. **Persist · Metrics** — a Prism Team Member releases loads into
    System flow `atlas-county-persist-load` (at most four at once). Do not start loads.
 
-HOA and Mortgage data skip stages 2–4: they go straight to Persist (`/persist/validate`,
-`/persist/ingest`), never to Filebase, IPFS or Atlas.
+HOA data skips stages 2–4: it goes straight to Persist (`/persist/validate`,
+`/persist/ingest`), never to Filebase, IPFS or Atlas. Mortgage data (decided 2026-12-03)
+goes through a county transform that matches each mortgage to its Atlas parcel and
+converts it to the lexicon, then through a deterministic System built for it
+(`mortgage-index-harvest` §3e). Until that System exists, stop after validation and the
+30-record review; do not start loads.
 
 - Take counties from Opendoor's 500-county schedule. Before mining, claim the county in
   Asana: if someone has a story for it or already mined it, stop; otherwise create or take
@@ -411,9 +415,18 @@ separate, and stop. Do not continue into the pipeline below.
 - Recorded mortgages, deeds of trust or security deeds (the Mortgage data group), their
   source documents, a mortgage yield audit, or a county whose recorder is behind a
   CAPTCHA: `mortgage-index-harvest`. Audit the county's mortgage doc-type codes first,
-  run the count-checked window harvest, store documents in S3, extract fields with the
-  multimodal `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and record
-  counties with no free public route as blocked (no records request, no purchase).
+  run the count-checked window harvest of whole closings (the mortgage plus the deeds
+  recorded with it), skip downloading documents already in S3 but enrich their
+  `index.json`, store new documents in S3, extract fields with the multimodal
+  `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and record counties
+  with no free public route as blocked (no records request, no purchase).
+- Linking mortgages to parcels or building the mortgage transform:
+  `mortgage-index-harvest` §3c and §3e. For each county, first discover every field its
+  clerk site publishes and choose the matching rule by measuring the candidates yourself;
+  the team's per-county findings are the starting recommendation, not the answer. Link
+  from a property field or the deed from the same closing (transaction id, or neighbour
+  whose buyer is the borrower); never from a name alone or the plain neighbouring deed;
+  never by reading the document.
 - Public publish: `use-oracle` and `car-publication.md` only.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.
