@@ -294,12 +294,12 @@ Retain a debt only when:
   `national_id_hash`), in or outside the campaign, has an active bankruptcy;
 - account `active=true`, `debt_status_code=ACT`, `currentbal>0`;
 - `do_not_txt` and `do_not_call` are not true;
-- at least one supplied phone same-debt matches current
-  `demographic_phone`;
+- each kept phone is on the debt in current `demographic_phone`, or on
+  another SPRING debt of the same `bundle_id` with no blocked copy;
 - phone is valid US 10 digits, `active=true`, and `no_contact=false`;
-- phone status is `NEW`, `VERIFIED`, or `ACTIVE`, and no same-debt/global
-  SPRING row marks it bad, invalid, wrong, reassigned, consumer-blocked, DNC,
-  do-not-call/contact, inactive, or disconnected;
+- phone status is `NEW`, `VERIFIED`, or `ACTIVE`, and no same-debt,
+  same-bundle or global SPRING row marks it bad, invalid, wrong, reassigned,
+  consumer-blocked, DNC, do-not-call/contact, inactive, or disconnected;
 - no same-debt or global SPRING `demographic_phone` row has
   `txt_msg_status=OPTED_OUT` or a `txt_msg_opt_out_date`;
 - `spring.txt_msg_log` holds no STOP-style reply or opt-out result for that

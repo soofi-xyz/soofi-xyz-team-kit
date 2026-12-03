@@ -196,19 +196,22 @@ Retain a debt only when:
 - exactly one current SPRING account exists;
 - account `active=true`, `debt_status_code=ACT`, `currentbal>0`;
 - `do_not_call` is not true;
-- at least one supplied phone same-debt matches a current
-  `demographic_phone` row;
+- each kept phone is on the debt in a current `demographic_phone` row, or
+  on another SPRING debt of the same `bundle_id` with no blocked copy there
+  (a null `bundle_id` still needs a same-debt row);
 - phone is valid US 10 digits, `active=true`, and `no_contact=false`;
-- no same-debt or global SPRING record marks the number bad, invalid, wrong,
-  reassigned, consumer-blocked, DNC, do-not-call, do-not-contact, inactive,
-  not-active, or disconnected.
+- no same-debt, same-bundle or global SPRING record marks the number bad,
+  invalid, wrong, reassigned, consumer-blocked, DNC, do-not-call,
+  do-not-contact, inactive, not-active, or disconnected.
 
 Do not use SMS opt-out as a calling exclusion unless the approved calling
 contract explicitly requires it. Remove unsafe phone entries; remove a debt
 only when no safe callable phone remains.
 
-Publish account exclusions, phone exclusions, transaction proof, counts,
-membership hashes, and AES256 output evidence.
+Publish account exclusions, phone exclusions (`not_on_debt_or_bundle`,
+`bundle_debt_<reason>`, `same_debt_<reason>`, `global_<reason>`), the
+`kept_via_bundle_phone` count, transaction proof, counts, membership hashes,
+and AES256 output evidence.
 
 ## Run Solver
 

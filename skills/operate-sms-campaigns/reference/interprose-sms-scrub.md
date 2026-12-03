@@ -63,6 +63,14 @@ select debt_id, phone_number, active, no_contact, status,
 from spring.demographic_phone
 where customer_id = 'SPRING' and phone_number = any(:phones);
 
+-- the same phone on other SPRING debts of the campaign debts' bundles
+select a.bundle_id, dp.debt_id, dp.phone_number, dp.active, dp.no_contact,
+       dp.status, dp.txt_msg_status, dp.txt_msg_opt_out_date
+from spring.demographic_phone dp
+join spring.account a on a.debt_id = dp.debt_id and a.customer_id = 'SPRING'
+where dp.customer_id = 'SPRING' and dp.phone_number = any(:phones)
+  and a.bundle_id = any(:bundle_ids);
+
 -- historical STOP replies and provider opt-out results
 select debt_id, inbound_phone_number, phone_number from spring.txt_msg_log
 where debt_id = any(:debts)
@@ -122,15 +130,26 @@ called out.
 Per supplied phone of a retained account; the first failing reason wins:
 
 1. not a valid US 10-digit number (`^[2-9][0-9]{2}[2-9][0-9]{6}$`): `invalid_10_digit`;
-2. no same-debt SPRING `demographic_phone` row: `no_same_debt_demographic_phone`;
-3. any same-debt row blocked: `same_debt_<reason>`;
-4. any global SPRING row for the phone blocked: `global_<reason>`;
-5. a STOP/opt-out `txt_msg_log` row for the pair: `historical_stop_message`.
+2. no same-debt SPRING `demographic_phone` row and no row for the phone on
+   another SPRING debt of the same `bundle_id`: `not_on_debt_or_bundle`;
+3. no same-debt row and any same-bundle row blocked: `bundle_debt_<reason>`;
+4. any same-debt row blocked: `same_debt_<reason>`;
+5. any global SPRING row for the phone blocked: `global_<reason>`;
+6. a STOP/opt-out `txt_msg_log` row for the pair: `historical_stop_message`.
 
 A row is blocked, checked in this order, when `txt_msg_status = 'OPTED_OUT'` or
 `txt_msg_opt_out_date` is set (`sms_opted_out`), `no_contact` is true
 (`no_contact_<status>`), `status` is not `NEW`, `VERIFIED`, or `ACTIVE`
 (`status_<status>`), or `active` is not true (`inactive`).
+
+Interprose keeps a bundle's phone list on one debt of the bundle (see
+`demographic_phone.source_debt_ids`), and the graph attaches those numbers to
+every debt in the bundle. Requiring a same-debt row therefore removed numbers
+that are valid everywhere in the bundle: on 2026-11-21, 7,446 of the 8,058
+phones the scrub removed were listed, unblocked, on another debt of the same
+bundle. A phone with no same-debt row is kept when the bundle has at least one
+copy and no copy is blocked; report those as `kept_via_bundle_phone`. Ignore a
+null `bundle_id`, so a debt without a bundle still needs a same-debt row.
 
 Drop a debt with no remaining phone as `no_safe_sms_phone`. Then apply the
 PRIMARY ZIP gate to the survivors and overwrite `postal_code` with the live
