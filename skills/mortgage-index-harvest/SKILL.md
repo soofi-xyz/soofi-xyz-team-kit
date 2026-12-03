@@ -210,9 +210,12 @@ Decided 2026-12-03; restart every covered county this way. Full method:
    mortgage through the evidence ladder, and writes lexicon `loan` and `property_has_loan`
    records plus a link record per mortgage. How to build and prove it:
    [`reference/mortgage-transform.md`](reference/mortgage-transform.md).
-5. **Publish as a System.** Harvest → transform → publication → Persist is built as its
-   own deterministic System, not inside an Oracle run. Until it exists and the lexicon
-   gaps are closed, stop after validation and the 30-record review.
+5. **Run it end to end per mortgage.** Each mortgage goes through index → store or enrich
+   → transform → validate → Persist, every step idempotent with a fixed output key
+   ([`reference/mortgage-transform.md`](reference/mortgage-transform.md) §7). Oracle runs
+   the first four steps and stops; the mortgage System runs all five on a schedule. Until
+   that System exists and the lexicon gaps are closed, stop after validation and the
+   30-record review.
 
 ## 4. Known traps
 
