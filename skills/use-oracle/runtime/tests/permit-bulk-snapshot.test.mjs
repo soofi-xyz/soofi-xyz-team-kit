@@ -283,7 +283,7 @@ describe("permit-bulk CLI", () => {
     for (const parcel of ["P-001", "P-002"]) {
       const identity = path.join(dir, "identity", parcel, "data");
       await mkdir(identity, { recursive: true });
-      for (const file of ["parcel.json", "address.json", "relationship_address_parcel.json", "property.json", `${groups.seed}.json`]) {
+      for (const file of ["parcel.json", "address.json", "address_has_parcel.json", "property.json", `${groups.seed}.json`]) {
         await writeFile(path.join(identity, file), JSON.stringify({ fixture: file }));
       }
     }
@@ -299,6 +299,8 @@ describe("permit-bulk CLI", () => {
     expect(result).toEqual({ properties: 2, permits: 2, withoutIdentity: 0, permitsWithoutIdentity: 0 });
     const improvement = JSON.parse(await readFile(path.join(dir, "group", "P-002", "data", "property_improvement_1.json"), "utf8"));
     expect(improvement).toMatchObject({ permit_number: "B-2", improvement_type: "GeneralBuilding", permit_issue_date: "2020-02-01", contractor_type: null });
+    // The Seed root links ./address_has_parcel.json; the group carries it under that name.
+    expect(JSON.parse(await readFile(path.join(dir, "group", "P-002", "data", "address_has_parcel.json"), "utf8"))).toEqual({ fixture: "address_has_parcel.json" });
   });
 });
 
