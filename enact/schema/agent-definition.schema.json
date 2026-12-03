@@ -192,6 +192,32 @@
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/name" }
         },
+        "s3_buckets": {
+          "description": "Read-only S3 buckets the agent may read, by name, each on the environment's list (GET /s3-buckets). Every turn gets short-lived read-only STS credentials scoped by a session policy to each bucket and its configured prefixes, configured as named AWS profiles in ~/.aws.",
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/name" }
+        },
+        "system": {
+          "description": "Lets the agent start invocations and check invocation statuses on Prism System for these flows (or all flows with [\"*\"]). System's API key stays in the worker and never enters the sandbox.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["flows"],
+          "properties": {
+            "flows": {
+              "description": "System flow names this agent may invoke and inspect, or [\"*\"] for all flows in the configured System.",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(\\*|[a-z][a-z0-9-]{0,62})$"
+              }
+            }
+          }
+        },
         "hosts": {
           "description": "Hosts a run may connect to, beyond what every run needs.",
           "type": "array",

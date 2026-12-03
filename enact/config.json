@@ -1,8 +1,12 @@
 {
   "$comment": "Inputs to scripts/sync-enact-agents.mjs. Everything under enact/ except config.json, overrides/ and schema/ is generated; do not edit it by hand.",
-  "stays_local": [
-    "oracle"
-  ],
+  "stays_local": [],
+  "$skill_excludes": "Skill-relative path prefixes omitted when packaging for Enact (for example a heavy local application runtime that lives in its own repository rather than inline agent files).",
+  "skill_excludes": {
+    "use-oracle": [
+      "runtime/"
+    ]
+  },
   "waves": {
     "1a": [
       "abra",
@@ -62,7 +66,8 @@
   },
   "mcp_builtin": [
     "enact",
-    "browser"
+    "browser",
+    "system"
   ],
   "$mcp_allow_list": "Remote MCP servers on the target environment's list (GET /enact/mcp-servers), on top of mcp_builtin. T1 --allow-list-from reads a live list.",
   "mcp_allow_list": [

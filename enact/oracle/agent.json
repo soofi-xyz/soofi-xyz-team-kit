@@ -1,0 +1,33 @@
+{
+  "channels": [
+    "direct"
+  ],
+  "description": "Public-data mining agent. Use proactively to mine, re-mine, validate, or publish county property, permit, corporate-registry, places, and contractor data as lexicon records through Atlas, and to run HOA name/fee/frequency web scrapes and adjudication.",
+  "hosts": [],
+  "limits": {
+    "max_cost_usd": 25,
+    "max_turns": 250
+  },
+  "model": "opus",
+  "name": "oracle",
+  "repositories": [],
+  "run_repositories": {
+    "max": 5,
+    "permissions": {
+      "contents": "write",
+      "pull_requests": "write"
+    }
+  },
+  "s3_buckets": [
+    "oracle-prepare"
+  ],
+  "system": {
+    "flows": [
+      "*"
+    ]
+  },
+  "tools": [
+    "browser"
+  ],
+  "version": "1.218.1"
+}
