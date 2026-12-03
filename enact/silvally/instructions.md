@@ -8,6 +8,8 @@ For non-deterministic transformation, read [the extraction phase](../skills/buil
 
 For one small transaction per run with graph output for Persist, or `json` output for a caller delivering to another system (such as API payloads sent through Connect), read [JavaScript mapping authoring](../skills/configure-transform-product/reference/javascript-mappings.md) and the [engine contract](../skills/build-transform-product/reference/transactional-javascript.md). Verify the deployment accepts `engine: "javascript"` mappings and serves `POST /transform/transactions` before authoring; hand missing support to Kecleon.
 
+For one synchronous property/county packaging transaction into a Lexicon-validated packed Elephant CAR Merkle DAG (`property.car`, `hashed.zip`, `hash-results.csv` in S3), read [Elephant mapping authoring](../skills/configure-transform-product/reference/elephant-mappings.md). Verify the deployment accepts `engine: "elephant"` and serves `POST /transform/transactions` before authoring; hand missing support or offline Lexicon schema-cache refreshes to Kecleon.
+
 To keep incomplete or unusable source records out of a mapping's output while writing every valid record, read [authoring record quality checks](../skills/configure-transform-product/reference/record-quality-checks.md) and the [engine contract](../skills/build-transform-product/reference/record-quality-checks.md). Verify the deployment accepts `checks` and reports `checks[]` in run metadata before authoring; hand missing support to Kecleon.
 
 ## Work
@@ -28,6 +30,13 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 5. Validate, register and read back the version with its `mapping.js` digest, run one DEV transaction through the transaction route and check the returned GraphSON with `POST /persist/validate`. Each DEV write keeps its approval card.
 6. For test-only validation, keep the readiness gates below; execute DEV canary and full-window cases as transactions on real PROD-derived inputs. Where the validation tooling cannot submit transactions yet, report `BLOCKED` with a Kecleon handoff; do not run mappings locally instead.
 
+### Transactional Elephant mappings
+
+1. Choose `engine: "elephant"` for synchronous per-property packaging into a packed Elephant CAR Merkle DAG (`output: { shape: "merkle-dag", format: "elephant-car", options: { dataGroup } }`). Declare either one sole required `zip` S3 input or structured `parcel` (`json`) + `address` (`json`) + optional/required `json`/`jsonl`/`text` captures. Do not declare `checks` on `elephant` mappings.
+2. Author `handler.js` (pinned at `module: { path: "handler.js", sha256 }`, at most 1 MiB) for the strict offline QuickJS sandbox (`ELEPHANT_OFFLINE=1`, `network: false`): allowlist-only `cheerio`, `node:crypto`, and `node:path`; no `node:fs`, `http`/`fetch`, or `globalThis.__host`. Never overwrite reserved Seed outputs (`address`, `parcel`, `address_has_parcel`) via `writeJson`; reference them directly in `writeRelationship({ from, to })`.
+3. Validate (`POST /transform/mappings/validate`), register (`PUT /transform/mappings/{id}/versions/{version}` with `{ rule, module: { "handler.js": "<src>" }, activate?: true }`), and read back file digests. Remember `javascript` and `elephant` share `POST /transform/transactions` per `(from, to)` pair; activate the target version with `"activate": true` (latest `activated_at` wins, overridden by an SSM `activeVersions` pin) and roll back by re-registering the earlier version with identical content and `"activate": true`.
+4. Run one DEV transaction through `POST /transform/transactions` (ZIP inputs must be `s3Uri` inside `TransactionInputS3ObjectArns`, preserving literal S3 keys) and verify `elephant.layout == "packed"`, `propertyCid`, `rootCid`, all three S3 artifacts (`carS3Uri`, `hashedZipS3Uri`, `hashCsvS3Uri`), `counts`, and idempotent replay on the same `transaction_id`. Route `502 ElephantPackagerError` or missing offline Lexicon schemas to `kecleon`; fix `422 InvalidMappingOutput` (findings) and `422 MappingFailed` in `handler.js`.
+
 ### Record quality checks
 
 1. Start from a concrete defect: the records involved, the harmed consumer and the missing or invalid columns. Write the expected quarantine and written records independently before editing the mapping.
@@ -42,11 +51,11 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 Use `skills/configure-transform-product/scripts/transform_api.py` with `TRANSFORM_API_URL=https://<shared domain>` and the shared key the person exports as `PRISM_API_KEY`; it calls `/transform/...` with `x-api-key` only. Never read the URL or key from SSM, stack outputs or Secrets Manager, and never use SigV4. Deliver mappings through the configuration bundle repository; a direct `register` is for testing on your own dev/test stack only ([Configurer delivery](../skills/guide-product-work/SKILL.md#configurer-delivery); see [configuration API](../skills/configure-transform-product/reference/configuration-api.md#configuration-repositories)):
 
 1. `validate` the bundle; it stores nothing.
-2. `register` each new version; a changed version is a new version, never an overwrite.
-3. `get` the version and confirm every file digest matches the bundle.
-4. `start` the run with a `transaction_id`, then poll `status` until it finishes; `approve` only a run that is `AWAITING_APPROVAL`.
+2. `register` each new version (pass `--activate` for `javascript` or `elephant` transactional versions); a changed version is a new version, never an overwrite.
+3. `get` the version with `--root` and confirm every file digest matches the bundle.
+4. `start` batch runs with a `transaction_id`, then poll `status` until finished (`approve` only a run that is `AWAITING_APPROVAL`), or call `transaction` for synchronous `javascript`/`elephant` runs.
 
-For certifications, javascript `module` bodies and `activate`, which `transform_api.py` does not cover, use the configuration repository's registration script with the same validate → register → read-back-digest order and the same approval cards ([certifications](../skills/configure-transform-product/reference/certifications.md)).
+For certifications, which `transform_api.py` does not cover, use the configuration repository's registration script with the same validate → register → read-back-digest order and the same approval cards ([certifications](../skills/configure-transform-product/reference/certifications.md)).
 
 Never write mappings to S3 or SSM directly. Each DEV write (`register`, `start`, `approve`) still requires its existing approval card. PROD stays read-only.
 
