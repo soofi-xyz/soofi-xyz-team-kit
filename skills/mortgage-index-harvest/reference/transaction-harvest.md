@@ -23,7 +23,7 @@ or the mortgage's own lot/block/subdivision or address):
 
 | County | Plain deed ±1 right | Deed from the same closing right | Same-closing signal |
 |---|---|---|---|
-| Duval FL | 83.3% | **99.5%** (562 of 565) | Clerk `TransactionId` |
+| Duval FL | 81.4% | **99.4%** (all 246,004 mortgages, 2020–26) | Clerk `TransactionId` |
 | Hillsborough FL | 90.7% | **99.3%** (861 of 867; the 6 are legal spelling variants) | Clerk receipt number (`Recpt #`) |
 | Tarrant TX | 77.6% | **100%** (432 of 432) | Deed within ±5, buyer = borrower |
 | Bexar TX | 77.2% | **98.8%** | Same |
@@ -34,7 +34,7 @@ or the mortgage's own lot/block/subdivision or address):
 | Mecklenburg NC | 76.0% (−1) | **98.4%** | Deed within ±5 book/page, same day, buyer = borrower |
 | Maricopa AZ | 55–67% | **100%** (49 of 49) | Deed at N-1/N-2 sharing a borrower name |
 
-Samples: Duval 2025-06-01..14 (1,261 mortgages); Hillsborough 2025-06-01..14 (1,770);
+Samples: Duval every 2020–26 mortgage (246,004; checked against the printed parcel number); Hillsborough 2025-06-01..14 (1,770);
 Texas 2025-06-16..20 (2,723);
 Harris 2025 public days (906); Mecklenburg 2025–26 (67,459); Maricopa 300 mortgages.
 Of the Texas ±1 links the clerk could check but **not** confirm, 4% were right.
@@ -137,7 +137,7 @@ about 44,000. No county has a `transaction` section yet.
 
 | County | Index-only link rate today | Next |
 |---|---|---|
-| Duval | 93% on 100 (PIN 77%; TransactionId deed adds 12%) | Add `transaction` to all `index.json`; deeds 2020–26 harvested (266,772 rows) |
+| Duval | 93% on 100 enriched. Over all 246,004: TransactionId deed places 48.9% at 99.4%, and adds 22.4 points over the parcel number printed in the grid legal | Add `transaction` to all `index.json`; deeds 2020–26 harvested (266,772 rows) |
 | Hillsborough | 80% with names; 67% confirmed by two signals. Receipt pairing places 54% of mortgages at 99.3% (most of the rest are refinances) | Harvest receipts 2021–26 (about 2,200 calls) and deeds; add `transaction`; Atlas deeds end about mid-2026 |
 | Tarrant | 96% (address + legal) on the fixed harvest | Re-harvest mortgages (only 5% have address/legal) and deeds |
 | Bexar / Collin / Dallas / Denton | 82–85% with the same-closing rule (sample) | Deed index harvest |
