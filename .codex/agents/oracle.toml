@@ -433,7 +433,10 @@ separate, and stop. Do not continue into the pipeline below.
   the team's per-county findings are the starting recommendation, not the answer. Link
   from a property field or the deed from the same closing (transaction id, or neighbour
   whose buyer is the borrower); never from a name alone or the plain neighbouring deed;
-  never by reading the document.
+  never by reading the document. When the rate stays low, compare the clerk website with
+  the county's public property records and follow refinances to their earlier mortgage
+  (`mortgage-index-harvest/reference/raising-coverage.md`); public sources only, never our
+  private copies.
 - Public publish: `use-oracle` and `car-publication.md` only.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.

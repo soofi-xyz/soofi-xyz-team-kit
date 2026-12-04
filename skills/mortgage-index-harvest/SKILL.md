@@ -147,6 +147,12 @@ is left. The full method, rules and measurements are in
 - Use the county's Atlas `county` group as the parcel spine: parcels, subdivision text,
   deed instrument numbers and situs addresses. Resolve printed folios through the
   statewide cadastral `ALT_KEY`.
+- When the link rate is low, compare the **clerk website** with the **county's own public
+  property records** (parcels, sales with deed book/page and buyer, subdivision boundaries)
+  and follow each refinance back to the borrower's **earlier mortgage** with an identical
+  legal. Public sources only; adopt each method at 96% agreement or better. In Mecklenburg
+  this raised the link rate from 78.4% to 91.0%:
+  [`reference/raising-coverage.md`](reference/raising-coverage.md).
 - Link from a property field first: a printed parcel number, the property address, or
   lot + block + subdivision naming exactly one parcel.
 - Otherwise link through the **deed from the same closing**: the clerk's transaction id

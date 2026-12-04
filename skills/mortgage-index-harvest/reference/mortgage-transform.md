@@ -55,10 +55,14 @@ after that date cannot link through a deed until Atlas is refreshed.
 | `A` | Property address = one Atlas situs address | Strong |
 | `L` | Lot + block + subdivision (+ section/unit/NCB/plat) = exactly one Atlas parcel | Strong, except part lots, several lots and near-spelling subdivisions (flag those) |
 | `N` | A borrower is the Atlas owner or the buyer on the property's sale | Confirms only |
+| `R` | Refinance: the borrower's earlier mortgage with an identical legal is already linked to exactly one parcel | Strong when unique (97.3% in Mecklenburg) |
+| `C` | County records: the closing deed in the county's sales list, the subdivision → plat table, the subdivision boundary, a past purchase by the borrower, the condo unit file ([`raising-coverage.md`](raising-coverage.md)) | Strong when measured at 96%+; name-free ones need a name confirmation when alone |
 | `D1` | Plain neighbouring deed, not tied to the closing | Candidate only |
 
-If the paired deed is not in Atlas (2–10% in Texas), use that deed's own clerk legal or
-address as `L` or `A` evidence.
+If the paired deed is not in Atlas (2–10% in Texas), look it up in the county's own sales
+list, or use that deed's own clerk legal or address as `L` or `A` evidence. When the link
+rate stays low, compare the clerk with the county's records and follow refinances back to
+their earlier mortgage: [`raising-coverage.md`](raising-coverage.md).
 
 ## 4. Decide
 
