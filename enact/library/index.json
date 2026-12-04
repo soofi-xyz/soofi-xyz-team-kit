@@ -363,12 +363,12 @@
       "version": "1.0.0-sha256-0fb8850b217a9657"
     },
     "build-persist-service": {
-      "bytes": 257632,
-      "digest": "sha256:981b361516eb5e4f12360d914a33024bebc408bddde8960f8308f6ddde79dfc7",
-      "encoded_bytes": 267171,
-      "files": 9,
+      "bytes": 267360,
+      "digest": "sha256:310a9b07d7c74945dcc8ef537c7bc683b972c88806882f93632b88d949fcfbdf",
+      "encoded_bytes": 277253,
+      "files": 10,
       "reason": "used by 6 packaged agents",
-      "stored_bytes": 262360,
+      "stored_bytes": 272275,
       "used_by": [
         "bronzong",
         "bronzor",
@@ -377,7 +377,7 @@
         "silvally",
         "uxie"
       ],
-      "version": "1.0.0-sha256-7ffe964514cffc52"
+      "version": "1.0.0-sha256-305f25193790ff7a"
     },
     "build-product-deployer": {
       "bytes": 61406,
