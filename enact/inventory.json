@@ -2296,7 +2296,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 578923,
+      "bytes": 579169,
       "files": 60,
       "flag_counts": {
         "aws-profile": 6,
@@ -3752,8 +3752,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.220.0",
-  "kit_version": "0.220.0",
+  "enact_version": "1.220.1",
+  "kit_version": "0.220.1",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4822,15 +4822,15 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 387263,
+      "bytes": 387509,
       "files": 41,
       "flags": {
         "aws-profile": [
-          "skills/use-oracle/reference/prepare-archive.md:216",
           "skills/use-oracle/reference/prepare-archive.md:217",
-          "skills/use-oracle/reference/prepare-archive.md:299",
-          "skills/use-oracle/reference/prepare-archive.md:301",
-          "skills/use-oracle/reference/prepare-archive.md:303"
+          "skills/use-oracle/reference/prepare-archive.md:218",
+          "skills/use-oracle/reference/prepare-archive.md:302",
+          "skills/use-oracle/reference/prepare-archive.md:304",
+          "skills/use-oracle/reference/prepare-archive.md:306"
         ],
         "curl": [
           "skills/use-oracle/SKILL.md:238",
