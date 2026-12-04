@@ -91,7 +91,9 @@ Jigglypuff writes these; check them in the PR.
   `https://www.figma.com/design/<fileKey>?node-id=<a>-<b>`, without the file
   name slug or other query parameters. For PR
   [templates-inventory#346](https://github.com/Spring-Oaks-Capital-LLC/templates-inventory/pull/346)
-  that is `e49ed9c6-16e1-55fd-8386-a0d7f74875fb`.
+  that is `e49ed9c6-16e1-55fd-8386-a0d7f74875fb`. For HTML with no Figma frame
+  (for example a Dyspatch export) it is the UUIDv5 of
+  `jigglypuff://html-import/email/<template_type>/<template_name>`.
 - Query (optional): `email/consumer_facing/<template_name>__english.query.json`,
   derived from an existing template's Gremlin query by keeping only the
   `.project()` fields this email uses, with their `by()` steps copied unchanged

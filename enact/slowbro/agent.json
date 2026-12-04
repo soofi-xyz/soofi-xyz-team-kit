@@ -35,7 +35,7 @@
     },
     {
       "name": "figma-to-email-template",
-      "version": "1.0.0-sha256-4ed6d63922ad3c87"
+      "version": "1.0.0-sha256-7a86b9c833c5e389"
     },
     {
       "name": "guide-product-work",
@@ -72,5 +72,5 @@
       "pull_requests": "read"
     }
   },
-  "version": "1.220.3"
+  "version": "1.220.4"
 }

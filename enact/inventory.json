@@ -2249,7 +2249,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.4-high",
-      "library_pinned_bytes": 316700,
+      "library_pinned_bytes": 317399,
       "library_skills": [
         "apply-engineering-guidelines",
         "atomic-data",
@@ -2828,7 +2828,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 740729,
+      "library_pinned_bytes": 741428,
       "library_skills": [
         "apply-engineering-guidelines",
         "assemble-communication-runtime",
@@ -3418,7 +3418,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.4-high",
-      "library_pinned_bytes": 111093,
+      "library_pinned_bytes": 111792,
       "library_skills": [
         "apply-engineering-guidelines",
         "figma-to-email-template",
@@ -3752,8 +3752,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.220.3",
-  "kit_version": "0.220.3",
+  "enact_version": "1.220.4",
+  "kit_version": "0.220.4",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4537,7 +4537,7 @@
       ]
     },
     "figma-to-email-template": {
-      "bytes": 47370,
+      "bytes": 47994,
       "files": 5,
       "flags": {
         "aws-profile": [
