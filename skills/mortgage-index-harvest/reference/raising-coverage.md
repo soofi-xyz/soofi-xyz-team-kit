@@ -52,7 +52,7 @@ whose earlier mortgage is already linked), and adopt it only at 96% agreement or
 | 4 | **Earlier purchase by the borrower** | The borrower is a past buyer (county sales) or the current owner of a parcel **and** its lot/block match **and** its subdivision is consistent (on the subdivision's plats or inside its boundary) | 98.1% |
 | 5 | **Condo name → unit file** | Learn condo name → the county's unit-ownership file from past condo deeds; then the unit number | 98.8% |
 | 6 | **Earlier mortgage (refinances)** | See section 4 | 97.3% |
-| 7 | **Address in the legal = county situs address** | Only for a single, non-condo street address | 98.1% |
+| 7 | **Address in the legal = county situs address** | The clerk's legal is a street address. Accept a house-number range ("3013-3015") and any street-type spelling (BOULEVARD = BV = BLVD, ROAD = RD, …); drop the unit and city. Link only when one parcel has that street and a number in the range **and** a borrower owns or bought it. Example: "3013-3015 WILKINSON BOULEVARD", Wilkinson Steel Yard LLC → parcel 11701118 (3015 Wilkinson Bv) | With the owner check 99.6% (purchases), 100% (refinances); the address alone 98.0%; 88.6% when only land owned before the mortgage counts, so always keep the owner check |
 | 8 | **Exact acreage** | The clerk's legal is only "<n> ACRES" → the parcel whose county **legal acres** equals n **exactly** and whose owner or past buyer is a borrower; exactly one parcel. Example: "1.148 ACRES", borrower Napoli Farms → parcel 13704246, legal acres 1.148, owned by Napoli Farms | 99.5% on refinances, 99.6% on purchases; 94.1% when only land owned before the mortgage counts, so treat round sizes (10.00 acres) with care |
 | 9 | **Misspelled or shortened subdivision name** | The clerk typed the name with a typo ("HUNTINGTONTOWNE" for Huntingtowne Farms) or left words off ("Bordeaux at Vineyard" for Bordeaux at Vineyard Point). Link only when one parcel has the same lot (and block), a borrower as owner or past buyer, and lies inside a county subdivision outline whose name is close (spelling ratio 0.85+, or the clerk's name is the start of it). A near name on its own is never enough | 99.9% overall; 99.93% (purchases) and 100% (2,054 refinances) where the name was not exact; 98.5% when only land owned before the mortgage counts |
 
@@ -100,10 +100,11 @@ Out of 21,326 mortgages:
 | + county records, methods 1–5 and 7 | +2,471 | 90.0% |
 | + earlier mortgage, method 6 | +224 | 91.0% |
 | + exact acreage, method 8 | +130 | 91.6% |
-| + misspelled or shortened name, method 9 | +189 | **92.5%** |
+| + misspelled or shortened name, method 9 | +189 | 92.5% |
+| + address ranges and abbreviations, method 7 | +19 | **92.6%** |
 | Same, using the county's records without Atlas | 19,103 | 89.6% |
 
-Before methods 8 and 9: **1,919 left (9.0%)**. Method 8 linked 130 acreage-only mortgages and method 9 linked 189 with a misspelled or shortened subdivision name, leaving **1,600 (7.5%)**.
+Before methods 8 and 9: **1,919 left (9.0%)**. Method 8 linked 130 acreage-only mortgages and method 9 linked 189 with a misspelled or shortened subdivision name, leaving 1,600; the wider address rule (method 7) then linked 19 more, leaving **1,581 (7.4%)**.
 - **801 give nothing to match on:** acreage only, "see document", blank, no lot, or an
   address the county does not have.
 - **1,118 have a lot but no single safe answer:** a subdivision never seen in a sale, a lot

@@ -151,7 +151,7 @@ is left. The full method, rules and measurements are in
   property records** (parcels, sales with deed book/page and buyer, subdivision boundaries)
   and follow each refinance back to the borrower's **earlier mortgage** with an identical
   legal. Public sources only; adopt each method at 96% agreement or better. In Mecklenburg
-  this raised the link rate from 78.4% to 92.5%:
+  this raised the link rate from 78.4% to 92.6%:
   [`reference/raising-coverage.md`](reference/raising-coverage.md).
 - Link from a property field first: a printed parcel number, the property address, or
   lot + block + subdivision naming exactly one parcel.
