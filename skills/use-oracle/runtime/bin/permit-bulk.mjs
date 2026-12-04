@@ -14,6 +14,19 @@
  *                       [--detail-status Issued,Final]
  *   permit-bulk collect --collector energov-search --base-url <https url>
  *                       --tenant-name <name> --out <dir> [--tenant-id 1]
+ *                       [--keywords <file> [--fallback-addresses <file>]]
+ *       Without --keywords: the whole index, refused (exit 4, over-window.json)
+ *       when it holds more than the 10,000 hits one query can return. With
+ *       --keywords (one street name per line): one ExactMatch query each; a
+ *       street over the window is split into the lines of
+ *       --fallback-addresses whose street name is that keyword.
+ *   permit-bulk collect --collector mygov-locations --tenant <tenant>
+ *                       --addresses <file> --out <dir>
+ *       One situs address per line (`4711 ANTEBELLUM LN`).
+ *   permit-bulk prepare --vendor energov|energov-keywords|mygov --in <dir>
+ *                       --out <rows.ndjson> [--classifier <module.mjs>]
+ *       Collector output → prepared rows for a snapshot plan; the classifier
+ *       module's default export maps {typeText, status, completed} to lexicon.
  *   permit-bulk collect --collector arcgis-layer --layer-url <https url>
  *                       --out <dir> [--out-fields a,b] [--where <sql>]
  *                       [--order-by OBJECTID] [--geometry] [--out-sr 4326]
@@ -29,18 +42,43 @@
  * challenge or refusal; the run is resumable but a stop is never retried
  * around. `snapshot` and `improvement-group` read files only.
  */
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { createAccelaCasePrefixCollector } from "../src/permits/bulk/accela-case-prefix.mjs";
 import { fetchArcgisLayer } from "../src/permits/bulk/arcgis-layer.mjs";
 import { fetchDocumentList } from "../src/permits/bulk/document-list.mjs";
-import { fetchEnergovPermits } from "../src/permits/bulk/energov-search.mjs";
+import {
+  fetchEnergovPermits,
+  fetchEnergovPermitsByKeyword,
+  readEnergovKeywordRows,
+  readEnergovRows,
+} from "../src/permits/bulk/energov-search.mjs";
+import { fetchMygovLocations, mygovStreetCore, readMygovRows } from "../src/permits/bulk/mygov-locations.mjs";
 import { BulkSourceStop } from "../src/permits/bulk/polite-fetch.mjs";
-import { buildSnapshotFromPlanFile } from "../src/permits/bulk/snapshot.mjs";
+import { buildSnapshotFromPlanFile, preparedPermitRowSchema } from "../src/permits/bulk/snapshot.mjs";
+import { energovPreparedRow, mygovPreparedRow } from "../src/permits/bulk/vendor-rows.mjs";
 import { writeImprovementGroup } from "../src/permits/improvement-group.mjs";
 
+/** The collection ended without every row: a query over the source's result window. */
+export class BulkSourceIncomplete extends Error {
+  constructor(message, result) {
+    super(message);
+    this.name = "BulkSourceIncomplete";
+    this.result = result;
+  }
+}
+
+async function readLineList(file) {
+  return (await readFile(file, "utf8"))
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
+}
+
 const USAGE =
-  "Usage: permit-bulk <collectors|collect|snapshot|improvement-group> [...flags] (see the header of bin/permit-bulk.mjs)";
+  "Usage: permit-bulk <collectors|collect|prepare|snapshot|improvement-group> [...flags] (see the header of bin/permit-bulk.mjs)";
 
 export function parseFlags(argv) {
   const flags = {};
@@ -91,6 +129,7 @@ export const COLLECTOR_DEFAULT_DELAY_MS = Object.freeze({
   "accela-case-prefix": 2000,
   "energov-search": 1500,
   "arcgis-layer": 2000,
+  "mygov-locations": 1000,
 });
 
 /** The collector's default gap, or a longer one from `--delay-ms`; never shorter. */
@@ -144,13 +183,57 @@ const collectors = {
     return { results, requests: collector.requestCount() };
   },
 
-  "energov-search": ({ flags, minimumDelayMs, deps }) =>
-    fetchEnergovPermits({
+  "energov-search": async ({ flags, minimumDelayMs, deps, log }) => {
+    const common = {
       baseUrl: httpsUrl(flags, "base-url"),
       tenantName: required(flags, "tenant-name"),
       ...(typeof flags["tenant-id"] === "string" ? { tenantId: flags["tenant-id"] } : {}),
       outDir: required(flags, "out"),
       minimumDelayMs,
+      ...deps,
+    };
+    if (typeof flags.keywords !== "string") {
+      const result = await fetchEnergovPermits(common);
+      if (result.overWindow) {
+        throw new BulkSourceIncomplete(
+          `The tenant holds ${result.total} permits, more than one query returns; collect it with --keywords (street names)`,
+          result,
+        );
+      }
+      return result;
+    }
+    const byStreet = new Map();
+    if (typeof flags["fallback-addresses"] === "string") {
+      for (const address of await readLineList(flags["fallback-addresses"])) {
+        const street = /^\d+[A-Z]?\s+(.+)$/i.exec(address)?.[1];
+        const core = street ? mygovStreetCore(street) : null;
+        if (!core) continue;
+        if (!byStreet.has(core)) byStreet.set(core, []);
+        byStreet.get(core).push(address.toUpperCase());
+      }
+    }
+    const result = await fetchEnergovPermitsByKeyword({
+      ...common,
+      keywords: await readLineList(flags.keywords),
+      fallback: (keyword) => byStreet.get(keyword.toUpperCase()) ?? [],
+      log,
+    });
+    if (!result.complete) {
+      throw new BulkSourceIncomplete(
+        `${result.incomplete.length} keyword(s) still over the result window: see keywords-summary.json`,
+        result,
+      );
+    }
+    return result;
+  },
+
+  "mygov-locations": async ({ flags, minimumDelayMs, deps, log }) =>
+    fetchMygovLocations({
+      tenant: required(flags, "tenant"),
+      addresses: await readLineList(required(flags, "addresses")),
+      outDir: required(flags, "out"),
+      minimumDelayMs,
+      log,
       ...deps,
     }),
 
@@ -169,6 +252,33 @@ const collectors = {
 };
 
 export const permitBulkCollectorKeys = Object.freeze(Object.keys(collectors).sort());
+
+const vendorReaders = {
+  energov: { read: readEnergovRows, map: energovPreparedRow },
+  "energov-keywords": { read: readEnergovKeywordRows, map: energovPreparedRow },
+  mygov: { read: readMygovRows, map: mygovPreparedRow },
+};
+
+/** Collector output → NDJSON prepared rows, each checked against `preparedPermitRowSchema`. */
+export async function prepareRows({ vendor, inDir, outFile, classify }) {
+  const reader = vendorReaders[vendor];
+  if (!reader) throw new Error(`Unknown --vendor "${vendor}". Known: ${Object.keys(vendorReaders).join(", ")}`);
+  const lines = [];
+  const seen = new Set();
+  let duplicates = 0;
+  for await (const row of reader.read(inDir)) {
+    const prepared = preparedPermitRowSchema.parse(reader.map(row, { classify }));
+    if (seen.has(prepared.id)) {
+      duplicates += 1;
+      continue;
+    }
+    seen.add(prepared.id);
+    lines.push(JSON.stringify(prepared));
+  }
+  await mkdir(path.dirname(path.resolve(outFile)), { recursive: true });
+  await writeFile(outFile, lines.length ? `${lines.join("\n")}\n` : "");
+  return { vendor, rows: lines.length, duplicates, classified: Boolean(classify), out: outFile };
+}
 
 /** `deps` (tests only): `{client, sleep, clock}` passed to the collector. */
 export async function main(argv, { deps = {} } = {}) {
@@ -191,6 +301,20 @@ export async function main(argv, { deps = {} } = {}) {
       minimumDelayMs: delayFor(key, flags),
       deps,
       log: (event) => process.stderr.write(`${JSON.stringify(event)}\n`),
+    });
+  }
+  if (command === "prepare") {
+    let classify;
+    if (typeof flags.classifier === "string") {
+      const module = await import(pathToFileURL(path.resolve(flags.classifier)).href);
+      classify = module.default ?? module.classify;
+      if (typeof classify !== "function") throw new Error(`${flags.classifier} exports no classify function`);
+    }
+    return prepareRows({
+      vendor: required(flags, "vendor"),
+      inDir: required(flags, "in"),
+      outFile: required(flags, "out"),
+      classify,
     });
   }
   if (command === "snapshot") {
@@ -220,7 +344,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     (result) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`),
     (error) => {
       process.stderr.write(`${error.message}\n`);
-      process.exitCode = error instanceof BulkSourceStop ? 3 : 1;
+      process.exitCode = error instanceof BulkSourceStop ? 3 : error instanceof BulkSourceIncomplete ? 4 : 1;
     },
   );
 }

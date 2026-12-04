@@ -23,5 +23,5 @@
   "secrets": [
     "OPENAI_API_KEY"
   ],
-  "version": "1.220.3"
+  "version": "1.221.0"
 }
