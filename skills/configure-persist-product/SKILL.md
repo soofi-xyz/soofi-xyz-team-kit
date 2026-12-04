@@ -93,19 +93,39 @@ curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/js
 ### Load Neptune CSV
 
 `POST /persist/csv-loads` starts the Neptune CSV workflow and returns 202 with
-its `load_id`. It takes the workflow input (`vertices_s3_uri` and
-`edges_s3_uri`; a shared `s3_uri` prefix needs the `persist-spark` job, so
-Marketplace installs refuse it with 400) and optional `load_id` (`[A-Za-z0-9_-]{1,80}`). A
-retry with the same `load_id` and input returns the same run; different input
-returns 409. `GET /persist/csv-loads/{loadId}` returns `RUNNING`, `SUCCEEDED`,
-`FAILED`, `TIMED_OUT` and so on. `callback.task_token` is for Step Functions
-callers and cannot be combined with `load_id`.
+its `load_id`. It takes either prepared files (`vertices_s3_uri` and
+`edges_s3_uri`) or a shared prefix (`s3_uri`) holding `vertices/` and `edges/`,
+which the install's rehash job turns into Persist's ids. An install has a job
+when its Deploy subscription sets `PersistRehashInputBucketName` to the bucket
+the prefix is in (its Transform data bucket; add `PersistRehashInputKmsKeyArn`
+for a customer-managed key), or `PersistSparkRehashJobName` on SOC; without one,
+or for a prefix in another bucket, it answers 400. Set these through Skarmory,
+resending the subscription's whole `configuration`.
+
+Name a load with `load_key` (for Atlas, the event's dedupe key): the same key,
+`attempt` (default 1) and input return the same load, different input returns
+409, and `attempt` 2 and up re-runs a finished key on purpose. Or use `load_id`
+(`[A-Za-z0-9_-]{1,80}`) the same way; neither combines with `callback.task_token`.
+Before sending `metric_scopes` (`[{scope, scope_identifiers}]`, at most 10, with
+`metric_scopes_version: 1`), check that `GET /persist/csv-load-capabilities`
+lists that version: an install without it ignores the field.
+
+`GET /persist/csv-loads/{loadId}` returns `RUNNING`, `SUCCEEDED`, `FAILED`,
+`TIMED_OUT` and so on, and for a shared prefix the rehash `report`: `integrity`
+(`passed`, or what failed), per-label `vertexCountsByLabel`/`edgeCountsByLabel`
+and `singletonLabelVertexIds`. A `SUCCEEDED` load completed every part; check
+`integrity.passed` and the counts against what you sent. Inserted counts are in
+`PersistCsvWorkflowMetrics`'s `Published CSV workflow ingest metrics` log line
+(`verticesInserted`, `edgesInserted`); a reload of data Persist already holds
+inserts 0. At most `PersistNeptuneLoaderSlots` (default 2) Neptune loads run at
+once across all loaders, so a load may wait for a slot.
 
 ```bash
+curl -sS -H "x-api-key: $PRISM_API_KEY" "https://$PRISM_DOMAIN/persist/csv-load-capabilities"
 curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/json' \
-  -d '{"load_id":"fixture-001","vertices_s3_uri":"s3://<bucket>/run/vertices/","edges_s3_uri":"s3://<bucket>/run/edges/"}' \
+  -d '{"load_key":"fixture/run-001","s3_uri":"s3://<transform data bucket>/<run prefix>/","metric_scopes":[{"scope":"<SCOPE>","scope_identifiers":["<id>"]}],"metric_scopes_version":1}' \
   "https://$PRISM_DOMAIN/persist/csv-loads"
-curl -sS -H "x-api-key: $PRISM_API_KEY" "https://$PRISM_DOMAIN/persist/csv-loads/fixture-001"
+curl -sS -H "x-api-key: $PRISM_API_KEY" "https://$PRISM_DOMAIN/persist/csv-loads/<load_id from the 202>"
 ```
 
 ## Sync or query the current lexicon catalog
