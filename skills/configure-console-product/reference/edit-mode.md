@@ -206,7 +206,7 @@ around it:
   "sha": "<the pushed commit>",
   "prUrl": "https://github.com/<owner>/<repo>/pull/<number>",
   "status": "PUSHED",
-  "message": "What changed, in plain words for the person."
+  "message": "The campaign page now has a blue background."
 }
 ```
 
@@ -219,8 +219,8 @@ session's open pull request, or `null` when no turn has pushed yet.
 | --- | --- | --- |
 | `PUSHED` | The gate passed and the commit is on the branch. | The pushed commit |
 | `NO-OP` | The request needed no change to the app. | `null` |
-| `NEEDS-INFO` | You need an answer before changing anything. `message` is the one question, in plain words. | `null` |
-| `FAILED` | The gate refused and you could not fix it, or a step could not run. `message` says why. | `null` |
+| `NEEDS-INFO` | You need an answer before changing anything. `message` is only the question, in one short sentence. | `null` |
+| `FAILED` | The gate refused and you could not fix it, or a step could not run. `message` says in one plain sentence what did not work. | `null` |
 
 When `begin` itself could not run, answer with `branch` set to
 `edit/<appId>/<sessionId>` when both are known, else `null`.
@@ -234,6 +234,27 @@ off and no longer parses.
 
 Never report a `sha` that `push` did not print, and never call a turn `PUSHED` when the
 gate refused it.
+
+### What the message says
+
+Console shows `message` in the chat as your whole reply. The person reading it may have
+never written code.
+
+- Write one or two short sentences: what changed and the page it is on. Give no file,
+  component, property, command or branch name, no code, and no account of how you did it.
+- Ask only when you cannot act without the answer. When the request has one sensible
+  reading, do that and say what you did; the person can ask for a change or undo it.
+- Ask one question of at most 20 words, with no background before it or after it. When the
+  choices are few, name them: "Should the whole page be blue, or only the top strip?"
+- When you could do only part of the request, do that part and name the missing part in one
+  sentence. Say what the person will see, not which component lacks an option.
+
+### Colors
+
+When the request is for a color, use the app kit's own color options, so text stays
+readable on it. Make the color visible where the person asked for it: a background that
+cards or panels cover completely does not count as done. Look at the page in the preview
+build when the sandbox can run one; otherwise read which components sit on top.
 
 ## What this does not do
 
