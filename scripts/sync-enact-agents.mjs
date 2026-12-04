@@ -215,6 +215,22 @@ function appendix(manifest, skills, info, override) {
       `Enact's \`system\` MCP server (\`mcp__system__system_start_invocation\`, \`mcp__system__system_get_invocation_status\`; load them with ToolSearch before the first call) to start and inspect ${scope} without holding System's API key inside the sandbox`,
     );
   }
+  if ((manifest.asana?.projects ?? []).length) {
+    const asanaTools = [
+      "`mcp__asana__asana_list_tasks`",
+      "`asana_list_subtasks`",
+      "`asana_get_task`",
+      "`asana_create_task`",
+      "`asana_update_task`",
+      "`asana_add_comment`",
+    ];
+    if (manifest.asana.manage_projects === true) {
+      asanaTools.push("`asana_add_task_to_project`", "`asana_get_project`", "`asana_add_project_members`");
+    }
+    tools.push(
+      `Enact's \`asana\` MCP server (${asanaTools.join(", ")}; load them with ToolSearch before the first call) scoped to Asana projects ${manifest.asana.projects.map((p) => `\`${p}\``).join(", ")} and their tasks and subtasks`,
+    );
+  }
   if (info.mcpServers.length) {
     tools.push(
       `the remote MCP ${info.mcpServers.length === 1 ? "server" : "servers"} ${info.mcpServers.map((s) => `\`${s}\` (\`mcp__${s}__…\`)`).join(", ")}, which Enact registers in every turn (load their tools with ToolSearch before the first call)`,
