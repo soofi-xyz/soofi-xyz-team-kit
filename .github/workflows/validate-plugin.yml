@@ -92,6 +92,9 @@ jobs:
       - name: Test Console Edit Mode turn gate
         run: node --test scripts/test-console-edit-turn.mjs
 
+      - name: Test county transform unit-marker check
+        run: node --test skills/build-county-transform/scripts/check-unit-markers.test.mjs
+
       - name: Check Enact test data
         run: node scripts/run-enact-tests.mjs --dry-run
 

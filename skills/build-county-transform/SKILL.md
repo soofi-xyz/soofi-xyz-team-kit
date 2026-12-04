@@ -62,6 +62,10 @@ county passed.
    `elephant-cli validate <samples-dir>` over all of them. The CLI must load the manifest
    from `https://lexicon.elephant.xyz/api/manifest`; a run that fails to load it has
    proved nothing. Fix the transform until no data rows remain. Never suppress a row.
+   Then `node <this skill>/scripts/check-unit-markers.mjs <property-dir>...`: it fails a
+   property whose raw site address names a unit (`UNIT 4`, `APT B`, `# 12`) while every
+   structured address leaves `unit_identifier` empty. The lexicon cannot see the raw
+   string, so this check is the transform's job; fix the parser, never the raw address.
 5. **Prove coverage.** Field-inventory diff of every sample against its raw capture;
    only lexicon-gap fields may remain, and those stay in `source_payload` with the gap
    recorded.
