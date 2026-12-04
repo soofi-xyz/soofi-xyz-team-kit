@@ -281,6 +281,10 @@ not do those steps by hand.
    for anything else end the turn as `FAILED`.
    Bump only to recover from that 404: when the frozen install succeeds, go on
    without one. With no `kit_version` in the prompt, end as `FAILED`.
+   When the text needs company background (a customer, past calls, what Prism did),
+   look it up in Persist as [Company background](reference/edit-mode.md#company-background)
+   describes: write only what it finds, name the meetings in the result's `message`,
+   and answer `NEEDS-INFO` when nothing matches or it is ambiguous.
    Change only the app's `console-app.json` and regular files under its `src/`,
    within the [guardrails](../build-console-product/reference/app-kit.md#guardrails).
    Commit.

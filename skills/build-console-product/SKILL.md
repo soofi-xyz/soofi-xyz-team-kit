@@ -26,6 +26,10 @@ to build an app or configure an existing Console deployment.
   runtime, and run its sign-in and route-inventory tests with every such
   change. Sign people in through Access; Console's own `google-oidc` policy is
   existing behavior to migrate away from, not to extend.
+- [Edit Mode](reference/edit-mode.md): the edit dock, edit sessions, the
+  Preview Builder and the draft pull request. Read it before changing any of
+  them; Vivillon's turn is in
+  [Edit Mode turns](../configure-console-product/reference/edit-mode.md).
 - [Synthetic test data and dependency fakes](reference/test-data.md).
 
 Discover the target repository and revision, its supported schema and API, the
