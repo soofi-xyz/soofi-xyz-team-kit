@@ -15,7 +15,7 @@
     },
     {
       "name": "build-persist-service",
-      "version": "1.0.0-sha256-32d3921384648fba"
+      "version": "1.0.0-sha256-305f25193790ff7a"
     },
     {
       "name": "build-product-deployer",
@@ -35,7 +35,7 @@
     },
     {
       "name": "configure-persist-product",
-      "version": "1.0.0-sha256-198c30d07afcf546"
+      "version": "1.0.0-sha256-60b31967089786bb"
     },
     {
       "name": "configure-report-product",
@@ -43,7 +43,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-8aacca828cd4788c"
+      "version": "1.0.0-sha256-15c84dff7f1efa22"
     },
     {
       "name": "operate-marketplace",
@@ -67,5 +67,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.220.0"
+  "version": "1.221.0"
 }

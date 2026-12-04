@@ -100,6 +100,19 @@ explicit S3 write Deny, `ScopedRole` + inline STS session policy for
 `lambda/` change, re-pin the Fargate images with
 `just marketplace-pin-images <run id>`.
 
+## Neptune CSV bulk loads
+
+For the Neptune CSV workflow (`POST /persist/csv-loads`), its bundled rehash Glue
+job, `load_key` loads, metric holds for loads or the cluster write lease, load
+[the Neptune CSV bulk-load reference](reference/neptune-csv-bulk-load.md) and
+build feature `bulk-loading`. Keep the bundled job and the API hashing
+one fact to one id: change a hash rule only with the shared parity fixture and
+both suites. Read CSV per RFC 4180 with `multiLine`, never trim whitespace and
+write `;` unescaped. Fail closed on blank, multi-hash or dangling ids, and keep
+the load report's fields generic. Share metric holds between loads through the
+owners map, release only after the poller reaches the load's stream target, and
+put every Neptune bulk-load submitter on the write lease.
+
 ## Access users
 
 For people signed in through Access, load [the user-scoped access

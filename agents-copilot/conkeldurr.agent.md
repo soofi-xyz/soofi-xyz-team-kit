@@ -163,6 +163,45 @@ and hide `query_index`. Do not assert synthesized CloudFormation in tests.
 After any `lambda/` change, run `just marketplace-pin-images <run id>` and
 commit the pins, since CI cannot.
 
+## Neptune CSV bulk loads
+
+For the Neptune CSV workflow behind `POST /persist/csv-loads`, load [the
+Neptune CSV bulk-load reference](../skills/build-persist-service/reference/neptune-csv-bulk-load.md)
+and select feature `bulk-loading`.
+
+Run a shared-prefix load through the job the install picks: a named
+`PersistSparkRehashJobName` first, else the bundled `NeptuneCsvRehashJob` that
+`PersistRehashInputBucketName` builds, reading only that bucket; with neither,
+refuse the prefix. Hash every fact to the id the API gives it: `date-time` as
+`csv:DateTime` over `toISOString()`, the edge envelope in `label, outV, inV,
+properties` order and numbers as JavaScript writes them, changed only with
+`glue/tests/fixtures/rehash-hash-parity.json` and both suites that read it.
+Read CSV per RFC 4180 with `multiLine`, never trim whitespace, and write `;`
+unescaped: an escaped `a\;b` would be stored with its backslash.
+
+Fail the job closed before loading on a blank `~id`/`~from`/`~to`, an original
+id with more than one hash or a dangling edge, writing the report first. Return
+it from `GET /persist/csv-loads/{loadId}` as `integrity`, `edge_counts`,
+`vertexCountsByLabel`, `edgeCountsByLabel` and `singletonLabelVertexIds`, with
+no consumer's label named in the job.
+
+Name a load with `load_key` (id `cl-` + SHA-256 of `attempt` and key): the same
+key, attempt and input return the same load, different input answers 409, and
+it combines with neither `load_id` nor `callback`. List what an install accepts
+on `GET /persist/csv-load-capabilities` and honour `metric_scopes` only at a
+listed `metric_scopes_version`.
+
+Share metric holds with publication loads: one owner entry per load on a scope's
+item, `version`/`generation` compare-and-set, renewal only while the owner is
+present. Release in order (fence loader jobs, await the metric poller's
+checkpoint at the load's stream target, release, wait 35 s, reproject) and never
+catch around it; keep `PersistCsvLoadMetricHolds` reconciling unclean ends and
+sweeping every 10 minutes. Put every Neptune bulk-load submitter on
+`NeptuneLoaderLeaseTable` (`PersistNeptuneLoaderSlots`, 1 or 2): claim before
+`POST /loader`, attach the `loadId`, reuse it on a retried start, keep the slot
+when a start's outcome is unknown and let a claim with a recorded job lapse
+rather than free it under a running job.
+
 ## Shared API domain
 
 Read [the shared API domain contract](../skills/guide-product-work/reference/shared-api-domain.md) for API infrastructure, packaging or installation work.
@@ -184,4 +223,5 @@ For the catalog piece, include the source and applied digests, scoped diff summa
 For the metrics piece, include the catalog API behavior proven (apply, refusal, legacy guard, replay, tamper), the catalog source the projectors logged, TinkerGraph projector results and remaining deployment or cutover gaps.
 For `metrics-graph-shapes`, include each capability's compile results for DEV and PROD, the SOC lexicon check for new labels, its positive, negative and update-path test results, the unchanged debt and payment results, and the commit both delivery paths shipped.
 For `registered-ipfs-indexes`, include the off-install synth evidence (every added resource under the condition), the registration refusals proven (`400`), sync and Glue catalog reconcile outcomes (`_meta/catalog-applied.json`, base and scoped DBs) from tests and any live run, the Athena WorkGroup/IAM read-only and `ScopedRole` isolation checks, a live `query_index` / `index_scopes` result, and the image pin commit.
+For `bulk-loading`, include the hash-rule and parity-fixture changes, the integrity checks and report fields proven (a refused run's report included), `load_key` replay and 409 evidence, the hold release order and reconciler outcome, the most write-lease slots seen held at once and, for a live run, inserted counts from the CSV workflow metrics log.
 For `user-scoped-access`, implement checks `UA-1` to `UA-22` from the contract as automated tests named by their IDs and treat the piece as done only when all pass; include the evidence row per check, the caller kinds recognised, the lexicon edge and anchor types used, the index generation carrying anchors and any Model or Access gap still open.

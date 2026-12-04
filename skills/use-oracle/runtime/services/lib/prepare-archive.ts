@@ -30,7 +30,15 @@ import { createReadStream } from "node:fs";
 import { lstat, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
-import { HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  AbortMultipartUploadCommand,
+  CompleteMultipartUploadCommand,
+  CreateMultipartUploadCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+  UploadPartCommand,
+} from "@aws-sdk/client-s3";
 
 import { safeKeyPart } from "./storage.ts";
 
@@ -46,7 +54,16 @@ export type PrepareKind = (typeof PREPARE_KINDS)[number];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const STATE = /^[a-z]{2}$/;
 const SECRET_HEADER = /^(cookie|set-cookie|authorization|proxy-authorization|x-api-key|x-auth-token)$/i;
-const MAX_PUT_BYTES = 5 * 1024 ** 3;
+/** Files above this go up as a multipart upload (a single PutObject caps at 5 GB). */
+let multipartThreshold = 5 * 1024 ** 3;
+/** Multipart part size floor; parts grow so one file stays under 10,000 parts. */
+let multipartPartBytes = 64 * 1024 ** 2;
+
+/** Tests: lower the multipart threshold and part size (null restores the defaults). */
+export function setMultipartLimits(limits: { threshold: number; partBytes: number } | null): void {
+  multipartThreshold = limits?.threshold ?? 5 * 1024 ** 3;
+  multipartPartBytes = limits?.partBytes ?? 64 * 1024 ** 2;
+}
 const CONTENT_TYPES: Record<string, string> = {
   html: "text/html",
   htm: "text/html",
@@ -248,10 +265,6 @@ async function describe(file: ArchiveFile): Promise<ReceiptFile> {
   const excluded = excludedReason(name);
   if (excluded) throw new Error(`${name} is a ${excluded} file and never goes to the archive`);
   const { size } = await stat(file.path);
-  if (size > MAX_PUT_BYTES) {
-    // ponytail: single PutObject caps at 5 GB; split the download or add multipart if one ever exceeds it.
-    throw new Error(`${name} is over 5 GB; split it before archiving`);
-  }
   const hash = createHash("sha256");
   for await (const chunk of createReadStream(file.path)) hash.update(chunk as Buffer);
   return { name, bytes: size, sha256: hash.digest("hex"), contentType: contentTypeOf(name) };
@@ -276,6 +289,61 @@ async function headExists(client: S3Client, bucket: string, key: string): Promis
   }
 }
 
+/**
+ * Multipart upload for files above the PutObject limit. The completion carries
+ * If-None-Match: *, so an existing key is never overwritten; the upload is aborted on any error.
+ */
+async function putMultipartOnce(
+  client: S3Client,
+  bucket: string,
+  key: string,
+  source: string,
+  meta: { bytes: number; sha256: string; contentType: string },
+): Promise<boolean> {
+  if (await headExists(client, bucket, key)) return false;
+  const partBytes = Math.max(multipartPartBytes, Math.ceil(meta.bytes / 9_000));
+  const created = await client.send(
+    new CreateMultipartUploadCommand({
+      Bucket: bucket,
+      Key: key,
+      ContentType: meta.contentType,
+      Metadata: { sha256: meta.sha256 },
+    }),
+  );
+  const uploadId = created.UploadId!;
+  try {
+    const parts: Array<{ PartNumber: number; ETag?: string }> = [];
+    for (let start = 0, number = 1; start < meta.bytes; start += partBytes, number += 1) {
+      const end = Math.min(start + partBytes, meta.bytes) - 1;
+      const part = await client.send(
+        new UploadPartCommand({
+          Bucket: bucket,
+          Key: key,
+          UploadId: uploadId,
+          PartNumber: number,
+          Body: createReadStream(source, { start, end }) as never,
+          ContentLength: end - start + 1,
+        }),
+      );
+      parts.push({ PartNumber: number, ETag: part.ETag });
+    }
+    await client.send(
+      new CompleteMultipartUploadCommand({
+        Bucket: bucket,
+        Key: key,
+        UploadId: uploadId,
+        MultipartUpload: { Parts: parts },
+        IfNoneMatch: "*",
+      }),
+    );
+    return true;
+  } catch (error) {
+    await client.send(new AbortMultipartUploadCommand({ Bucket: bucket, Key: key, UploadId: uploadId })).catch(() => {});
+    if (isAlreadyThere(error)) return false;
+    throw error;
+  }
+}
+
 /** Upload once; `false` when the key already exists. */
 async function putOnce(
   client: S3Client,
@@ -283,7 +351,9 @@ async function putOnce(
   key: string,
   body: Buffer | (() => NodeJS.ReadableStream),
   meta: { bytes: number; sha256: string; contentType: string },
+  source?: string,
 ): Promise<boolean> {
+  if (source && meta.bytes > multipartThreshold) return putMultipartOnce(client, bucket, key, source, meta);
   try {
     await client.send(
       new PutObjectCommand({
@@ -349,7 +419,7 @@ export async function archivePrepare(
   let existing = 0;
   await forEachLimit(described, concurrency, async (file, index) => {
     const source = files[index]!.path;
-    const fresh = await putOnce(client, bucket, `${prefix}/${file.name}`, () => createReadStream(source), file);
+    const fresh = await putOnce(client, bucket, `${prefix}/${file.name}`, () => createReadStream(source), file, source);
     if (fresh) uploaded += 1;
     else existing += 1;
   });
