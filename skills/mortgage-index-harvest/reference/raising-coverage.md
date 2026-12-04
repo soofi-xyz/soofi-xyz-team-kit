@@ -53,6 +53,7 @@ whose earlier mortgage is already linked), and adopt it only at 96% agreement or
 | 5 | **Condo name → unit file** | Learn condo name → the county's unit-ownership file from past condo deeds; then the unit number | 98.8% |
 | 6 | **Earlier mortgage (refinances)** | See section 4 | 97.3% |
 | 7 | **Address in the legal = county situs address** | Only for a single, non-condo street address | 98.1% |
+| 8 | **Exact acreage** | The clerk's legal is only "<n> ACRES" → the parcel whose county **legal acres** equals n **exactly** and whose owner or past buyer is a borrower; exactly one parcel. Example: "1.148 ACRES", borrower Napoli Farms → parcel 13704246, legal acres 1.148, owned by Napoli Farms | 99.5% on refinances, 99.6% on purchases; 94.1% when only land owned before the mortgage counts, so treat round sizes (10.00 acres) with care |
 
 Combine them: link only when the methods that answer do not disagree. A method that does
 not use names (2, 3, 5), when it is the only one answering, needs the borrower's surname
@@ -61,7 +62,7 @@ among the parcel's owners or buyers, or a second method agreeing; otherwise hold
 **Rejected after measurement, never use:**
 - similar subdivision names (74%; Telge Ranch West is not Telge Ranch, Larchmont is not Marchmont);
 - method 4 without the subdivision check (63%: builders own the same lot number in many subdivisions);
-- acreage + borrower (41%);
+- acreage + borrower with a loose size match (41%); only the exact legal-acres match of method 8 is safe;
 - "see document" + borrower (44%);
 - a borrower name on its own.
 
@@ -96,10 +97,11 @@ Out of 21,326 mortgages:
 |---|---|---|
 | Basic rules (clerk + Atlas) | 16,712 | 78.4% |
 | + county records, methods 1–5 and 7 | +2,471 | 90.0% |
-| + earlier mortgage, method 6 | +224 | **91.0%** |
+| + earlier mortgage, method 6 | +224 | 91.0% |
+| + exact acreage, method 8 | +130 | **91.6%** |
 | Same, using the county's records without Atlas | 19,103 | 89.6% |
 
-**Left: 1,919 (9.0%).**
+Before method 8: **1,919 left (9.0%)**; method 8 then linked 130 of the acreage-only ones, leaving **1,789 (8.4%)**.
 - **801 give nothing to match on:** acreage only, "see document", blank, no lot, or an
   address the county does not have.
 - **1,118 have a lot but no single safe answer:** a subdivision never seen in a sale, a lot
