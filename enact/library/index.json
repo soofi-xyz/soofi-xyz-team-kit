@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.220.3",
+  "kit_version": "0.221.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -748,19 +748,19 @@
       "version": "1.0.0-sha256-afdc3780a728c0ed"
     },
     "configure-model-product": {
-      "bytes": 92235,
-      "digest": "sha256:91b96e8913cb4d27242acf30e359adb4480dedc5ceabd3f83faeee9da471f2b3",
-      "encoded_bytes": 98542,
+      "bytes": 92676,
+      "digest": "sha256:94993afeb5e8ee10b626ed2fb5e07461fcfc6c87aa3236166d390670a71b8787",
+      "encoded_bytes": 99003,
       "files": 6,
       "reason": "used by 4 packaged agents",
-      "stored_bytes": 95462,
+      "stored_bytes": 95913,
       "used_by": [
         "dialga",
         "jirachi",
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-9622ac3184dcd088"
+      "version": "1.0.0-sha256-633f597ff64ddead"
     },
     "configure-persist-product": {
       "bytes": 81684,
