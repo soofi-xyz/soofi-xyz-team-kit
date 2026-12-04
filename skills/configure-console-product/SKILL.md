@@ -76,10 +76,12 @@ before the next.
      operator for it, and `doublade` for the role.
    - Have the app's viewer role, such as `mayo-clinic-viewer`, given to the people
      who should open it; people without it cannot.
-   - They open it at `https://<shared domain>/console/app/?appId=<appId>`, for
-     example `?appId=agent-usage`. Neither reference app is published yet: the
-     debt app's draft pull request has its delivery files and Marketplace entry,
-     and Mayo's is getting them.
+   - On soofi-safavi they open it at its own address,
+     `https://<appId>.prismteam.ai`, for example
+     `https://debt-collection.prismteam.ai`; nothing is set up per app. Elsewhere
+     they open it at `https://<shared domain>/console/app/?appId=<appId>`, for
+     example `?appId=agent-usage`. After delivery, open the address yourself and
+     say so when it does not show the app.
 
 ## 1. Discover the Console
 
