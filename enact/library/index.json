@@ -228,17 +228,17 @@
       "version": "1.0.0-sha256-ee91d9fd03681778"
     },
     "build-console-product": {
-      "bytes": 190333,
-      "digest": "sha256:50ec9f8f8fbd26663fb3071d8ca593f60bee4c881ecc4f01a45521e8d51aaf44",
-      "encoded_bytes": 197383,
-      "files": 6,
+      "bytes": 197288,
+      "digest": "sha256:c4e5b7980bcf43bb83655967999b322fe8a3ff2b3c1ffa2ca16e19a7e95ad411",
+      "encoded_bytes": 204602,
+      "files": 7,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 194020,
+      "stored_bytes": 201113,
       "used_by": [
         "chandelure",
         "vivillon"
       ],
-      "version": "1.0.0-sha256-d4684ae4745a0f16"
+      "version": "1.0.0-sha256-34f1182d28f0ec0d"
     },
     "build-documentation-product": {
       "bytes": 24372,
@@ -631,17 +631,17 @@
       "version": "1.0.0-sha256-9b419ff3c4c0d09d"
     },
     "configure-console-product": {
-      "bytes": 74241,
-      "digest": "sha256:5602da8726032ab6c6995391db6b7afe9ff56d5025e411e11aabc28b34eebd94",
-      "encoded_bytes": 79841,
+      "bytes": 76807,
+      "digest": "sha256:a0fcb0b43e671ab4e3c926a7b19fc71bb5b3da9610196e0f180a5dcf103245cb",
+      "encoded_bytes": 82531,
       "files": 3,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 76852,
+      "stored_bytes": 79472,
       "used_by": [
         "chandelure",
         "vivillon"
       ],
-      "version": "1.0.0-sha256-e50ed4665510247a"
+      "version": "1.0.0-sha256-a252bf12c24e7401"
     },
     "configure-deploy-product": {
       "bytes": 8757,
