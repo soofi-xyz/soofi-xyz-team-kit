@@ -111,8 +111,11 @@ async function main(): Promise<number> {
   if (unknown.length > 0) throw new Error(`unknown ${unknown.join(", ")}\n${USAGE}`);
   // "bulk" is both an area (DATA_DIR/bulk/<county>/) and a kind. In --only it means the
   // area, so `--only bulk` does not also drop every non-bulk capture; use --kinds bulk for the kind.
-  const areas = [...areaFlag, ...only.filter(isArea)];
-  const kinds = [...kindFlag, ...only.filter((item) => isKind(item) && !isArea(item))];
+  const areas: BackfillArea[] = [...areaFlag.filter(isArea), ...only.filter(isArea)];
+  const kinds: PrepareKind[] = [
+    ...kindFlag.filter(isKind),
+    ...only.filter((item): item is PrepareKind => isKind(item) && !isArea(item)),
+  ];
   const ctx = archiveContext({
     ...common,
     state: flags.state ?? countyState(flags.county),
