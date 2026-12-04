@@ -911,7 +911,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 679768,
+      "library_pinned_bytes": 696612,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1401,7 +1401,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 679768,
+      "library_pinned_bytes": 696612,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1518,7 +1518,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1185436,
+      "library_pinned_bytes": 1202280,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -2702,7 +2702,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2218726,
+      "library_pinned_bytes": 2235570,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -4351,8 +4351,8 @@
       ]
     },
     "configure-model-product": {
-      "bytes": 92676,
-      "files": 6,
+      "bytes": 108863,
+      "files": 8,
       "flags": {},
       "omitted": [],
       "references": [
