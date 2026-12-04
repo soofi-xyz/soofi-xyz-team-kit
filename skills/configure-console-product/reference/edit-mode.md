@@ -94,14 +94,24 @@ meeting notes and Eevee content in Persist, read through the `persist` MCP serve
    - Meetings with a person: `query_find_person` (`first_name`) for the full name, then
      `query_recent_meetings` (`first_name`, `last_name`) or
      `query_recent_meetings_together` (both people) for `meeting_id`, `started_at` and
-     `attendees`.
-   - What was said: `search` with `query` in plain words and `labels: ["utterance"]`;
-     add `linked_to: { "ids": [<meeting_id>, …] }` to keep only those meetings. Without
-     `linked_to`, a hit's `sources` name its `meeting`; read that meeting's date and
-     attendees with `run_gremlin`: `g.V("<meeting id>").valueMap()` (`started_at` in
-     epoch milliseconds) and
+     `attendees`. Both list only the person's **five latest meetings**, whatever
+     `limit` says, so use them only for "the last call(s)".
+   - A named or older call (a date, a topic, "the call with X about Y"): search what was
+     said first. Run `search` with the topic in plain words and
+     `labels: ["utterance"]`, without `linked_to`. Each hit's `sources` name its
+     `meeting`; group the hits by meeting and read each candidate's date and attendees
+     with `run_gremlin`: `g.V("<meeting id>").valueMap()` (`started_at` in epoch
+     milliseconds) and
      `g.V("<meeting id>").in("person_attended_meeting").valueMap("first_name","last_name")`.
+     Try two or three wordings of the topic before deciding nothing matches.
+   - What was said in known meetings: `search` with `linked_to: { "ids": [<meeting_id>, …] }`
+     to keep only those meetings.
    - Published articles and posts: `query_eevee_find_content` (`phrase`).
+   - **Pick the meeting the person described, not a nearby one.** Use a meeting only
+     when its date (allowing a day either way for time zones) and its attendees match
+     every detail the person gave: a two-person call means those two attended and no
+     one else. When no candidate matches all of them, do not use the closest one: ask
+     (step 4) and list the candidates you found with their dates and attendees.
 2. **Write only what you found.** Base every statement on a hit; never invent a
    customer, a number, a date or an outcome, and never fill a gap from general
    knowledge. Leave confidential details out of page copy: pricing, contract terms,
