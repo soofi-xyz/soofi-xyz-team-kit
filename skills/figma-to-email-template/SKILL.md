@@ -1,6 +1,6 @@
 ---
 name: figma-to-email-template
-description: "Turn a Figma email frame into a Jigglypuff-owned templates-inventory pull request from Cursor: read the frame through the Figma MCP in Cursor, then call Jigglypuff's hosted MCP tools to export and host images, validate, preview, create the PR, certify, translate and request approval. Use when a requester shares a Figma email design or frame link and wants it added or updated as an email template."
+description: "Turn a Figma email frame into a Jigglypuff-owned templates-inventory pull request from Cursor: read the frame through the Figma MCP in Cursor, then call Jigglypuff's hosted MCP tools to export and host images, validate, preview, create the PR, certify, translate and request approval. Use when a requester shares a Figma email design or frame link, or email HTML with no Figma file (for example a Dyspatch export), and wants it added or updated as an email template."
 ---
 
 # Figma Frame To Email Template
@@ -149,8 +149,10 @@ placeholder with the returned URL. Never ship SVG, data URIs or Figma URLs.
 
 ### 5. Create the pull request
 
-Call `create_email_template_pr`. Pass the Figma node URL, template name,
-subject, HTML, declared variables, and, when the email needs debt data, the
+Call `create_email_template_pr`. Pass the template name, subject, HTML,
+declared variables, the Figma node URL as `figma_url` only when the design came
+from a Figma frame (omit it for HTML without one, for example a Dyspatch export;
+never invent one), and, when the email needs debt data, the
 existing template whose query to derive from with the fields to keep. Jigglypuff
 writes the linked-HTML files, metadata, `content_sha256` and query, runs the
 inventory validator and opens the PR on a Jigglypuff-owned branch with

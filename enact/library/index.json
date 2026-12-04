@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.220.3",
+  "kit_version": "0.220.4",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -831,18 +831,18 @@
       "version": "1.0.0-sha256-e7fa1a8fa32bd85b"
     },
     "figma-to-email-template": {
-      "bytes": 47370,
-      "digest": "sha256:18880e932c574c5e82048c9984a847c9e1705f292f778117803626e05d2977d4",
-      "encoded_bytes": 50331,
+      "bytes": 47994,
+      "digest": "sha256:d64479683bfa5d6e1b79371cc0a31c5d1c57d4c1469ef6950bd0758a894377c0",
+      "encoded_bytes": 51038,
       "files": 5,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 49104,
+      "stored_bytes": 49803,
       "used_by": [
         "noctowl",
         "slowbro",
         "wigglytuff"
       ],
-      "version": "1.0.0-sha256-4ed6d63922ad3c87"
+      "version": "1.0.0-sha256-7a86b9c833c5e389"
     },
     "frontend-bug-fix": {
       "bytes": 3261,

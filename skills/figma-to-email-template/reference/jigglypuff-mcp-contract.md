@@ -365,8 +365,10 @@ where a send would.
 
 ### `create_email_template_pr`
 
-Input: `figma_url`, `template_name`, `subject`, `html`,
-`declared_variables[]`, optional `template_type` (only `consumer_facing`),
+Input: `template_name`, `subject`, `html`, `declared_variables[]`, optional
+`figma_url` (only for a real Figma frame; omit it for HTML without one, for
+example a Dyspatch export, and never invent one), optional `template_type`
+(only `consumer_facing`),
 optional `language` (default `english`), optional
 `query: { reference_template, fields[] }`, optional `asana_task_url`, optional
 `description_notes`.
@@ -378,10 +380,12 @@ Output: `pr_url`, `pr_number`, `branch`, `head_sha`, `files[]`,
 Rules: validate first; write `email/consumer_facing/html/<name>.html`,
 `<name>__english.json` and, with `query`, `<name>__english.query.json` per
 [email-conventions.md](email-conventions.md); `source_system: FILE_IMPORT`;
-`source_template_id` = UUIDv5 of the canonical frame URL; `active: false`; run
-the inventory validator before pushing; refuse an existing `template_name`
-(use `add_files_to_template_pr`). The PR body names the Figma link, requester,
-variables, query note, image hosting state and next steps.
+`source_template_id` = UUIDv5 of the canonical frame URL when `figma_url` is
+given, otherwise of `jigglypuff://html-import/email/<template_type>/<template_name>`;
+`active: false`; run the inventory validator before pushing; refuse an existing
+`template_name` (use `add_files_to_template_pr`). The PR body names the Figma
+link (or `HTML import (no Figma link)`), requester, variables, query note, image
+hosting state and next steps.
 
 ### `add_files_to_template_pr`
 
