@@ -16,6 +16,7 @@ import {
   MAX_CAPTURE_FILES,
   planParts,
   redactRequest,
+  setMultipartLimits,
   setPrepareArchiveClient,
 } from "../services/lib/prepare-archive.ts";
 import {
@@ -28,6 +29,8 @@ import {
 /** In-memory S3 honouring If-None-Match: * on PUT, answering HEAD. */
 function fakeS3() {
   const objects = new Map<string, string>();
+  const uploads = new Map<string, Map<number, string>>();
+  const multipartKeys: string[] = [];
   let calls = 0;
   const client = {
     async send(command: { constructor: { name: string }; input: { Key: string; Body?: unknown; IfNoneMatch?: string } }) {
@@ -36,6 +39,34 @@ function fakeS3() {
       if (command.constructor.name === "HeadObjectCommand") {
         if (objects.has(Key)) return {};
         throw Object.assign(new Error("not found"), { name: "NotFound", $metadata: { httpStatusCode: 404 } });
+      }
+      const name = command.constructor.name;
+      if (name === "CreateMultipartUploadCommand") {
+        const id = `u${uploads.size + 1}`;
+        uploads.set(id, new Map());
+        return { UploadId: id };
+      }
+      if (name === "UploadPartCommand") {
+        const { UploadId, PartNumber } = command.input as unknown as { UploadId: string; PartNumber: number };
+        let text = "";
+        for await (const chunk of Body as AsyncIterable<Buffer>) text += chunk.toString();
+        uploads.get(UploadId)!.set(PartNumber, text);
+        return { ETag: `"${PartNumber}"` };
+      }
+      if (name === "AbortMultipartUploadCommand") {
+        uploads.delete((command.input as unknown as { UploadId: string }).UploadId);
+        return {};
+      }
+      if (name === "CompleteMultipartUploadCommand") {
+        const { UploadId } = command.input as unknown as { UploadId: string };
+        if (IfNoneMatch === "*" && objects.has(Key)) {
+          throw Object.assign(new Error("exists"), { name: "PreconditionFailed", $metadata: { httpStatusCode: 412 } });
+        }
+        const parts = [...uploads.get(UploadId)!.entries()].sort(([a], [b]) => a - b);
+        objects.set(Key, parts.map(([, text]) => text).join(""));
+        multipartKeys.push(Key);
+        uploads.delete(UploadId);
+        return {};
       }
       if (IfNoneMatch === "*" && objects.has(Key)) {
         throw Object.assign(new Error("exists"), { name: "PreconditionFailed", $metadata: { httpStatusCode: 412 } });
@@ -47,7 +78,7 @@ function fakeS3() {
       return {};
     },
   };
-  return { objects, client: client as never, calls: () => calls };
+  return { objects, client: client as never, calls: () => calls, multipartKeys, uploads };
 }
 
 const receipts = (objects: Map<string, string>) =>
@@ -130,6 +161,38 @@ describe("prepare archive", () => {
     expect(second).toMatchObject({ prefix: first.prefix, uploaded: 0, existing: 2 });
     expect(JSON.parse(objects.get(`${first.prefix}/receipt.json`)!).capturedAt).toBe("2026-12-01T00:00:00.000Z");
     await rm(dir, { recursive: true, force: true });
+  });
+
+  it("sends files above the PutObject limit as a multipart upload, once", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "prepare-archive-"));
+    const big = "0123456789".repeat(25);
+    await writeFile(path.join(dir, "county.car"), big);
+    await writeFile(path.join(dir, "small.json"), "{}");
+    const { objects, client, multipartKeys, uploads } = fakeS3();
+    setMultipartLimits({ threshold: 100, partBytes: 64 });
+    try {
+      const target = { state: "ga", county: "cobb", source: "publish", kind: "derived" as const };
+      const files = [
+        { name: "county.car", path: path.join(dir, "county.car") },
+        { name: "small.json", path: path.join(dir, "small.json") },
+      ];
+      const first = await archivePrepare(target, files, { capturedAt: "2026-12-01T00:00:00Z", tool: "test" }, { client, bucket: "b" });
+      expect(first.uploaded).toBe(2);
+      expect(multipartKeys).toEqual([`${first.prefix}/county.car`]);
+      expect(objects.get(`${first.prefix}/county.car`)).toBe(big);
+      expect(uploads.size).toBe(0);
+      const receipt = JSON.parse(objects.get(`${first.prefix}/receipt.json`)!);
+      expect(receipt.files.find((f: { name: string }) => f.name === "county.car").sha256).toBe(
+        createHash("sha256").update(big).digest("hex"),
+      );
+      objects.delete(`${first.prefix}/receipt.json`);
+      const again = await archivePrepare(target, files, { capturedAt: "2026-12-01T00:00:00Z", tool: "test" }, { client, bucket: "b" });
+      expect(again).toMatchObject({ uploaded: 0, existing: 2 });
+      expect(multipartKeys).toHaveLength(1);
+    } finally {
+      setMultipartLimits(null);
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it("writes derived and document receipt fields", async () => {
