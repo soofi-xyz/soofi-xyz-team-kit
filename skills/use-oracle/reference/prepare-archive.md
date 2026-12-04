@@ -105,7 +105,8 @@ into byte-ordered chunks of 50,000. Each part's receipt has
 `part: {path, index, count}` (`path` is the subfolder, or `<dir>#<n>` for a chunk) and the
 same `localPath` and `run`. A 400,000-file, 19 GB publish dir becomes a few dozen
 captures. Files are hashed and uploaded as streams, a few at a time, so memory stays
-bounded. One file must be under 5 GB.
+bounded. A file over 5 GB goes up as a multipart upload (64 MB parts or more) whose
+completion carries `If-None-Match: *`, so it is never overwritten either.
 
 ## `receipt.json`
 
