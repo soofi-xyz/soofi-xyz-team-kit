@@ -37,7 +37,7 @@
     },
     {
       "name": "configure-console-product",
-      "version": "1.0.0-sha256-e50ed4665510247a"
+      "version": "1.0.0-sha256-a252bf12c24e7401"
     },
     {
       "name": "configure-deploy-product",
@@ -56,6 +56,9 @@
     "max_cost_usd": 10,
     "max_turns": 100
   },
+  "mcp_servers": [
+    "persist"
+  ],
   "model": "sonnet",
   "name": "vivillon",
   "package_registries": [
@@ -72,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.220.0"
+  "version": "1.221.0"
 }
