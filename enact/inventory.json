@@ -900,7 +900,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 12780,
+      "bytes": 12986,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -911,7 +911,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 679317,
+      "library_pinned_bytes": 696612,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1390,7 +1390,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 16550,
+      "bytes": 17767,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -1401,7 +1401,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 679317,
+      "library_pinned_bytes": 696612,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1518,7 +1518,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1184985,
+      "library_pinned_bytes": 1202280,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -2702,7 +2702,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2218275,
+      "library_pinned_bytes": 2235570,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -3752,8 +3752,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.220.3",
-  "kit_version": "0.220.3",
+  "enact_version": "1.221.0",
+  "kit_version": "0.221.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4351,8 +4351,8 @@
       ]
     },
     "configure-model-product": {
-      "bytes": 92235,
-      "files": 6,
+      "bytes": 108863,
+      "files": 8,
       "flags": {},
       "omitted": [],
       "references": [

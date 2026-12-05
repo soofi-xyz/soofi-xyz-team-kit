@@ -45,7 +45,7 @@
     },
     {
       "name": "configure-model-product",
-      "version": "1.0.0-sha256-9622ac3184dcd088"
+      "version": "1.0.0-sha256-4e6f5c3e1510a7bf"
     },
     {
       "name": "guide-product-work",
@@ -86,5 +86,5 @@
       "*"
     ]
   },
-  "version": "1.220.3"
+  "version": "1.221.0"
 }
