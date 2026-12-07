@@ -7,6 +7,13 @@ official Florida identity paths in
 establish legal entities; public web pages provide property-level observations
 and candidate fee schedules.
 
+Use the cheap capture. Run pass 1 only with `scripts/hoa-serper-run.mjs` per
+[`hoa-serper-run.md`](./hoa-serper-run.md): one Serper search per home, and Firecrawl
+reads at most 2 result pages whose URL contains the home's address. Run every web search
+through Serper; use Firecrawl only for `/scrape`. Never call Firecrawl `/search` or
+structured extraction. The Firecrawl-search costs and run history below are from earlier,
+more expensive runs and are kept as evidence only.
+
 Treat NetSuite as the truth for what Opendoor paid during the hold. It is not a
 source of truth for an HOA's legal name. Do not publish web-enriched HOA fields
 until the complete target cohort passes the shadow gate below.
@@ -21,8 +28,8 @@ described here; drive it with the runtime rules rather than ad hoc regexes.
 ```text
 freeze cohort and select gap fields
   → pilot 8–12 rows
-  → pass 1: exact-address search, open the top 2–4 ranked links,
-            four-period query matrix only when no fee is found
+  → pass 1 (cheap capture, scripts/hoa-serper-run.mjs): one Serper search,
+            read at most 2 address-in-URL pages, stop at the first fee
   → adjudicate pass 1 offline from cached pages
   → pass 2 (gap rows only): unopened pass-1 links, address variants and
             host-targeted site: queries, Sunbiz ACTIVE exact base,
@@ -154,8 +161,10 @@ Measured Firecrawl v2 costs:
 | `/scrape`, one page, markdown | 1 |
 | structured extraction (2026 pilot) | 12 |
 
-Use `/search` without content plus targeted `/scrape` calls with
-`formats: ["markdown"]`, `onlyMainContent: true`, and a 40 s timeout.
+Current cost model: one Serper search per home (1 Serper credit) plus about 1 Firecrawl
+`/scrape` (1 credit) per home — 1.03 pages per home on the pilot. Do not use the `/search`
+or extraction rows above. Scrape with `formats: ["markdown"]`, `onlyMainContent: true`, and a
+40 s timeout.
 
 - Read the balance from `/v2/team/credit-usage` (`remainingCredits`) before and
   after every run. Report credits spent as the balance difference, not the sum of
@@ -197,29 +206,28 @@ with units, and each gap type. Before scaling:
 
 Stop and fix the parser when the pilot accepts a value a human would reject.
 
-## Pass 1: exact address
+## Pass 1: cheap capture
 
-1. Parse the address with the versioned normalizer
-   ([Parse addresses](#parse-addresses-with-one-versioned-normalizer)). An
-   unusable address ends as `input_no_address`.
-2. Run one search per property:
-   `"<house> <street core>" "#<unit>" <City> <ZIP> <County> FL HOA association fee`
-   (limit 5).
-3. Rank the results: listing hosts first, then +5 when the house number is in
-   the URL, +8 when the target unit is supported, +6 when the address appears in
-   the URL or title, +2 for the ZIP. Skip social, video, and wiki hosts. For fee
-   discovery, drop links whose URL or title names a different unit.
-4. Open the top 2–4 ranked links one at a time; stop as soon as the needed
-   fields are found.
-5. Run the four-period query matrix below only when no exact-property fee was
-   found and the page did not show only one-time charges.
-6. When no exact-page name was found, run up to three community queries (legal
-   community, subdivision community, and the row's suggested query):
-   `"<Community>" "<County> County" Florida (HOA OR "homeowners association" OR "condominium association" OR "property owners association")`.
-   Open the top 2 results each. Names from these pages are association-level or
-   same-community evidence and must pass name validation.
+Run `scripts/hoa-serper-run.mjs` (steps in [`hoa-serper-run.md`](./hoa-serper-run.md)). Per
+home it:
 
-### Run the explicit period matrix as a targeted fallback
+1. Parses the address with the versioned normalizer
+   ([Parse addresses](#parse-addresses-with-one-versioned-normalizer)). An unusable address
+   ends as `input_no_address`.
+2. Runs one Serper search:
+   `"<house> <street core>" "#<unit>" <City> <ZIP> <County> County <ST> HOA association fee`.
+3. Keeps only results whose URL holds the house number followed by the street word, skips
+   social, video, and wiki hosts, skips URLs that name a different unit, and keeps one page
+   per host.
+4. Reads at most 2 of those pages (`--max-pages`) with Firecrawl `/scrape`, stopping at the
+   first tier-2 page that shows a recurring fee.
+
+Do not run the period matrix or community-name queries in pass 1; each costs extra
+searches on every home. Leave names and missing periods to adjudication and pass 2.
+
+### Run the explicit period matrix as a targeted fallback (pass 2 only)
+
+Run this only in pass 2, through Serper, and only for gap rows.
 
 Select only properties that remain without an exact-property fee, lack an
 explicit period, contain conflicting eligible tuples, or remain over the 7.5%
@@ -257,7 +265,15 @@ acceptance constants.
 ## Pass 2: gap rows only
 
 Target only rows that adjudication left without a final name or fee, ordered
-missing-both, then fee-only, then name-only. Load each row's pass-1 pages and
+missing-both, then fee-only, then name-only. Run every pass-2 search through Serper and
+read pages with Firecrawl `/scrape` only, keeping the per-property bounds above.
+
+For fees, run `scripts/hoa-serper-pass2.mjs` (see
+[`hoa-serper-run.md`](./hoa-serper-run.md#8-pass-2-gap-homes-only)). It does steps 1, 3, and
+the period matrix below, in the cheap order: unread pass-1 links, the period matrix when an
+amount lacks a period, then host-targeted queries, at most 4 searches and 4 pages per home by
+default. It skips the full-content rescrape (step 2). Name steps 4–7 are not scripted; run them
+through Serper and Firecrawl `/scrape` with the same bounds. Load each row's pass-1 pages and
 re-tier them first. Pass 2 fills gaps; it never changes a final value that is
 already filled.
 
