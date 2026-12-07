@@ -2296,8 +2296,8 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 582121,
-      "files": 60,
+      "bytes": 619128,
+      "files": 64,
       "flag_counts": {
         "aws-profile": 6,
         "curl": 21,
@@ -2332,7 +2332,8 @@
       "secret_env_mentions": [
         "FIRECRAWL_API_KEY",
         "IPFS_API_TOKEN",
-        "OPENAI_API_KEY"
+        "OPENAI_API_KEY",
+        "SERPER_API_KEY"
       ],
       "skills": [
         "build-county-transform",
@@ -4827,8 +4828,8 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 389014,
-      "files": 41,
+      "bytes": 426021,
+      "files": 45,
       "flags": {
         "aws-profile": [
           "skills/use-oracle/reference/prepare-archive.md:217",
