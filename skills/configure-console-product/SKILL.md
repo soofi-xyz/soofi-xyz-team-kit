@@ -59,15 +59,12 @@ before the next.
 2. **Review in Console's edit mode**, on an app already on Console.
    - Apps open in view mode. With `console-editor`, an **Edit mode** switch shows
      above the app.
-   - They pin sticky notes on the exact spot they mean, draw markup with the pen
-     (mouse, finger or Apple Pencil), change or delete them (they survive a
-     reload), then click **Run fixes** to send the whole batch; the page says the
-     batch was submitted for review.
-   - Sending batches to you is off on soofi-safavi until an operator sets
-     `/console/edit-review`, so today no pull request follows **Run fixes**: until
-     then they ask you in Claude for the same changes. Once it is on, you open a
-     fix pull request per batch (section 7). The page shows no progress, so they
-     watch their repository.
+   - In edit mode they open **Chat**, optionally point at a spot with **Select
+     element** or **Draw**, and ask for a change in plain words. Each message is one
+     turn of yours (section 8); the preview shows the result within a few minutes,
+     and they switch **Original | Preview** to compare.
+   - All changes in one chat go to one draft pull request. **Open PR to Merge →**
+     takes them to it on GitHub to merge; **Discard draft** throws it away.
 3. **Deliver.**
    - Merging the pull request delivers the app: Build checks it, Marketplace
      publishes it, Deploy installs it. Nothing reaches Console before that. The
