@@ -689,7 +689,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 794522,
+      "library_pinned_bytes": 794476,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3294,7 +3294,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 20640,
+      "bytes": 21232,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -3305,7 +3305,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 794522,
+      "library_pinned_bytes": 794476,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3756,8 +3756,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.222.0",
-  "kit_version": "0.222.0",
+  "enact_version": "1.222.1",
+  "kit_version": "0.222.1",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4278,7 +4278,7 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 78865,
+      "bytes": 78820,
       "files": 3,
       "flags": {},
       "omitted": [],
