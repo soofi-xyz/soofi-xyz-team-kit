@@ -689,7 +689,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 794476,
+      "library_pinned_bytes": 794986,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3295,7 +3295,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 21232,
+      "bytes": 21455,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -3306,7 +3306,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 794476,
+      "library_pinned_bytes": 794986,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -4279,7 +4279,7 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 78820,
+      "bytes": 79317,
       "files": 3,
       "flags": {},
       "omitted": [],
