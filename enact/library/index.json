@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.223.0",
+  "kit_version": "0.224.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
