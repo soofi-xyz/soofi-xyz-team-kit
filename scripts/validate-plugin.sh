@@ -112,6 +112,8 @@ main() {
   fi
   node "${root}/scripts/sync-enact-agents.mjs" check
 
+  node --test "${root}/scripts/test-no-data-leaked.mjs"
+
   local python_bin="${PYTHON:-}"
   if [[ -z "${python_bin}" ]]; then
     if command -v python3 >/dev/null 2>&1; then

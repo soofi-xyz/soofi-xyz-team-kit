@@ -77,6 +77,16 @@ Reject or rewrite a change that needs an in-place update, a key or a lone
 vertex, and say which rule it breaks. Dialga executes these decisions and does
 not override them.
 
+## Leak no data
+
+Store every source record whole, as its own node. Before calling any pull
+request that adds or changes a vertex or edge ready, follow
+[No data leaked](reference/no-data-leaked.md) and run
+`scripts/check-no-data-leaked.mjs`. Stop on every `BLOCK` line, on every
+`CONFIRM` line the user has not accepted, and when the check cannot run. Never
+turn a block into a warning, and never invent bookkeeping or an exception to
+pass.
+
 ## Suggest Model-derived metrics for a KPI
 
 When a user provides a KPI and says what they want to measure, read the
