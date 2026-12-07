@@ -105,7 +105,8 @@ into byte-ordered chunks of 50,000. Each part's receipt has
 `part: {path, index, count}` (`path` is the subfolder, or `<dir>#<n>` for a chunk) and the
 same `localPath` and `run`. A 400,000-file, 19 GB publish dir becomes a few dozen
 captures. Files are hashed and uploaded as streams, a few at a time, so memory stays
-bounded. One file must be under 5 GB.
+bounded. A file over 5 GB goes up as a multipart upload (64 MB parts or more) whose
+completion carries `If-None-Match: *`, so it is never overwritten either.
 
 ## `receipt.json`
 
@@ -259,7 +260,7 @@ this way). Every step is safe to re-run: content that is already archived is ski
 
    By default the backfill covers everything under `DATA_DIR` for the county:
 
-   | Area (`--only`) | Reads | Archives as |
+   | Area (`--areas`) | Reads | Archives as |
    |---|---|---|
    | `appraisal` | `artifacts/appraisal/<county>/<job>/<parcelKey>/` | source files → `appraisal/properties`; the rest → `appraisal/derived/properties` |
    | `permits` | `artifacts/permits/<county>/<job>/`, `PERMIT_BULK_DIR_<COUNTY>` | every raw response → `permits-<j>/properties`; extracted and status → `permits-<j>/derived/properties`; snapshot → `permits-<j>/derived`; job state → `permits/derived`; orphan responses → `permits-<j>/bulk` |
@@ -271,8 +272,10 @@ this way). Every step is safe to re-run: content that is already archived is ski
    | `logs` | `logs/<county>/`, plus `--logs-dir <dir>` | `logs/derived` |
    | `other` | `artifacts/<area>/<county>/`, `<top>/<county>/`, `cache/transforms/<county>-*` | `<area>/derived` |
 
-   Restrict with `--only <area or kind>,…` (for example `--only appraisal,permits` or
-   `--only derived`; areas and kinds combine), and to one job with `--job <jobId>`.
+   Restrict with `--areas <area>,…` and `--kinds <kind>,…` (they combine:
+   `--areas appraisal --kinds derived` is appraisal's derived captures only), and to one job
+   with `--job <jobId>`. `--only` takes both in one list; `bulk` is an area and a kind, and in
+   `--only` it means the area.
 3. **Archive.**
 
    ```bash

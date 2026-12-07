@@ -689,7 +689,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 793242,
+      "library_pinned_bytes": 794522,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -900,7 +900,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 12780,
+      "bytes": 12986,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -911,7 +911,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 678955,
+      "library_pinned_bytes": 696250,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1390,7 +1390,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 16550,
+      "bytes": 17767,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -1401,7 +1401,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 678955,
+      "library_pinned_bytes": 696250,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1518,7 +1518,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1184623,
+      "library_pinned_bytes": 1201918,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -2296,7 +2296,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 578923,
+      "bytes": 580059,
       "files": 60,
       "flag_counts": {
         "aws-profile": 6,
@@ -2328,7 +2328,7 @@
       ],
       "readonly": false,
       "requires_mcp": [],
-      "requires_mcp_reason": "Oracle on Enact uses Enact's built-in browser and system MCP tools plus read-only S3 profile oracle-prepare; no external remote MCP server is required.",
+      "requires_mcp_reason": "Oracle on Enact uses Enact's built-in asana, browser, and system MCP tools plus read-only S3 profile oracle-prepare; no external remote MCP server is required.",
       "secret_env_mentions": [
         "FIRECRAWL_API_KEY",
         "IPFS_API_TOKEN",
@@ -2691,7 +2691,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 104656,
+      "bytes": 105546,
       "files": 9,
       "flag_counts": {
         "aws-profile": 69,
@@ -2702,7 +2702,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2217913,
+      "library_pinned_bytes": 2235208,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -2729,7 +2729,7 @@
       ],
       "readonly": false,
       "requires_mcp": [],
-      "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in system MCP tools and read-only S3 profiles oracle-prepare and system-repair; no external remote MCP server is required.",
+      "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in asana and system MCP tools plus read-only S3 profiles oracle-prepare and system-repair; no external remote MCP server is required.",
       "secret_env_mentions": [
         "AWS_SESSION_TOKEN",
         "MARKETPLACE_API_KEY",
@@ -3294,7 +3294,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 21221,
+      "bytes": 20640,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -3305,7 +3305,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 793242,
+      "library_pinned_bytes": 794522,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3756,8 +3756,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.221.1",
-  "kit_version": "0.221.1",
+  "enact_version": "1.222.0",
+  "kit_version": "0.222.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4278,7 +4278,7 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 77609,
+      "bytes": 78865,
       "files": 3,
       "flags": {},
       "omitted": [],
@@ -4355,8 +4355,8 @@
       ]
     },
     "configure-model-product": {
-      "bytes": 92235,
-      "files": 6,
+      "bytes": 108863,
+      "files": 8,
       "flags": {},
       "omitted": [],
       "references": [
@@ -4826,15 +4826,15 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 387263,
+      "bytes": 387509,
       "files": 41,
       "flags": {
         "aws-profile": [
-          "skills/use-oracle/reference/prepare-archive.md:216",
           "skills/use-oracle/reference/prepare-archive.md:217",
-          "skills/use-oracle/reference/prepare-archive.md:299",
-          "skills/use-oracle/reference/prepare-archive.md:301",
-          "skills/use-oracle/reference/prepare-archive.md:303"
+          "skills/use-oracle/reference/prepare-archive.md:218",
+          "skills/use-oracle/reference/prepare-archive.md:302",
+          "skills/use-oracle/reference/prepare-archive.md:304",
+          "skills/use-oracle/reference/prepare-archive.md:306"
         ],
         "curl": [
           "skills/use-oracle/SKILL.md:238",

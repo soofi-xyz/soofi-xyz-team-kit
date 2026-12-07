@@ -1,5 +1,11 @@
 {
   "manifest": {
+    "asana": {
+      "projects": [
+        "1218437645682547",
+        "1221157554404117"
+      ]
+    },
     "description": "Transform configurer. Configure provider connections and structured extraction, author, change and test registered language-pair mappings on the existing Transform engine, validate them on PROD-derived data (DEV canary, then the full window after approval) and return per-slice readiness. Use Kecleon for engine defects.",
     "s3_buckets": [
       "oracle-prepare",
@@ -12,11 +18,12 @@
     }
   },
   "requires_mcp": [],
-  "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in system MCP tools and read-only S3 profiles oracle-prepare and system-repair; no external remote MCP server is required.",
+  "requires_mcp_reason": "Kit description is 553 characters; Enact allows 500, so the description is shortened here. On Enact, Silvally uses Enact's built-in asana and system MCP tools plus read-only S3 profiles oracle-prepare and system-repair; no external remote MCP server is required.",
   "appendix": [
     "**Prepare archive on Enact.** When authoring or testing county/Elephant Transform configurations from Oracle prepare outputs, read `s3://elephant-oracle-prepare/prepare/` via `aws --profile oracle-prepare s3 ...` (read-only; `silvally_io.py` already clears Bedrock `AWS_*` env vars when invoking `aws --profile`, and any direct Python `boto3` call must pass `profile_name=\"oracle-prepare\"` to `boto3.Session`).",
     "**System repair diagnostics on Enact.** When invoked by a Prism System `Batch.FixWithAgent` repair loop, read the batch bucket's `repair/` (`failure-summary.json`, `failed-items.jsonl`) and `results/` prefixes via `aws --profile system-repair s3 ...` (read-only; in Python `boto3`, pass `profile_name=\"system-repair\"` to `boto3.Session`).",
     "**System flows on Enact.** Start and inspect Prism System flows through `mcp__system__system_start_invocation` (always pass a deterministic `idempotency_key` up to 128 characters and reuse it on retry) and `mcp__system__system_get_invocation_status`.",
+    "**Asana on Enact.** Use Enact's built-in `asana` MCP tools (`mcp__asana__asana_list_tasks`, `asana_list_subtasks`, `asana_get_task`, `asana_create_task`, `asana_update_task`, `asana_add_comment`) on Prism's Stories (`1218437645682547`) and Oracle (`1221157554404117`) projects. Create subtasks via `asana_create_task` with `parent` (plus optional `assignee`, `due_on` in `YYYY-MM-DD`, and `html_notes` wrapped in `<body>`), update assignees or due dates with `asana_update_task`, and post comments on tasks or subtasks via `asana_add_comment` (`html_text` wrapped in `<body>`).",
     "**Time limit.** Check remaining seconds with `echo $((ENACT_RUN_DEADLINE_EPOCH - $(date +%s)))` before starting full-window validation runs, and checkpoint evidence/in-flight `invocationId`s before the 7-hour run deadline."
   ]
 }

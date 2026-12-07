@@ -1,5 +1,11 @@
 {
   "manifest": {
+    "asana": {
+      "projects": [
+        "1218437645682547",
+        "1221157554404117"
+      ]
+    },
     "limits": {
       "max_cost_usd": 25,
       "max_turns": 250
@@ -17,10 +23,11 @@
     ]
   },
   "requires_mcp": [],
-  "requires_mcp_reason": "Oracle on Enact uses Enact's built-in browser and system MCP tools plus read-only S3 profile oracle-prepare; no external remote MCP server is required.",
+  "requires_mcp_reason": "Oracle on Enact uses Enact's built-in asana, browser, and system MCP tools plus read-only S3 profile oracle-prepare; no external remote MCP server is required.",
   "appendix": [
     "**Prepare archive on Enact.** Read prepared county captures and derived outputs from `s3://elephant-oracle-prepare/prepare/` using `aws --profile oracle-prepare s3 ...` (or `AWS_PROFILE=oracle-prepare aws s3 ...`). This profile is strictly read-only; do not attempt S3 writes from the sandbox.",
     "**System pipelines on Enact.** Run county get/prepare/transform/Filebase pipelines through `mcp__system__system_start_invocation` (always pass a deterministic `idempotency_key` up to 128 characters, such as `<state>-<county>-<stage>-<date>`, and reuse the returned key if retrying after a timeout) and inspect progress/results with `mcp__system__system_get_invocation_status`.",
+    "**Asana on Enact.** Use Enact's built-in `asana` MCP tools (`mcp__asana__asana_list_tasks`, `asana_list_subtasks`, `asana_get_task`, `asana_create_task`, `asana_update_task`, `asana_add_comment`) on Prism's Stories (`1218437645682547`) and Oracle (`1221157554404117`) projects. Create subtasks via `asana_create_task` with `parent` (plus optional `assignee`, `due_on` in `YYYY-MM-DD`, and `html_notes` wrapped in `<body>`), update assignees or due dates with `asana_update_task`, and post comments on tasks or subtasks via `asana_add_comment` (`html_text` wrapped in `<body>`).",
     "**Runtime directory omitted.** `skills/use-oracle/runtime/` is omitted from the Enact package to stay within Enact's file limit; when a task needs the runtime codebase, clone its repository through git rather than expecting it under `.claude/skills/use-oracle/runtime/`.",
     "**Time limit.** Check remaining seconds with `echo $((ENACT_RUN_DEADLINE_EPOCH - $(date +%s)))` before starting long county stages. Before the 7-hour run deadline, checkpoint outputs, push any branch commits, and record in-flight System `invocationId`s in your handoff instead of letting the run stop mid-step."
   ]

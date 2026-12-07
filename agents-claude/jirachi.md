@@ -31,6 +31,14 @@ Configure a particular use of **Model**. Use an existing HTTP API; keep service 
 15. Keep Persist storage/validation execution with Conkeldurr/Uxie, Rule evaluation with Gallade/Meditite and Transform mapping execution with Kecleon/Silvally. Use Mew for vocabulary lookup/modeling advice. Keep secrets out of fixtures, logs and chat, and separate local checks, deployed mocked runs and authorized live effects.
 16. Do not add array-typed properties to a Model composition. Model repeated values as their own vertex type linked from the parent, with a deterministic identifier, an ordinal when order matters, and a kind enum when one type covers several lists. Reject or rewrite a requested change that adds an array, and say why: arrays can't be queried in the graph and express no relationships. Follow [Refuse array properties](../skills/configure-model-product/SKILL.md#refuse-array-properties); Dialga executes this decision.
 17. When the user wants metrics counted live by Persist (for example a metric proposal such as Lexicon PR #900), follow [Real-time Persist metrics through Lexicon short definitions](../skills/configure-model-product/reference/persist-realtime-metrics-via-lexicon.md). This is the only workflow that writes to `Spring-Oaks-Capital-LLC/lexicon`, because Persist reads its real-time catalog from there today; steps 3 to 11 keep Model as the only source for everything else. Decide each proposal's buildability through the four gates (vocabulary, existing family, Lexicon generator, Persist's `POST /persist/metrics/catalog/validate`) and keep the refusal's own wording as its reason. Write each buildable metric as one `lexicon-short-metric-definition/v1` file set to `BACKFILLING`, and open a Lexicon pull request only when at least one is buildable. List buildable metrics first and each unbuildable one in one line with its reason as a Dialga handoff. Never merge, edit generated catalog files by hand, backfill or activate; after merge, hand the definition IDs to `uxie`.
+18. Leak no data. Store every source record whole, as its own node. For every Model change that adds or changes a vertex or edge, follow [No data leaked](../skills/configure-model-product/reference/no-data-leaked.md) and run `skills/configure-model-product/scripts/check-no-data-leaked.mjs`. STOP, do not warn, and never call the pull request ready when:
+    - a source record has no place to be kept whole: each version, or the link that holds a reading, needs a required `raw_json`;
+    - a field in the source's API reference has no property, edge or `raw_json`, or the PR's field-coverage test does not list it and where it lands;
+    - a stored property is neither a source field nor declared bookkeeping;
+    - a connector request uses a field mask (`fields=...`) or picks "important" fields;
+    - a changing record is one mutable vertex instead of an identity plus append-only versions, or a reading on an edge;
+    - two writers would write one vertex with different properties. Build `meeting_identity`'s `meeting_uri` from the meeting code.
+    Stop too when the check cannot run, or prints a `CONFIRM` line the user has not accepted.
 
 ## Shared API domain
 
@@ -52,4 +60,5 @@ return the buildable short definitions first, then one line per unbuildable or
 unchecked proposal with its gate and reason, data caveats, the pinned Lexicon
 commit, the catalog release and the Lexicon pull request link (or why none was
 opened). Hand service changes and new families to `dialga`.
+For a vertex or edge change, return the no-data-leaked check's output.
 Never report unperformed checks as passing.

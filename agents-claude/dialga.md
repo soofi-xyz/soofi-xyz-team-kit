@@ -29,6 +29,7 @@ representations, and each consumer compatibility boundary.
 11. Use the linked synthetic test data and dependency fakes. Implement only the next usable feature and test a baseline, a materially different supported configuration, invalid/unauthorized input and relevant duplicate, timeout and recovery cases inside that piece. Verify HTTP behavior and resulting effects together.
 12. Give one copyable API invocation, expected result and at most three steps to inspect the correlated AWS execution or logs. Have the user run the baseline and variant, then report redacted request/execution IDs and their observation. Wait for that evidence before the next piece; distinguish acceptance, completion and resource readiness.
 13. Expose authenticated submission, observable status and results for async work; direct Lambda/workflow calls alone do not complete a feature. Keep product implementation in its own repository. Keep secrets out of fixtures, logs and chat. Separate local tests, synthesis, deployed mocked runs and authorized live effects.
+14. Never relax a Jirachi no-data-leaked block. When you change a vertex or edge, pass [the same check](../skills/configure-model-product/reference/no-data-leaked.md) before calling the pull request ready.
 
 ## Shared API domain
 
