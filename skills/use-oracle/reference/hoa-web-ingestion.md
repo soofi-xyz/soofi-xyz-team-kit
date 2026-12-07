@@ -1,4 +1,4 @@
-# HOA web scrape: capture, adjudication, and shadow-ingest gate
+# HOA web scrape: capture, adjudication, and Atlas publication
 
 Use this playbook when Oracle searches the public web for an HOA association,
 property manager, recurring fee, or fee frequency. Keep it separate from the
@@ -14,9 +14,11 @@ through Serper; use Firecrawl only for `/scrape`. Never call Firecrawl `/search`
 structured extraction. The Firecrawl-search costs and run history below are from earlier,
 more expensive runs and are kept as evidence only.
 
-Treat NetSuite as the truth for what Opendoor paid during the hold. It is not a
-source of truth for an HOA's legal name. Do not publish web-enriched HOA fields
-until the complete target cohort passes the shadow gate below.
+Publish HOA as its own data group (`HOA_`) through Atlas, stages 1–4 like county
+data; never route it to Persist. NetSuite, when an export is supplied, is the truth
+for what Opendoor paid during the hold and scores fee accuracy as optional
+diagnostics; it is not a publication gate and not a source of truth for an HOA's
+legal name.
 
 The deterministic parsers and decision rules in this playbook are implemented
 and tested in the bundled runtime (see
@@ -37,7 +39,8 @@ freeze cohort and select gap fields
   → re-adjudicate pass 1 + pass 2 evidence
   → verify
   → write a new versioned output
-  → NetSuite scoring and the full-cohort shadow gate before any publication
+  → publication gate below, then one HOA archive per county through Atlas
+  → optional: NetSuite scoring and the full-cohort shadow comparison
 ```
 
 Write every stage to a new versioned file (for example `<cohort>.enriched`,
@@ -798,7 +801,10 @@ no-exact-evidence cases. Do not put captured pages or customer/property evidence
 in Git. Add a synthetic fixture for every new failure mode before changing the
 parser.
 
-## Shadow the complete 18,073-address cohort
+## Optional: shadow the complete 18,073-address cohort
+
+Run this only when a NetSuite export and the frozen control are available. It
+measures accuracy; it does not gate publication.
 
 Run the candidate ingestion as an immutable shadow job. Do not overwrite the
 control CSV, any working artifact, or any published artifact.
@@ -832,7 +838,7 @@ Compare control and candidate on:
 - county, source domain, evidence scope, basis, confidence, and freshness
   segments.
 
-## Fail publication unless both coverage and accuracy improve
+## Publication gate
 
 Require all of these:
 
@@ -843,21 +849,16 @@ Require all of these:
 - zero accepted names that fail name validation (city-only, placeholder,
   propagated, manager, out-of-area);
 - the adjudicated regression set has zero unexpected outcomes;
-- HOA identity, fee, frequency, and fee+frequency+name coverage do not regress;
-- at least one target coverage metric improves over the frozen control;
-- NetSuite MAE and RMSE both improve, median bias does not materially worsen,
-  and no high-error segment regresses without an approved explanation;
-- the count of rows over the 7.5% review threshold decreases;
 - the candidate preserves all source conflicts and multi-association cases
   rather than forcing one value;
 - row count, row order, property identities, and pre-existing non-HOA columns
   match the frozen cohort.
 
-Write a signed shadow-run evidence manifest containing control/candidate
-digests, parser and address-normalizer versions, source-domain counts, credits
-spent, metric deltas, regression outcomes, and the candidate artifact digest.
-Publication remains the normal validated lexicon → CAR → tables → Atlas path.
-Never treat a shadow pass as publication approval.
+Write an evidence manifest containing the cohort and output digests, parser and
+address-normalizer versions, source-domain counts, credits spent, regression
+outcomes, and the artifact digest. Then publish through the normal validated
+lexicon → CAR → tables → Atlas path (`car-publication.md`), one county per PR.
+When the optional shadow comparison ran, add its metric deltas to the manifest.
 
 ## Use the runtime rules
 
@@ -903,8 +904,10 @@ observations, not acceptance constants:
   exact match, 23 ambiguous.
 - Credits: about 30.7k for pass 1 and 8,927 for pass 2; peak stable concurrency
   50.
-- NetSuite paid-HOA scoring and the full-cohort shadow gate were not run on this
-  cohort. Its outputs are candidates, not publishable HOA fields.
+- NetSuite paid-HOA scoring and the full-cohort shadow comparison were not run
+  on this cohort. Its outputs were recorded as candidates under the earlier
+  NetSuite gate, removed 2026-12-07; re-verify them against the publication gate
+  before publishing.
 
 ## Research lineage
 

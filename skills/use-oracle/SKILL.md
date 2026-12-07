@@ -175,9 +175,9 @@ Run these stages in order:
    city or ZIP agree), keep raw receipts and every explicit tuple, keep master and
    sub-association fees separate, and keep CTMH/Sunbiz identity separate from web
    observations. Use the runtime's `hoa-web-*` rules, the adaptive limiter, and
-   resumable checkpoints. Treat NetSuite `-unit_holding_hoa_dues_cost` as
-   paid-cost truth; never use `actual_dip`. Require the full-cohort shadow run to
-   improve both coverage and NetSuite error before publishing through Atlas. Run
+   resumable checkpoints. Publish HOA as its own data group through Atlas
+   (stages 1–4); never route it to Persist. NetSuite scoring is optional: when an
+   export is supplied, use `-unit_holding_hoa_dues_cost`, never `actual_dip`. Run
    BBB, places, AVM, and roof age as applicable.
 
 7. **Mortgages:** For the Mortgage data group (recorded mortgages, deeds of trust,
@@ -213,9 +213,8 @@ Preserve these run contracts:
 - Never default a missing fee frequency to monthly. Preserve master and
   sub-association observations separately unless exact-property evidence proves
   both apply.
-- Never publish HOA web enrichment without immutable raw receipts, the
-  adjudicated regression set, and a full-cohort shadow run that improves
-  coverage and NetSuite paid-HOA MAE/RMSE.
+- Never publish HOA web enrichment without immutable raw receipts, a passing
+  adjudicated regression set, and a passing verification step.
 
 Run state never becomes the publication source. A strict reconcile gates completion and
 its manifest provides diagnostics; CAR inputs remain validated group directories

@@ -2296,7 +2296,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 619128,
+      "bytes": 619282,
       "files": 64,
       "flag_counts": {
         "aws-profile": 6,
@@ -2306,8 +2306,8 @@
       },
       "instruction_flags": {
         "python3": [
-          "instructions.md:139",
-          "instructions.md:145"
+          "instructions.md:141",
+          "instructions.md:147"
         ]
       },
       "invalid_paths": [],
@@ -3758,8 +3758,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.224.0",
-  "kit_version": "0.224.0",
+  "enact_version": "1.225.0",
+  "kit_version": "0.225.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4828,7 +4828,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 426021,
+      "bytes": 425999,
       "files": 45,
       "flags": {
         "aws-profile": [
@@ -4839,9 +4839,9 @@
           "skills/use-oracle/reference/prepare-archive.md:306"
         ],
         "curl": [
-          "skills/use-oracle/SKILL.md:244",
+          "skills/use-oracle/SKILL.md:243",
+          "skills/use-oracle/SKILL.md:246",
           "skills/use-oracle/SKILL.md:247",
-          "skills/use-oracle/SKILL.md:248",
           "skills/use-oracle/reference/car-publication.md:70",
           "skills/use-oracle/reference/car-publication.md:79",
           "skills/use-oracle/reference/cookbooks/qpublic.md:27",
