@@ -2540,7 +2540,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 19850,
+      "bytes": 20301,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -2568,9 +2568,10 @@
       "mcp_servers": [],
       "model": "sonnet",
       "needs_secrets": [
+        "MARKETPLACE_API_KEY",
         "PRISM_API_KEY"
       ],
-      "needs_secrets_source": "role: configure",
+      "needs_secrets_source": "override",
       "omitted_files": [],
       "own_skills": [],
       "readonly": false,
