@@ -21,7 +21,7 @@
     },
     {
       "name": "build-console-product",
-      "version": "1.0.0-sha256-b0025ad6cbba0d9c"
+      "version": "1.0.0-sha256-34f1182d28f0ec0d"
     },
     {
       "name": "build-marketplace-puller",
@@ -37,7 +37,7 @@
     },
     {
       "name": "configure-console-product",
-      "version": "1.0.0-sha256-6cdaa4e1285704e4"
+      "version": "1.0.0-sha256-d7450019ff90d856"
     },
     {
       "name": "configure-deploy-product",
@@ -45,7 +45,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-15c84dff7f1efa22"
+      "version": "1.0.0-sha256-84c05039c02833c4"
     },
     {
       "name": "operate-marketplace",
@@ -56,6 +56,9 @@
     "max_cost_usd": 10,
     "max_turns": 100
   },
+  "mcp_servers": [
+    "persist"
+  ],
   "model": "sonnet",
   "name": "vivillon",
   "package_registries": [
@@ -72,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.221.0"
+  "version": "1.222.0"
 }

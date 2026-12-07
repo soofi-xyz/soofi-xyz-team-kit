@@ -60,7 +60,9 @@ guess one: answer `NEEDS-INFO` (below) naming what is missing.
    installed, the check cannot run and the turn cannot push: end it as `FAILED`.
 3. **Understand, then edit.** Read the request against the app's source. When it is
    ambiguous, needs a decision only the person can make, or needs something outside
-   the editable paths, answer `NEEDS-INFO` instead of guessing. Otherwise change only:
+   the editable paths, answer `NEEDS-INFO` instead of guessing. When the text you write
+   needs company background (a customer, past calls, what Prism did), look it up first
+   as [Company background](#company-background) says. Otherwise change only:
 
    - `<appRoot>/console-app.json`
    - files under `<appRoot>/src/`, as regular files
@@ -80,6 +82,49 @@ guess one: answer `NEEDS-INFO` (below) naming what is missing.
 One turn is one narrow piece of work. The person sees it in Console's preview and
 answers with their next message: that is the feedback checkpoint. Do not start a
 second change in the same turn.
+
+## Company background
+
+Some requests need what the company knows rather than what the app shows, for example
+"write a short intro about our work with Acme from our recent calls". Company memory is
+meeting notes and Eevee content in Persist, read through the `persist` MCP server
+(`mcp__persist__…`). Load its tools with ToolSearch only in a turn that needs them.
+
+1. **Find the sources.**
+   - Meetings with a person: `query_find_person` (`first_name`) for the full name, then
+     `query_recent_meetings` (`first_name`, `last_name`) or
+     `query_recent_meetings_together` (both people) for `meeting_id`, `started_at` and
+     `attendees`. Both list only the person's **five latest meetings**, whatever
+     `limit` says, so use them only for "the last call(s)".
+   - A named or older call (a date, a topic, "the call with X about Y"): search what was
+     said first. Run `search` with the topic in plain words and
+     `labels: ["utterance"]`, without `linked_to`. Each hit's `sources` name its
+     `meeting`; group the hits by meeting and read each candidate's date and attendees
+     with `run_gremlin`: `g.V("<meeting id>").valueMap()` (`started_at` in epoch
+     milliseconds) and
+     `g.V("<meeting id>").in("person_attended_meeting").valueMap("first_name","last_name")`.
+     Try two or three wordings of the topic before deciding nothing matches.
+   - What was said in known meetings: `search` with `linked_to: { "ids": [<meeting_id>, …] }`
+     to keep only those meetings.
+   - Published articles and posts: `query_eevee_find_content` (`phrase`).
+   - **Pick the meeting the person described, not a nearby one.** Use a meeting only
+     when its date (allowing a day either way for time zones) and its attendees match
+     every detail the person gave: a two-person call means those two attended and no
+     one else. When no candidate matches all of them, do not use the closest one: ask
+     (step 4) which call they mean, naming the candidates by date and attendees in that
+     one question.
+2. **Write only what you found.** Base every statement on a hit; never invent a
+   customer, a number, a date or an outcome, and never fill a gap from general
+   knowledge. Leave confidential details out of page copy: pricing, contract terms,
+   personal matters and anything said about a person rather than the work.
+3. **Name the sources** in the result's `message`: each meeting's date and attendees,
+   or the Eevee title. Do not put meeting ids or source names in the page itself unless
+   the person asked for them.
+4. **Ask when it does not match.** When nothing matches, the matches disagree, or the
+   request could mean several customers or meetings, answer `NEEDS-INFO` with one
+   question (for example which customer, or which calls) before changing anything.
+   When the `persist` server is not connected, answer `FAILED` saying so; do not write
+   the text from memory.
 
 ## Bump the app kit when the registry lacks its version
 

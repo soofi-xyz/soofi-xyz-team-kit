@@ -18,6 +18,8 @@
       }
     }
   },
-  "requires_mcp": [],
-  "requires_mcp_reason": "agents/vivillon.md works through Console's HTTP API and git; no MCP server. It creates each new app's repository from prismteam-ai/configuration-bundle-template with Enact's create_repository tool (docs/repositories.md, \"New repositories\")."
+  "requires_mcp": [
+    "persist"
+  ],
+  "requires_mcp_reason": "agents/vivillon.md works through Console's HTTP API and git, and creates each new app's repository from prismteam-ai/configuration-bundle-template with Enact's create_repository tool (docs/repositories.md, \"New repositories\"). In an Edit Mode turn that needs company background it reads meeting notes and Eevee content through the hosted `persist` MCP (skills/configure-console-product/reference/edit-mode.md, \"Company background\")."
 }
