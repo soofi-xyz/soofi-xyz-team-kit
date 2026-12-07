@@ -54,7 +54,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 608986,
+      "library_pinned_bytes": 609353,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-access-product",
@@ -200,7 +200,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-medium",
-      "library_pinned_bytes": 511841,
+      "library_pinned_bytes": 512208,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -325,7 +325,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 521828,
+      "library_pinned_bytes": 522195,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -384,7 +384,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 552669,
+      "library_pinned_bytes": 553036,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -476,7 +476,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 894702,
+      "library_pinned_bytes": 912740,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -539,7 +539,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 894702,
+      "library_pinned_bytes": 912740,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 678129,
+      "library_pinned_bytes": 678496,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -689,7 +689,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 794986,
+      "library_pinned_bytes": 795353,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -766,7 +766,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 21613,
+      "bytes": 23827,
       "files": 1,
       "flag_counts": {
         "aws-profile": 2,
@@ -777,7 +777,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 784116,
+      "library_pinned_bytes": 801642,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -833,7 +833,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 511841,
+      "library_pinned_bytes": 512208,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -911,7 +911,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 696250,
+      "library_pinned_bytes": 696617,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1043,7 +1043,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 608986,
+      "library_pinned_bytes": 609353,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-access-product",
@@ -1134,7 +1134,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 521828,
+      "library_pinned_bytes": 522195,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1192,7 +1192,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 700446,
+      "library_pinned_bytes": 700813,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-ai-agents",
@@ -1255,7 +1255,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 634010,
+      "library_pinned_bytes": 634377,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1401,7 +1401,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 696250,
+      "library_pinned_bytes": 696617,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1461,7 +1461,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 552669,
+      "library_pinned_bytes": 553036,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1518,7 +1518,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1201918,
+      "library_pinned_bytes": 1219444,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1581,7 +1581,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 530078,
+      "library_pinned_bytes": 530445,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1685,7 +1685,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 592339,
+      "library_pinned_bytes": 592706,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1747,7 +1747,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 592339,
+      "library_pinned_bytes": 592706,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1807,7 +1807,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 924682,
+      "library_pinned_bytes": 925049,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -2017,7 +2017,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 634010,
+      "library_pinned_bytes": 634377,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -2158,7 +2158,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 634343,
+      "library_pinned_bytes": 634710,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-build-service",
@@ -2499,7 +2499,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 511841,
+      "library_pinned_bytes": 512208,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -2556,7 +2556,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 511841,
+      "library_pinned_bytes": 512208,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -2645,7 +2645,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 534916,
+      "library_pinned_bytes": 535283,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-bootstrap-cli",
@@ -2704,7 +2704,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2235208,
+      "library_pinned_bytes": 2252734,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -2775,7 +2775,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 511841,
+      "library_pinned_bytes": 512208,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -2830,7 +2830,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 740367,
+      "library_pinned_bytes": 740734,
       "library_skills": [
         "apply-engineering-guidelines",
         "assemble-communication-runtime",
@@ -3004,7 +3004,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 634343,
+      "library_pinned_bytes": 634710,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-build-service",
@@ -3064,7 +3064,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 576590,
+      "library_pinned_bytes": 576957,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-documentation-product",
@@ -3126,7 +3126,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 534916,
+      "library_pinned_bytes": 535283,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-bootstrap-cli",
@@ -3183,7 +3183,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 576590,
+      "library_pinned_bytes": 576957,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-documentation-product",
@@ -3232,7 +3232,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 15274,
+      "bytes": 15742,
       "files": 1,
       "flag_counts": {
         "aws-profile": 4,
@@ -3247,7 +3247,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 868850,
+      "library_pinned_bytes": 886888,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3307,7 +3307,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 794986,
+      "library_pinned_bytes": 795353,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3471,7 +3471,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 924682,
+      "library_pinned_bytes": 925049,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3541,7 +3541,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.4-high",
-      "library_pinned_bytes": 643675,
+      "library_pinned_bytes": 644042,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3598,7 +3598,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 623257,
+      "library_pinned_bytes": 623624,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-ai-agents",
@@ -3661,7 +3661,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 526030,
+      "library_pinned_bytes": 526397,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3719,7 +3719,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 678129,
+      "library_pinned_bytes": 678496,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -4014,15 +4014,15 @@
       ]
     },
     "build-persist-service": {
-      "bytes": 267360,
+      "bytes": 284256,
       "files": 10,
       "flags": {
         "aws-profile": [
           "skills/build-persist-service/reference/PRD.md:1375"
         ],
         "curl": [
-          "skills/build-persist-service/reference/metrics-catalog.md:463",
-          "skills/build-persist-service/reference/metrics-catalog.md:478"
+          "skills/build-persist-service/reference/metrics-catalog.md:647",
+          "skills/build-persist-service/reference/metrics-catalog.md:662"
         ],
         "python3": [
           "skills/build-persist-service/reference/neptune-csv-bulk-load.md:122"
@@ -4367,7 +4367,7 @@
       ]
     },
     "configure-persist-product": {
-      "bytes": 81684,
+      "bytes": 82186,
       "files": 11,
       "flags": {
         "aws-profile": [
@@ -4577,7 +4577,7 @@
       ]
     },
     "guide-product-work": {
-      "bytes": 295191,
+      "bytes": 295556,
       "files": 25,
       "flags": {},
       "omitted": [],

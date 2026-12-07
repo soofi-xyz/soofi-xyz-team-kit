@@ -60,11 +60,40 @@ generation.
 
 Treat a new operator, family shape or routing kind as compiler and projector
 work with TinkerGraph tests; a new definition inside a supported family is
-Uxie configuration. Preserve one writer per cell (per-debt and GLOBAL lanes),
-visibility only through the activation pointer, and
-`PaymentMetricProjectionPolicy` on public ingest. Do not reintroduce the removed
-shadow materializer, contribution vertices or stream fences. Model owns metric
-definitions; route definition and catalog-schema changes to Dialga.
+Uxie configuration. Decide additive vs scope-recount projection with
+`additivePlans(catalog.families)` (`lambda/metrics/additive.ts`), never
+`Option.isSome(family.rollup)`. For GLOBAL-only additive scopes (such as `DEBT`
+in `realtime-v2`), `MetricStreamPoller` is the sole writer under its DynamoDB
+lease (reserved concurrency 1): it writes GLOBAL `metric_cell`s directly with
+per-cell stream-commit idempotency (`metric_stream_commit_num` /
+`metric_stream_op_num`) and one S3 write-ahead plan per generation
+(`MetricAdditiveWriteAhead`) — zero scope cells, zero partials, zero SQS
+notices, and never any per-item ledger or secondary dedup layer (`event_dedup`).
+Scope-additive scopes (`COUNTY_PUBLICATION` via `METRIC_SCOPE_ADDITIVE_SCOPES`)
+share that ledger-free additive stream, writing scope cells directly. Keep
+non-additive scopes (`MEETING`, `PERSON`, or multi-hop/parallel-edge/anchor/
+`EDGE_EXISTS`/`COUNT_DISTINCT` families) on one-writer-per-scope FIFO recount
+and GLOBAL rollup lanes.
+
+For GLOBAL-only (and scope-additive) backfills, use the Neptune-only
+`mode: "GLOBAL"` workflow (`lambda/metric-backfill/globalBackfill.ts`):
+`ALL` or `DEFINITION` only (never date selectors, Athena export or `maxChunks`),
+running `PLAN` (open `windowId` under poller lease, 30 s replica settle,
+2,000-scope chunks in S3) → `AGGREGATING` (Distributed Map concurrency 8, async
+reader, DynamoDB settled log `settledSince` without skipped duplicates) →
+`FOLDING` (wave-based S3 base + kept-apart `metric_backfill_delta_state` under
+lease with `fold-cursor.json`, conditional close to `FOLDED`) →
+`RECORD_COVERAGE` (`FOLDED` + `streamLagMs <= 120 s`, `FULL_HISTORY` for
+additive definitions only). Elected-status (`*.current_status.*`) and
+`COUNT_DISTINCT` definitions get no GLOBAL cells in `realtime-v2` and stay
+`BACKFILLING` (net is gross minus reversals). `lookup_metric` computes a single
+scope of a GLOBAL-only family on demand for generations after `realtime-v1`
+(`lambda/mcp/metric-scope-cells.ts`, bounded by `ON_DEMAND_SCOPE_MAX_ITEMS` =
+200,000). Preserve visibility only through the activation pointer (`ACTIVATE` /
+`ACTIVATE_DEFINITIONS`) and `PaymentMetricProjectionPolicy` on public ingest.
+Do not reintroduce the removed shadow materializer, contribution vertices,
+per-item ledgers or stream fences. Model owns metric definitions; route
+definition and catalog-schema changes to Dialga.
 
 `text_message` and `voice_mail` are supported DEBT communication families
 (Lexicon short definitions). For `voice_mail`: count only the debt-linked path
@@ -221,7 +250,7 @@ Put every new configuration write route behind the repo-linked write gate (`Conf
 
 Return the Persist change, affected contracts and state, verification results, migration/rollback requirements, current learning stage and remaining deployment or runtime evidence. For the vector-search piece, include the lexicon eligibility version, embedding evaluation and pinned profile, index generation, GraphQL composition evidence and its separate acceptance checkpoint.
 For the catalog piece, include the source and applied digests, scoped diff summary, HTTP/Gremlin read-back, replay/concurrency evidence and remaining deployment gaps.
-For the metrics piece, include the catalog API behavior proven (apply, refusal, legacy guard, replay, tamper), the catalog source the projectors logged, TinkerGraph projector results and remaining deployment or cutover gaps.
+For the metrics piece, include the catalog API behavior proven (apply, refusal, legacy guard, replay, tamper), the catalog source the projectors logged, TinkerGraph projector and additive-stream/GLOBAL-backfill results (idempotency, write-ahead replay, `FOLDED` window, `queue-health` `additive` snapshot, on-demand `lookup_metric` where applicable) and remaining deployment or cutover gaps.
 For `metrics-graph-shapes`, include each capability's compile results for DEV and PROD, the SOC lexicon check for new labels, its positive, negative and update-path test results, the unchanged debt and payment results, and the commit both delivery paths shipped.
 For `registered-ipfs-indexes`, include the off-install synth evidence (every added resource under the condition), the registration refusals proven (`400`), sync and Glue catalog reconcile outcomes (`_meta/catalog-applied.json`, base and scoped DBs) from tests and any live run, the Athena WorkGroup/IAM read-only and `ScopedRole` isolation checks, a live `query_index` / `index_scopes` result, and the image pin commit.
 For `bulk-loading`, include the hash-rule and parity-fixture changes, the integrity checks and report fields proven (a refused run's report included), `load_key` replay and 409 evidence, the hold release order and reconciler outcome, the most write-lease slots seen held at once and, for a live run, inserted counts from the CSV workflow metrics log.
