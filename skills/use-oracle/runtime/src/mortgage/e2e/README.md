@@ -26,18 +26,19 @@ elephant-cli, the same route every data group takes. Persist imports it from Atl
    record. Do not bulk-load a county until its linked sample is confirmed correct. 2026-11-28 sample: 189 of 300 linked.
 4. **Build** - `python3 build.py <ST> <county>` writes `groups/<county>/<parcel>/` for every linked record whose parcel the
    county's Atlas `county` group publishes, and `groups/<county>.held.json` for the rest with the reason. Each directory
-   carries the property's published Seed and the county's `property` record, copied from the county archive by CID (so the
-   property CID and the `property_has_loan` start join the county data), plus the Mortgage group: loan, borrowers (LLC,
-   trust or bank as `company` + `company_has_loan`, people as `person` + `person_has_loan`) and edges. The archive is keyed
-   by property, so a loan without a parcel from clerk metadata, and a second loan on the same parcel, are held back, not published.
-   Downloaded tables are cached in `cache/`.
+   carries the property's published Seed, copied from the county archive by CID (so the property CID joins the county
+   data), plus the Mortgage group: one `loan_<i>` per loan on the parcel (`loan_identifier` = `<FIPS>:<instrument>` from
+   the Atlas page's `fips`, `recording_date` from the clerk index), `parcel_has_loan` from the Seed's own `parcel` record,
+   and borrowers (LLC, trust or bank as `company` + `company_has_loan`, people as `person` + `person_has_loan`). The
+   archive is keyed by property, so a loan without a parcel from clerk metadata is held back, not published; several loans
+   on one parcel are all published (`parcel_has_loan` is one-to-many). Downloaded tables are cached in `cache/`.
 5. **Validate and publish** - run the sequence in `skills/use-oracle/reference/car-publication.md` with
    `group=mortgage` and `./groups/<county>` as the group directory: `elephant-cli validate`, `hash --output-car`,
    `validate <car>`, `export-tables --atlas-page $ATLAS_DIR/counties/<ST>/<county>.json`, `upload` of the CAR and the tables,
    then one Atlas pull request for that county page. A code owner approves; merging is publication.
 
 ## Known gaps
-- **The lexicon change must be published first.** The published `Mortgage` group requires `note_rate_percent`,
-  `prepayment_penalty_indicator`, `loan_amount`, `note_amount`, `person_has_loan` and `property_has_loan` and has no
-  `company_has_loan`, so `validate` (and Atlas CI) rejects most records until elephant-xyz/lexicon#213 is in the Filebase
-  catalog. `build.py` takes the `Mortgage` CID from the manifest, so it needs no change when it is.
+- **The PDF link is not written here.** `file` + `loan_has_file` (the pinned PDF's `ipfs_url`) come from the county's
+  own transform; see `skills/mortgage-index-harvest/reference/mortgage-transform.md`.
+- `build.py` takes the `Mortgage` and `Seed` CIDs from the live lexicon manifest (current Mortgage group: `parcel_has_loan`,
+  one-to-many; `property_has_loan` no longer exists), so a schema change needs no code change unless a required field is added.

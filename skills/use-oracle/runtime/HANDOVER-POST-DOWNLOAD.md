@@ -141,7 +141,7 @@ Relevant lexicon (from `describe_schema`):
   `loan_purpose_type` (`Purchase|Refinance|MortgageModification|Unknown`),
   `lien_priority_type`, `occupancy`, `loan_closing_date`, `end_date`, `borrower_count`.
 - **`person`**: `first_name`, `middle_name`, `last_name`, `person_identifier`.
-- **Edges:** `person_has_loan` (borrower → loan), `property_has_loan` (parcel → loan),
+- **Edges:** `person_has_loan` (borrower → loan), `parcel_has_loan` (parcel → loan),
   `finance_relation__has_loan`, `terms_of_loan__has_loan`.
 
 Field mapping from the extractor → loan:
@@ -149,12 +149,12 @@ Field mapping from the extractor → loan:
 `loanAmount` → `loan_amount` **and** `note_amount`; `noteDate` → `note_date`;
 `maturityDate` → `end_date`; `initialRatePercent` → `note_rate_percent`;
 `prepaymentPenalty` → `prepayment_penalty_indicator`; `lenderName` → `lender_name`.
-Link: borrower `person` —`person_has_loan`→ `loan` ←`property_has_loan`— `property`
+Link: borrower `person` —`person_has_loan`→ `loan` ←`parcel_has_loan`— `parcel`
 (the parcel matched in Stage 3).
 
 ### ✅ The `loan` lexicon EXISTS — verified against live Persist (2026-11-28)
 A `describe_schema(["loan"])` against the live graph **confirms the `loan` vertex is present**
-with every field above, **and** the link edges we need: `property_has_loan`, `person_has_loan`,
+with every field above, **and** the link edges we need: `parcel_has_loan`, `person_has_loan`,
 `terms_of_loan__has_loan`, `finance_relation__has_loan`. So mortgage data has a real target in
 the lexicon today — no new vertex is required. (This resolves the open "does the lexicon support
 mortgage?" question from the call: it does.)
@@ -168,7 +168,7 @@ Bexar loans):
 
 - `loan.note_rate_percent`, `loan.prepayment_penalty_indicator`, `loan.loan_amount` and
   `loan.note_amount` may not be null.
-- `person_has_loan` **and** `property_has_loan` are required, so an LLC/trust borrower or a loan
+- `person_has_loan` **and** `parcel_has_loan` are required, so an LLC/trust borrower or a loan
   without a confident parcel match cannot be loaded.
 - There is no `company_has_loan`, so a company borrower has no edge at all.
 
@@ -206,7 +206,7 @@ write mortgages to Persist directly.** The scripts and the exact steps are in
 3. **Build** — `build.py` writes one property directory per linked loan. It looks the parcel up in
    the county's published Atlas `county` group (its `property` table) and copies, by CID, the
    property's Seed and the county's `property` record, so the property CID and the
-   `property_has_loan` start are the ones already published. The archive is keyed by property, so
+   `parcel_has_loan` start are the ones already published. The archive is keyed by property, so
    an unmatched loan, a second loan on one parcel, or a parcel the county group does not publish is
    held back with the reason, not published.
 4. **Validate and publish** — `skills/use-oracle/reference/car-publication.md` with `group=mortgage`:
@@ -218,7 +218,7 @@ up to the Atlas page and without uploading: the archive validates, its property 
 `property` record CID equal the county group's, and the page gains only a `mortgage` group.
 
 **Done = one document per county in its county's `mortgage` archive, registered in Atlas, with the
-loan, its borrowers and the `property_has_loan` edge to the county's property.** Then counties can
+loan, its borrowers and the `parcel_has_loan` edge to the county's property.** Then counties can
 be distributed to mine at scale.
 
 ---
