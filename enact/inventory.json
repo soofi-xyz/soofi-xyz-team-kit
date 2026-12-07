@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 672489,
+      "library_pinned_bytes": 678129,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -2296,8 +2296,8 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 580691,
-      "files": 60,
+      "bytes": 619760,
+      "files": 64,
       "flag_counts": {
         "aws-profile": 6,
         "curl": 21,
@@ -2332,7 +2332,8 @@
       "secret_env_mentions": [
         "FIRECRAWL_API_KEY",
         "IPFS_API_TOKEN",
-        "OPENAI_API_KEY"
+        "OPENAI_API_KEY",
+        "SERPER_API_KEY"
       ],
       "skills": [
         "build-county-transform",
@@ -3718,7 +3719,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 672489,
+      "library_pinned_bytes": 678129,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3757,8 +3758,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.223.0",
-  "kit_version": "0.223.0",
+  "enact_version": "1.225.0",
+  "kit_version": "0.225.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4149,11 +4150,11 @@
       "references": []
     },
     "build-system-product": {
-      "bytes": 100539,
+      "bytes": 101578,
       "files": 26,
       "flags": {
         "python3": [
-          "skills/build-system-product/SKILL.md:253",
+          "skills/build-system-product/SKILL.md:274",
           "skills/build-system-product/reference/contracts.md:117",
           "skills/build-system-product/reference/contracts.md:118",
           "skills/build-system-product/reference/mock-scenarios.md:52",
@@ -4449,8 +4450,8 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 51907,
-      "files": 10,
+      "bytes": 56372,
+      "files": 11,
       "flags": {
         "aws-profile": [
           "skills/configure-system-product/reference/batch-fix-with-agent.md:33"
@@ -4827,8 +4828,8 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 388141,
-      "files": 41,
+      "bytes": 426653,
+      "files": 45,
       "flags": {
         "aws-profile": [
           "skills/use-oracle/reference/prepare-archive.md:217",
@@ -4838,9 +4839,9 @@
           "skills/use-oracle/reference/prepare-archive.md:306"
         ],
         "curl": [
-          "skills/use-oracle/SKILL.md:238",
-          "skills/use-oracle/SKILL.md:241",
-          "skills/use-oracle/SKILL.md:242",
+          "skills/use-oracle/SKILL.md:244",
+          "skills/use-oracle/SKILL.md:247",
+          "skills/use-oracle/SKILL.md:248",
           "skills/use-oracle/reference/car-publication.md:70",
           "skills/use-oracle/reference/car-publication.md:79",
           "skills/use-oracle/reference/cookbooks/qpublic.md:27",

@@ -52,7 +52,8 @@ CLI-exported tables are the MCP/public source.
 3. [`reference/permit-evidence-preflight.md`](./reference/permit-evidence-preflight.md)
 4. [`reference/roof-age-and-identity-reingest.md`](./reference/roof-age-and-identity-reingest.md)
 5. [`reference/hoa-property-management.md`](./reference/hoa-property-management.md)
-6. [`reference/hoa-web-ingestion.md`](./reference/hoa-web-ingestion.md)
+6. [`reference/hoa-web-ingestion.md`](./reference/hoa-web-ingestion.md) and the run steps in
+   [`reference/hoa-serper-run.md`](./reference/hoa-serper-run.md)
 7. [`reference/self-contained-ingestion.md`](./reference/self-contained-ingestion.md)
 8. [`reference/raw-property-capture.md`](./reference/raw-property-capture.md)
 9. [`reference/failure-modes.md`](./reference/failure-modes.md)
@@ -160,12 +161,17 @@ Run these stages in order:
    `skills/use-oracle/runtime`; it writes `data/runs/<county>/<jobId>/manifest.json`.
 6. **Enrichment:** For HOA names, fees, and frequencies, run the playbook in
    `reference/hoa-web-ingestion.md`: freeze the cohort and gap fields, pilot
-   8–12 rows, then pass 1 (exact-address search, open the top 2–4 ranked links,
-   period query matrix only when no fee is found), offline adjudication, pass 2
-   for gap rows only (unopened pass-1 links, address variants on host-targeted
-   queries, Sunbiz ACTIVE exact base, validated association pages, neighbour
-   listings for names only), re-adjudication, verification, and a new versioned
-   output. Accept fees only from tier-2 exact-property pages (address, unit, and
+   8–12 rows, then pass 1, offline adjudication, pass 2 for gap rows only,
+   re-adjudication, verification, and a new versioned output. Use the cheap capture
+   only: run every web search through Serper and use Firecrawl only for `/scrape`;
+   never call Firecrawl `/search` or structured extraction. Capture pass 1 with
+   `scripts/hoa-serper-run.mjs` (one Serper search per home, at most 2 pages whose
+   URL names the home) and pass-2 fee gaps with `scripts/hoa-serper-pass2.mjs`
+   (unread pass-1 links, the period matrix, then host-targeted queries; at most 4
+   searches and 4 pages per home by default), following
+   `reference/hoa-serper-run.md`. Pass-2 name steps (Sunbiz ACTIVE exact base,
+   validated association pages, neighbour listings for names only) are not
+   scripted; run them through Serper and Firecrawl `/scrape` with the same bounds. Accept fees only from tier-2 exact-property pages (address, unit, and
    city or ZIP agree), keep raw receipts and every explicit tuple, keep master and
    sub-association fees separate, and keep CTMH/Sunbiz identity separate from web
    observations. Use the runtime's `hoa-web-*` rules, the adaptive limiter, and

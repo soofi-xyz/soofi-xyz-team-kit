@@ -225,7 +225,7 @@ For every rule:
 
 ## Not possible in Oracle yet
 
-Checked at kit 0.223.0 by searching `skills/use-oracle/runtime/`. A technique listed here
+Checked at kit 0.225.0 by searching `skills/use-oracle/runtime/`. A technique listed here
 needs a reviewed, versioned county tool, or must be reported as not done. Remove a line
 when the runtime gains the capability.
 

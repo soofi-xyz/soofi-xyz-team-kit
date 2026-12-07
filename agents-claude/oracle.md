@@ -282,6 +282,14 @@ separate, and stop. Do not continue into the pipeline below.
    `skills/use-oracle/reference/hoa-web-ingestion.md` in order: freeze the cohort
    and gap fields, pilot 8–12 rows, pass 1, offline adjudication, pass 2 for gap
    rows only, re-adjudication, verification, and a new versioned output. Use the
+   cheap capture only: every search through Serper, Firecrawl only for `/scrape`,
+   never Firecrawl `/search` or structured extraction. Capture pass 1 with
+   `skills/use-oracle/scripts/hoa-serper-run.mjs` and pass-2 fee gaps with
+   `skills/use-oracle/scripts/hoa-serper-pass2.mjs`, following
+   `skills/use-oracle/reference/hoa-serper-run.md`: keys in mode-0600
+   `~/.config/oracle/serper.env` and `firecrawl.env`, offline pilot replay, a
+   10-home smoke test, a 1,000-home confirmation checked in `summary.json`, then one
+   county at a time. Use the
    runtime `hoa-web-*` rules, the adaptive limiter, a lock file, and per-property
    checkpoints with a parser version. Preserve immutable raw receipts, accept fees
    only from tier-2 exact-property pages, retain all explicit amount/frequency
