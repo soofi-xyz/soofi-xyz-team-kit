@@ -1,0 +1,9 @@
+{
+  "needs_secrets": [
+    "MARKETPLACE_API_KEY",
+    "PRISM_API_KEY"
+  ],
+  "appendix": [
+    "**Marketplace key.** `MARKETPLACE_API_KEY` is this agent's Enact secret, set by an operator, not a shell variable: there is no terminal or Cursor to restart. When it is unset, or the key check answers `401` or `403`, stop and say that an operator must set Registeel's `MARKETPLACE_API_KEY` secret on Enact (`PUT /enact/agents/registeel/secrets/MARKETPLACE_API_KEY`), instead of the shell, Cursor and `launchctl` steps above."
+  ]
+}
