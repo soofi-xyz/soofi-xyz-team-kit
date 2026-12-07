@@ -124,8 +124,8 @@ HOA data (decided 2026-12-07) is its own data group (`HOA_`) and runs stages 1�
 county data: build one HOA archive per county linked to the county's published properties,
 publish it with `car-publication.md`, and open the Atlas PR adding the county's `hoa`
 group. There is no Persist side lane for HOA. Mortgage data (decided 2026-12-03)
-goes through a county transform that matches each mortgage to its Atlas parcel and
-converts it to the lexicon as its own data group, built with `build-county-transform` and
+goes through a county transform that links each mortgage to its parcel from clerk
+metadata only and converts it to the lexicon as its own data group, built with `build-county-transform` and
 published with `car-publication.md` through stages 1–4 like county data, ending at the
 Atlas publication (`mortgage-index-harvest` §3e). Until the lexicon's loan publication
 edges land, stop after validation and the 30-record review.
@@ -438,12 +438,13 @@ separate, and stop. Do not continue into the pipeline below.
   `gpt-6.1-terra` + MERS-pass pipeline (no OCR/regex/Comprehend), and record counties
   with no free public route as blocked (no records request, no purchase).
 - Linking mortgages to parcels or building the mortgage transform:
-  `mortgage-index-harvest` §3c and §3e. For each county, first discover every field its
-  clerk site publishes and choose the matching rule by measuring the candidates yourself;
-  the team's per-county findings are the starting recommendation, not the answer. Link
-  from a property field or the deed from the same closing (transaction id, or neighbour
-  whose buyer is the borrower); never from a name alone or the plain neighbouring deed;
-  never by reading the document.
+  `mortgage-index-harvest` §3c and §3e. One method only (decided 2026-12-07): the parcel
+  from the mortgage's own clerk record (parcel/PIN field or a PIN in the clerk legal
+  text), else from the deed with the same clerk transaction id when that deed's clerk
+  metadata gives exactly one PIN. Every grantor becomes a `person` or `company` with its
+  loan link; never a grantee. A mortgage without a parcel is not published (report it as
+  `no_parcel_in_metadata`). Pin the PDF on IPFS as `file` + `loan_has_file`, never an S3
+  address. Never read the document to link; no other linking method.
 - Public publish: `use-oracle` and `car-publication.md` only.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.

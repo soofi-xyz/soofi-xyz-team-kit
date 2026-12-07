@@ -123,13 +123,11 @@ description often embeds a **PIN** (e.g. `PIN 162222-1215`). `src/mortgage/parce
   parcel (~95%). Persist has full property coverage for our FL counties — **Duval ~404k
   parcels, Hillsborough ~527k**.
 - **Gap:** the PIN is only present in *some* index batches (Jan-2026 ~75%, other months
-  ~0% — just lot/subdivision text). For no-PIN records **there is no parcel join available
-  today**: Persist's Duval property has only parcel_identifier + physical attrs + tax
-  (no `subdivision`, address, owner populated, though the lexicon allows them), and the
-  **document text does not print the parcel/RE# either** (only Doc#, book/page, LOAN#,
-  MERS). → The real fallback is loading the **county appraiser parcel crosswalk**
-  (subdivision+lot → RE#, address → RE#) — the "property spine". That is a data-ingestion
-  task, not a text matcher.
+  ~0%).
+- **Decided 2026-12-07:** link from clerk metadata only — the mortgage's own PIN, else the
+  PIN of the deed with the same clerk `TransactionId` when it gives exactly one (Duval: +17,183
+  mortgages at 98.1% agreement; 78.4% of Duval mortgages have a parcel). A mortgage without a
+  parcel is not published. Full rule: `skills/mortgage-index-harvest/reference/parcel-linking.md`.
 
 ---
 
@@ -202,10 +200,9 @@ group, registered on the county's Atlas page. Persist imports publications from 
 write mortgages to Persist directly.** The scripts and the exact steps are in
 `src/mortgage/e2e/README.md`:
 
-1. **Extract** — `extract-e2e.mjs` (terra on page images plus the MERS pass, §3), also reading the
-   property address, parcel ID and legal description printed on the document.
-2. **Link** — `link.py` matches each loan to a county parcel (§4); a loan whose evidence disagrees
-   stays unlinked. Review a random sample per county before any bulk run.
+1. **Extract** — `extract-e2e.mjs` (terra on page images plus the MERS pass, §3).
+2. **Link** — from clerk metadata only (§4); never from what the document prints. Review a
+   random sample per county before any bulk run.
 3. **Build** — `build.py` writes one property directory per linked loan. It looks the parcel up in
    the county's published Atlas `county` group (its `property` table) and copies, by CID, the
    property's Seed and the county's `property` record, so the property CID and the
@@ -245,12 +242,9 @@ Run from `skills/use-oracle/runtime`.
 1. **Extract at scale:** the terra pipeline (`aws/extract-run.mjs`, §3) over the S3 documents —
    multimodal `gpt-6.1-terra` on page images + the MERS pass, **no OCR/regex/Comprehend**; write
    validated results keyed by instrument (Bedrock batch for the full corpus).
-2. **Link to the correct property (the hard open problem):** borrower (index names → `person`) is
-   straightforward; **matching each mortgage to the right parcel is not solved for most records**.
-   Duval has a PIN in some legal descriptions (`parcel-link.mjs`, ~95% where present); for no-PIN
-   Duval and for every TX/other county there is **no parcel join today** — design the appraiser
-   crosswalk (subdivision+lot → RE#, address → RE#) or another reliable link. This is a required
-   deliverable, not optional.
+2. **Link to the property:** decided 2026-12-07 — clerk metadata only (§4): the mortgage's own
+   PIN, else the same-closing deed's PIN by clerk transaction id. Borrowers (index grantors) become
+   `person` or `company`. A mortgage without a parcel is not published.
 3. **Lexicon:** confirmed the `loan` vertex exists (§5); confirm/relax the required fields
    (`note_rate_percent`, `prepayment_penalty_indicator`, amounts) via the e2e validate step.
 4. **Publish** each county's `mortgage` archive through elephant-cli and Atlas (§5b).
@@ -262,8 +256,8 @@ Run from `skills/use-oracle/runtime`.
 ---
 
 ## 8. Open decisions (for product / Soofi)
-- **Mortgage → property link:** no-PIN parcel matching = load the appraiser crosswalk (bigger data
-  task) vs. ship PIN-only linking (Duval) first. This is the main unsolved piece.
+- **Mortgage → property link:** decided 2026-12-07 — clerk metadata only (own PIN, else the
+  same-closing deed's PIN); no other linking method.
 - Extraction method is **decided: terra on images, batch** (§3) — OCR, regex and Comprehend were
   all tested and rejected on accuracy/cost. Confirm acceptance.
 - TX / blocked counties (Dallas now CAPTCHA-blocked too): records request vs. local

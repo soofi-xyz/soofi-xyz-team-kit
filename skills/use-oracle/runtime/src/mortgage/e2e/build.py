@@ -1,7 +1,7 @@
 """Transform: linked records -> one Mortgage property directory each, ready for elephant-cli.
 
 Usage: python3 build.py <ST> <county>
-Reads out/<county>/*.json (after link.py and the human review) and writes
+Reads out/<county>/*.json (after the clerk-metadata link and the human review) and writes
 groups/<county>/<parcel>/ for every record linked to a parcel the county's Atlas archive
 publishes, plus groups/<county>.held.json for the records held back and why. A property
 directory holds the property's published Seed group, the county's `property` record, and the

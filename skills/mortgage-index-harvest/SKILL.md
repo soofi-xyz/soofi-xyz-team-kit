@@ -1,6 +1,6 @@
 ---
 name: mortgage-index-harvest
-description: "Harvest a county's recorded mortgages (deeds of trust, security deeds) from the Clerk/Recorder official records index as resumable, count-checked date windows, together with the deeds recorded in the same closing, enrich each stored document's index.json, and build the transform that matches each mortgage to its Atlas parcel and converts it to the lexicon. Covers per-county sources, doc-type codes, closing rules and known traps. Use when building or running the Mortgage data group, adding a county's mortgage source, linking mortgages to parcels, auditing mortgage yields, or deciding how to get mortgages from a county behind a CAPTCHA or paywall."
+description: "Harvest a county's recorded mortgages (deeds of trust, security deeds) from the Clerk/Recorder official records index as resumable, count-checked date windows, together with the deeds recorded in the same closing, enrich each stored document's index.json, and build the transform that links each mortgage to its parcel from clerk metadata only (its own parcel PIN, or the PIN of the deed with the same clerk transaction id) and converts it to the lexicon. Covers per-county sources, doc-type codes, transaction ids and known traps. Use when building or running the Mortgage data group, adding a county's mortgage source, linking mortgages to parcels, auditing mortgage yields, or deciding how to get mortgages from a county behind a CAPTCHA or paywall."
 metadata: {"author":"elephant-xyz"}
 ---
 # Mortgage Index Harvest
@@ -11,11 +11,11 @@ official records index: instrument number, recording date, book/page, borrowers
 id. Loan amounts, note dates and riders usually live only in the document image and come
 from a later extraction step.
 
-Harvest **closings, not just mortgages** (section 3e): the deed recorded with a purchase
-mortgage names its property, and Atlas has that deed's parcel. Enrich the `index.json` of
-every document already in the store instead of downloading it again. A county transform
-then matches each mortgage to its parcel and converts it to the lexicon. Never link from a
-borrower name alone or from the plain neighbouring deed (section 3c).
+Harvest **closings, not just mortgages** (section 3e): every document the clerk ties to
+the mortgage's transaction comes down with it. Enrich the `index.json` of every document
+already in the store instead of downloading it again. A county transform then links each
+mortgage to its parcel **from clerk metadata only** (section 3c) and converts it to the
+lexicon.
 
 Read `skills/use-oracle/reference/source-access.md` before probing any recorder.
 Accepting a site disclaimer needs the operator's yes, once per site. Never solve,
@@ -138,32 +138,32 @@ as the loan amount).
 - **At scale:** a **Bedrock batch job** with the same prompts (~50% cheaper, high throughput);
   run the MERS pass as a second batch over only the `needs_review` records.
 
-## 3c. Parcel links from the index (before any document)
+## 3c. Parcel links from clerk metadata only
 
-Link every index record to a parcel from the index row, then read documents only for what
-is left. The full method, rules and measurements are in
+Decided 2026-12-07: Oracle links a mortgage to a property in one way only. Full rule:
 [`reference/parcel-linking.md`](reference/parcel-linking.md).
 
-- Use the county's Atlas `county` group as the parcel spine: parcels, subdivision text,
-  deed instrument numbers and situs addresses. Resolve printed folios through the
-  statewide cadastral `ALT_KEY`.
-- Link from a property field first: a printed parcel number, the property address, or
-  lot + block + subdivision naming exactly one parcel.
-- Otherwise link through the **deed from the same closing**: the clerk's transaction id
-  where one exists (Duval `TransactionId`, Hillsborough receipt number), else a deed next
-  to the mortgage whose buyer is the borrower.
-  It agreed with the property field 96.7–100% in every county measured; the plain
-  neighbouring deed agreed 55–86%, because a refinance's neighbour is someone else's
-  closing. Per-county rules and measurements:
-  [`reference/transaction-harvest.md`](reference/transaction-harvest.md).
-- Never load a link from a borrower name alone or from a plain neighbouring deed. Keep them
-  as candidates. Link only when all strong evidence names one parcel; record the methods
-  and every unlinked reason.
-- Match from clerk metadata and Atlas only; never read a document to place it. Condo units,
-  section/township/range legals and references to other instruments usually stay unlinked
-  unless a closing deed places them.
-- A person reviews a random 30 linked records per county, per evidence tier, before any
-  bulk load.
+1. **Parcel from the mortgage's own clerk record:** a parcel/PIN field (Duval `PIN #`,
+   Clark `Parcel #`) or a PIN printed in the clerk's legal-description text.
+2. **Else the parcel of the deed in the same closing**, found by the clerk's own
+   transaction id (Duval `TransactionId`, or the equivalent where a clerk has one), when
+   that deed's clerk metadata gives exactly one parcel/PIN. On Duval this added 17,183
+   mortgages at 98.1% agreement with the mortgage's own PIN; 78.4% of Duval mortgages have
+   a parcel.
+3. **Borrowers:** every grantor becomes a `person` + `person_has_loan`, or a `company` +
+   `company_has_loan` for business names (LLC, INC, CORP, TRUST, BANK, ...). Never from
+   grantees (lender, MERS, trustees); the lender stays `loan.lender_name`. One per borrower
+   per loan, never merged across loans. Names are "LAST FIRST MIDDLE"; drop ETAL/ETUX.
+4. **Links:** the parcel gives `parcel_has_loan`; names give the person/company links.
+5. **No parcel, no publication.** A mortgage with names but no parcel is listed in the run
+   report as `no_parcel_in_metadata`; one with neither is not published either.
+6. **The PDF:** pinned on IPFS (UnixFS CIDv1, raw leaves, 256 KiB chunks) as a `file`
+   (`file_format: pdf`, `ipfs_url: ipfs://<cid>`, `original_url` = the clerk's public https
+   document URL) + `loan_has_file`. Never an S3 address in published data.
+
+Never read the mortgage or deed document to link, and use public sources only (the clerk
+website and Atlas). There is no other linking method. A person reviews a random 30 linked
+mortgages per county before any bulk load.
 
 ## 3d. Live progress to the shared S3 store
 
@@ -193,13 +193,11 @@ tooling follow-up: [`reference/progress-store.md`](reference/progress-store.md).
 Decided 2026-12-03; restart every covered county this way. Full method:
 [`reference/transaction-harvest.md`](reference/transaction-harvest.md).
 
-1. **Discover, then choose.** Before harvesting a county, walk every public route of
-   its clerk site and write a field inventory (section 2 of that reference), then test
-   the candidate matching signals on a two-week sample and adopt only rules at 96%
-   agreement or better (section 3). The team's per-county findings (section 5) are the
-   starting recommendation and the result to beat, not a substitute for your own check.
-2. **Harvest the closing.** Pull the mortgage and every document that can share its
-   closing (deeds always), keeping every field on the inventory.
+1. **Discover.** Before harvesting a county, walk every public route of its clerk site
+   and write a field inventory (section 1 of that reference); look first for a parcel/PIN
+   field and a transaction id.
+2. **Harvest the closing.** Pull the mortgage and every document that shares its clerk
+   transaction id (and the county's deeds), keeping every field on the inventory.
 3. **Skip what is stored, enrich it anyway.** If
    `documents/<ST>/<county>/<year>/<instrument>/` exists, do not download the document:
    back up its `index.json` to `index-backups/…`, then add the `clerk` and `transaction`
@@ -209,7 +207,8 @@ Decided 2026-12-03; restart every covered county this way. Full method:
    like permits' `property_improvement`. Build the transform with the
    `build-county-transform` loop and output contract: one deterministic script reads the
    enriched `index.json` files and the county's Atlas group (pinned by CID), links each
-   mortgage through the evidence ladder, and writes `loan` + `property_has_loan` into each
+   mortgage from clerk metadata only (section 3c), and writes `loan`, `parcel_has_loan`,
+   the borrowers' person/company links and the PDF `file` + `loan_has_file` into each
    property's directory with the property's seed. How:
    [`reference/mortgage-transform.md`](reference/mortgage-transform.md).
 5. **Publish like a county.** Run the `car-publication.md` sequence once for the mortgage
@@ -276,16 +275,16 @@ public data that does not have to be requested. Record each as blocked on the Co
 | Cobb GA | Invisible reCAPTCHA v3 on the clerk's LandmarkWeb search | `captcha` |
 | Fulton, Gwinnett GA | GSCCCA only; terms forbid robots and compiling data | `terms-forbid` |
 
-If a free public index route appears later (no request, no fee), mine it then; the free
-parcel files (Wake `RealEstData`, Clark Assessor files) give the parcel spine for linking.
+If a free public index route appears later (no request, no fee), mine it then.
 
 ## 7. Report
 
 Report per county: command and job id, portal total vs records, ready/failed windows,
 doc types harvested (mortgages and deeds), the earliest year with data, known gaps,
-`index.json` files enriched vs skipped vs downloaded, parcel links by method and evidence
-tier, agreement between independent methods, unlinked records by reason (section 3c), the
-Atlas tables CID and its last sale date, and for blocked counties the block recorded.
+`index.json` files enriched vs skipped vs downloaded, parcels from the mortgage's own PIN
+and from the same-closing deed PIN, the agreement between the two, mortgages held as
+`no_parcel_in_metadata` or with neither (section 3c), the Atlas tables CID, and for blocked
+counties the block recorded.
 Never report a county complete from a run in progress.
 
 Also register every discovered or blocked county recorder in
