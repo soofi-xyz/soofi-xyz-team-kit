@@ -120,8 +120,10 @@ Follow the team's six-stage pipeline in
 5. **Persist · MCP** and 6. **Persist · Metrics** — a Prism Team Member releases loads into
    System flow `atlas-county-persist-load` (at most four at once). Do not start loads.
 
-HOA data skips stages 2–4: it goes straight to Persist (`/persist/validate`,
-`/persist/ingest`), never to Filebase, IPFS or Atlas. Mortgage data (decided 2026-12-03)
+HOA data (decided 2026-12-07) is its own data group (`HOA_`) and runs stages 1–4 like
+county data: build one HOA archive per county linked to the county's published properties,
+publish it with `car-publication.md`, and open the Atlas PR adding the county's `hoa`
+group. There is no Persist side lane for HOA. Mortgage data (decided 2026-12-03)
 goes through a county transform that matches each mortgage to its Atlas parcel and
 converts it to the lexicon as its own data group, built with `build-county-transform` and
 published with `car-publication.md` through stages 1–4 like county data, ending at the
@@ -294,11 +296,11 @@ separate, and stop. Do not continue into the pipeline below.
    checkpoints with a parser version. Preserve immutable raw receipts, accept fees
    only from tier-2 exact-property pages, retain all explicit amount/frequency
    tuples, keep master and sub-association fees separate, and keep CTMH/Sunbiz
-   identity separate. Score Prism against NetSuite with
-   `-unit_holding_hoa_dues_cost`, never `actual_dip`; target missing/nonpositive
-   fees and gaps over 7.5%. Publish no HOA candidate unless the adjudicated
-   fixtures pass and the full-cohort shadow run improves both coverage and
-   NetSuite paid-HOA error.
+   identity separate. Publish an HOA archive once the adjudicated regression
+   fixtures pass, every accepted fee has its raw receipt and quote, and the
+   verification step passes. NetSuite scoring is optional diagnostics, not a
+   publication gate: when a NetSuite export is supplied, score with
+   `-unit_holding_hoa_dues_cost`, never `actual_dip`, and report gaps over 7.5%.
 7. For each produced data group, run this exact public sequence:
    1. `elephant-cli validate <group-dir>`
    2. `elephant-cli hash <group-dir> --output-zip <hashed-dir> --output-csv <hash.csv> --output-car <county>-<group>.car`
@@ -466,8 +468,8 @@ For HOA web enrichment, return:
   host, and Sunbiz lookup outcomes;
 - unresolved rows by reason (no exact page, missing period, source conflict,
   city-only community, no validated name), without addresses;
-- regression-fixture result, verification result, and whether NetSuite scoring
-  and the shadow gate ran; report outputs as candidates until the gate passes.
+- regression-fixture result, verification result, and whether optional NetSuite
+  scoring ran;
 
 For ingestion or publication work, return:
 
@@ -493,8 +495,8 @@ For ingestion or publication work, return:
   linked/unresolved/conflicting identities with resolver version, roof-age coverage,
   and enrichment counts;
 - HOA web coverage by evidence scope, raw-receipt coverage, 7.5% gap count, explicit
-  frequency coverage, input-vs-transformation diagnostics, and NetSuite paid-day
-  MAE/RMSE/bias before and after the shadow run, plus the HOA web enrichment fields
+  frequency coverage, input-vs-transformation diagnostics, NetSuite paid-day
+  MAE/RMSE/bias when a NetSuite export was scored, plus the HOA web enrichment fields
   above;
 - per data group: group directory, CAR path, archive root, block count, schema CID,
   six CAR checks, tables root, table/part counts, upload summaries, and readback URLs;

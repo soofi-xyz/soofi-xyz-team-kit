@@ -214,5 +214,5 @@ providers; their real yield is measured on the first live run.
 ## 9. After capture
 
 Continue in [`hoa-web-ingestion.md`](./hoa-web-ingestion.md): re-adjudicate pass 1 + pass 2
-evidence, verify, write a new versioned output, then NetSuite scoring and the full-cohort
-shadow gate before anything is published.
+evidence, verify, write a new versioned output, then publish the county's HOA archive
+through Atlas (stages 1–4). NetSuite scoring is optional diagnostics.
