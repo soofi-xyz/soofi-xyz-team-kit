@@ -49,7 +49,8 @@
     }
   },
   "secrets": [
+    "MARKETPLACE_API_KEY",
     "PRISM_API_KEY"
   ],
-  "version": "1.222.1"
+  "version": "1.222.2"
 }
