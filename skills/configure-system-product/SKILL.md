@@ -88,6 +88,17 @@ deliberately on a failed upstream run with a named error, for example
 never let the step raise `Product.Unavailable`, or one upstream failure causes
 several alerts. Install System first, then any template that uses `/status`.
 
+## Run progress and expected completion
+
+Read [run progress](reference/run-progress.md) when someone asks how far a
+running run is or when it will finish. `GET /invocations/{id}/status` carries
+`progress` while a run is `RUNNING`: per batch the item counts, running
+threads and rate, and the run's `expectedCompletionAt`, from throughput while a
+batch runs and from the flow's recent succeeded runs otherwise. Per-flow
+datapoints are in `System/RunProgress`, and one file per running run is under
+`progress/` in the batch bucket. Never make a step depend on `progress` being
+present.
+
 ## Step secrets and readable buckets
 
 Read [step secrets and readable buckets](reference/secrets-and-buckets.md) when a

@@ -82,6 +82,27 @@ and [step secrets and readable buckets](../configure-system-product/reference/se
   `OUTPUT_INVALID` (prismteam-ai/system#114).
 - Install System first, then any template that uses `/status`.
 
+## Run progress and expected completion
+
+Keep these rules; see
+[run progress](../configure-system-product/reference/run-progress.md)
+(prismteam-ai/system#122):
+
+- Project a running batch from its map run's item counts: items left divided
+  by the rate at which items finish. Report running threads and the configured
+  concurrency beside it.
+- Estimate a run with no batch running from the median duration of the flow's
+  recent succeeded runs, and say which basis an estimate has.
+- Never let the status answer depend on progress: bound the read, cancel it at
+  the bound, and answer without `progress`.
+- Publish progress for every running run on a schedule (`System/RunProgress`
+  and `progress/` in the batch bucket), within a time budget that leaves room
+  to publish what was read.
+- Remove a run's progress file only when a complete listing no longer names
+  the run and Step Functions confirms it is no longer running.
+- Keep the flow's declared `metrics` for succeeded runs only; progress never
+  goes into `System/FlowMetrics`.
+
 ## Product-call settings under load
 
 Keep these rules; see [product-call settings](reference/product-call-settings.md):
