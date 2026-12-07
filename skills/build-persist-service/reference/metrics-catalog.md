@@ -13,32 +13,203 @@ Every metric is a count or sum held in `metric_cell` vertices in Neptune. The
 stack is `PersistRealtimeMetricsStack` (`lib/persist-realtime-metrics-stack.ts`,
 code in `lambda/metrics/` and `lambda/metric-*/`).
 
+Persist projects a scope through one of two paths, decided by
+`additivePlans(catalog.families)` (`lambda/metrics/additive.ts`), never by
+`Option.isSome(family.rollup)`:
+
+### Additive stream path (`realtime-v2`, GLOBAL-only and scope-additive)
+
+A scope uses the ledger-free additive stream when every family in that scope
+has an additive plan of the same target kind:
+
+- **`Global` target (GLOBAL-only scopes, e.g. `DEBT` and E2E `e2e_payment`):**
+  every family rolls up to `GLOBAL` under `ANY_EDGE` with a one-hop
+  `path_from_scope` and no parallel edge or anchor. It writes **GLOBAL
+  `metric_cell`s only**: zero scope cells, zero partials, zero scope/GLOBAL SQS
+  notices, and zero per-debt or per-item records in Neptune or DynamoDB. Never
+  add a per-item ledger or a secondary deduplication layer (such as
+  `event_dedup`).
+- **`Scope` target (scope-additive scopes, e.g. `COUNTY_PUBLICATION`):**
+  no GLOBAL rollup, scope listed in `METRIC_SCOPE_ADDITIVE_SCOPES` (defaults to
+  `COUNTY_PUBLICATION`; set to `""` or `"NONE"` to disable), one-hop
+  `BUSINESS_KEY` items with no parallel edge, `EDGE_EXISTS`, links, timelines,
+  anchor, status events, orphan lookup, scope link, elections, fan-outs or
+  distinct counts. It writes scope-owned `metric_cell`s directly from the
+  stream (with their deterministic owner edge) and sends no scope notices.
+  Adding any non-qualifying sibling family opts the whole scope back to scope
+  recounts.
+
+How the additive stream works:
+
+1. **`MetricStreamPoller` is the sole writer** (`MetricAdditiveProjector.projectSlice`,
+   under the poller's DynamoDB lease at reserved concurrency 1, inside
+   `executeCheckpointedActions` before the checkpoint advances). A fact's one
+   trigger is its own ADD record: the scope edge (`debt_has_payment`, etc.),
+   never the item vertex, and the status-event edge.
+2. **Per-cell stream-commit idempotency:** every stream-written cell carries
+   `metric_stream_commit_num` and `metric_stream_op_num` (the batch's last
+   stream position), written in the same 50-operation `MetricCellWriter`
+   transaction as its value, ordered `byPeriod` so YEAR, QUARTER, MONTH and DAY
+   move together. `planAdditiveWrites` adds only parts strictly after the
+   cell's stored position (a historical cell created only by backfill fold
+   carries `metric_backfill_base_window_id` instead). Never write additive
+   stream cells without a stream position or from a second writer.
+3. **Single write-ahead plan per generation:** because a batch spans multiple
+   50-op transactions, `MetricAdditiveWriteAhead` saves the decided per-cell
+   parts, settled keys and backfill window to S3
+   (`additive-write-ahead/<generation>.json` in the backfill bucket, keyed by
+   the batch's starting stream position) before the first transaction. On crash
+   mid-write, `resumingSlices` / `inFlight` cuts the exact same batch and
+   replays the saved plan without re-reading a changed graph, then deletes the
+   plan after checkpoint advance. Never decide a batch whose plan exists or cut
+   it differently.
+4. **Bounded context reads and owner-ordered writes:** a batch reads context
+   only for its own items (`CONTEXT_CHUNK` ids per request on the writer,
+   bounded by the batch deadline), never a whole scope. All read requests share
+   one semaphore (`readPermits` sized to `GREMLIN_WRITER_POOL_SIZE`, released
+   before recursive halving in `lookupKeyHolders`). Over-cap link paths degrade
+   per item (`overCap`) to `unresolved` instead of failing the batch. Cell
+   writes run `METRIC_ADDITIVE_OWNER_WRITE_CONCURRENCY` owners at once; within
+   an owner, `Create`/`Drop` writes run first at concurrency 1 (to avoid
+   owner-edge conflicts), then `Update` writes at
+   `METRIC_ADDITIVE_UPDATE_WRITE_CONCURRENCY`, with `Effect.partition` waiting
+   for every owner write to finish before failing and releasing the lease.
+5. **Elected-status and distinct-count definitions (`*.current_status.*`,
+   `COUNT_DISTINCT`):** these are `AdditivePlan.nonAdditive` and get no GLOBAL
+   cells in `realtime-v2` (a later fact changes an earlier count, which would
+   require per-item state). The first `SYNC` of a generation after `realtime-v1`
+   starts them `BACKFILLING` (`syncedDefinitionSet`), `PLAN_BACKFILL` refuses
+   them by name, and `ACTIVATE` fails closed if any is `ACTIVE`. Net payment
+   metrics are expressed as gross minus additive reversal definitions.
+6. **Single-scope on-demand `lookup_metric`:** for GLOBAL-only families in any
+   generation after `SCOPE_CELL_GENERATION_ID` (`realtime-v1`),
+   `lambda/mcp/metric-scope-cells.ts` computes one scope on demand from Neptune
+   (bounded by the sync deadline and `ON_DEMAND_SCOPE_MAX_ITEMS` = 200,000,
+   passing the exact stored scope id form). `realtime-v1` and scope-additive
+   scopes serve stored scope cells directly.
+7. **Known limits of deciding from the live graph:** edits/deletes, late
+   `company_represents_debt`, status events arriving before their scope edge
+   (`unresolved`), same-key duplicates committed within poller lag across pages,
+   keys exceeding `MAX_VERTICES_PER_KEY`, and drop+re-add scope-edge repairs
+   are not followed live. Conflicting/superset/cross-scope duplicates arriving
+   while a backfill window is open invalidate that window (`INVALIDATED`) so
+   the fold fails closed; after activation they are repaired by a fresh
+   backfill (or a new generation for drop+re-add repairs).
+
+### Scope-recount and rollup path (non-additive scopes)
+
+Every non-additive scope (`MEETING`, `PERSON`, or any family with multi-hop
+paths, parallel edges, anchors, `EDGE_EXISTS`, `COUNT_DISTINCT`, or a
+non-additive sibling) keeps scope cells and the FIFO projector lanes:
+
 1. The stream poller reads Neptune Streams and routes each changed item, status
-   event or edge in the family's read plan to its scopes (a debt, a meeting or
-   a person); see [How changes reach a metric](#how-changes-reach-a-metric). It sends a notice to the scope FIFO queue
-   (`METRIC_SCOPE_QUEUE_URL`), one message group per scope lane from the
-   family's `lane_key_template` (`DEBT#…`, `MEETING#…`, `PERSON#…`). A change
-   fanning out past `max_fan_out` becomes a backfill request instead.
-2. The scope projector (the `metric-debt-projector` Lambda, which serves every
-   scope despite its name) recounts the whole scope from current graph state
-   and writes only the DAY cells that changed (absolute recompute, diff
-   upsert). One lane per scope gives every cell exactly one writer.
-3. The GLOBAL projector rolls scope partials into company-wide cells through
-   the catalog's rollup eligibility path; a DynamoDB lane lease keeps one
-   writer per family and business year.
-4. `PersistMetricBackfillWorkflow` never writes cells: it sends `BACKFILL`
-   notices for selected scopes into the same scope queue, so the projectors
-   recount them. It only plans unless the input carries `"confirm": true`.
-5. Consumers read only the generation named by
-   `metric_projection_state.active_generation_id`, and only definitions in that
-   generation's `metric_generation_state.active_definition_ids`. The
-   `MetricActivationControl` Lambda owns both: a 15-minute `SYNC`, plus gated
-   compare-and-set `ACTIVATE` and `ROLLBACK` that only plan without `confirm`.
+   event or edge in the family's read plan to its scopes; see
+   [How changes reach a metric](#how-changes-reach-a-metric). It sends a notice
+   to the scope FIFO queue (`METRIC_SCOPE_QUEUE_URL`), one message group per
+   scope lane (`MEETING#…`, `PERSON#…`, etc.). A change fanning out past
+   `max_fan_out` becomes a backfill request instead.
+2. The scope projector (`metric-debt-projector` Lambda, which serves every
+   non-additive scope despite its name) recounts the whole scope from current
+   graph state and writes only the DAY cells that changed (absolute recompute,
+   diff upsert). One lane per scope gives every cell one writer. (For
+   GLOBAL-only families, legacy lanes acknowledge any stray notice without work
+   and stay idle at 0 until teardown.)
+3. The GLOBAL projector (`MetricGlobalProjector`) rolls scope partials into
+   company-wide cells through the catalog's rollup eligibility path (for
+   example `action.assigned.count`); a DynamoDB lane lease keeps one writer per
+   family and business year.
+4. Notice-mode `PersistMetricBackfillWorkflow` never writes cells: it sends
+   `BACKFILL` notices for selected scopes into the same scope queue, so the
+   projectors recount them. It only plans unless the input carries
+   `"confirm": true`.
+
+### Visibility and activation (both paths)
+
+Consumers read only the generation named by
+`metric_projection_state.active_generation_id`, and only definitions in that
+generation's `metric_generation_state.active_definition_ids`. The
+`MetricActivationControl` Lambda owns both: a 15-minute `SYNC`, gated
+compare-and-set `ACTIVATE` and `ROLLBACK` (plan-only without `confirm`),
+`ACTIVATE_DEFINITIONS` / `DEACTIVATE_DEFINITIONS` for promoting or hiding
+individual definitions on an already-active generation, and an hourly
+scheduled `CHECK_INVARIANTS` check.
 
 Resource names are published under SSM `/persist/realtime-metrics/`
 (`activation-control-function-name`, `backfill-state-machine-arn`,
 `generation-id`, `queue-health`, ...). Discover them there; do not hardcode them.
 The operator runbook is `docs/metrics-realtime-cutover.md` in the Persist repo.
+
+## Neptune-only GLOBAL backfill (`mode: "GLOBAL"`)
+
+`PersistMetricBackfillWorkflow` (`lambda/metric-backfill/globalBackfill.ts`)
+backfills GLOBAL-only (and scope-additive) scopes directly from Neptune, with
+no Athena export and no SQS notice flood:
+
+- **Allowed selectors:** a GLOBAL-only scope takes only `ALL` or `DEFINITION`
+  (one full-history Neptune-only run). Date selectors (`DAY`, `RANGE`, `MONTH`,
+  `YEAR`) and `maxChunks` are refused; `REQUESTS` skips additive scopes;
+  `RECORD_COVERAGE` refuses a legacy `NOTICES` run for any additive scope; and
+  `metric-reproject` `ENQUEUE` returns `skippedAdditive: true` without sending
+  dead notices.
+- **Four workflow phases:**
+  1. **`PLAN`:** acquires the stream poller's lease (`openWindow`), opens an
+     immutable `windowId` (cursor + open timestamp) bound to the catalog
+     `releaseId` and sorted `families` (no additive batch is mid-write), waits
+     `REPLICA_SETTLE_MS` (30 s) for the reader replica to catch up, snapshots
+     scope identifiers in positional pages (`scopeIdentifierPage`, keeping all
+     whitespace-padded forms of a scope in one chunk via `groupScopeForms`),
+     and writes chunks of `METRIC_GLOBAL_BACKFILL_CHUNK_SIZE` (2,000 scopes;
+     1 scope per chunk for scope-additive scopes via
+     `METRIC_SCOPE_ADDITIVE_BACKFILL_CHUNK_SIZE` and `ScopeReadCheckpoint`) to
+     S3 (`runs/<run>/global/chunks.json`).
+  2. **`AGGREGATING`:** runs a Step Functions Distributed Map (`MaxConcurrency:
+     8`) over `chunks.json` (avoiding the 25,000-event history and state-size
+     caps). Each chunk reads its scopes on the async reader pool, subtracts
+     keys already counted by the stream using the DynamoDB settled log
+     (`settledFactKey`: family, scope, item or event key — never vertex/edge
+     ids and never skipped duplicates; packed to <= 250 KiB with 30-day TTL and
+     cached per container via `settledSince`), waits until the poller has
+     processed through the read (`processedThroughMs + SETTLE_MARGIN_MS`),
+     re-reads any scope whose key settled meanwhile, and writes one aggregate
+     of additive DAY cells to S3.
+  3. **`FOLDING`:** runs in bounded waves (`FOLD_WAVE_MS`). First it merges
+     chunk aggregates onto one running base one S3 object at a time
+     (`addAggregate` — never loading all aggregates into memory at once). Once
+     all chunks are merged, it takes the poller's lease (`LEASE_WAIT_MS` 360 s),
+     verifies the run's `windowId` is still `OPEN` for the same `releaseId` and
+     `families`, saves `windows/<generation>/<window>/fold-base.json`, folds
+     base + kept-apart stream deltas (`metric_backfill_delta_state` /
+     `metric_backfill_delta_window_id`) into GLOBAL cells in `FOLD_BATCH`
+     batches with `fold-cursor.json`, sweeps remaining generation cells via
+     cached `fold-rest-ids.json`, releases the lease between waves so the
+     poller lag alarm never pages, and conditionally closes the window to
+     `FOLDED`. Never fold a partial run and never write additive cells outside
+     the lease.
+  4. **`RECORD_COVERAGE`:** requires the run to have `FOLDED` the window,
+     verifies catalog `releaseId` parity, waits until `streamLagMs <=
+     STREAM_CAUGHT_UP_MS` (120 s; re-encoding `CoverageRun` on `WAITING`
+     retries), and marks additive definitions `FULL_HISTORY`.
+- **Window reuse and invalidation:** everything the stream keeps for a backfill
+  (settled log partition, `metric_backfill_delta_window_id`,
+  `metric_backfill_base_window_id`) is keyed by `windowId`, never `runId`. A
+  failed run leaves its `OPEN` window reusable for 20 days (`WINDOW_REUSE_MS`,
+  valid up to `WINDOW_MAX_AGE_MS` = 25 days) for the same `releaseId` and
+  `families`; a release/family change or a conflicting/superset/cross-scope
+  collision invalidates the window (`INVALIDATED`) and forces a fresh `PLAN`.
+- **Rollout pattern for a new generation (`realtime-v2`):** deploy (stream
+  starts adding to the empty generation while `realtime-v1` stays active and
+  frozen), run one confirmed `ALL` GLOBAL backfill to fold history and record
+  `FULL_HISTORY`, verify `STATUS.gates`, then `ACTIVATE` (and promote any
+  remaining `BACKFILLING` additive definitions with `ACTIVATE_DEFINITIONS`).
+- **Health and alarms:** `SYNC` publishes `/persist/realtime-metrics/queue-health`
+  (`schemaVersion: 1`) with an `additive` section (`stream` checkpoint/lag,
+  running `counters`, and `backfill` window state/progress) beside legacy lane
+  depths for monitors (such as Hoothoot). Additive stream health is monitored
+  by `MetricStreamPollFailuresAlarm`, `MetricStreamPollerLagAlarm`,
+  `MetricAdditiveCellWriteConflictRateAlarm`, and hourly `CHECK_INVARIANTS`
+  (`MetricGlobalInvariantViolationsAlarm`, `MetricGlobalInvariantNotRunningAlarm`
+  — which checks grain sums, `merge_state` and split totals, skipping
+  DEBT-to-GLOBAL comparisons for GLOBAL-only families).
 
 ## What the catalog is
 
@@ -99,9 +270,21 @@ the deployed catalog's ACTIVE, BACKFILLING and RETIRED ids.
   `PaymentMetricProjectionPolicy`, so public GraphSON and CSV ingest cannot
   write cells. Keep rate pacing out of `lambda/metrics/`, whose lint bans
   fractional arithmetic for metric values.
+- Decide additive vs scope-recount projection with
+  `additivePlans(catalog.families)` (or `globalAdditivePlans` when checking
+  GLOBAL-only families without stored scope cells), never
+  `Option.isSome(family.rollup)`. Keep `MetricStreamPoller` as the sole writer
+  for additive cells under its lease (with per-cell stream positions and the
+  single `MetricAdditiveWriteAhead` S3 plan), and never add per-item ledgers or
+  secondary deduplication layers (`event_dedup`). Keep all additive context
+  reads behind the single `readPermits` semaphore (`GREMLIN_WRITER_POOL_SIZE`,
+  released before recursive halving), and wait for every owner write
+  (`Effect.partition`) before failing a batch and releasing the lease.
 - Never make cells visible by rewriting them: visibility changes only through
   the activation pointer and generation state.
-- Read `metric_cell`s in bounded requests. The GLOBAL projector reads on the
+- For non-additive rollup families that read `metric_cell`s in
+  `MetricGlobalProjector`, read them in bounded requests. The GLOBAL projector
+  reads on the
   Neptune writer, under a 16 s limit (`serverEvaluationTimeoutMs`: the 20 s
   request timeout minus 4 s), not a reader's 30 s. One rollup key (one shard of
   one business date) holds about 10k DEBT cells on heavy payment days
@@ -142,11 +325,12 @@ five of them (no `meeting_action` and no `*_invited` families).
 
 | Scope | Families today | Items | Shape |
 | --- | --- | --- | --- |
-| `DEBT` | `payment` and its status families | payments on one debt | `EXCLUDE_ALL`, `scope_link`, status events and election, GLOBAL rollup |
-| `DEBT` | `text_message` (Lexicon #912), `voice_mail` (Lexicon voice_mail metrics) | messages / voice mails on one debt | `EXCLUDE_ALL`, `debt_has_*` scope path, `STATUS_EVENT_KEY` + `EACH_EVENT`, GLOBAL rollup via `company_represents_debt` `ANY_EDGE`. See [Communication DEBT families](#communication-debt-families-text_message-and-voice_mail). |
-| `MEETING` | `meeting` (self scope, `path_from_scope: []`), `meeting_media`, `meeting_utterance` (meeting → media → utterance), `meeting_action` | the meeting, its media, utterances and actions | `EXCLUDE_ALL`, no scope link or status events, business time `meeting.started_at` |
-| `MEETING` | `meeting_person`, `meeting_person_invited` | people who attended or were invited | `ALLOW_SHARED` (one person sits in many meetings), `NON_MERGEABLE`, no rollup |
-| `PERSON` | `person_meeting`, `person_meeting_invited` | meetings a person attended or was invited to | `ALLOW_SHARED`, `NON_MERGEABLE`, no rollup |
+| `DEBT` | `payment`, `payment_remit`, `claim_stage`, `claim_placement`, `claim_forward`, `claim_judgment`, `claim_event` | payments, remits and claims on one debt | `EXCLUDE_ALL`, 1-hop `path_from_scope`, status events, `ANY_EDGE` GLOBAL rollup; **GLOBAL-only additive stream** in `realtime-v2` (elected `current_status` definitions stay `BACKFILLING`) |
+| `DEBT` | `text_message` (Lexicon #912), `voice_mail` (Lexicon voice_mail metrics) | messages / voice mails on one debt | `EXCLUDE_ALL`, `debt_has_*` 1-hop scope path, `STATUS_EVENT_KEY` + `EACH_EVENT`, `ANY_EDGE` GLOBAL rollup; **GLOBAL-only additive stream** in `realtime-v2`. See [Communication DEBT families](#communication-debt-families-text_message-and-voice_mail). |
+| `COUNTY_PUBLICATION` | `county_publication_*` (1-hop `BUSINESS_KEY` families) | items in one county publication | No GLOBAL rollup; **scope-additive stream** when enabled via `METRIC_SCOPE_ADDITIVE_SCOPES` (default `COUNTY_PUBLICATION`), writing scope cells directly |
+| `MEETING` | `meeting` (self scope, `path_from_scope: []`), `meeting_media`, `meeting_utterance` (meeting → media → utterance), `meeting_action` | the meeting, its media, utterances and actions | `EXCLUDE_ALL`, scope-recount FIFO lane, no scope link or status events, business time `meeting.started_at` |
+| `MEETING` | `meeting_person`, `meeting_person_invited` | people who attended or were invited | `ALLOW_SHARED` (one person sits in many meetings), `NON_MERGEABLE`, scope-recount FIFO lane, no rollup |
+| `PERSON` | `person_meeting`, `person_meeting_invited` | meetings a person attended or was invited to | `ALLOW_SHARED`, `NON_MERGEABLE`, scope-recount FIFO lane, no rollup |
 
 ### Communication DEBT families (`text_message` and `voice_mail`)
 
@@ -487,18 +671,35 @@ definitions `BACKFILLING` there.
 4. Wait five minutes for the catalog cache, then confirm with the activation
    control `STATUS` that the generation is synced to the new definition set
    (`generation.synced`, `inSync`) and which definitions are `BACKFILLING`.
-5. For new or changed definitions, backfill before activating: quarter-sized
-   `RANGE` windows, newest first, each planned without `confirm` and reviewed
-   before the confirmed run, one confirmed run at a time. Follow the runbook's
-   pre-run checks (deployed code, empty queues and DLQs, published catalog,
-   fresh stream export).
-6. `ACTIVATE` only after `STATUS.gates` pass (coverage recorded and complete,
-   GLOBAL invariants clean, queues healthy), first as a plan, then with
-   `"confirm": true` and the `expectedActiveGenerationId` read from `STATUS`.
-   Record the previous generation as the rollback target.
+5. For new or changed definitions, backfill before activating (plan without
+   `confirm` and review before any confirmed run; one confirmed run at a time):
+   - **GLOBAL-only additive scopes (`DEBT` on `realtime-v2`) and
+     scope-additive scopes (`COUNTY_PUBLICATION`):** run one confirmed
+     Neptune-only `ALL` or `DEFINITION` backfill (`mode: "GLOBAL"`). Never
+     request date selectors (`DAY`/`RANGE`/`MONTH`/`YEAR`), Athena exports or
+     `maxChunks` for these scopes. Elected-status (`*.current_status.*`) and
+     `COUNT_DISTINCT` definitions stay `BACKFILLING` (no GLOBAL cells) and are
+     refused by `PLAN_BACKFILL`. Check pre-run readiness (deployed code,
+     published catalog, healthy stream poller, no open conflicting backfill
+     window).
+   - **Scope-recount scopes (non-additive scopes such as `MEETING`, `PERSON`,
+     or legacy `realtime-v1`):** backfill in quarter-sized `RANGE` windows,
+     newest first (or one scope at a time for `MEETING` / `PERSON`), following
+     the runbook's pre-run checks (deployed code, empty queues and DLQs,
+     published catalog, fresh stream export for date selectors).
+6. Promote only after `STATUS.gates` pass (coverage recorded and complete for
+   the target definitions, `INVARIANTS_CLEAN`, `QUEUES_HEALTHY` including
+   stream poller lag/failure alarms), first as a plan, then with `"confirm":
+   true`:
+   - Use `ACTIVATE` (with `expectedActiveGenerationId` from `STATUS`) to cut
+     over to a new generation (such as `realtime-v1` → `realtime-v2`), and
+     record the previous generation as the rollback target.
+   - Use `ACTIVATE_DEFINITIONS` (or `DEACTIVATE_DEFINITIONS`) to promote (or
+     hide) individual backfilled definitions on an already-active generation.
 7. Retiring a definition is a catalog change that sets it `RETIRED`; its cells
-   drop lazily on the next projection. Change semantics with a new
-   `definition_version`, not by editing an `ACTIVE` definition in place.
+   drop lazily on the next projection (or next backfill fold for additive
+   families). Change semantics with a new `definition_version`, not by editing
+   an `ACTIVE` definition in place.
 
 ### Backfill and verify meeting and person scopes
 
@@ -527,9 +728,17 @@ Work in DEV first and ask before every PUT, confirmed backfill, `ACTIVATE` or
 - Builder: a valid catalog applies and the projectors log the API source
   (`catalogUriSource: Api`); an invalid one is refused with nothing written;
   a tampered generation file fails closed; the legacy guard returns 409; a
-  replay is a no-op; TinkerGraph projector tests still pass; a rollup key
-  larger than one chunk is read in 1 + ⌈n/`ROLLUP_READ_CHUNK`⌉ requests.
+  replay is a no-op; TinkerGraph projector and additive-stream tests pass
+  (including per-cell stream-position idempotency, write-ahead crash replay,
+  `mode: "GLOBAL"` `PLAN` → `AGGREGATING` → `FOLDING` → `RECORD_COVERAGE`,
+  window invalidation and `lookup_metric` on-demand single-scope reads); for
+  non-additive rollup families, a rollup key larger than one chunk is read in
+  1 + ⌈n/`ROLLUP_READ_CHUNK`⌉ requests.
 - Configurer: `GET` version and release id after the PUT, `STATUS` in sync,
-  backfill counters and coverage, `ACTIVATE` gates and the resulting pointer,
-  and cell read-back for one known debt. Keep request IDs and responses;
-  never paste debt identifiers or amounts from PROD.
+  backfill counters and coverage (`FOLDED` window + `FULL_HISTORY` for
+  GLOBAL-only scopes, or drained windows for scope-recount scopes), `ACTIVATE`
+  / `ACTIVATE_DEFINITIONS` gates and the resulting pointer,
+  `/persist/realtime-metrics/queue-health` (`additive` snapshot), and cell
+  read-back (GLOBAL cell plus on-demand `lookup_metric` for a known debt in
+  DEV). Keep request IDs and responses; never paste debt identifiers or
+  amounts from PROD.
