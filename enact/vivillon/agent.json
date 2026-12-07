@@ -37,7 +37,7 @@
     },
     {
       "name": "configure-console-product",
-      "version": "1.0.0-sha256-5b75aebd6c501c93"
+      "version": "1.0.0-sha256-b7b0d918d8bdbe4b"
     },
     {
       "name": "configure-deploy-product",
@@ -75,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.222.2"
+  "version": "1.222.3"
 }

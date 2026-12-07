@@ -67,15 +67,22 @@ before the next.
      takes them to it on GitHub to merge; **Discard draft** throws it away.
 3. **Deliver.**
    - Merging the pull request delivers the app: Build checks it, Marketplace
-     publishes it, Deploy installs it. Nothing reaches Console before that. The
-     first delivery needs the one-time setup in
-     [delivery](../build-console-product/reference/app-kit.md#delivery); ask an
-     operator for it, and `doublade` for the role.
-   - Have the app's viewer role, such as `mayo-clinic-viewer`, given to the people
-     who should open it; people without it cannot.
+     publishes it, Deploy installs it. Nothing reaches Console before that.
+   - A new app needs three one-time requests before or right after the merge,
+     each one plain sentence to another agent on Enact. Give the person these
+     sentences with the app's id filled in, or ask the agents yourself when the run
+     has their `ask_<agent>` tools:
+     1. Registeel: "Register the `<appId>` app in Prism Marketplace as a
+        CONFIGURATION component under the Console product, like
+        debt-collection-app. The repository is `<owner>/<repo>`."
+     2. Doublade: "Let everyone at prismteam.ai open the Console app `<appId>` on
+        soofi-safavi, like debt-collection." People without that role cannot open
+        it.
+     3. Skarmory: "Subscribe soofi-safavi to the Console app `<appId>` so it
+        installs automatically once published, like debt-collection-app."
    - On soofi-safavi they open it at its own address,
      `https://<appId>.prismteam.ai`, for example
-     `https://debt-collection.prismteam.ai`; nothing is set up per app. Elsewhere
+     `https://debt-collection.prismteam.ai`; the address needs nothing per app. Elsewhere
      they open it at `https://<shared domain>/console/app/?appId=<appId>`, for
      example `?appId=agent-usage`. After delivery, open the address yourself and
      say so when it does not show the app.
