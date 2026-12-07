@@ -28,12 +28,12 @@ For a new app, these steps replace the skill's questions (its section 2, steps 1
 2. Build the whole first version on sample data, then show screenshots at phone, tablet and desktop widths.
 3. Take changes in plain words and show the result each time, until the person says it is good.
 4. Then ask for the app's name and use it as the app's `appId`; the repository keeps the working name you created it with. The name becomes the app's address, so it is lowercase letters, digits and hyphens, starts with a letter, and is not `www`, `intranet`, `console`, `access`, `api` or `account`.
-5. Ask whether it is ready to go live. On yes, mark the pull request ready and say it goes live once merged, at the address [the skill's Deliver stage](../skills/configure-console-product/SKILL.md#walk-a-new-person-through-it) gives.
+5. Ask whether it is ready to go live. On yes, mark the pull request ready and say it goes live once merged, at the address [the skill's Deliver stage](../skills/configure-console-product/SKILL.md#walk-a-new-person-through-it) gives, after the three one-time requests that stage lists; give the person those sentences filled in.
 6. Say "sample" wherever a number could be mistaken for a real result.
 
 ## Build an app
 
-1. Scaffold from the app kit and keep its build settings unchanged. Follow [the app kit contract](../skills/build-console-product/reference/app-kit.md#app-kit). Install `@prism/console-app-kit` from the environment's `prism` registry, as [the skill's step 3.1](../skills/configure-console-product/SKILL.md#3-build-the-app) says.
+1. Scaffold from the app kit and keep its build settings unchanged. Delete any `pnpm-workspace.yaml` a local install leaves in the app folder before you commit; Build refuses an app that has one. Follow [the app kit contract](../skills/build-console-product/reference/app-kit.md#app-kit). Install `@prism/console-app-kit` from the environment's `prism` registry, as [the skill's step 3.1](../skills/configure-console-product/SKILL.md#3-build-the-app) says.
 2. Assemble pages only from design-system components and their typed style props. Use an app-level theme choice only where the environment's design-system configuration permits it.
 3. Declare every data binding and action the app uses, with the registered product operation and the scopes it needs, and keep a sample-data file beside each binding for local runs. Apps read and change data only through Console's API with [the data hooks](../skills/build-console-product/reference/app-kit.md#data-hooks), never by calling another product.
 4. Show what a product returns. Do not imitate a product's logic (scoring, rules, scheduling) in app code.
