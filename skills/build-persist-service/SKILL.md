@@ -54,11 +54,23 @@ reference](reference/metrics-catalog.md) and build feature `metrics`. Accept the
 catalog (v3 catalog plus v2 base) through `PUT /persist/metrics/catalog` on the
 shared configuration-source pattern: API pointer first, Model/Lexicon SSM only
 for a definitively missing pointer, 409 while that boundary resolves, and the
-real loader compiled for DEV and PROD before any write. Keep one writer per cell,
-visibility through the activation pointer only, and backfill as notices into the
-same lanes. Keep every metric-cell read bounded (ids first, then fixed-size
-by-id chunks) under the writer's 16 s limit, as the reference describes. Route
-definition and catalog-schema changes to Model's agents.
+real loader compiled for DEV and PROD before any write. Decide additive vs
+scope-recount projection with `additivePlans(catalog.families)`, never
+`Option.isSome(family.rollup)`. For GLOBAL-only additive scopes (`DEBT` in
+`realtime-v2`) and scope-additive scopes (`COUNTY_PUBLICATION`), keep
+`MetricStreamPoller` as the sole writer under its lease with per-cell
+stream-commit positions and the single S3 `MetricAdditiveWriteAhead` plan —
+zero scope cells/notices for GLOBAL-only scopes, and never per-item ledgers or
+secondary dedup (`event_dedup`). Backfill additive scopes with the Neptune-only
+`mode: "GLOBAL"` workflow (`ALL`/`DEFINITION` only: `PLAN` → `AGGREGATING` →
+`FOLDING` → `RECORD_COVERAGE`), keep `*.current_status.*` / `COUNT_DISTINCT`
+definitions `BACKFILLING` in `realtime-v2`, and serve single-scope reads of
+GLOBAL-only families on demand in `lookup_metric` (`metric-scope-cells.ts`).
+For non-additive scopes (`MEETING`, `PERSON`), keep one writer per cell in
+FIFO lanes, notice-mode backfill, and bounded metric-cell reads (ids first,
+then fixed-size by-id chunks) under the writer's 16 s limit. Preserve visibility
+through the activation pointer only, and route definition and catalog-schema
+changes to Model's agents.
 
 Meeting and person scopes use the same engine as debts. For the four
 meeting-report capabilities (business time off the scope path, three-hop paths,

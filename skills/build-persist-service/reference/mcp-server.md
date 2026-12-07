@@ -52,7 +52,7 @@ routes (`lambda/schemas`). A contract test fails when a tool and its API, or
 | `run_graphql` | Read-only GraphQL with the same limits. |
 | `count_by_label` | Vertex or edge counts per label, optionally filtered by label. |
 | `date_range` | Date-safe min, max and range of a property that mixes epoch-millisecond numbers and ISO strings; normalizes both and reports the count of each form and unparsable values. |
-| `lookup_metric` | Reads metric cells once an active metrics catalog exists; otherwise says none is active. |
+| `lookup_metric` | Reads metric cells once an active metrics catalog exists; otherwise says none is active. For GLOBAL-only additive families in generations after `realtime-v1`, computes a single scope on demand from Neptune (`lambda/mcp/metric-scope-cells.ts`, bounded by the sync deadline and `ON_DEMAND_SCOPE_MAX_ITEMS` = 200,000, using exact stored scope form). |
 | `query_<name>` | A saved, parameterised read-only Gremlin query from configuration, with typed inputs. |
 
 Errors are explained plainly: missing or rejected key, `Forbidden`, timeout,

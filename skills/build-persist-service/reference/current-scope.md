@@ -114,3 +114,31 @@ plan, so every capability also extends `routingPlan` and
 emit the new shapes yet and must be updated to, and each new metric must be on
 Model's `dev_activation_allowlist`. This is
 requested scope, not evidence of deployment.
+
+## GLOBAL-only additive metrics and Neptune-only GLOBAL backfill (2026-11-30)
+
+In `realtime-v2`, Persist runs qualifying scopes on the ledger-free additive
+stream (`additivePlans`, `lambda/metrics/additive.ts`), with
+`MetricStreamPoller` as sole writer under its DynamoDB lease, per-cell
+stream-commit idempotency (`metric_stream_commit_num` /
+`metric_stream_op_num`) and a single S3 write-ahead plan per generation
+(`MetricAdditiveWriteAhead`):
+
+- **GLOBAL-only scopes (`DEBT`, E2E `e2e_payment`):** write GLOBAL
+  `metric_cell`s only — zero scope cells, partials, SQS notices, per-item
+  ledgers or secondary dedup (`event_dedup`). Elected-status (`current_status`)
+  and `COUNT_DISTINCT` definitions stay `BACKFILLING` (net = gross minus
+  reversals). `lookup_metric` computes a single scope on demand from Neptune
+  for generations after `realtime-v1` (`lambda/mcp/metric-scope-cells.ts`).
+- **Scope-additive scopes (`COUNTY_PUBLICATION` via
+  `METRIC_SCOPE_ADDITIVE_SCOPES`):** write scope-owned cells directly from the
+  same additive stream without scope notices.
+- **Neptune-only GLOBAL backfill (`mode: "GLOBAL"`):** takes `ALL` or
+  `DEFINITION` only (never date selectors, Athena export or `maxChunks`),
+  running `PLAN` → `AGGREGATING` (Distributed Map, async reader, DynamoDB
+  settled log) → `FOLDING` (wave-based S3 base + kept-apart
+  `metric_backfill_delta_state` under lease, closing to `FOLDED`) →
+  `RECORD_COVERAGE` (`FULL_HISTORY`), with `/persist/realtime-metrics/queue-health`
+  exposing `additive` health and hourly `CHECK_INVARIANTS` monitoring GLOBAL
+  cells. Non-additive scopes (`MEETING`, `PERSON`) remain on FIFO scope
+  recounts and notice backfills. See [the metrics reference](metrics-catalog.md).
