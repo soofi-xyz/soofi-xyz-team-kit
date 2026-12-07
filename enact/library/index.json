@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.222.0",
+  "kit_version": "0.222.1",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -631,17 +631,17 @@
       "version": "1.0.0-sha256-9b419ff3c4c0d09d"
     },
     "configure-console-product": {
-      "bytes": 78865,
-      "digest": "sha256:83f1bcd509919142664088e42ff8cfb545d519ba05f682263469e66764451978",
-      "encoded_bytes": 84671,
+      "bytes": 78981,
+      "digest": "sha256:51296607aeb2133017714f3544e392706abc92e8128040ba1ccf839e84dfe74c",
+      "encoded_bytes": 84791,
       "files": 3,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 81568,
+      "stored_bytes": 81686,
       "used_by": [
         "chandelure",
         "vivillon"
       ],
-      "version": "1.0.0-sha256-d7450019ff90d856"
+      "version": "1.0.0-sha256-1f8a18f6d69503bf"
     },
     "configure-deploy-product": {
       "bytes": 8757,
