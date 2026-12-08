@@ -21,6 +21,24 @@ Use the AWS profile selected by the operator. Set it explicitly on every
 command, use `us-east-2`, and stop unless STS returns account
 `014948052063`. Never hardcode a developer profile name.
 
+## Run the daily normal calling list
+
+For the daily normal list, use the bundled scripts. Don't rebuild them by hand. Follow
+[`reference/daily-runbook.md`](reference/daily-runbook.md):
+
+| Script | Purpose |
+|---|---|
+| `scripts/daily/prepare-day.sh <date> <filter-arn> [hours]` | Check the Filter and write `day.env`. Starts nothing |
+| `scripts/daily/run-day.sh <day-dir>` | Scrub, four-lane Solver, ZIP per lane, live check, staged root. Resumable |
+| `scripts/daily/start-integrate.sh <day-dir>` | Start Integrate. **Only after explicit approval** |
+| `scripts/daily/scrub.sh`, `zip.py`, `live-check.sh` | Steps that `run-day.sh` calls |
+
+When today's Filter is missing or late and hours are about to open, ask the user before using
+[`reference/lexicon-fallback.md`](reference/lexicon-fallback.md). It runs the lexicon rule SQL against live
+Interprose on the previous day's schedule, one hour at a time, with `scripts/lexicon-fallback/`.
+
+Resolve script paths from this skill's directory. Run them with `AWS_PROFILE=<selected-profile>` exported.
+
 ## Decide the campaign business date
 
 - Use `America/New_York` for business dates and calling windows.
@@ -225,6 +243,16 @@ At minimum, record:
 - input, compliance-excluded, scheduled, and unscheduled counts;
 - hourly/priority counts and output hashes.
 
+For the normal daily list, run four lane campaigns (`specialty`,
+`first_120_days`, `high_yield_cuspy`, `india`):
+- pass `"enable_lane_campaigns": true` and explicit `"schedule_hours"`
+- never pass `enable_offshore_split`
+- stage `<root>/run_summaries/` with `lane_outputs` pointing to
+  `<root>/lanes/<lane>/{scheduled_calls,run_summaries}`
+- leave the root `scheduled_calls/` empty
+
+[`reference/daily-runbook.md`](reference/daily-runbook.md) has the exact input and layout.
+
 For payfail precedence or score tiers, follow the current
 `operate-solver-campaigns` contract. Never infer mode from the directory
 layout alone.
@@ -261,7 +289,9 @@ LiveVox rows, ZIP5 validity, and zero unresolved rows in the shipment prefix.
 
 Stop at Integrate-ready output unless the user explicitly says to upload.
 
-- Integrate input is the final corrected `scheduled_calls/` prefix.
+- Integrate input is the final corrected `scheduled_calls/` prefix. For a
+  four-lane root, it is `<root>/scheduled_calls/`, which Integrate resolves
+  through the root run summary's `lane_outputs`.
 - Do not use raw Solver output after a ZIP correction.
 - Do not upload hours whose campaign window has already opened.
 - For a direct combined LiveVox campaign, merge only rows legal throughout the

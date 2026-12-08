@@ -3758,8 +3758,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.225.1",
-  "kit_version": "0.225.1",
+  "enact_version": "1.225.2",
+  "kit_version": "0.225.2",
   "mcp_allow_list": [
     "enact",
     "browser",
