@@ -63,6 +63,15 @@ the user's checkout.
    an item's row lacks. Use only `{{window.from}}`/`{{window.to}}` in queries and flow
    params, and `{{item.<field>}}` in lookup input. `partner` is the Connect
    `configuration_id` (`asana-prism`, `asana-primary`).
+   Send the model only the destination fields the prompt uses: set `fields` on each
+   `destination.supplied` read (see "Item fields" in the service's
+   `docs/configuration-contract.md`): `keep` (dot paths; a path steps into every list
+   element), optional `asMap` (`{"tags": {"key": "label", "value": "value"}}`) and
+   `omitEmpty: true`. `keep` must list `destination.id` and the read's `filter.nameField`,
+   no path inside another kept path, and each `asMap` key and value path; a lookup's `as`
+   must be kept to reach the model; duplicate-check reads take no `fields`. Before cutting
+   a field, check the prompt, the engine and the apply step do not read it (meet-to-asana's
+   setting cut SOC's destination 28.9% and Prism's 13.9%).
 3. Check each reader before saving:
    - Run every Gremlin query, with a real window substituted, through Persist's read-only
      `POST /persist/gremlin` and report its row count and one redacted row shape.
@@ -105,7 +114,9 @@ Direct saves are for testing on your own dev/test stack only ([Configurer delive
 3. **Runs (once built).** Start one run over one source item or a short window, only within
    the requested scope: each calls Opus 5.5 and costs money. `202` is acceptance; follow
    `GET /inference/runs/{run_id}` to `SUCCEEDED` or `FAILED` and report items read,
-   assertions produced, tokens (including cache reads) and cost.
+   assertions produced, tokens (including cache reads) and cost. A one-item request caches
+   nothing by design (0 cache read and write tokens); only multi-item requests cache the
+   destination.
 4. **Assertions (once the extension is installed).** Read them with read-only Gremlin
    through `POST /persist/gremlin`, using the open-assertion queries in the extension's
    README, and check each one's type, destination, scope and cited evidence against the
