@@ -78,6 +78,13 @@ types it may write:
   Connect job once per run; every landed row is an item; optional `system` `SOC`/`PRISM`)
   or `kind: "lookup"` (once per item, `input` from `{{item.<field>}}`). Queries and flow
   params may use only `{{window.from}}` and `{{window.to}}`.
+- `destination.supplied[].fields` (0.4.0, inference#46) cuts each item to what the model
+  needs: `keep` (dot paths, stepping into every list element), optional `asMap` (`{list
+  path: {key, value}}`) and `omitEmpty`. Apply it last in `destinationSnapshots`, after
+  filter, dedupe and lookups, so they see the whole row. Validate that `keep` lists
+  `destination.id` and `filter.nameField`, holds no path inside another kept path, keeps
+  each `asMap` `<path>.<key>` and `<path>.<value>`, and that duplicate-check reads take no
+  `fields`.
 - `model` (`id`, `maxOutputTokens` 1024–128000, optional `thinking.budgetTokens` below it),
   `prompt` (`version`, `instructions`).
 - `assertionTypes`: 1–20 keys, each with `description`, default `scope` and a strict JSON
@@ -102,6 +109,15 @@ adapter relies on these; keep them.
   are the same for every source item in a run) and put a `cachePoint` after that prefix;
   the source item comes last. Verify `cacheReadInputTokens` is above zero on the second
   item of a run, and record cache read and write tokens separately.
+- Cache a prefix only when the same request reuses it within the TTL: a cache write costs
+  more than plain input ($5.50/M against $4.40/M on Opus 5.5). The snapshot step records
+  `destinationShared` (`items.length > 1`) on each unit, and `converseInput(...,
+  cacheDestination)` adds the destination `cachePoint` only then; units without the field
+  cache as before (inference#45). One-item requests arrive 10–60 minutes apart with a
+  changed destination, so their cache was never read. Do not cache a changing list per
+  item: each Bedrock cache point caches the whole prefix before it, and replaying real
+  snapshots showed no layout (1 or 4 points, 5m or 1h TTL) cheaper than no caching. Check
+  a one-item run writes 0 cache tokens.
 - Ask for assertions as one JSON document. Parse it, refuse unknown types and validate
   each item against its type's schema; an invalid response fails the attempt with an
   error class, never a partial write. Retry throttling with backoff inside the attempt.
