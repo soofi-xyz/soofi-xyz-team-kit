@@ -314,7 +314,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 20012,
+      "bytes": 21431,
       "files": 2,
       "flag_counts": {
         "aws-profile": 1,
@@ -325,7 +325,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 522195,
+      "library_pinned_bytes": 523092,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1123,7 +1123,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 8630,
+      "bytes": 8844,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -1134,7 +1134,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 522195,
+      "library_pinned_bytes": 523092,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3758,8 +3758,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.225.0",
-  "kit_version": "0.225.0",
+  "enact_version": "1.225.1",
+  "kit_version": "0.225.1",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -3970,7 +3970,7 @@
       "references": []
     },
     "build-inference-product": {
-      "bytes": 12054,
+      "bytes": 13337,
       "files": 1,
       "flags": {},
       "omitted": [],
@@ -4342,12 +4342,12 @@
       ]
     },
     "configure-inference-product": {
-      "bytes": 9301,
+      "bytes": 10175,
       "files": 1,
       "flags": {
         "curl": [
           "skills/configure-inference-product/SKILL.md:47",
-          "skills/configure-inference-product/SKILL.md:95"
+          "skills/configure-inference-product/SKILL.md:104"
         ]
       },
       "omitted": [],
