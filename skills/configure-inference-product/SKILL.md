@@ -21,10 +21,29 @@ routes in `docs/api.md`. They win over this skill when they differ.
 
 ## Status
 
-Read [the Inference status table](../guide-product-work/reference/iterations/inference.md#status) before each step: it says what is installed and what is still
-planned. Describe only what exists; say which steps you could not exercise. Read the contract
-from `prismteam-ai/inference` `main` with `git show origin/main:<path>`, without switching
-the user's checkout.
+Read [the Inference status table](../guide-product-work/reference/iterations/inference.md#status) once per session: it says what has merged and what is
+still planned. What a given environment has installed is not in this kit: check it live
+(the read-only API and `describe_schema` checks below and in
+[the planner reference](reference/planner.md#check-what-is-live-once-per-session)) the first
+time it matters, and say what the check showed. Describe only what exists; say which steps
+you could not exercise. Read the contract from `prismteam-ai/inference` `main` with
+`git show origin/main:<path>`, without switching the user's checkout.
+
+### Keep each message cheap
+
+Every turn re-sends the whole session, so whatever you read once is paid for again on every
+later message. The Inference contract, schema, example and API docs are about 180 KB
+together.
+
+- Read each document once per session and only the sections the step needs: list its
+  headings (`git show origin/main:docs/api.md | grep -n '^#'`), then print that range
+  (`sed -n 'a,bp'`). Never print a whole document, and never re-read one already in this
+  session; use what is above.
+- Load a kit reference (the bundle, shared-domain, provenance and stack-identity contracts)
+  only when the step needs it, once.
+- Keep tool output small: `describe_schema` with only the `labels` a query touches; Gremlin
+  with `.count()` and one `limit(1)` row; `jq` to pick the fields you report from runs and
+  outcomes instead of printing whole bodies with citations.
 
 ## Prerequisites
 
@@ -63,8 +82,11 @@ sources. Show results as what would change and why, citing the meeting or email.
 1. **Start.** Ask what should change, given what: which source (meetings, email), which
    destination (a plan, a backlog) and what a good suggestion looks like. Restate it as one
    sentence, the sources you will read and two or three kinds of suggestion, and get a yes.
-   Ask what the inference may spend on the model per day, or propose a cap (such as $10)
-   and get a yes: every configuration sets `limits.dailyCostUsd`. Explain it in one line: a
+   Every configuration sets `limits.dailyCostUsd`: for a new or test configuration, propose
+   **$2 a day** unless the person already named a cap, and state it with the estimated cost
+   of one run (the last dry run's `costUsd`; before any run, estimate it from the read-back's
+   row count and size, and say it is an estimate). Raise it only when the person asks, as a
+   new version. Explain it in one line: a
    run that would start once the day's spend reaches the cap stops (`STOPPED`) before calling
    the model, costs nothing, is not a failure, and runs on a later request.
    Then create the bundle repository, write the configuration and show what it reads (row
@@ -222,8 +244,9 @@ repeat it.
    ([the planner reference](reference/planner.md#suggestion-kinds-for-a-plan)).
    A new type is a configuration change, never a Model change. Changing a type's schema is
    a new configuration version.
-6. **Daily cost cap.** Set `limits.dailyCostUsd` (more than 0) to the cap the person chose
-   or accepted. It counts every version of the name and dry runs too.
+6. **Daily cost cap.** Set `limits.dailyCostUsd` (more than 0) to the cap the person chose,
+   or `2` for a new or test configuration when they named none. It counts every version of
+   the name and dry runs too. Raise it only when the person asks.
 7. Put no credentials, tokens or personal data in the configuration.
 
 ## Test through the API
@@ -290,7 +313,8 @@ Then deliver in the shared order:
 
 1. **Bundle PR:** open it and work it until CI (`validate-configuration`) and reviews are
    clean; the user merges. Never push to `main` or merge. Use
-   `prismteam-ai/inference-meet-to-asana` as the example.
+   `prismteam-ai/inference-meet-to-asana` as the example. Read its checks
+   ([Reading PR checks](#reading-pr-checks)).
 2. **Publish:** `registeel` confirms the Marketplace release is `VALID`.
 3. **Subscribe:** `skarmory` creates or updates the Deploy Puller subscription with
    `update_policy: AUTO` and reads the install back.
@@ -298,6 +322,22 @@ Then deliver in the shared order:
    /inference/configurations/<name>` and compare version and content with the bundle.
 5. **Report** test-only versions you saved directly that the bundle did not install;
    they stay in history but are not current once the bundle's version is.
+
+### Reading PR checks
+
+- **`gh` signed in** (`gh auth status` succeeds, as in a person's editor): read
+  `gh pr checks <number> --repo <owner>/<repo>` and the failing job's
+  `gh run view <run id> --repo <owner>/<repo> --log-failed`.
+- **On Enact** `gh` is not signed in, the bundle repository is private (an unauthenticated
+  API call answers `404`), and Enact's GitHub tools are only `create_repository` and
+  `open_pull_request`, neither of which reads checks. Do not retry those reads, and never
+  borrow git's credential or any other token to call the API. Ask the person, in one
+  message, to open the pull request link, choose **Checks**, open the red check (such as
+  `validate`) and paste its error lines: the annotation at the top, or the last 20 lines of
+  the red step. Fix from what they paste.
+- An error that refuses a field the Inference contract on `main` allows (such as `sources`
+  or `limits`) is a Build gap, not a configuration error: hand the pasted error to
+  `tinkaton` and do not rewrite the configuration into an older shape to pass it.
 
 ## Hand off
 

@@ -8,6 +8,27 @@ as its outcome: Inference then writes the suggestion's changes as plan events
 [the walkthrough](../SKILL.md#walk-a-new-person-through-it) with the person, and this page
 for the plan side.
 
+## Check what is live, once per session
+
+Whether Persist stores plan suggestions and whether Inference applies them is environment
+state. Check it live the first time it matters in a session, say what you found, and reuse
+that answer for the rest of the session. Never tell the person a plan feature is missing, or
+that Inference may refuse `apply: "planEvents"`, from this kit or from memory.
+
+1. **Persist's lexicon** (read-only): `describe_schema` with `labels: ["assertion"]`. Plan
+   suggestions can be stored when `assertion.destination_kind` lists `PLAN` and
+   `PLAN_ELEMENT`; approvals can be linked and held back when the
+   `planning_<kind>_event_proposed_by_assertion` edges are listed (prismteam-ai/model#124 and
+   #123). Note the lexicon `sha256` it returns.
+2. **The installed Inference** (read-only):
+   `GET https://$PRISM_DOMAIN/deploy/puller/installs/54ad9a54-ea96-4b30-a234-c7378bc1a6d0/inference`
+   with the shared `x-api-key`; its `installation` is the installed release. Applying approved
+   plan suggestions needs prismteam-ai/inference#53 (0.9.0) or later; `apply: "planEvents"`
+   and `PLAN`/`PLAN_ELEMENT` kinds are accepted from 0.8.0.
+3. If a check cannot be made (the route answers `403` or `404`), say which one you could not
+   confirm. Writing and dry-running a planner never depends on it; only recording `APPLIED`
+   does ([Approving suggestions](#approving-suggestions)).
+
 ## The plan schema
 
 The plan is Model's `delivery-planning` extension, installed in Persist; its source and
@@ -70,8 +91,9 @@ a sibling configuration.
 ```
 
 - **Readers today:** `meet` and `gmail`, both from Persist. Asana and GitHub become readers
-  once the status table lists them as sources (`work_task` evidence edges come with
-  prismteam-ai/model#124); until then say they are coming and write nothing for them.
+  once the status table lists them as sources and `count_by_label` finds their rows (the
+  `work_task` evidence edges are in the lexicon since prismteam-ai/model#124); until then say
+  they are coming and write nothing for them.
 - **The current plan state is the destination's reader**, not a source reader: a source
   reader's evidence must be a label the Model's `inference` extension can cite (meetings,
   utterances, email threads and messages), and the plan elements are what suggestions are
@@ -100,7 +122,8 @@ and a suggestion's reason may repeat it. Fields you leave out never do.
 - **Kinds.** Use `PLAN` (`{{system}}:plan/{{id}}`, `targets: "containers"`, the plan key as
   the scope's container) and `PLAN_ELEMENT` (`{{system}}:plan/<plan_key>/{{id}}`,
   `targets: "items"`), as `docs/configuration-contract.md` (A delivery plan as destination)
-  shows. A real run can store them only once prismteam-ai/model#124 is installed in Persist.
+  shows. A real run stores them when Persist's lexicon lists them
+  ([Check what is live](#check-what-is-live-once-per-session)).
 - **Items.** `destination.persist.items`: one row per element the suggestions may change, with
   `element` (`<kind>/<key>`) as `destination.id` and the current values the prompt needs
   (name, status, rank, links), each as of `{{window.to}}` (`effective_at` at or before it).
@@ -145,7 +168,7 @@ write a free-form schema per kind.
   `link` (`{relation, target}`) only on `LINK_ADDED`/`LINK_REMOVED`.
 - Start with two or three kinds and add more as the person asks. A run refuses a change that
   does not fit the lexicon and records it under `refused`; show those after a dry run.
-- Not applied yet (prismteam-ai/inference#53 open questions): pointer events such as
+- Refused for now (`docs/configuration-contract.md`, Plan changes, wins if it changed): pointer events such as
   `PERSON_ASSIGNED`, `SCHEDULED`, `OWNER_CHANGED` or `TIER_RANKED`, setting `figure_source`, and
   adding a new `plan_item` or system phase. Say so instead of writing a kind for them.
 - **Never** propose `LOCK_CHANGED` or `CONFLICT_FLAGGED`, even when the person asks; Inference
@@ -189,12 +212,12 @@ curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/js
 - Never record an outcome the person did not give, and never record `APPLIED` to mean "done
   by hand".
 
-**When this is live.** Applying is live once prismteam-ai/inference#53 is merged and
-installed, and prismteam-ai/model#123 and #124 are installed in Persist; check the
-[status table](../../guide-product-work/reference/iterations/inference.md#status). Until then,
-Persist refuses to store a plan suggestion, so only dry runs work: say approving is not
-available yet, and never record `APPLIED` on a plan suggestion through an Inference that
-lacks #53, which would mark it applied without changing the plan.
+**Before the first `APPLIED`** in a session, make both
+[live checks](#check-what-is-live-once-per-session). Record `APPLIED` on a plan suggestion
+only when the lexicon lists the plan kinds and the installed Inference is 0.9.0 or later: an
+older Inference would mark it applied without changing the plan. When either check fails or
+cannot be made, say approving cannot be confirmed in this environment yet, record nothing,
+and offer a dry run instead.
 
 ## Example requests
 
