@@ -678,7 +678,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 30037,
+      "bytes": 33062,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -3758,8 +3758,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.225.1",
-  "kit_version": "0.225.1",
+  "enact_version": "1.226.0",
+  "kit_version": "0.226.0",
   "mcp_allow_list": [
     "enact",
     "browser",
