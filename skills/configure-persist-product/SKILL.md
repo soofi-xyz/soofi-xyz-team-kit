@@ -159,22 +159,22 @@ report the catalog as Model/Lexicon-published and hand the gap to Conkeldurr.
    dev/test stack. Treat a 400 as the compile report and fix the catalog through
    Model, never by editing it here.
 3. After the five-minute catalog cache, confirm activation `STATUS` is in sync.
-4. Backfill before activating, planning each run before its confirmed run, one
-   confirmed run at a time:
+4. Backfill additive scopes before activating, planning each run before its
+   confirmed run, one confirmed run at a time:
    - For GLOBAL-only additive scopes (`DEBT` on `realtime-v2`) and
      scope-additive scopes (`COUNTY_PUBLICATION`), run one confirmed
      Neptune-only `ALL` or `DEFINITION` backfill (`mode: "GLOBAL"`, never date
      selectors, Athena exports or `maxChunks`; `*.current_status.*` and
      `COUNT_DISTINCT` definitions stay `BACKFILLING`).
-   - For non-additive scope-recount scopes, backfill in quarter-sized `RANGE`
-     windows newest first.
+   - Legacy scope-recount FIFO queues and quarter-sized `RANGE` notice
+     backfills were retired in `persist#582`.
 5. Promote with `ACTIVATE` (or `ACTIVATE_DEFINITIONS` on an already-active
    generation) only when `STATUS.gates` pass, plan first, and record the
    rollback generation. Ask before every write; work DEV first.
-6. For MEETING and PERSON definitions, follow [Backfill and verify meeting and
-   person scopes](../build-persist-service/reference/metrics-catalog.md#backfill-and-verify-meeting-and-person-scopes):
-   one scope at a time, then compare cells with direct graph counts using a
-   read-only check script.
+6. Non-scope-additive `MEETING` and `PERSON` definitions have no stored-cell
+   projector or queue backfill (retired in `persist#582`); single-scope reads
+   are served on demand by `lookup_metric` for generations after `realtime-v1`
+   and verified against direct graph counts with a read-only check script.
 
 ## Check per-user access
 
