@@ -1,0 +1,18 @@
+{
+  "manifest": {
+    "create_repositories": {
+      "templates": [
+        "prismteam-ai/configuration-bundle-template"
+      ],
+      "max": 1,
+      "permissions": {
+        "contents": "write",
+        "pull_requests": "write"
+      }
+    }
+  },
+  "requires_mcp": [
+    "persist"
+  ],
+  "requires_mcp_reason": "agents/elgyem.md reads the live schema of a configuration's source and destination with the hosted `persist` MCP server's read-only `describe_schema` (such as the `planning_*` plan, skills/configure-inference-product/reference/planner.md) and checks its queries with `run_gremlin` and `count_by_label` (skills/configure-inference-product/SKILL.md, \"Write a configuration\"). It creates its configuration bundle repository from prismteam-ai/configuration-bundle-template with Enact's create_repository tool (docs/repositories.md, \"New repositories\"), one per session."
+}
