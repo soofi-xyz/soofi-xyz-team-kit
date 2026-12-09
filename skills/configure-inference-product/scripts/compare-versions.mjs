@@ -47,9 +47,10 @@ export function changedPaths(a, b, prefix = "") {
 }
 
 /** A line diff of two texts: `-` lines only in a, `+` lines only in b, by longest common subsequence. */
-export function lineDiff(a = "", b = "") {
-  const x = String(a).split("\n");
-  const y = String(b).split("\n");
+export function lineDiff(a, b) {
+  const lines = (text) => (text === undefined || text === null || text === "" ? [] : String(text).split("\n"));
+  const x = lines(a);
+  const y = lines(b);
   const lcs = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
   for (let i = x.length - 1; i >= 0; i--)
     for (let j = y.length - 1; j >= 0; j--)

@@ -86,7 +86,8 @@ test("changedPaths lists only the leaves that differ", () => {
 test("lineDiff marks removed and added lines", () => {
   assert.deepEqual(lineDiff("a\nb\nc", "a\nB\nc\nd"), ["- b", "+ B", "+ d"]);
   assert.deepEqual(lineDiff("same", "same"), []);
-  assert.deepEqual(lineDiff(undefined, "new"), ["- ", "+ new"]);
+  assert.deepEqual(lineDiff(undefined, "new"), ["+ new"], "no instructions is no lines");
+  assert.deepEqual(lineDiff("old", ""), ["- old"]);
 });
 
 test("readersOf reads `source` as one reader named source", () => {

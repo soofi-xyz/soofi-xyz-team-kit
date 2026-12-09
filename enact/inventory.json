@@ -325,7 +325,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 564300,
+      "library_pinned_bytes": 564372,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1134,7 +1134,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 564300,
+      "library_pinned_bytes": 564372,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -4346,7 +4346,7 @@
       ]
     },
     "configure-inference-product": {
-      "bytes": 47506,
+      "bytes": 47582,
       "files": 3,
       "flags": {
         "curl": [
