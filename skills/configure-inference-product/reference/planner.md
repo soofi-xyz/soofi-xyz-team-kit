@@ -1,8 +1,10 @@
 # Planner inferences
 
-A planner inference reads a source (meetings, email) and suggests changes to a delivery plan
-held in Persist. Inference only writes suggestions (assertions); it never writes the plan.
-Whoever applies a suggestion writes the plan's events. Follow
+A planner inference reads what people say (meetings, email) and suggests changes to a
+delivery plan held in Persist. A run writes **suggestions** (assertions) only, never the plan.
+A suggestion changes the plan only when the person approves it and you record that approval
+as its outcome: Inference then writes the suggestion's changes as plan events
+([Approving suggestions](#approving-suggestions)). Follow
 [the walkthrough](../SKILL.md#walk-a-new-person-through-it) with the person, and this page
 for the plan side.
 
@@ -34,69 +36,178 @@ it over this page.
   people:** only a person locks or unlocks an element, and unlocking is how a held-back
   change gets released.
 - **`origin`** on an event says who made it: `HUMAN_SEED` (seeded from a plan file),
-  `HUMAN_EDIT` (a person in the planning app), `AGENT_AUTO` (an agent) or `APP_AUTO` (the
-  planning app itself). It is required on the plan-map and month streams and optional on
-  `planning_plan_event` and `planning_initiative_event`, whose older events have none.
+  `HUMAN_EDIT` (a person in the planning app), `AGENT_AUTO` (an agent, including an approved
+  suggestion) or `APP_AUTO` (the planning app itself). It is required on the plan-map and
+  month streams and optional on `planning_plan_event` and `planning_initiative_event`, whose
+  older events have none.
 
-## Configure the plan as the destination
+## One configuration, several sources
 
-- **Read it from Persist.** Use `destination.persist.items`: one row per element the
-  suggestions may change, with the element's identifier as `destination.id` and the current
-  values the prompt needs (name, status, rank, links), each as of `{{window.to}}`
-  (`effective_at` at or before it). Read one plan and its elements only; show the row count.
-- **Leave locked elements out of the items.** Inference refuses a suggestion whose
-  destination is not an item, so a locked element cannot get one. Say which elements you
-  left out and why.
-- **Destination kinds: a temporary gap.** Inference and the assertion records know only
-  `TASK` and `PROJECT` today. [prismteam-ai/model#124](https://github.com/prismteam-ai/model/pull/124)
-  (open, not released) adds `PLAN` (`<system>:plan/<plan_key>`) and `PLAN_ELEMENT`
-  (`<system>:plan/<plan_key>/<kind>/<key>`) destinations and `assertion_derived_from_work_task`
-  evidence edges. Until it is released and Inference's `destination.kinds` accepts those
-  kinds (check the status table and `schemas/inference-configuration.schema.json`), a test
-  configuration may stand in with `TASK` for a plan element (`"identifier": "{{id}}"`,
-  `targets: "items"`) and `PROJECT` for the plan as the scope's container
-  (`containers: ["<plan_key>"]`, `"identifier": "{{system}}:plan/{{id}}"`,
-  `targets: "containers"`). This is not the pattern to keep: tell the person it is
-  temporary, keep it out of anything shipped as final, and move the configuration to
-  `PLAN` and `PLAN_ELEMENT` in a new version once they exist. Missing support goes to
-  `beheeyem` (Inference) and `jirachi` (the Model `inference` extension).
-- **Scope.** One scope per plan, such as
-  `"resource-plan": { "identifier": "planning:SOC:plan/resource-plan", "system": "SOC", … }`.
+Write one configuration with `sources: { "unit": "window", "readers": { … } }`
+(`docs/configuration-contract.md`, Sources): one run per request window and plan reads every
+reader's rows of that window, so the model weighs a meeting and an email about the same
+initiative together. Add a source as another named reader in the same configuration, never as
+a sibling configuration.
+
+```jsonc
+"sources": {
+  "unit": "window",
+  "readers": {
+    "meet": {
+      "persist": { "items": { "gremlin": "…utterances of meetings started in the window…" } },
+      "item": { "group": "meeting", "label": "meeting", "edge": "assertion_derived_from_meeting" },
+      "evidence": { "id": "id", "label": "utterance", "edge": "assertion_derived_from_utterance" },
+      "fields": { "keep": ["id", "meeting", "meeting_title", "started_at", "speaker", "text"], "omitEmpty": true }
+    },
+    "gmail": {
+      "persist": { "items": { "gremlin": "…email_mailbox_message rows with internal_date in the window…" } },
+      "item": { "group": "thread", "label": "email_thread", "edge": "assertion_derived_from_email_thread" },
+      "evidence": { "id": "id", "label": "email_mailbox_message", "edge": "assertion_derived_from_email_mailbox_message" },
+      "fields": { "keep": ["id", "thread", "internal_date", "subject", "from", "to"], "omitEmpty": true }
+    }
+  }
+}
+```
+
+- **Readers today:** `meet` and `gmail`, both from Persist. Asana and GitHub become readers
+  once the status table lists them as sources (`work_task` evidence edges come with
+  prismteam-ai/model#124); until then say they are coming and write nothing for them.
+- **The current plan state is the destination's reader**, not a source reader: a source
+  reader's evidence must be a label the Model's `inference` extension can cite (meetings,
+  utterances, email threads and messages), and the plan elements are what suggestions are
+  about ([Read the plan](#read-the-plan-as-the-destination)).
+- Check every reader's query with `run_gremlin` for a recent window, with the window
+  substituted, and show its row count before any run.
+
+## Keep personal content out
+
+Every reader sets `fields.keep` to the fields the prompt needs, so nothing else reaches the
+model or is stored with the run (`docs/configuration-contract.md`, Keeping personal content
+out of a run):
+
+- **Gmail:** keep the message id, thread, date, subject, sender and recipients. Never keep a
+  body or snippet field, even if a later source starts holding one.
+- **Meet:** keep the utterance id, meeting, title, time, speaker and text.
+- Use the reader's `filter` (`excludeIds`, `namePrefix`) to drop meetings or threads the person
+  says are private. Project only the fields you keep in each query, links queries included.
+
+Tell the person the limit plainly: a field you keep goes to the model as written, so a name,
+address or private remark spoken in a meeting or written in a subject line still reaches it,
+and a suggestion's reason may repeat it. Fields you leave out never do.
+
+## Read the plan as the destination
+
+- **Kinds.** Use `PLAN` (`{{system}}:plan/{{id}}`, `targets: "containers"`, the plan key as
+  the scope's container) and `PLAN_ELEMENT` (`{{system}}:plan/<plan_key>/{{id}}`,
+  `targets: "items"`), as `docs/configuration-contract.md` (A delivery plan as destination)
+  shows. A real run can store them only once prismteam-ai/model#124 is installed in Persist.
+- **Items.** `destination.persist.items`: one row per element the suggestions may change, with
+  `element` (`<kind>/<key>`) as `destination.id` and the current values the prompt needs
+  (name, status, rank, links), each as of `{{window.to}}` (`effective_at` at or before it).
+  Read one plan and its elements only; show the row count.
+- **Scope.** One scope per plan, identified by its `plan_identifier`:
+  `"prism": { "identifier": "PRISM:plan/prism", "system": "PRISM", "containers": ["prism"] }`.
+- **Locked elements.** Leave them out of the items, so the model does not propose changing
+  them, and say which you left out and why. That is a courtesy, not the guard: an element may
+  be locked after the run, or a change may link to a locked element. Approval checks locks
+  again, and a locked element only ever gets a conflict flag
+  ([Approving suggestions](#approving-suggestions)).
 
 ## Suggestion kinds for a plan
 
-Make each assertion type one plan event someone could write: name it after the change
-(`change_initiative_status`, `link_initiative_to_outcome`, `add_risk`), say in its
-description which `planning_<kind>_event` type it becomes, and give its schema the element
-identifier (or the plan, for an add), the new values that event type names, `replaces` for
-an edit, `evidence` and an optional `confidence`. Keep one element per suggestion. Start with
-two or three kinds the person cares about and add more as they ask.
+Every planner assertion type sets `"apply": "planEvents"` and uses the fixed shape
+(`docs/configuration-contract.md`, Plan changes): its fields hold `changes`, a list of
+`{element, event, values, link?}`, the plan events approving it writes, all or none. Never
+write a free-form schema per kind.
 
-Never write an assertion type that locks or unlocks an element (a `LOCK_CHANGED` event),
-even when the person asks for one: only a person locks or unlocks, in the planning app. Say
-so, and offer suggestions about the element's content instead; once they unlock it, the
-held-back change can be suggested and applied.
+```jsonc
+"assertionTypes": {
+  "change_initiative_status": {
+    "description": "Set one initiative's status (PROGRESS_CHANGED with status, and percent_complete while IN_PROGRESS) when a meeting or email says it started, moved on or finished.",
+    "scope": "SMALL",
+    "destination": "PLAN_ELEMENT",
+    "apply": "planEvents",
+    "schema": {
+      "type": "object", "additionalProperties": false, "required": ["changes"],
+      "properties": { "changes": { "type": "array" }, "confidence": { "type": "number", "minimum": 0, "maximum": 1 } }
+    }
+  }
+}
+// an answer's fields:
+{ "changes": [{ "element": "PRISM:plan/prism/initiative/export", "event": "PROGRESS_CHANGED", "values": { "status": "IN_PROGRESS", "percent_complete": 30 } }],
+  "confidence": 0.8 }
+```
+
+- Name a type after the change the person cares about (`change_initiative_status`,
+  `link_initiative_to_outcome`, `add_risk`) and say in its description which event types and
+  values it may use. Inference checks each change against Persist's live lexicon on every run:
+  the event type must be one of the element's stream, `values` only what that type sets, and a
+  `link` (`{relation, target}`) only on `LINK_ADDED`/`LINK_REMOVED`.
+- Start with two or three kinds and add more as the person asks. A run refuses a change that
+  does not fit the lexicon and records it under `refused`; show those after a dry run.
+- Not applied yet (prismteam-ai/inference#53 open questions): pointer events such as
+  `PERSON_ASSIGNED`, `SCHEDULED`, `OWNER_CHANGED` or `TIER_RANKED`, setting `figure_source`, and
+  adding a new `plan_item` or system phase. Say so instead of writing a kind for them.
+- **Never** propose `LOCK_CHANGED` or `CONFLICT_FLAGGED`, even when the person asks; Inference
+  refuses both. Only a person locks or unlocks, in the planning app. Offer suggestions about
+  the element's content instead; once they unlock it, the held-back change can be approved.
+
+## Testing a planner
+
+Dry-run it ([Test through the API](../SKILL.md#test-through-the-api)): `dryRun: true` with
+`sample: { "rowsPerReader": 20 }` over a recent window. For each proposal, `GET /runs/{run_id}`
+also returns `plan`: `outcome` (`APPLIED`, `SKIPPED` because an element is locked, or `REFUSED`
+with `problems`) and each change's `result` (`APPLY`, `CONFLICT_FLAG`, `HELD_BACK`). Show the
+person, for each one, the element, before and after, the reason, the confidence, the cited
+meeting lines and emails, and what approving it would do; then the run's cost. Say plainly
+that nothing was written: no suggestion, no plan event.
 
 ## Approving suggestions
 
-No flow applies plan suggestions yet (`prismteam-ai/inference-apply` applies Asana ones);
-applying them is a separate Inference piece of work, not configuration. Show
-the person each suggestion with its evidence; they make the change they accept in the
-planning app (`prismteam-ai/planning-app`), which writes it as a `HUMAN_EDIT` event. Until an
-applier records outcomes, later runs see these suggestions as open, not decided: say so.
+Approving the configuration (merging its bundle pull request) is not approving a suggestion.
+After a real run, show the person each open suggestion as above and ask, one by one, whether
+to apply or reject it. Record their answer, and only their answer, as the suggestion's
+outcome:
+
+```bash
+curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/json' \
+  -d '{"decision":"APPLIED","decidedBy":"<their Persist account identifier, or agent:elgyem>","note":"Approved by <name> in Elgyem"}' \
+  "$INFERENCE_URL/assertions/<assertion id>/outcome" | jq .
+```
+
+- **`APPLIED`** writes the suggestion's changes as plan events in one ingest
+  (prismteam-ai/inference#53): `origin: AGENT_AUTO`, `effective_at` the decision time, each
+  event linked to the suggestion that proposed it and, when `decidedBy` is the person's
+  account, to them. Show the `plan.events` it returns.
+- **A locked element** holds the whole suggestion back: nothing is changed, each locked element
+  gets a `CONFLICT_FLAGGED` event, the outcome is `SKIPPED` and the suggestion stays open. Tell
+  the person which element is locked; once they unlock it, approve it again.
+- **`422 PLAN_CHANGES_INVALID`** means nothing was written (the plan changed since the run, or
+  a change no longer fits): show the `problems` and record nothing.
+- **`REJECTED`** writes only the outcome. Later runs see decided suggestions and do not propose
+  them again.
+- Never record an outcome the person did not give, and never record `APPLIED` to mean "done
+  by hand".
+
+**When this is live.** Applying is live once prismteam-ai/inference#53 is merged and
+installed, and prismteam-ai/model#123 and #124 are installed in Persist; check the
+[status table](../../guide-product-work/reference/iterations/inference.md#status). Until then,
+Persist refuses to store a plan suggestion, so only dry runs work: say approving is not
+available yet, and never record `APPLIED` on a plan suggestion through an Inference that
+lacks #53, which would mark it applied without changing the plan.
 
 ## Example requests
 
-- "Read last week's planning meetings and suggest status changes to our initiatives."
+- "Read last week's planning meetings and our email, and suggest status changes to our initiatives."
 - "Which plans can you see? Show me the initiatives of the resource plan."
+- "Try it on a small sample first and show me what it would change."
+- "Apply the first two suggestions and reject the third." (records three outcomes)
 - "Don't touch anything we locked." (already the rule; show which elements are locked, and
   say that locking and unlocking stay with them)
 - "Also suggest new risks when someone raises one in a meeting."
-- "Also read our email." (see [Sources you can read](../SKILL.md#sources-you-can-read))
 
 ## When Inference or the plan adds features
 
 Describe only what the [Inference status table](../../guide-product-work/reference/iterations/inference.md#status)
 and the live schema show. When either adds a feature that changes how a planner inference
-is written (a new destination kind, a reader, a limit, a link from a plan event to the
-suggestion behind it), add it here.
+is written (a new reader, a destination kind, an event type that can be applied), add it here.
