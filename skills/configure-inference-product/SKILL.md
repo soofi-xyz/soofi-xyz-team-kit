@@ -87,10 +87,42 @@ sources. Show results as what would change and why, citing the meeting or email.
 5. **Iterate.** Turn each piece of feedback into one change: new prompt instructions (a new
    `prompt.version`), a new or narrower suggestion kind, or another source. Commit it as a new
    configuration version to the same pull request, test it as in step 3 on the same item or
-   window and show what changed. Keep one row per round: what they asked, the version, the run, what
-   changed and their reaction.
+   window and [show what changed](#show-what-changed). Keep one row per round: what they asked,
+   the version, the run, what changed and their reaction.
 
 For a delivery plan as destination, also follow [the planner reference](reference/planner.md).
+
+### Show what changed
+
+Every version stays in the bundle repository, and each new one is compared with the last.
+
+1. **Keep every version.** `inference/<name>.json` is the current version, the one the bundle
+   installs. Each time you raise `version`, also write the new file unchanged to
+   `versions/<name>/<version>.json` in the same commit, and never edit or delete a file there.
+   The first version gets its copy too. A squash merge keeps them all, since they are files,
+   not commits.
+2. **Dry-run both versions on the same sample.** Run the new version as in step 3, with
+   `"dryRun": true` and the same `window`, `sourceItem` or `sample` as the last version's dry
+   run. Save each run's `GET $INFERENCE_URL/runs/<run_id>` to a file once it is `SUCCEEDED`; a
+   dry run keeps its proposals for 90 days, so rerun the last version if its proposals are
+   `null`. A run under the cost cap that ends `STOPPED` has no proposals: say so and compare
+   the configurations only.
+3. **Compare** with this skill's script (Node.js only, reads only the files given):
+
+   ```bash
+   node scripts/compare-versions.mjs versions/<name>/<last>.json versions/<name>/<new>.json \
+     --old-run last-run.json --new-run new-run.json
+   ```
+
+   It prints Markdown: the prompt version and a line diff of the instructions, readers added,
+   removed or changed, suggestion types and schemas added, removed or changed, the model, the
+   daily cost cap, anything else that changed, and then the dry runs' suggestions as unchanged,
+   new, gone or changed (matched by type, destination and field), with each run's cost. Leave
+   out `--old-run`/`--new-run` to compare the configurations alone; `--json` gives the same as
+   JSON.
+4. **Show it** to the person in their words, then put it in the round's row and in the pull
+   request description, without the run files (citations hold source rows). Do not commit
+   run files.
 
 ## Sources you can read
 
@@ -203,6 +235,7 @@ Ship configurations in a CONFIGURATION bundle repository created from
 `prismteam-ai/configuration-bundle-template`:
 
 - `inference/<name>.json`: the configuration document.
+- `versions/<name>/<version>.json`: every version of it, kept unchanged ([Show what changed](#show-what-changed)).
 - `bundle.json`: an entry with `product: "inference"`, `kind: "configuration"`, the `id`
   and its `source`; parameters only for per-install values, each with a review-safe default;
   `secrets: {}`.
