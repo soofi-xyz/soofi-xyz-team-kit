@@ -438,6 +438,7 @@ export async function transformParcel(
     transform.zipPath,
   ];
   if (transform.dataGroup) args.push("--data-group", transform.dataGroup);
+  if (transform.embedCaptures) args.push("--embed-captures");
   const result = await runElephantCli(args, { cwd: dir, timeoutMs: 15 * 60 * 1000 });
   if (result.code !== 0) {
     await removeIfExists(temporary);
