@@ -88,14 +88,14 @@ authorize changes to services or API documentation during a kit update.
 ## Real-time metrics and the API-managed metrics catalog (2026-10-21)
 
 Load [the metrics reference](metrics-catalog.md) for metric cells, backfill,
-activation or catalog changes. Persist projects every payment metric into
-`metric_cell` vertices from the Neptune stream through per-debt and GLOBAL FIFO
-lanes, and makes definitions visible only through the activation pointer. The
-catalog (v3 catalog plus its v2 base) is read from Persist's API-managed pointer
-(`PUT /persist/metrics/catalog`, Persist PR #347) first, and from the
-Model/Lexicon-published SSM boundary only while no pointer exists. Model stays
-authoritative for definitions; Persist validates, installs and projects them.
-Verify the target revision before claiming the API exists.
+activation or catalog changes. Originally Persist projected metrics through
+per-debt and GLOBAL FIFO lanes (retired in `persist#582`; see the 2026-11-30
+and 2026-12-07 sections below). Visibility still changes only through the
+activation pointer. The catalog (v3 catalog plus its v2 base) is read from
+Persist's API-managed pointer (`PUT /persist/metrics/catalog`, Persist PR #347)
+first, and from the Model/Lexicon-published SSM boundary only while no pointer
+exists. Model stays authoritative for definitions; Persist validates, installs
+and projects them. Verify the target revision before claiming the API exists.
 
 ## Meeting-report metric capabilities (2026-10-31)
 
@@ -104,41 +104,52 @@ Six of the report's fourteen metrics (Model's catalog has 15; the report leaves
 out `person.meeting.talk.count`) need four engine capabilities: business
 time from a vertex off the scope path, three-hop paths, two edges to the same
 vertex and Person-or-Email unions. Build them in `prismteam-ai/persist` as
-generic, opt-in compiler and projector features, following [the metrics
+generic, opt-in compiler and snapshot-reader features, following [the metrics
 reference](metrics-catalog.md#meeting-report-engine-capabilities), and keep
-SOC's debt and payment metrics unchanged. Three-hop routing is in flight in
-`prismteam-ai/persist#377`; rebase on it and on #358, and check the reference
-for the other open metrics PRs. Stream routing follows only each family's read
-plan, so every capability also extends `routingPlan` and
-`MetricStreamScopeResolver`, with update-path tests. Model's exporter does not
-emit the new shapes yet and must be updated to, and each new metric must be on
-Model's `dev_activation_allowlist`. This is
-requested scope, not evidence of deployment.
+SOC's debt and payment metrics unchanged. The legacy scope-recount stream
+routing (`routingPlan`, `MetricStreamScopeResolver`) and FIFO projector lanes
+were retired in `persist#582`, so non-scope-additive `MEETING`/`PERSON` metrics
+read on demand through `lookup_metric` (`MetricScopeSnapshotReader`) rather
+than writing stored cells. Model's exporter must emit the shapes, and each new
+metric must be on Model's `dev_activation_allowlist`. This is requested scope,
+not evidence of deployment.
 
-## GLOBAL-only additive metrics and Neptune-only GLOBAL backfill (2026-11-30)
+## GLOBAL-only additive metrics and DEBT/GLOBAL SQS projector retirement (2026-11-30 / 2026-12-07)
 
 In `realtime-v2`, Persist runs qualifying scopes on the ledger-free additive
 stream (`additivePlans`, `lambda/metrics/additive.ts`), with
 `MetricStreamPoller` as sole writer under its DynamoDB lease, per-cell
 stream-commit idempotency (`metric_stream_commit_num` /
 `metric_stream_op_num`) and a single S3 write-ahead plan per generation
-(`MetricAdditiveWriteAhead`):
+(`MetricAdditiveWriteAhead`). In `prismteam-ai/persist#582` (2026-12-07), the
+legacy scope-recount and rollup stack (`MetricDebtProjector`,
+`MetricLargeScopeProjector`, `MetricGlobalProjector`, `MetricReproject`,
+`MetricRollupOutbox`, `MetricDeferredRollups`, `MetricScopeProjector`,
+`MetricScopeWatermark`, `MetricScopeEligibilityProbe`,
+`MetricStreamScopeResolver`, `MetricQueueHealth`, `MetricGlobalLaneLeaseTable`,
+`MetricGlobalHeldNoticeRequeue`, DEBT/GLOBAL FIFO queues + DLQs, and Athena
+date-window backfill) was hard-deleted unconditionally:
 
 - **GLOBAL-only scopes (`DEBT`, E2E `e2e_payment`):** write GLOBAL
   `metric_cell`s only — zero scope cells, partials, SQS notices, per-item
   ledgers or secondary dedup (`event_dedup`). Elected-status (`current_status`)
   and `COUNT_DISTINCT` definitions stay `BACKFILLING` (net = gross minus
-  reversals). `lookup_metric` computes a single scope on demand from Neptune
-  for generations after `realtime-v1` (`lambda/mcp/metric-scope-cells.ts`).
+  reversals).
 - **Scope-additive scopes (`COUNTY_PUBLICATION` via
   `METRIC_SCOPE_ADDITIVE_SCOPES`):** write scope-owned cells directly from the
   same additive stream without scope notices.
+- **On-demand single-scope reads (`lookup_metric`):** for any non-scope-additive
+  family (GLOBAL-only `DEBT` as well as `MEETING`/`PERSON`), `lookup_metric`
+  computes one scope on demand from Neptune for generations after `realtime-v1`
+  (`lambda/mcp/metric-scope-cells.ts`).
 - **Neptune-only GLOBAL backfill (`mode: "GLOBAL"`):** takes `ALL` or
   `DEFINITION` only (never date selectors, Athena export or `maxChunks`),
   running `PLAN` → `AGGREGATING` (Distributed Map, async reader, DynamoDB
   settled log) → `FOLDING` (wave-based S3 base + kept-apart
   `metric_backfill_delta_state` under lease, closing to `FOLDED`) →
   `RECORD_COVERAGE` (`FULL_HISTORY`), with `/persist/realtime-metrics/queue-health`
-  exposing `additive` health and hourly `CHECK_INVARIANTS` monitoring GLOBAL
-  cells. Non-additive scopes (`MEETING`, `PERSON`) remain on FIFO scope
-  recounts and notice backfills. See [the metrics reference](metrics-catalog.md).
+  exposing `additive` health (and `debt/global: 0` for compatibility), hourly
+  `CHECK_INVARIANTS` checking GLOBAL cells (`MetricGlobalInvariants`),
+  `MetricProjectionPolicy` continuing to refuse legacy internal labels on
+  public ingest, and `PersistMetricLegacyCleanupWorkflow` retained to drop
+  retired `realtime-v1` cells. See [the metrics reference](metrics-catalog.md).

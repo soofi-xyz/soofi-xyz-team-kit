@@ -52,46 +52,53 @@ generation.
 
 Treat a new operator, family shape or routing kind as compiler and projector
 work with TinkerGraph tests; a new definition inside a supported family is
-Uxie configuration. Decide additive vs scope-recount projection with
-`additivePlans(catalog.families)` (`lambda/metrics/additive.ts`), never
-`Option.isSome(family.rollup)`. For GLOBAL-only additive scopes (such as `DEBT`
-in `realtime-v2`), `MetricStreamPoller` is the sole writer under its DynamoDB
-lease (reserved concurrency 1): it writes GLOBAL `metric_cell`s directly with
+Uxie configuration. The legacy scope-recount and rollup stack
+(`MetricDebtProjector`, `MetricLargeScopeProjector`, `MetricGlobalProjector`,
+`MetricReproject`, `MetricRollupOutbox`, `MetricDeferredRollups`,
+`MetricGlobalLaneLeaseTable`, both DEBT/GLOBAL FIFO queues + DLQs, and Athena
+date-window backfill) is **retired and removed (`persist#582`)** — never
+reintroduce any part of it. Decide additive stream projection with
+`additivePlans(catalog.families)` (`lambda/metrics/additive.ts`) and stored
+scope cells with `scopeAdditivePlans(catalog.families)`, never
+`Option.isSome(family.rollup)`. `MetricStreamPoller` is the sole writer under
+its DynamoDB lease (reserved concurrency 1): for GLOBAL-only additive scopes
+(`DEBT` in `realtime-v2`) it writes GLOBAL `metric_cell`s directly with
 per-cell stream-commit idempotency (`metric_stream_commit_num` /
 `metric_stream_op_num`) and one S3 write-ahead plan per generation
 (`MetricAdditiveWriteAhead`) — zero scope cells, zero partials, zero SQS
 notices, and never any per-item ledger or secondary dedup layer (`event_dedup`).
 Scope-additive scopes (`COUNTY_PUBLICATION` via `METRIC_SCOPE_ADDITIVE_SCOPES`)
-share that ledger-free additive stream, writing scope cells directly. Keep
-non-additive scopes (`MEETING`, `PERSON`, or multi-hop/parallel-edge/anchor/
-`EDGE_EXISTS`/`COUNT_DISTINCT` families) on one-writer-per-scope FIFO recount
-and GLOBAL rollup lanes.
+share that ledger-free additive stream, writing scope cells directly.
 
-For GLOBAL-only (and scope-additive) backfills, use the Neptune-only
-`mode: "GLOBAL"` workflow (`lambda/metric-backfill/globalBackfill.ts`):
-`ALL` or `DEFINITION` only (never date selectors, Athena export or `maxChunks`),
-running `PLAN` (open `windowId` under poller lease, 30 s replica settle,
-2,000-scope chunks in S3) → `AGGREGATING` (Distributed Map concurrency 8, async
-reader, DynamoDB settled log `settledSince` without skipped duplicates) →
-`FOLDING` (wave-based S3 base + kept-apart `metric_backfill_delta_state` under
-lease with `fold-cursor.json`, conditional close to `FOLDED`) →
-`RECORD_COVERAGE` (`FOLDED` + `streamLagMs <= 120 s`, `FULL_HISTORY` for
-additive definitions only). Elected-status (`*.current_status.*`) and
-`COUNT_DISTINCT` definitions get no GLOBAL cells in `realtime-v2` and stay
-`BACKFILLING` (net is gross minus reversals). `lookup_metric` computes a single
-scope of a GLOBAL-only family on demand for generations after `realtime-v1`
-(`lambda/mcp/metric-scope-cells.ts`, bounded by `ON_DEMAND_SCOPE_MAX_ITEMS` =
-200,000). Preserve visibility only through the activation pointer (`ACTIVATE` /
-`ACTIVATE_DEFINITIONS`) and `PaymentMetricProjectionPolicy` on public ingest.
-Do not reintroduce the removed shadow materializer, contribution vertices,
-per-item ledgers or stream fences. Model owns metric definitions; route
+For additive backfills, use the Neptune-only `mode: "GLOBAL"` workflow
+(`lambda/metric-backfill/globalBackfill.ts`): `ALL` or `DEFINITION` only (never
+date selectors, Athena export or `maxChunks`), running `PLAN` (open `windowId`
+under poller lease, 30 s replica settle, 2,000-scope chunks in S3) →
+`AGGREGATING` (Distributed Map concurrency 8, async reader, DynamoDB settled
+log `settledSince` without skipped duplicates) → `FOLDING` (wave-based S3 base
++ kept-apart `metric_backfill_delta_state` under lease with `fold-cursor.json`,
+conditional close to `FOLDED`) → `RECORD_COVERAGE` (`FOLDED` + `streamLagMs <=
+120 s`, `FULL_HISTORY` for additive definitions only). Elected-status
+(`*.current_status.*`) and `COUNT_DISTINCT` definitions get no GLOBAL cells in
+`realtime-v2` and stay `BACKFILLING` (net is gross minus reversals). For any
+non-scope-additive family (GLOBAL-only `DEBT` as well as `MEETING`/`PERSON`),
+`lookup_metric` computes a single scope on demand from Neptune for generations
+after `realtime-v1` (`lambda/mcp/metric-scope-cells.ts`, bounded by
+`ON_DEMAND_SCOPE_MAX_ITEMS` = 200,000). Hourly `CHECK_INVARIANTS` runs
+GLOBAL-only self-consistency checks (`MetricGlobalInvariants.checkInvariants`).
+Preserve visibility only through the activation pointer (`ACTIVATE` /
+`ACTIVATE_DEFINITIONS`), keep `MetricProjectionPolicy` refusing legacy internal
+labels on public ingest, and keep `PersistMetricLegacyCleanupWorkflow` for
+dropping retired `realtime-v1` cells. Do not reintroduce the removed shadow
+materializer, contribution vertices, per-item ledgers, stream fences or legacy
+FIFO projectors/outbox/lane leases. Model owns metric definitions; route
 definition and catalog-schema changes to Dialga.
 
 `text_message` and `voice_mail` are supported DEBT communication families
 (Lexicon short definitions). For `voice_mail`: count only the debt-linked path
 (`debt_has_voice_mail` / `voice_mail_status_changed`); leave phone `voice_mail`
-self-loops alone for Filter; never add an Athena export or Athena backfill
-binding; VoApps code filters are status-edge `provider_result_code` `eq` values
+self-loops alone for Filter; never add an Athena export or Athena backfill;
+VoApps code filters are status-edge `provider_result_code` `eq` values
 (no short-format `in` / OR — see the metrics reference's communication-family
 section). A request for a single “undeliverable” predicate that needs `in` or
 OR is a catalog-shape question first, not an engine change unless the user
@@ -101,14 +108,16 @@ For meeting and person metrics, select `metrics-graph-shapes` and follow the
 reference's capability sections. Before coding, explain each requested
 capability (business time off the scope path, three-hop paths, two edges to
 the same vertex, Person-or-Email unions): the definition shape that must
-compile, the modules it touches, how stream changes route back to the scope (the read-plan
-edges and vertices `routingPlan` must route and the `MetricStreamScopeResolver`
-mapping to scope ids; `source.edge_labels` and `notice_routing` only make it
-compile), and its positive, negative and update-path TinkerGraph fixtures. Return a dry-run plan of
-modules, fixtures and order, naming open PRs to rebase on and Model waivers
-still to decide, and wait for review. Keep debt and payment plans unchanged,
-and ship one merge to both Marketplace (`marketplace/app.ts`) and SOC
-(`bin/app.ts`, DEV before PROD).
+compile, the compiler/snapshot-reader modules it touches
+(`catalogSchema.ts`, `compiler.ts`, `MetricScopeSnapshotReader.ts`, and
+on-demand `lookup_metric` in `lambda/mcp/metric-scope-cells.ts` — note that
+legacy `streamRouting.ts` / `MetricStreamScopeResolver` / FIFO scope-recount
+lanes were retired in `persist#582`, so non-additive scopes do not write stored
+cells unless an explicit additive design is requested), and its positive and
+negative TinkerGraph fixtures. Return a dry-run plan of modules, fixtures and
+order, naming Model waivers still to decide, and wait for review. Keep debt and
+payment plans unchanged, and ship one merge to both Marketplace
+(`marketplace/app.ts`) and SOC (`bin/app.ts`, DEV before PROD).
 
 ## Access users
 
@@ -242,8 +251,8 @@ Put every new configuration write route behind the repo-linked write gate (`Conf
 
 Return the Persist change, affected contracts and state, verification results, migration/rollback requirements, current learning stage and remaining deployment or runtime evidence. For the vector-search piece, include the lexicon eligibility version, embedding evaluation and pinned profile, index generation, GraphQL composition evidence and its separate acceptance checkpoint.
 For the catalog piece, include the source and applied digests, scoped diff summary, HTTP/Gremlin read-back, replay/concurrency evidence and remaining deployment gaps.
-For the metrics piece, include the catalog API behavior proven (apply, refusal, legacy guard, replay, tamper), the catalog source the projectors logged, TinkerGraph projector and additive-stream/GLOBAL-backfill results (idempotency, write-ahead replay, `FOLDED` window, `queue-health` `additive` snapshot, on-demand `lookup_metric` where applicable) and remaining deployment or cutover gaps.
-For `metrics-graph-shapes`, include each capability's compile results for DEV and PROD, the SOC lexicon check for new labels, its positive, negative and update-path test results, the unchanged debt and payment results, and the commit both delivery paths shipped.
+For the metrics piece, include the catalog API behavior proven (apply, refusal, legacy guard, replay, tamper), the catalog source `MetricStreamPoller` / `MetricActivationControl` logged, TinkerGraph additive-stream, `MetricGlobalInvariants`, and GLOBAL-backfill results (idempotency, write-ahead replay, `FOLDED` window, `queue-health` `additive` snapshot, on-demand `lookup_metric` where applicable) and remaining deployment or cutover gaps.
+For `metrics-graph-shapes`, include each capability's compile results for DEV and PROD, the SOC lexicon check for new labels, its positive and negative snapshot-reader / on-demand `lookup_metric` test results, the unchanged debt and payment additive results, and the commit both delivery paths shipped.
 For `registered-ipfs-indexes`, include the off-install synth evidence (every added resource under the condition), the registration refusals proven (`400`), sync and Glue catalog reconcile outcomes (`_meta/catalog-applied.json`, base and scoped DBs) from tests and any live run, the Athena WorkGroup/IAM read-only and `ScopedRole` isolation checks, a live `query_index` / `index_scopes` result, and the image pin commit.
 For `bulk-loading`, include the hash-rule and parity-fixture changes, the integrity checks and report fields proven (a refused run's report included), `load_key` replay and 409 evidence, the hold release order and reconciler outcome, the most write-lease slots seen held at once and, for a live run, inserted counts from the CSV workflow metrics log.
 For `user-scoped-access`, implement checks `UA-1` to `UA-22` from the contract as automated tests named by their IDs and treat the piece as done only when all pass; include the evidence row per check, the caller kinds recognised, the lexicon edge and anchor types used, the index generation carrying anchors and any Model or Access gap still open.
