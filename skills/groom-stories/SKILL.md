@@ -16,6 +16,18 @@ goes anywhere.
 - Only add a story to Asana when the person explicitly asks for it, and then only through the
   Kirlia MCP `create_story` tool after they confirm the final draft. Without that tool, give them
   the text to paste.
+- When `create_story` is used for a company with a planning config, it handles the planning
+  fields itself; relay its questions plainly and send the answers back:
+  - With no board named, it asks which kind of work the story is (for example BaU or
+    Initiative) and creates nothing until answered. Pass the answer back as `workType`.
+  - Values the person states (such as the system or initiative) go in `fields`, keyed by the field
+    names the board shows. They are written exactly as stated and never chosen by Kirlia.
+  - A required value that is neither stated nor clear, or a field name the board does not have,
+    is asked first, with the choices or the field names; nothing is created until answered.
+  - The person becomes the Builder instead of the assignee (`builderEmail`, else the key owner),
+    with a "Task this story" subtask due that day. The story gets no assignee or due date.
+  - If the board cannot be read while values were stated, nothing is created; ask them to try
+    again.
 - Print the story and the subtasks in full in the chat whenever they are created or changed, or
   when the person asks to see them. Never just summarize them.
 - Talk like a helpful teammate: plain, everyday words, short sentences, no jargon. Lead with the

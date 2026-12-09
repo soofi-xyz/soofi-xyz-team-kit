@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.227.0",
+  "kit_version": "0.228.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -956,17 +956,17 @@
       "version": "1.0.0-sha256-a5752e9687c4c345"
     },
     "manage-story-quality": {
-      "bytes": 17664,
-      "digest": "sha256:de54f01c5145105c50347f7b08fd8829424133f0ce2ea261fea9f80e31f48c54",
-      "encoded_bytes": 18573,
-      "files": 1,
+      "bytes": 26255,
+      "digest": "sha256:2bb5575c49730d814e0cb36de8b8afeaa584f95dc0ae901da2886436120630a3",
+      "encoded_bytes": 27640,
+      "files": 2,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 18237,
+      "stored_bytes": 27101,
       "used_by": [
         "hypno",
         "kirlia"
       ],
-      "version": "1.0.0-sha256-f991bb5accadcb16"
+      "version": "1.0.0-sha256-4a49662582ebfb08"
     },
     "operate-marketplace": {
       "bytes": 43669,
