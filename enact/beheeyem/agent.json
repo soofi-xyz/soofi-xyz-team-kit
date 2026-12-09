@@ -27,7 +27,7 @@
     },
     {
       "name": "configure-inference-product",
-      "version": "1.0.0-sha256-6b4441ee18857cdd"
+      "version": "1.0.0-sha256-1c403be8f9b8567d"
     },
     {
       "name": "guide-product-work",
@@ -52,5 +52,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.227.0"
+  "version": "1.228.0"
 }

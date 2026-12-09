@@ -325,7 +325,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 547525,
+      "library_pinned_bytes": 564454,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1134,7 +1134,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 547525,
+      "library_pinned_bytes": 564454,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3762,8 +3762,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.227.0",
-  "kit_version": "0.227.0",
+  "enact_version": "1.228.0",
+  "kit_version": "0.228.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4346,13 +4346,13 @@
       ]
     },
     "configure-inference-product": {
-      "bytes": 31280,
-      "files": 2,
+      "bytes": 47663,
+      "files": 3,
       "flags": {
         "curl": [
           "skills/configure-inference-product/SKILL.md:48",
-          "skills/configure-inference-product/SKILL.md:203",
-          "skills/configure-inference-product/SKILL.md:216",
+          "skills/configure-inference-product/SKILL.md:236",
+          "skills/configure-inference-product/SKILL.md:249",
           "skills/configure-inference-product/reference/planner.md:173"
         ]
       },
