@@ -22,7 +22,7 @@ routes in `docs/api.md`. They win over this skill when they differ.
 ## Status
 
 Read [the Inference status table](../guide-product-work/reference/iterations/inference.md#status) before each step: it says what is installed and what is still
-planned (runs and outcomes). Say which steps you could not exercise. Read the contract
+planned. Describe only what exists; say which steps you could not exercise. Read the contract
 from `prismteam-ai/inference` `main` with `git show origin/main:<path>`, without switching
 the user's checkout.
 
@@ -36,8 +36,9 @@ the user's checkout.
    ```
 
    If it is unset, stop and ask the user to set it in their own terminal
-   (`export PRISM_API_KEY=...`) from a teammate or the shared usage plan's key. Never read
-   it from AWS, print it or ask for it in chat.
+   (`export PRISM_API_KEY=...`) from a teammate or the shared usage plan's key. On Enact it
+   is the agent's secret, which an operator sets: tell the person that, with no terminal
+   steps. Never read it from AWS, print it or ask for it in chat.
 2. Get the shared domain from the user or their environment (`PRISM_DOMAIN`, for example
    `soofi-safavi.account.prismteam.ai`); never from SSM or stack outputs. Confirm the key
    with a read-only call that prints only the status code:
@@ -50,7 +51,77 @@ the user's checkout.
    `200` is ready and `403` a rejected key. `404` means Deploy has not installed Inference
    in this environment: hand the subscription to `skarmory` and stop.
 3. Use no AWS credentials. Every checkpoint is a product-API read-back; AWS inspection is
-   optional evidence the user gathers with their own access.
+   optional evidence an engineer may gather with their own access. Never ask the person
+   about AWS.
+
+## Walk a new person through it
+
+The person may know the business and not software. Speak in their words: "suggestions"
+for assertions, "the plan" or "the backlog" for the destination, "meetings" and "email" for
+sources. Show results as what would change and why, citing the meeting or email.
+
+1. **Start.** Ask what should change, given what: which source (meetings, email), which
+   destination (a plan, a backlog) and what a good suggestion looks like. Restate it as one
+   sentence, the sources you will read and two or three kinds of suggestion, and get a yes.
+   Then create the bundle repository, write the configuration and show what it reads (row
+   counts for a recent window), before any run.
+2. **Example requests** to offer a first-time person, adapted to their destination:
+   - "Read last week's planning meetings and suggest changes to our plan."
+   - "Show me what you would read before you run anything."
+   - "Try it on yesterday's meeting only."
+   - "Also read our email." (see [Sources you can read](#sources-you-can-read))
+   - "Only suggest status changes; skip renames."
+   - "That suggestion was wrong because …; fix it."
+3. **Test.** On a dev/test environment, save it and run one source item or a short window
+   ([Test through the API](#test-through-the-api)), then show each suggestion, its kind, what
+   it changes and the meeting lines or emails it cites, and say what it cost. In a shared
+   environment such as soofi-safavi nothing runs before the bundle is installed: say so and
+   show the read-back counts instead.
+4. **Approve.** The configuration is approved by merging its bundle pull request: the
+   person, or whoever owns the repository, merges it once its checks are green. You never
+   merge. Publication and installation follow (`registeel`, `skarmory`); name them when
+   this run cannot ask them. Single suggestions are approved or rejected by whoever applies
+   them (the groomer), which records each decision as an outcome
+   (`POST /inference/assertions/{id}/outcome`); later runs see those decisions and do not
+   propose an applied or rejected change again.
+5. **Iterate.** Turn each piece of feedback into one change: new prompt instructions (a new
+   `prompt.version`), a new or narrower suggestion kind, or another source. Commit it as a new
+   configuration version to the same pull request, test it as in step 3 on the same item or
+   window and show what changed. Keep one row per round: what they asked, the version, the run, what
+   changed and their reaction.
+
+For a delivery plan as destination, also follow [the planner reference](reference/planner.md).
+
+## Sources you can read
+
+A source is what Inference reads from Persist; assertions link to the rows they cite. Say
+which sources exist from the status table's Sources row, never from memory, and check the
+labels with `describe_schema` and `count_by_label` before promising one.
+
+| Source      | Persist labels                                                                  | What the model sees                                                                     |
+| ----------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Google Meet | `meeting` → `media` → `utterance` (as `examples/meet-to-asana.json` reads them) | Each line's text, speaker and time; cites `utterance` (`assertion_derived_from_utterance`) |
+| Gmail       | `email_thread` → `email_mailbox_message`, with `email` for from and to          | Subject, sender, recipients and dates; not the message body, which is not in the graph  |
+
+A source the status table does not list as in Persist (Asana and GitHub are coming) is not
+readable yet: say so, write nothing for it, and offer to add it once it lands. Add a row
+here when one lands.
+
+### Add a source
+
+Today a configuration reads one source (`source.persist`, one item label). When the person
+asks to add one:
+
+1. Confirm it is in Persist (above) and show what it would read for a recent window.
+2. Write a sibling configuration in the same bundle: the same destination and suggestion
+   kinds, its own `name`, source reader, `source.item` and `source.evidence`, and prompt
+   instructions that say how to read this source (a new prompt key).
+3. Check its query, add it to `bundle.json`, push it to the same pull request and test it
+   as in the walkthrough's step 3.
+4. Report what it can read and what it cannot (such as email bodies).
+
+When the status table lists a reader that takes several sources in one configuration, use
+it instead of a sibling configuration.
 
 ## Write a configuration
 
@@ -73,6 +144,8 @@ the user's checkout.
    a field, check the prompt, the engine and the apply step do not read it (meet-to-asana's
    setting cut SOC's destination 28.9% and Prism's 13.9%).
 3. Check each reader before saving:
+   - Read the live schema of every label a query touches with the `persist` MCP server's
+     `describe_schema` (or `GET /persist/lexicon`); never write a query from memory.
    - Run every Gremlin query, with a real window substituted, through Persist's read-only
      `POST /persist/gremlin` and report its row count and one redacted row shape.
    - Confirm each Connect flow and partner exists by name (`GET` on the Connect API).
@@ -111,13 +184,13 @@ Direct saves are for testing on your own dev/test stack only ([Configurer delive
    what runs use until the next install; tell the user.
 2. Read it back with `GET $INFERENCE_URL/configurations/<name>` (and `?version=x.y.z`) and
    compare with the file; `GET $INFERENCE_URL/configurations` lists every name.
-3. **Runs (once built).** Start one run over one source item or a short window, only within
+3. **Runs.** Start one run over one source item or a short window, only within
    the requested scope: each calls Opus 5.5 and costs money. `202` is acceptance; follow
    `GET /inference/runs/{run_id}` to `SUCCEEDED` or `FAILED` and report items read,
    assertions produced, tokens (including cache reads) and cost. A one-item request caches
    nothing by design (0 cache read and write tokens); only multi-item requests cache the
    destination.
-4. **Assertions (once the extension is installed).** Read them with read-only Gremlin
+4. **Assertions.** Read them with read-only Gremlin
    through `POST /persist/gremlin`, using the open-assertion queries in the extension's
    README, and check each one's type, destination, scope and cited evidence against the
    source. Judge precision by hand on a small sample before widening the window.

@@ -39,7 +39,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-6bc21da3aac7b023"
+      "version": "1.0.0-sha256-76e994cd89c69994"
     },
     {
       "name": "manage-channel-templates",
@@ -72,5 +72,5 @@
       "pull_requests": "read"
     }
   },
-  "version": "1.226.0"
+  "version": "1.227.0"
 }

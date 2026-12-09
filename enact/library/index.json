@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.226.0",
+  "kit_version": "0.227.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -735,17 +735,17 @@
       "version": "1.0.0-sha256-172c09d5e0815fca"
     },
     "configure-inference-product": {
-      "bytes": 10175,
-      "digest": "sha256:e4673ba809efeb2f04621c707040922bcb2bf3a9a5b90df7fd775eef7207b80c",
-      "encoded_bytes": 11145,
+      "bytes": 15107,
+      "digest": "sha256:36a025fcc916f642c83cd4efa684483c3fcb75e61bf740990d0e6583985f25dd",
+      "encoded_bytes": 16289,
       "files": 1,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 10884,
+      "stored_bytes": 15911,
       "used_by": [
         "beheeyem",
         "elgyem"
       ],
-      "version": "1.0.0-sha256-20807651ee24dab1"
+      "version": "1.0.0-sha256-77b0c8f61acf31d3"
     },
     "configure-model-product": {
       "bytes": 108863,
@@ -858,12 +858,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 295556,
-      "digest": "sha256:6af1380ea7fc02d14af6152c5e0572e0072738d335c6676670002a2c4302608e",
-      "encoded_bytes": 311429,
+      "bytes": 296725,
+      "digest": "sha256:27eccbd71bdc312cf63605736981f623347ce90d4319c9f0c6776fba5eb31ed6",
+      "encoded_bytes": 312602,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 302716,
+      "stored_bytes": 303887,
       "used_by": [
         "aegislash",
         "arceus",
@@ -907,7 +907,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-6bc21da3aac7b023"
+      "version": "1.0.0-sha256-76e994cd89c69994"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
