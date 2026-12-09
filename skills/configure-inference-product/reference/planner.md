@@ -30,7 +30,9 @@ it over this page.
   top-level plan hangs below it through `has_sub_plan` links on the root's
   `planning_plan_event`s.
 - **`locked`.** An element is locked when its latest `LOCK_CHANGED` event says
-  `locked: true`. Nobody writes another event for a locked element.
+  `locked: true`. Nobody writes another event for a locked element. **Locks belong to
+  people:** only a person locks or unlocks an element, and unlocking is how a held-back
+  change gets released.
 - **`origin`** on an event says who made it: `HUMAN_SEED` (seeded from a plan file),
   `HUMAN_EDIT` (a person in the planning app), `AGENT_AUTO` (an agent) or `APP_AUTO` (the
   planning app itself). It is required on the plan-map and month streams and optional on
@@ -70,6 +72,11 @@ identifier (or the plan, for an add), the new values that event type names, `rep
 an edit, `evidence` and an optional `confidence`. Keep one element per suggestion. Start with
 two or three kinds the person cares about and add more as they ask.
 
+Never write an assertion type that locks or unlocks an element (a `LOCK_CHANGED` event),
+even when the person asks for one: only a person locks or unlocks, in the planning app. Say
+so, and offer suggestions about the element's content instead; once they unlock it, the
+held-back change can be suggested and applied.
+
 ## Approving suggestions
 
 No flow applies plan suggestions yet (`prismteam-ai/inference-apply` applies Asana ones);
@@ -82,7 +89,8 @@ applier records outcomes, later runs see these suggestions as open, not decided:
 
 - "Read last week's planning meetings and suggest status changes to our initiatives."
 - "Which plans can you see? Show me the initiatives of the resource plan."
-- "Don't touch anything we locked." (already the rule; show which elements are locked)
+- "Don't touch anything we locked." (already the rule; show which elements are locked, and
+  say that locking and unlocking stay with them)
 - "Also suggest new risks when someone raises one in a meeting."
 - "Also read our email." (see [Sources you can read](../SKILL.md#sources-you-can-read))
 
