@@ -1352,7 +1352,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 168264,
+      "library_pinned_bytes": 177128,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-ai-agents",
@@ -1574,7 +1574,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 14453,
+      "bytes": 16787,
       "files": 2,
       "flag_counts": {
         "aws-profile": 1,
@@ -1585,7 +1585,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 533095,
+      "library_pinned_bytes": 541959,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3762,8 +3762,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.227.0",
-  "kit_version": "0.227.0",
+  "enact_version": "1.228.0",
+  "kit_version": "0.228.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4574,7 +4574,7 @@
       ]
     },
     "groom-stories": {
-      "bytes": 6935,
+      "bytes": 7942,
       "files": 1,
       "flags": {},
       "omitted": [],
@@ -4649,8 +4649,8 @@
       "references": []
     },
     "manage-story-quality": {
-      "bytes": 17664,
-      "files": 1,
+      "bytes": 26255,
+      "files": 2,
       "flags": {},
       "omitted": [],
       "references": []

@@ -31,7 +31,7 @@
     },
     {
       "name": "manage-story-quality",
-      "version": "1.0.0-sha256-f991bb5accadcb16"
+      "version": "1.0.0-sha256-4a49662582ebfb08"
     },
     {
       "name": "operate-marketplace",
@@ -52,5 +52,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.227.0"
+  "version": "1.228.0"
 }

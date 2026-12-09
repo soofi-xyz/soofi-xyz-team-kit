@@ -1,6 +1,6 @@
 ---
 name: manage-story-quality
-description: "Operating and extending Kirlia, the story-quality bot that rewrites mentioned Asana stories into the WOW format — enablement, triggers, ledger, diagnosis."
+description: "Operating and extending Kirlia, the story-quality bot that rewrites mentioned Asana stories into the WOW format and keeps their planning fields complete — enablement, triggers, ledger, per-company planning config, diagnosis."
 disable-model-invocation: true
 ---
 
@@ -43,6 +43,8 @@ Code map (all paths inside `kirlia-agent`):
 - Change the WOW story format or the rewrite rules.
 - Rotate an org PAT or move a project between orgs.
 - Cut over from the former `wow-website` story-agent home (migrate ledger rows, reset webhooks).
+- Load, show or clear a company's planning config, set up a new company, or find out why a story's
+  planning fields were not filled, tasked, commented or sorted.
 
 Do not use it for Hypno's personal WOW CLI (`create-story` / `my-tasks` / `store-*` in
 `hypno-agent`) — that is `asana-initiatives`. Do not use it for building new Asana Lambda
@@ -189,6 +191,20 @@ Common causes:
 - **`failed` with `No active story agent config`** — the project was deactivated (the bot was
   removed from it) or the org PAT is gone; re-add the bot, or re-run the seed script for a
   stored-PAT org.
+
+## Planning Fields
+
+For companies with a planning config, Kirlia also fills each story's planning fields (kind of
+work, system, initiative or retirement), gives the creator a review task, gives the Builder a
+Points task that moves with the Builder, comments the gaps when work starts, and keeps subtasks
+in order. Each company's boards, fields, kinds of work and statuses are configuration in
+`story_agent_orgs.planning_config`, loaded with `npm run planning:config` (writes only with
+`--yes`; `clear --yes` is the rollback). No config means no planning checks.
+
+Before loading a config, setting up a company, or diagnosing an unfilled story, read `AGENTS.md`
+in `soofi-xyz/kirlia-agent` and
+[`reference/planning-fields.md`](reference/planning-fields.md). Change config, not code, for one
+company's setup.
 
 ## Change The WOW Format
 
