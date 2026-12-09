@@ -325,7 +325,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 569013,
+      "library_pinned_bytes": 572746,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1123,7 +1123,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 12859,
+      "bytes": 14069,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -1134,7 +1134,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 569013,
+      "library_pinned_bytes": 572746,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3762,8 +3762,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.229.0",
-  "kit_version": "0.229.0",
+  "enact_version": "1.230.0",
+  "kit_version": "0.230.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4346,19 +4346,19 @@
       ]
     },
     "configure-inference-product": {
-      "bytes": 51740,
+      "bytes": 55401,
       "files": 3,
       "flags": {
         "curl": [
           "skills/configure-inference-product/SKILL.md:67",
-          "skills/configure-inference-product/SKILL.md:259",
-          "skills/configure-inference-product/SKILL.md:272",
-          "skills/configure-inference-product/reference/planner.md:196"
+          "skills/configure-inference-product/SKILL.md:264",
+          "skills/configure-inference-product/SKILL.md:277",
+          "skills/configure-inference-product/reference/planner.md:245"
         ],
         "gh": [
-          "skills/configure-inference-product/SKILL.md:328",
-          "skills/configure-inference-product/SKILL.md:329",
-          "skills/configure-inference-product/SKILL.md:330"
+          "skills/configure-inference-product/SKILL.md:333",
+          "skills/configure-inference-product/SKILL.md:334",
+          "skills/configure-inference-product/SKILL.md:335"
         ]
       },
       "omitted": [],

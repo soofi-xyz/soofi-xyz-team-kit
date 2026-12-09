@@ -12,7 +12,7 @@
       "prismteam-ai/configuration-bundle-template"
     ]
   },
-  "description": "Inference configurer. Write, test and bundle inference-1 configurations on an existing Inference deployment: source and destination readers (Persist Gremlin, Connect flows and lookups), model, prompt and typed assertion types with JSON Schemas; save, run and check assertions through the API, and deliver through a configuration bundle. Use Beheeyem for implementation or service defects.",
+  "description": "Planner and Inference configurer. Start here to create a delivery plan: drafts a new plan or builds out an existing one (goals, outcomes, initiatives, risks, links) from meetings and email as suggestions a person approves. Also writes, tests and bundles other inference-1 configurations: Persist and Connect readers, model, prompt and typed assertion types; runs them through the API and delivers a configuration bundle. Use Beheeyem for service defects.",
   "hosts": [],
   "library_skills": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "name": "configure-inference-product",
-      "version": "1.0.0-sha256-427e3c90314793f3"
+      "version": "1.0.0-sha256-7a7d1975aff3811b"
     },
     {
       "name": "guide-product-work",
@@ -68,5 +68,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.229.0"
+  "version": "1.230.0"
 }
