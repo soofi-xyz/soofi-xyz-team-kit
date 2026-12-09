@@ -345,4 +345,68 @@ describe("IPFS node for publication", () => {
       await sandbox.cleanup();
     }
   });
+
+  it("passes --decode-source-documents to export-tables and --chunk-bytes 2g to CAR upload only, with env opt-outs", async () => {
+    const sandbox = await createSandbox();
+    try {
+      const groupDir = path.join(sandbox.dataDir, "groups", COUNTY, JOB, "county");
+      await mkdir(groupDir, { recursive: true });
+      await writeFile(path.join(groupDir, "P-1.zip"), "zip-1");
+      const req = parsePublishRequest(
+        {
+          county: COUNTY,
+          jobId: JOB,
+          group: "county",
+          groupDir: `groups/${COUNTY}/${JOB}/county`,
+          atlasPage: path.join(sandbox.root, "atlas", "counties", "GA", `${COUNTY}.json`),
+          state: "ga",
+          fips: "13067",
+        },
+        `${COUNTY}-county-${JOB}`,
+      );
+      const { io } = harness(
+        async (current) => ({
+          approved: true,
+          approvedBy: "reviewer",
+          groupDigest: current.groupDigest!,
+          at: "2026-12-09T00:00:00Z",
+        }),
+        sandbox,
+      );
+      const { node } = fakeNode();
+      const first = await runPublish(io, req, IDENTITY, node);
+      expect(first.status).toBe("uploaded");
+      const calls = await sandbox.calls();
+      const exportCall = calls.find((call) => call.command === "export-tables")!;
+      expect(exportCall.args).toContain("--decode-source-documents");
+      const uploads = calls.filter((call) => call.command === "upload");
+      expect(uploads).toHaveLength(2);
+      // CAR upload uses --chunk-bytes 2g; tables directory upload must not pass --chunk-bytes.
+      expect(uploads[0]!.args).toEqual(expect.arrayContaining(["--chunk-bytes", "2g"]));
+      expect(uploads[1]!.args).not.toContain("--chunk-bytes");
+
+      // Opt-outs via county-scoped env vars
+      process.env.DECODE_SOURCE_DOCUMENTS_TESTCOUNTY = "0";
+      process.env.UPLOAD_CHUNK_BYTES_TESTCOUNTY = "off";
+      await sandbox.clearCalls();
+      const { io: io2 } = harness(
+        async (current) => ({
+          approved: true,
+          approvedBy: "reviewer",
+          groupDigest: current.groupDigest!,
+          at: "2026-12-09T00:00:00Z",
+        }),
+        sandbox,
+      );
+      const { node: node2 } = fakeNode();
+      const second = await runPublish(io2, req, IDENTITY, node2);
+      expect(second.status).toBe("uploaded");
+      const calls2 = await sandbox.calls();
+      expect(calls2.find((call) => call.command === "export-tables")!.args).not.toContain("--decode-source-documents");
+      const uploads2 = calls2.filter((call) => call.command === "upload");
+      expect(uploads2[0]!.args).not.toContain("--chunk-bytes");
+    } finally {
+      await sandbox.cleanup();
+    }
+  });
 });

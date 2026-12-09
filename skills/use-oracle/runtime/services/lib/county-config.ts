@@ -73,8 +73,37 @@ export type TransformConfig = {
    * Seed group in every property). `off`: the county transform owns Seed.
    */
   seed: "auto" | "off";
+  /**
+   * Pass `--embed-captures` to `elephant-cli transform` so raw captures are
+   * embedded inline as `source_document` entities (default on; opt out via
+   * `EMBED_CAPTURES[_<COUNTY>]=0` for archive-mode bulk counties).
+   */
+  embedCaptures: boolean;
   transformVersion: string;
 };
+
+/** Boolean env flag that defaults to true unless explicitly disabled (`0|false|no|off`). */
+function envDefaultOn(name: string, county: string): boolean {
+  const raw = countyEnv(name, county);
+  if (raw === undefined) return true;
+  return !/^(0|false|no|off)$/i.test(raw);
+}
+
+/** Whether `export-tables` decodes gzipped `source_document` rows to UTF-8 in Parquet (default on). */
+export function decodeSourceDocuments(county: string): boolean {
+  return envDefaultOn("DECODE_SOURCE_DOCUMENTS", county);
+}
+
+/**
+ * Chunk threshold passed to `elephant-cli upload --chunk-bytes` for County CARs
+ * (default `"2g"`; set `UPLOAD_CHUNK_BYTES[_<COUNTY>]=off` or `0` to disable).
+ */
+export function uploadChunkBytes(county: string): string | null {
+  const raw = countyEnv("UPLOAD_CHUNK_BYTES", county);
+  if (raw === undefined) return "2g";
+  if (/^(0|false|no|off)$/i.test(raw)) return null;
+  return raw;
+}
 
 const pluginCache = new Map<string, Promise<CapturePlugin | null>>();
 
@@ -252,9 +281,15 @@ async function scriptFiles(dir: string): Promise<string[]> {
   return files;
 }
 
-function versionOf(kind: string, digest: string, dataGroup: string | null, seed: string): string {
+function versionOf(
+  kind: string,
+  digest: string,
+  dataGroup: string | null,
+  seed: string,
+  embedCaptures: boolean,
+): string {
   return `${kind}:${createHash("sha256")
-    .update(JSON.stringify({ kind, digest, dataGroup, seed }))
+    .update(JSON.stringify({ kind, digest, dataGroup, seed, embedCaptures }))
     .digest("hex")
     .slice(0, 32)}`;
 }
@@ -263,6 +298,7 @@ function versionOf(kind: string, digest: string, dataGroup: string | null, seed:
 export async function resolveTransformConfig(county: string): Promise<TransformConfig | null> {
   const dataGroup = countyOnlyEnv("TRANSFORM_DATA_GROUP", county) ?? null;
   const seed = countyOnlyEnv("TRANSFORM_SEED", county) === "off" ? "off" : "auto";
+  const embedCaptures = envDefaultOn("EMBED_CAPTURES", county);
   const configuredZip = countyOnlyEnv("TRANSFORM_ZIP", county);
   const handlerZip = configuredZip
     ? path.resolve(RUNTIME_DIR, configuredZip)
@@ -278,7 +314,8 @@ export async function resolveTransformConfig(county: string): Promise<TransformC
       zipPath: handlerZip,
       dataGroup,
       seed,
-      transformVersion: versionOf("handler", digest, dataGroup, seed),
+      embedCaptures,
+      transformVersion: versionOf("handler", digest, dataGroup, seed, embedCaptures),
     };
   }
   const configuredScripts = countyOnlyEnv("TRANSFORM_SCRIPTS_DIR", county);
@@ -306,7 +343,8 @@ export async function resolveTransformConfig(county: string): Promise<TransformC
     zipPath,
     dataGroup,
     seed,
-    transformVersion: versionOf("scripts", digest, dataGroup, seed),
+    embedCaptures,
+    transformVersion: versionOf("scripts", digest, dataGroup, seed, embedCaptures),
   };
 }
 

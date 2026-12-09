@@ -24,6 +24,7 @@ import path from "node:path";
 import { TerminalError } from "@restatedev/restate-sdk";
 
 import { cliErrorText, cliIdentity, type CliIdentity, isTransientCliFailure, runElephantCli } from "./cli.ts";
+import { decodeSourceDocuments, uploadChunkBytes } from "./county-config.ts";
 import { type IpfsNode, ipfsNode } from "./ipfs-node.ts";
 import {
   assertCounty,
@@ -349,25 +350,24 @@ export async function runPublish(io: PublishIO, req: PublishRequest, identity?: 
     const base = (await exists(req.atlasPage)) ? await sha256File(req.atlasPage) : null;
     if (base) await atomicCopy(req.atlasPage, stagedAtlasPage);
     else await mkdir(path.dirname(stagedAtlasPage), { recursive: true });
-    const result = await runElephantCli(
-      [
-        "export-tables",
-        carPath,
-        "--output",
-        tablesDir,
-        "--output-json",
-        tablesJson,
-        "--atlas-page",
-        stagedAtlasPage,
-        "--county",
-        req.county,
-        "--state",
-        req.state,
-        "--fips",
-        req.fips,
-      ],
-      { timeoutMs: 6 * 60 * 60 * 1000 },
-    );
+    const exportArgs = [
+      "export-tables",
+      carPath,
+      "--output",
+      tablesDir,
+      "--output-json",
+      tablesJson,
+      "--atlas-page",
+      stagedAtlasPage,
+      "--county",
+      req.county,
+      "--state",
+      req.state,
+      "--fips",
+      req.fips,
+    ];
+    if (decodeSourceDocuments(req.county)) exportArgs.push("--decode-source-documents");
+    const result = await runElephantCli(exportArgs, { timeoutMs: 6 * 60 * 60 * 1000 });
     if (result.code === 2 && isTransientCliFailure(cliErrorText(result))) {
       throw new Error(`export-tables could not run: ${cliErrorText(result)}`);
     }
@@ -407,10 +407,10 @@ export async function runPublish(io: PublishIO, req: PublishRequest, identity?: 
   // 6. Upload with readback (the CLI reads the upload back through a gateway).
   io.setState({ phase: "uploading" });
   const uploadCar = await io.run("upload-car", async () => {
-    const result = await runElephantCli(
-      ["upload", carPath, "--output-json", path.join(outDir, "upload-car.json")],
-      { timeoutMs: 6 * 60 * 60 * 1000 },
-    );
+    const chunkBytes = uploadChunkBytes(req.county);
+    const args = ["upload", carPath, "--output-json", path.join(outDir, "upload-car.json")];
+    if (chunkBytes) args.push("--chunk-bytes", chunkBytes);
+    const result = await runElephantCli(args, { timeoutMs: 6 * 60 * 60 * 1000 });
     if (result.code !== 0) throw new Error(`upload CAR failed: ${cliErrorText(result)}`);
     return summarizeUpload(result.json);
   });

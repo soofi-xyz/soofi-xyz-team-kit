@@ -363,4 +363,26 @@ export async function capture(input, ctx) {
       setPrepareArchiveClient(null);
     }
   });
+
+  it("passes --embed-captures on county transform by default and honors EMBED_CAPTURES opt-out", async () => {
+    process.env.FAKE_NO_SEED = "1";
+    const first = await processParcel(recorder(), request("P-EMBED"));
+    expect(first.status).toBe("ready");
+    const firstTransforms = (await sandbox.calls()).filter((call) => call.command === "transform");
+    expect(firstTransforms).toHaveLength(2);
+    // County transform embeds captures; seed-mode transform must not pass --embed-captures.
+    expect(firstTransforms[0]!.args).toContain("--embed-captures");
+    expect(firstTransforms[1]!.args).not.toContain("--embed-captures");
+    const before = JSON.parse(await readFile(path.join(dirOf("P-EMBED"), "ready.json"), "utf8"));
+
+    process.env.EMBED_CAPTURES_TESTCOUNTY = "0";
+    await sandbox.clearCalls();
+    const second = await processParcel(recorder(), request("P-EMBED"));
+    expect(second.status).toBe("ready");
+    const secondTransforms = (await sandbox.calls()).filter((call) => call.command === "transform");
+    expect(secondTransforms.length).toBeGreaterThanOrEqual(1);
+    expect(secondTransforms[0]!.args).not.toContain("--embed-captures");
+    const after = JSON.parse(await readFile(path.join(dirOf("P-EMBED"), "ready.json"), "utf8"));
+    expect(after.transformVersion).not.toBe(before.transformVersion);
+  });
 });
