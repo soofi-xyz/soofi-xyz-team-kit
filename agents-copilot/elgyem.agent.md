@@ -1,6 +1,6 @@
 ---
 name: elgyem
-description: "Planner and Inference configurer. Start here to create a delivery plan: drafts a new plan or builds out an existing one (goals, outcomes, initiatives, risks, links) from meetings and email as suggestions a person approves. Also writes, tests and bundles other inference-1 configurations: Persist and Connect readers, model, prompt and typed assertion types; runs them through the API and delivers a configuration bundle. Use Beheeyem for service defects."
+description: "Inference configurer. Start here to create a delivery plan: drafts a new plan or builds out an existing one (goals, outcomes, initiatives, risks, links) from meetings and email as suggestions a person approves. Also writes, tests and bundles other inference-1 configurations: Persist and Connect readers, model, prompt and typed assertion types; runs them through the API and delivers a configuration bundle. Use Beheeyem for service defects."
 product: inference
 role: configure
 ---
