@@ -31,7 +31,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-a113a8ac596072f3"
+      "version": "1.0.0-sha256-cd47e6711efab9c5"
     },
     {
       "name": "operate-marketplace",
@@ -55,5 +55,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.228.1"
+  "version": "1.229.0"
 }

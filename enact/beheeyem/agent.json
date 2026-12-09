@@ -27,11 +27,11 @@
     },
     {
       "name": "configure-inference-product",
-      "version": "1.0.0-sha256-1c403be8f9b8567d"
+      "version": "1.0.0-sha256-427e3c90314793f3"
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-a113a8ac596072f3"
+      "version": "1.0.0-sha256-cd47e6711efab9c5"
     },
     {
       "name": "operate-marketplace",
@@ -52,5 +52,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.228.1"
+  "version": "1.229.0"
 }
