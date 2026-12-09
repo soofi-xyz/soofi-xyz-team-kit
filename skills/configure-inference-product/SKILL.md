@@ -116,12 +116,13 @@ Every version stays in the bundle repository, and each new one is compared with 
    `"dryRun": true` and the same `window`, `sourceItem` or `sample` as the last version's dry
    run. Save each run's `GET $INFERENCE_URL/runs/<run_id>` to a file once it is `SUCCEEDED`; a
    dry run keeps its proposals for 90 days, so rerun the last version if its proposals are
-   `null`. A run under the cost cap that ends `STOPPED` has no proposals: say so and compare
+   `null`. A run the daily cost cap stopped (`STOPPED`) has no proposals: say so and compare
    the configurations only.
-3. **Compare** with this skill's script (Node.js only, reads only the files given):
+3. **Compare** with `scripts/compare-versions.mjs` in this skill's folder (Node.js only; it
+   reads only the files given). From the bundle repository:
 
    ```bash
-   node scripts/compare-versions.mjs versions/<name>/<last>.json versions/<name>/<new>.json \
+   node <this skill>/scripts/compare-versions.mjs versions/<name>/<last>.json versions/<name>/<new>.json \
      --old-run last-run.json --new-run new-run.json
    ```
 

@@ -735,17 +735,17 @@
       "version": "1.0.0-sha256-172c09d5e0815fca"
     },
     "configure-inference-product": {
-      "bytes": 47582,
-      "digest": "sha256:504f1230d883f620d0b51ba45304a69da3f31a8873a82d600dab45447494cdeb",
-      "encoded_bytes": 51442,
+      "bytes": 47663,
+      "digest": "sha256:6514a6f9b488e3a062fe584671963b57dc808b2c7d24d8819ca9b8d525a41c6a",
+      "encoded_bytes": 51525,
       "files": 3,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 49514,
+      "stored_bytes": 49596,
       "used_by": [
         "beheeyem",
         "elgyem"
       ],
-      "version": "1.0.0-sha256-ee25a9fb058cf4ac"
+      "version": "1.0.0-sha256-1c403be8f9b8567d"
     },
     "configure-model-product": {
       "bytes": 108863,
