@@ -45,12 +45,19 @@ it over this page.
 - **Leave locked elements out of the items.** Inference refuses a suggestion whose
   destination is not an item, so a locked element cannot get one. Say which elements you
   left out and why.
-- **Kinds today are `TASK` and `PROJECT`.** Inference and the assertion records know only
-  those two. Use `TASK` for a plan element (`"identifier": "{{id}}"`, `targets: "items"`) and
-  `PROJECT` for the plan itself, as the scope's container (`containers: ["<plan_key>"]`,
-  `"identifier": "{{system}}:plan/{{id}}"`, `targets: "containers"`), for suggestions that add
-  an element. Tell the person these are internal names. A plan-specific kind is a change to
-  Inference (`beheeyem`) and the Model `inference` extension (`jirachi`), not configuration.
+- **Destination kinds: a temporary gap.** Inference and the assertion records know only
+  `TASK` and `PROJECT` today. [prismteam-ai/model#124](https://github.com/prismteam-ai/model/pull/124)
+  (open, not released) adds `PLAN` (`<system>:plan/<plan_key>`) and `PLAN_ELEMENT`
+  (`<system>:plan/<plan_key>/<kind>/<key>`) destinations and `assertion_derived_from_work_task`
+  evidence edges. Until it is released and Inference's `destination.kinds` accepts those
+  kinds (check the status table and `schemas/inference-configuration.schema.json`), a test
+  configuration may stand in with `TASK` for a plan element (`"identifier": "{{id}}"`,
+  `targets: "items"`) and `PROJECT` for the plan as the scope's container
+  (`containers: ["<plan_key>"]`, `"identifier": "{{system}}:plan/{{id}}"`,
+  `targets: "containers"`). This is not the pattern to keep: tell the person it is
+  temporary, keep it out of anything shipped as final, and move the configuration to
+  `PLAN` and `PLAN_ELEMENT` in a new version once they exist. Missing support goes to
+  `beheeyem` (Inference) and `jirachi` (the Model `inference` extension).
 - **Scope.** One scope per plan, such as
   `"resource-plan": { "identifier": "planning:SOC:plan/resource-plan", "system": "SOC", … }`.
 
@@ -65,7 +72,8 @@ two or three kinds the person cares about and add more as they ask.
 
 ## Approving suggestions
 
-No flow applies plan suggestions yet (`prismteam-ai/inference-apply` applies Asana ones). Show
+No flow applies plan suggestions yet (`prismteam-ai/inference-apply` applies Asana ones);
+applying them is a separate Inference piece of work, not configuration. Show
 the person each suggestion with its evidence; they make the change they accept in the
 planning app (`prismteam-ai/planning-app`), which writes it as a `HUMAN_EDIT` event. Until an
 applier records outcomes, later runs see these suggestions as open, not decided: say so.
