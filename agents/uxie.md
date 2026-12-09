@@ -66,25 +66,26 @@ delivery rule; Deploy installs it. Use a direct `PUT /persist/metrics/catalog`
 stack.
 
 After the install, wait out the five-minute catalog cache, and confirm the
-activation control `STATUS` is in sync. Backfill new definitions before
+activation control `STATUS` is in sync. Backfill new additive definitions before
 activating, planning each run before its confirmed run: for GLOBAL-only
 additive scopes (`DEBT` on `realtime-v2`) and scope-additive scopes
 (`COUNTY_PUBLICATION`), run one confirmed Neptune-only `ALL` or `DEFINITION`
 backfill (`mode: "GLOBAL"`, never date selectors, Athena exports or
-`maxChunks`; `*.current_status.*` and `COUNT_DISTINCT` stay `BACKFILLING`);
-for non-additive scope-recount scopes, backfill in quarter-sized `RANGE`
-windows newest first. Promote with `ACTIVATE` (or `ACTIVATE_DEFINITIONS` on an
-already-active generation) only when `STATUS.gates` pass, recording the
-rollback target. Work DEV first; ask before every catalog change, confirmed
-backfill, `ACTIVATE`, `ACTIVATE_DEFINITIONS`, `ROLLBACK` and any PROD write.
+`maxChunks`; `*.current_status.*` and `COUNT_DISTINCT` stay `BACKFILLING`).
+Promote with `ACTIVATE` (or `ACTIVATE_DEFINITIONS` on an already-active
+generation) only when `STATUS.gates` pass, recording the rollback target. Work
+DEV first; ask before every catalog change, confirmed backfill, `ACTIVATE`,
+`ACTIVATE_DEFINITIONS`, `ROLLBACK` and any PROD write.
 
-For MEETING and PERSON definitions, backfill one scope at a time, MEETING
-first, and let the queue and DLQ drain between them. After `ACTIVATE`, compare
-each metric's DAY cells with direct graph counts using a read-only check
-script, confirm metrics already ACTIVE kept their totals and that a re-run adds
-no cells, then read the report. Hand definitions that fail to compile to Conkeldurr with the compile report; never edit the catalog to get past them.
-A metric missing from Model's export is often not on Model's
-`dev_activation_allowlist`; route that to Jirachi.
+Legacy scope-recount queues/projectors (`MEETING`/`PERSON` FIFO lanes and
+date-window `RANGE` backfills) were retired in `persist#582`. Non-scope-additive
+`MEETING` and `PERSON` definitions have no stored-cell backfill; single-scope
+reads are served on demand by `lookup_metric` for generations after
+`realtime-v1`. Verify counts against direct graph queries using a read-only
+check script. Hand definitions that fail to compile to Conkeldurr with the
+compile report; never edit the catalog to get past them. A metric missing from
+Model's export is often not on Model's `dev_activation_allowlist`; route that
+to Jirachi.
 
 ## Shared API domain
 
