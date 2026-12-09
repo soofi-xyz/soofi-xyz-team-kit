@@ -7,75 +7,64 @@ the pipeline is special to mortgages. Use the same skills and references the cou
 
 | Step | Follow | Mortgage-specific part |
 |---|---|---|
-| Build the transform | [`build-county-transform`](../../build-county-transform/SKILL.md): the loop, the output contract, validation, coverage proof, replay, the transform PR | Inputs, matching and lexicon mapping (sections 1–5 below) |
+| Build the transform | [`build-county-transform`](../../build-county-transform/SKILL.md): the loop, the output contract, validation, coverage proof, replay, the transform PR | Inputs, linking from clerk metadata and lexicon mapping (sections 1–5 below) |
 | Publish | [`use-oracle/reference/car-publication.md`](../../use-oracle/reference/car-publication.md), once for the mortgage group | Section 6 below |
 | Report | [`use-oracle/reference/pipeline-reporting.md`](../../use-oracle/reference/pipeline-reporting.md): stages 1–4, the same rules | Section 7 below |
 
-The transform does two things in one deterministic script: it **matches** each recorded
-mortgage to an Atlas parcel, and it **converts** the mortgage into lexicon records inside
-that property's output directory. A transform reads only its inputs, so the Atlas data it
-matches against is a declared input pinned by CID, not a live lookup.
+The transform does two things in one deterministic script: it **links** each recorded
+mortgage to a parcel from clerk metadata only ([`parcel-linking.md`](parcel-linking.md)), and
+it **converts** the mortgage into lexicon records inside that property's output directory. A
+transform reads only its inputs, so the Atlas data it looks the parcel up in is a declared
+input pinned by CID, not a live lookup.
 
-Never read a mortgage or deed document to match it. Matching uses clerk metadata and Atlas
-only. (Reading documents for loan terms is a separate step: `SKILL.md` section 3b.)
+Never read a mortgage or deed document to link it. Linking uses the clerk metadata of the
+mortgage and of the deed with the same clerk transaction id, nothing else. (Reading documents
+for loan terms is a separate step: `SKILL.md` section 3b.)
 
 ## 1. Inputs
 
 | Input | What | Where |
 |---|---|---|
-| Enriched `index.json` | One per mortgage, with `clerk` and `transaction` sections ([`transaction-harvest.md`](transaction-harvest.md) §6) | `s3://<bucket>/documents/<ST>/<county>/<year>/<instrument>/index.json` |
-| Atlas county group | The county's published `county` archive and tables: `property`, `parcel`, `address`, `deed`, `sales_history` and their joins, plus `person` and `company` owners where present. The seed of each property comes from here too | The county page in Atlas (`groups.county`), pinned by CID |
-| County profile | Instrument-key parser, name stop-lists, legal parser variant, and the closing and matching rules chosen by measurement ([`transaction-harvest.md`](transaction-harvest.md) §3) | The transform's config |
+| Enriched `index.json` | One per mortgage, with `clerk` and `transaction` sections ([`transaction-harvest.md`](transaction-harvest.md) §4) | `s3://<bucket>/documents/<ST>/<county>/<year>/<instrument>/index.json` |
+| Atlas county group | The county's published `county` archive and tables: `property` and `parcel` (to find the property for a PIN) and each property's seed | The county page in Atlas (`groups.county`), pinned by CID |
+| County profile | Instrument-key parser, the clerk's parcel/PIN field and legal-text PIN pattern, the clerk's transaction-id field, PIN -> `parcel_identifier` normalization, business-name markers | The transform's config |
+| Pinned PDFs | The IPFS CID of each mortgage's PDF and the clerk's public https document URL | The run's pin log |
 
-Record the Atlas CID used and the roll's last sale date with every run. Mortgages recorded
-after that date cannot link through a deed until Atlas is refreshed.
+Record the Atlas CID used with every run.
 
 ## 2. Normalize
 
-- **Instrument key** so neighbours are comparable: Tarrant `D225110278` → (2025, 110278);
-  Denton `2025-65774`; Maricopa `YY` + sequence; Duval and Mecklenburg by book/page.
-  Atlas instrument numbers carry typos in some counties (Harris `RP-025-…`, `2025-RP-…`):
-  normalize both sides.
-- **Names:** split person and organisation; person key = surname + first given name;
-  organisation key = name without LLC/INC/TRUST/THE noise (`GEIGER PROPERTIES 1 LLC` =
-  `GEIGER PROPERTIES I LLC`). Drop lender, MERS, trustee and government-agency names before
-  any name comparison.
-- **Legal:** parse lot, block, subdivision, section/phase, unit, NCB (Bexar), plat book and
-  page (Mecklenburg, Wake). Learn county-specific translations from earlier years only,
-  never from the year being linked (Mecklenburg subdivision name → plat book).
-- **Address:** house number, full street name, pre-direction, unit, ZIP; strip one
-  street-type suffix only. Never use the mailing, return-to or prepared-by address.
+- **Instrument key:** the county's own instrument number (Tarrant `D225110278` -> (2025,
+  110278); Denton `2025-65774`; Maricopa `YY` + sequence; Duval and Mecklenburg by
+  book/page).
+- **PIN:** to the county's `parcel.parcel_identifier` (Duval `162222-1215` ->
+  `1622221215R`).
+- **Borrower names:** grantors only, as "LAST FIRST MIDDLE"; drop ETAL / ETUX noise; a name
+  with a business marker (LLC, INC, CORP, TRUST, BANK, ...) is a company. Drop lender, MERS
+  and trustee names: they are grantees, never borrowers.
 
 ## 3. Evidence per mortgage
 
-| Code | Evidence | Strength |
-|---|---|---|
-| `P` | Parcel number printed by the clerk (Duval `PIN #`, a bare `RE#` in the legal) = `parcel.parcel_identifier` | Strong |
-| `T` | The same-closing deed from `transaction.documents` → Atlas deed (instrument or book/page) → property | Strong |
-| `A` | Property address = one Atlas situs address | Strong |
-| `L` | Lot + block + subdivision (+ section/unit/NCB/plat) = exactly one Atlas parcel | Strong, except part lots, several lots and near-spelling subdivisions (flag those) |
-| `N` | A borrower is the Atlas owner or the buyer on the property's sale | Confirms only |
-| `D1` | Plain neighbouring deed, not tied to the closing | Candidate only |
+One method, in this order ([`parcel-linking.md`](parcel-linking.md)):
 
-If the paired deed is not in Atlas (2–10% in Texas), use that deed's own clerk legal or
-address as `L` or `A` evidence.
+1. **Own PIN:** a parcel/PIN field on the mortgage's clerk record, or a PIN in its clerk
+   legal-description text.
+2. **Same-closing deed PIN:** otherwise, the deed in `transaction.documents` that shares the
+   mortgage's clerk transaction id, when that deed's clerk metadata gives exactly one
+   parcel/PIN.
+3. **Borrowers:** every grantor, as a person or a company.
+
+Nothing else is evidence. Record which of 1 or 2 gave the parcel.
 
 ## 4. Decide
 
-1. Collect every strong evidence's parcel.
-2. **One parcel from all strong evidence:** link it. Record each method.
-3. **Strong evidence disagrees:** prefer `P`, then `T`, then `A`, then `L`, and record the
-   conflict. Exception: when `P` is a parent or master parcel (Duval `…-0000`) and `T`
-   names a child parcel, take `T`. Most measured disagreements were the legal matcher's
-   mistakes (reserve splits, replats), not the pairing's.
-4. **Several parcels for one evidence** (a deed covering a lot plus a common tract, an `L`
-   tie): link only if another strong evidence or `N` picks exactly one; otherwise unlinked
-   `ambiguous`.
-5. **No strong evidence:** do not link. `N` alone, `D1` alone, `D1 + N` that disagree,
-   and a same-minute neighbour are never links.
-6. Every unlinked mortgage gets one reason: `no_closing_deed_and_no_property_field`,
-   `deed_not_in_atlas`, `recorded_after_atlas_roll`, `ambiguous`, `conflict`,
-   `condo_unit`, `acreage_or_survey`, `no_legal`, `other_county`.
+1. **Parcel present** (step 1 or 2), and the PIN is a property in the county's Atlas group:
+   publish the mortgage with `parcel_has_loan`, plus the person/company links when it has
+   borrower names.
+2. **Names but no parcel:** do not publish. List it in the run report as
+   `no_parcel_in_metadata`.
+3. **Neither parcel nor names:** do not publish. List it in the run report.
+4. A PIN that is not in the county's Atlas group: do not publish; list it with the PIN.
 
 ## 5. Output: the county's per-property contract
 
@@ -86,7 +75,11 @@ unchanged, one directory per **property** that has at least one linked mortgage:
 <property>/
 └── data/
     ├── loan_1.json, loan_2.json, …          one entity per linked mortgage
-    ├── relationship_property_loan_1.json …  property_has_loan
+    ├── relationship_parcel_loan_1.json …    parcel_has_loan
+    ├── person_*.json / company_*.json       one per borrower per loan
+    ├── relationship_person_loan_*.json …    person_has_loan / company_has_loan
+    ├── file_1.json …                        the mortgage PDF on IPFS
+    ├── relationship_loan_file_1.json …      loan_has_file
     ├── <mortgage data-group schema cid>.json data-group root
     └── seed files + <seed data-group schema cid>.json
 ```
@@ -97,20 +90,25 @@ unchanged, one directory per **property** that has at least one linked mortgage:
   the clerk request that returned the mortgage row (method, URL, query, body; no cookies or
   user agent); `lender_name` = first grantee that is not MERS; `loan_amount` = clerk
   consideration when the clerk publishes it; `borrower_count` = grantors.
-  `person_has_loan` only after person identity resolution; a name string is not a person.
+- **Borrowers:** every grantor, never a grantee. A business name (LLC, INC, CORP, TRUST,
+  BANK, ...) is a `company` + `company_has_loan`; any other name is a `person` +
+  `person_has_loan`. One per borrower per loan, never merged across loans.
+- **`file`:** the PDF pinned on IPFS (UnixFS CIDv1, raw leaves, 256 KiB chunks):
+  `file_format: pdf`, `ipfs_url: ipfs://<cid>`, `original_url` = the clerk's public https
+  document URL, linked with `loan_has_file`. Never an `s3://` address in published data.
 - **Everything without a lexicon home stays in `source_payload`** and goes on the
   findings doc's lexicon-gap list: instrument, recording date and time, book/page, doc
-  type, the link method and evidence, the closing (transaction id, related documents), the
-  PDF location (`loan_has_file`).
-- **Unlinked mortgages** have no property directory, so they are not published. List them
-  with their reasons in the run report; re-run the transform after an Atlas refresh or a
-  rule change.
+  type, which clerk-metadata step gave the parcel, the closing (transaction id, related
+  documents).
+- **Mortgages without a parcel** have no property directory, so they are not published.
+  List them in the run report (`no_parcel_in_metadata` when they have names).
+  Re-run the transform after the clerk metadata or Atlas changes.
 
 Then run the loop of `build-county-transform` as written:
 
-1. **Samples:** 10–20 mortgages picked by variability: a purchase (closing deed), a
-   refinance (property field only), a refinance next to a stranger's deed, a conflict, a
-   deed missing from Atlas, a part-lot legal, a condo.
+1. **Samples:** 10–20 mortgages picked by variability: a PIN on the mortgage's own record,
+   a PIN only on the same-closing deed, a deed with two PINs (held), names but no parcel
+   (held), a company borrower, several borrowers.
 2. **Mode:** custom code is normal here; it must still write the contract byte for byte.
 3. **Write the transform** (sections 1–5).
 4. **Validate** every sample with `elephant-cli validate` against the live manifest. No
@@ -121,17 +119,16 @@ Then run the loop of `build-county-transform` as written:
 7. **Hash a sample** for the mortgage group and export its tables; every class and
    relationship appears as its own table.
 8. **Open the transform PR** in `Counties-trasform-scripts/<county>/` with
-   `docs/<county>-mortgage-findings.md`: the field inventory, the matching rules chosen
-   with their measurements, the link rate by method, unlinked by reason, agreement between
-   independent methods (`T` vs `P`/`A`/`L`, 96% or better), and the lexicon-gap list.
+   `docs/<county>-mortgage-findings.md`: the field inventory, the link rate by step (own
+   PIN, same-closing deed PIN), the agreement between the two where both exist, the
+   mortgages held by reason, and the lexicon-gap list.
 
-Before any publication, a person reviews a random 30 linked mortgages per county, per
-evidence method. Fix and re-run on failure.
+Before any publication, a person reviews a random 30 linked mortgages per county. Fix and re-run on failure.
 
 ## 6. Run the county and publish
 
 1. **Per mortgage:** harvest (every inventory field and the closing), store or enrich
-   `index.json` (`transaction-harvest.md` §4), transform into the group directory.
+   `index.json` (`transaction-harvest.md` §3), transform into the group directory.
    Each step skips work already done: a ready window with a matching sha256, an
    `index.json` with this run's `parserVersion`, a transform output whose inputs
    (`index.json` sha256, Atlas CID, transform version) are unchanged.

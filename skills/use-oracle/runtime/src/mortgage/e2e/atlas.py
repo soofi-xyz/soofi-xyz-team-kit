@@ -1,10 +1,10 @@
 """Find matched parcels in the county's published Atlas archive and copy their blocks.
 
 A Mortgage archive must carry each property's Seed byte for byte, so the property CID is the
-one the county group published, and `property_has_loan` must start from the county's own
-`property` record. Both come from the county group of the Atlas page: its `property` table
-maps `parcel_identifier` to `property_cid` (the Seed root) and `cid` (the property record),
-and every block is fetched from IPFS by its CID. Nothing reads or writes Persist.
+one the county group published, and `parcel_has_loan` starts from the Seed's own `parcel`
+record. Both come from the county group of the Atlas page: its `property` table maps
+`parcel_identifier` to `property_cid` (the Seed root), and every block is fetched from IPFS by
+its CID. Nothing reads or writes Persist.
 
 Needs ATLAS_DIR: a clone of elephant-xyz/atlas (the publication step uses the same clone).
 """
@@ -41,6 +41,12 @@ def county_group(state, county):
     if not os.path.exists(path):
         return None
     return json.load(open(path))['groups'].get('county')
+
+
+def county_fips(state, county):
+    """The county's five-digit FIPS code from its Atlas page (the prefix of `loan.loan_identifier`)."""
+    page = json.load(open(os.path.join(os.environ['ATLAS_DIR'], 'counties', state.upper(), f'{county}.json')))
+    return page['fips']
 
 
 def _table(group, name, columns):
@@ -86,15 +92,18 @@ def write_seed(property_cid, directory, seed_schema):
     """Write the property's Seed group as files `elephant-cli hash` turns back into the same CIDs.
 
     Every block becomes `<cid>.json` with its links rewritten to `./<cid>.json`; the root is
-    named after the Seed schema so the CLI recognises the group.
+    named after the Seed schema so the CLI recognises the group. Returns the file name of the
+    Seed's `parcel` record (the block carrying `parcel_identifier`), or None when it has none.
     """
-    names = {}
+    names, parcel = {}, []
 
     def walk(cid, name=None):
         if cid in names:
             return names[cid]
         names[cid] = name or f'{cid}.json'
         data = block(cid)
+        if isinstance(data, dict) and 'parcel_identifier' in data:
+            parcel.append(names[cid])
 
         def relink(value):
             if isinstance(value, dict):
@@ -109,3 +118,4 @@ def write_seed(property_cid, directory, seed_schema):
         return names[cid]
 
     walk(property_cid, f'{seed_schema}.json')
+    return parcel[0] if parcel else None
