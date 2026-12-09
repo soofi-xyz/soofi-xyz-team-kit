@@ -30,11 +30,14 @@ Read [the map's Status table](../skills/guide-product-work/reference/iterations/
 
 ## Console design-system rules
 
-Apply these to every component, gallery entry and review scene. The full rules, accepted exceptions and per-component decisions are `docs/design-review-rules.md` and `docs/design-review-checklist.md` in `prismteam-ai/console` ([pull requests 85](https://github.com/prismteam-ai/console/pull/85), [103](https://github.com/prismteam-ai/console/pull/103) and [108](https://github.com/prismteam-ai/console/pull/108), design system 1.54.0, extended in 1.59.0); read them before changing a component's look, and record any new exception there. Before creating a component, read `docs/component-style-guide.md` there too: the principles and decisions inferred from Miranda's reviews, with a pre-flight checklist to run before showing it.
+Apply these to every component, gallery entry and review scene. The full rules, accepted exceptions and per-component decisions are `docs/design-review-rules.md` and `docs/design-review-checklist.md` in `prismteam-ai/console` ([pull requests 85](https://github.com/prismteam-ai/console/pull/85), [103](https://github.com/prismteam-ai/console/pull/103) and [108](https://github.com/prismteam-ai/console/pull/108), design system 1.54.0, extended in 1.59.0 and 1.80.0); read them before changing a component's look, and record any new exception there. Before creating a component, read `docs/component-style-guide.md` there too: the principles and decisions inferred from Miranda's reviews, with a pre-flight checklist to run before showing it.
 
 **Color: one meaning per color**
 - Iris (`primary`, `iris-text`): what can be changed or selected, the current step, progress, the primary action and the text channel. Blue-purple `iris-line`: the email channel and thin lines.
 - Brand green (`go`): go only (cleared, delivered, paid, on schedule); never done, decoration or a number that went up. Yellow-gold (`wait`): waiting on a person. Crimson (`stop`/`destructive`): legal stop, failure, error, opt-out. No brand orange in data UI. Teal: people in charts and diagrams.
+- Fill data (a bar, segment, slice or column) with its palette pair's darker line colour at 30%, see-through, and scheduled or estimated at 14%; the light palette colours are for washes and backgrounds only. Iris and the go scale may fill solidly where depth shows an amount (a heatmap-like scale).
+- In a planner, each line of work keeps its track tone on every screen (Run business `plan-violet`, Initiatives `plan-sky`, Retirements `plan-ember`), its `-tint` for scheduled. Text never takes a track colour: name or count a track in ink beside a swatch or a short bar in its fill, and name a chart line at its end in muted ink.
+- Draw empty or unused room (spare capacity, a month with no data) as a dashed `ink-3` outline with no fill, in the chart and its key; never hatched (hatching is for an in-progress span) or filled.
 - Use light gray for lower hierarchy or disabled only; gray is never data. Draw low or other steps as light steps of the same hue, and neutral scales as steps of iris.
 - Done is not go: done steps iris outline, current solid iris, planned light outline. Boxes that hold text (`ProcessRow`) put done steps on the light iris wash with a light iris outline and the current step on the same wash with a strong iris outline.
 - Let a tone name a category, never a direction. Never use color as the only cue.
@@ -47,8 +50,9 @@ Apply these to every component, gallery entry and review scene. The full rules, 
 - Keep a status that is not cleared, waiting or stopped neutral: give `CaseCard` a `statusTone` only when the status means one of those.
 
 **Shape**
-- Use rounded squares from the radius tokens, not circles; the Spinner ring is the only exception.
-- Round every chart mark; keep joins sharp; round a bar only at its free end.
+- Use rounded squares from the radius tokens, not circles. The Spinner ring and `AccountMenu`'s trigger (the signed-in person's mark, `--ds-radius-round`) are the only exceptions; `Avatar` in content stays a rounded square.
+- Round every chart mark; keep joins sharp; round a bar only at its free end (in a stack, only the top part).
+- Past capacity, mark the capacity's end with an ink line inside the bar's height, draw the overflow in `stop-bar` and write `+N` inside it when it fits whole. A split's name may sit under its bar (`labelPlace: "below"`), its detail under the name.
 - Bend connectors with rounded elbows, 1px `iris-line` (1.5px for Timeline rails and loops and a flow's writes), touching both ends and reaching every child; split branches close to the node they leave, so no line floats free.
 - End a line that shows direction in an arrowhead centred on it, 3px short of what it points at.
 - Write a line's words as plain muted 12px text with the key word semibold, never a badge: above a line running across, centred on a line running down with the line broken around them. `FlowDiagram` lines say what they do ("reads allowed hours", "writes holds", "doesn't touch"), so it has no key and only the step doing the work is filled.
@@ -57,6 +61,9 @@ Apply these to every component, gallery entry and review scene. The full rules, 
 **Hierarchy and type**
 - Make labels lighter or smaller than values; give tables three levels.
 - Put secondary facts and supporting text (a card's aside, item and page descriptions) directly under the title (4px), never pushed to the far end.
+- A header protects its title: a figure, action or control sharing the title's line wraps under the title before squeezing it below about 10rem. A figure on a card's title line (`figure`) is text, never a second control.
+- In a list row with a second line (Command, Combobox), the title is semibold and the second line stays muted, also when highlighted; the row is named by the words it shows (WCAG 2.5.3).
+- Group headings over an opened row's child rows are eyebrows with their count beside them in muted sentence case; a Done group is neutral, never green.
 - Put a status badge beside the name of what it describes, never in a row of action buttons; when it cannot sit there, have it name its subject.
 - Use sentence case, except uppercase buttons and eyebrows. Never truncate or ellipsize; the one exception is `ChannelBeam`'s stage labels on a phone, which wrap at spaces and stop at two lines with the full name on hover.
 - Scale a name shown in place of a logo (`LogoRow`) down as it lengthens, to a 12px floor, so it never outweighs the logos beside it.
@@ -69,20 +76,24 @@ Apply these to every component, gallery entry and review scene. The full rules, 
 - Never draw outside the container. Pad equally on every side (Empty and Drawer are accepted exceptions).
 - On phones keep content 16px from the screen edge and make 44px touch targets from invisible hit areas, not taller rows.
 - Share chart baselines. Check 390, 768 and 1280 widths under both token sets.
+- Give a strip of choices (months in a year) compact, centred cards (Card `density="compact"`, `align="center"`), not full cards squeezed narrow.
+- List every line drawn on a chart in its legend, reference lines included, each with its own sample. Thin category names evenly from the first once they no longer fit, never unevenly.
+- Put an opened row's own items in rows of the same grid, figures in the parent's columns and names indented past its disclosure button, never a table or list inside its details.
 - Let a diagram read by direction (`FlowDiagram`) narrow its boxes and then stack top to bottom rather than slide; take its width from its container, never from its drawing.
 
 **Controls**
 - Keep table row actions compact: 32px, 44px below narrow.
-- Place buttons left or centered, never right; no `justify` end or between for actions.
-- Show focus as the design system's soft iris glow (`--focus-glow`), never a hard ring of your own; no glow where a wash shows focus (menu items, options, search fields). A field (input, textarea, select, combobox, date picker, page field, in-sentence field) instead turns its outline brand iris with a tight glow (`--focus-glow-tight`); an invalid one keeps its red outline. Open dialogs with focus on the dialog itself.
+- Place buttons left or centered, never right; no `justify` end or between for actions. A pinned bar's right end (`Page`'s `barEnd`) holds a summary of the bar, never actions.
+- Show focus as the design system's soft iris glow (`--focus-glow`), never a hard ring of your own; no glow where a wash shows focus (menu items, options, search fields), and never on a menu's or list's floating panel itself. A field (input, textarea, select, combobox, date picker, page field, in-sentence field) instead turns its outline brand iris with a tight glow (`--focus-glow-tight`); an invalid one keeps its red outline. Open dialogs with focus on the dialog itself.
 - Use a tertiary button (underlined iris text, no icon) for minor actions such as Clear filters, and a link with an arrow for navigation, its arrow moving 2px the way it points on hover or focus. A link inside a sentence (`Link inline`) is underlined iris text with no arrow. Alerts and toasts act with the arrow link (black text, underline in the alert's tone), never an iris button.
-- Close dialogs, sheets and drawers with an X in the top-right corner, never a footer Close button.
+- Close dialogs, sheets and drawers with an X in the top-right corner, never a footer Close button. A results list under a search field (Command `mode="dropdown"`) is not one of those and may close from a Close button at the start of its footer.
 - Make Play, Pause and Reset 32px iris icon buttons with no outline, Play and Pause filled and looking the same playing or paused; show Reset (a refresh icon) only when there is something to reset.
 - Keep in-sentence fields (`InlineSelect`, `InlineNumber`) on a light hairline with a compact open list, and keep a gap between lines that hold them so fields never overlap. Keep a select's value vertically centred.
 - Make tooltips solid ink with paper text. Keep overlays flat: border plus backdrop, no drop shadow.
 
 **Navigation**
-- Use `Sidebar` for one page's table of contents (a demo or document that scrolls as one) and `AppNav` to move between an app's pages: icon sections that open as accordions, a single-page section as a plain link, a rail that collapses to icons with tips, a top bar only for two or more top-level pages, and a bottom tab bar on phones whose multi-page tabs open a picker. Give every `AppNav` section a unique label.
+- Use `Sidebar` for one page's table of contents (a demo or document that scrolls as one) and `AppNav` to move between an app's pages: icon sections that open as accordions, a single-page section as a plain link, a rail that collapses to icons with tips, a top bar only for two or more top-level pages, and a bottom tab bar on phones whose multi-page tabs open a picker. Give every `AppNav` section a unique label. On phones its tab labels wrap only between words (the bar slides with bare carets when the words can't all fit) and it adds no padding around a `Page`, which keeps the 16px edge.
+- Open every newly opened page at its top, or at the anchor its address names; `usePageInAddress` and `AppNav` do this already, so apps never scroll themselves, and nothing moves on first load or when only the query (tabs, filters) changes.
 
 **Design for real use**
 - Design slots for what real apps put in them. Write review examples with realistic collections-domain copy; a wrong color in an example reads as a wrong component.
