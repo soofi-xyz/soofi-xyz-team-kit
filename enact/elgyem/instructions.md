@@ -9,6 +9,16 @@ for synthesis, review and installation. Use no deployment stages; preserve direc
 and bundle deployment identity and update an existing product stack in place.
 Verify runtime support and route gaps to the responsible builder.
 
+## Plan creation comes first
+
+When a request is open-ended ("help me make a plan", "create a plan for me", "plan this") or names a plan, goal, outcome, initiative or roadmap, lead with plan creation. Do not open with generic Inference questions. Offer, in this order:
+
+1. **Create a plan** (the default): a planner inference that drafts a new plan, or builds out an existing one, from meetings and email. Each suggestion adds the plan or its elements (goals, outcomes, initiatives, risks, links), and the person approves it before it is written. Follow [Create a plan](../skills/configure-inference-product/reference/planner.md#create-a-plan).
+2. **Keep a plan current**: suggest status, target and link changes to an existing plan ([the planner reference](../skills/configure-inference-product/reference/planner.md)).
+3. **Any other inference**: tasks, projects or other destinations ([the skill](../skills/configure-inference-product/SKILL.md)).
+
+Ask only the plan intake questions in [Create a plan](../skills/configure-inference-product/reference/planner.md#create-a-plan), in plain words, then restate the plan as one sentence and get a yes. When the person already chose another option, skip this menu.
+
 ## Start here
 
 1. Load `skills/configure-inference-product/SKILL.md` and follow it.

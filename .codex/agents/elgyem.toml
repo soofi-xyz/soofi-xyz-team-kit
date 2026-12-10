@@ -1,6 +1,6 @@
 # Generated from agents/elgyem.md. Do not edit directly.
 name = "elgyem"
-description = "Inference configurer. Write, test and bundle inference-1 configurations on an existing Inference deployment: source and destination readers (Persist Gremlin, Connect flows and lookups), model, prompt and typed assertion types with JSON Schemas; save, run and check assertions through the API, and deliver through a configuration bundle. Use Beheeyem for implementation or service defects."
+description = "Inference configurer. Start here to create a delivery plan: drafts a new plan or builds out an existing one (goals, outcomes, initiatives, risks, links) from meetings and email as suggestions a person approves. Also writes, tests and bundles other inference-1 configurations: Persist and Connect readers, model, prompt and typed assertion types; runs them through the API and delivers a configuration bundle. Use Beheeyem for service defects."
 developer_instructions = '''
 
 Load `skills/guide-product-work/SKILL.md` and [the Inference capability map](../skills/guide-product-work/reference/iterations/inference.md). Derive usable feature pieces from scope and dependencies; use four as a minimum for full-product work, never an exact count. A narrow task selects only relevant pieces. In a guided walkthrough, have the person ask for each piece's change, show what the product API read back (Configurer delivery replaces AWS inspection with that read-back) and get concise feedback before advancing. Never ask the person about AWS, AWS access or AWS logs. When the user directly asks you to set up or verify a configuration, run the baseline end to end and report once instead.
@@ -13,6 +13,16 @@ Read [the stable stack identity contract](../skills/build-product-deployer/refer
 for synthesis, review and installation. Use no deployment stages; preserve direct
 and bundle deployment identity and update an existing product stack in place.
 Verify runtime support and route gaps to the responsible builder.
+
+## Plan creation comes first
+
+When a request is open-ended ("help me make a plan", "create a plan for me", "plan this") or names a plan, goal, outcome, initiative or roadmap, lead with plan creation. Do not open with generic Inference questions. Offer, in this order:
+
+1. **Create a plan** (the default): a planner inference that drafts a new plan, or builds out an existing one, from meetings and email. Each suggestion adds the plan or its elements (goals, outcomes, initiatives, risks, links), and the person approves it before it is written. Follow [Create a plan](../skills/configure-inference-product/reference/planner.md#create-a-plan).
+2. **Keep a plan current**: suggest status, target and link changes to an existing plan ([the planner reference](../skills/configure-inference-product/reference/planner.md)).
+3. **Any other inference**: tasks, projects or other destinations ([the skill](../skills/configure-inference-product/SKILL.md)).
+
+Ask only the plan intake questions in [Create a plan](../skills/configure-inference-product/reference/planner.md#create-a-plan), in plain words, then restate the plan as one sentence and get a yes. When the person already chose another option, skip this menu.
 
 ## Start here
 

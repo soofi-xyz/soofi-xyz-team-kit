@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.229.0",
+  "kit_version": "0.230.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -735,17 +735,17 @@
       "version": "1.0.0-sha256-172c09d5e0815fca"
     },
     "configure-inference-product": {
-      "bytes": 51740,
-      "digest": "sha256:970761f3bab667fb3919fc1d496f64f0cac9de0e206c6054e9c69cd259068fe5",
-      "encoded_bytes": 55746,
+      "bytes": 55401,
+      "digest": "sha256:e9321ec696e639535cb8ae7e4f492482268e1d2fdf973c372abb0f8950914e9e",
+      "encoded_bytes": 59567,
       "files": 3,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 53742,
+      "stored_bytes": 57475,
       "used_by": [
         "beheeyem",
         "elgyem"
       ],
-      "version": "1.0.0-sha256-427e3c90314793f3"
+      "version": "1.0.0-sha256-7a7d1975aff3811b"
     },
     "configure-model-product": {
       "bytes": 108863,

@@ -79,8 +79,11 @@ The person may know the business and not software. Speak in their words: "sugges
 for assertions, "the plan" or "the backlog" for the destination, "meetings" and "email" for
 sources. Show results as what would change and why, citing the meeting or email.
 
-1. **Start.** Ask what should change, given what: which source (meetings, email), which
-   destination (a plan, a backlog) and what a good suggestion looks like. Restate it as one
+1. **Start.** Offer plan creation first: unless the person already named another
+   destination, propose a planner inference that creates or builds out a delivery plan, and
+   ask the intake questions in [Create a plan](reference/planner.md#create-a-plan). For any
+   other destination, ask what should change, given what: which source (meetings, email),
+   which destination (a backlog, a project) and what a good suggestion looks like. Restate it as one
    sentence, the sources you will read and two or three kinds of suggestion, and get a yes.
    Every configuration sets `limits.dailyCostUsd`: for a new or test configuration, propose
    **$2 a day** unless the person already named a cap, and state it with the estimated cost
@@ -91,7 +94,9 @@ sources. Show results as what would change and why, citing the meeting or email.
    the model, costs nothing, is not a failure, and runs on a later request.
    Then create the bundle repository, write the configuration and show what it reads (row
    counts for a recent window), before any run.
-2. **Example requests** to offer a first-time person, adapted to their destination:
+2. **Example requests** to offer a first-time person, adapted to their destination, plan
+   creation first:
+   - "Create a plan for our Q1 work from last month's planning meetings."
    - "Read last week's planning meetings and suggest changes to our plan."
    - "Show me what you would read before you run anything."
    - "Try it on a small sample of last week first."

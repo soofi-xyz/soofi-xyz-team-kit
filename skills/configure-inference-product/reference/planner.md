@@ -8,6 +8,55 @@ as its outcome: Inference then writes the suggestion's changes as plan events
 [the walkthrough](../SKILL.md#walk-a-new-person-through-it) with the person, and this page
 for the plan side.
 
+## Create a plan
+
+Plan creation is Elgyem's first option ([agents/elgyem.md](../../../agents/elgyem.md)). A
+planner inference creates a plan the same way it changes one: each suggestion holds `ADDED`
+(and link) events, and nothing is written until the person approves it. Creating a plan
+therefore follows the same [checks](#check-what-is-live-once-per-session),
+[dry run](#testing-a-planner) and [approval](#approving-suggestions) as any planner.
+
+**Ask, in plain words, and nothing else first:**
+
+1. **New or existing.** A new plan, or more of an existing one? For an existing plan, list
+   the plans you can see (below each system's root plan) and let them pick.
+2. **What the plan is for.** A name and one sentence of purpose, and the system it belongs
+   to (`SOC` or `PRISM`; ask "Spring Oaks or Prism?").
+3. **What to put in it.** Which kinds of element to draft first, from what the live schema
+   offers: usually goals, outcomes and initiatives, then risks and links between them.
+4. **Where to read from.** Meetings, email or both, and a recent date range with real
+   planning talk in it, for the first dry run. Name any meetings or people to leave out.
+5. **The shared domain** and a daily cost cap (propose $2 a day).
+
+Restate it as one sentence ("Draft a new PRISM plan, *Q1 delivery*, with goals, outcomes and
+initiatives from last month's planning meetings") and get a yes before writing anything.
+
+**Write it as suggestion kinds.** Start with two or three, each with `apply: "planEvents"`:
+
+- `create_plan` (`destination: "PLAN"`): `ADDED` on the new plan
+  `<system>:plan/<plan_key>`, the values its creation event requires, and the link that
+  hangs it below the system's root plan (`has_sub_plan` on the root's `planning_plan_event`).
+  Only for a new plan.
+- `add_<kind>` (`destination: "PLAN_ELEMENT"`), such as `add_goal`, `add_outcome`,
+  `add_initiative`: `ADDED` on `<system>:plan/<plan_key>/<kind>/<key>` plus the events that
+  set its name and first values.
+- `link_<kind>_to_<kind>`, such as `link_initiative_to_outcome`: `LINK_ADDED` with the
+  relation (`advances`, `depends_on`).
+
+Before writing them, read the live schema with `describe_schema` for the labels involved:
+which event types each `planning_<kind>_event` allows, which values `ADDED` and the naming
+event require, and which relations link which kinds. Trust it over this page. If the live
+lexicon does not let Inference add a new plan (no `ADDED` on `planning_plan_event`, or no
+`has_sub_plan` relation), say so, offer to build out an existing plan instead, and hand the
+gap to `uxie`. Kinds refused for now ([Suggestion kinds for a plan](#suggestion-kinds-for-a-plan))
+stay refused when creating.
+
+Dry-run it on the chosen window and show the drafted plan as a short outline (plan, then
+its goals, outcomes and initiatives with the meetings or emails each cites) rather than a
+list of events. Say that nothing was written. After a real run, approve the plan suggestion
+first, then its elements, because every element names its plan. If approving an element
+returns `422 PLAN_CHANGES_INVALID`, show the `problems` and record nothing.
+
 ## Check what is live, once per session
 
 Whether Persist stores plan suggestions and whether Inference applies them is environment
@@ -221,6 +270,8 @@ and offer a dry run instead.
 
 ## Example requests
 
+- "Create a plan for our Q1 work from last month's planning meetings."
+- "Draft the goals and initiatives for the new resource plan from this week's email."
 - "Read last week's planning meetings and our email, and suggest status changes to our initiatives."
 - "Which plans can you see? Show me the initiatives of the resource plan."
 - "Try it on a small sample first and show me what it would change."
