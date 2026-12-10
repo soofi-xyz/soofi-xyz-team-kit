@@ -37,7 +37,7 @@
     },
     {
       "name": "configure-inference-product",
-      "version": "1.0.0-sha256-7a7d1975aff3811b"
+      "version": "1.0.0-sha256-2d3b1a86136bf7ab"
     },
     {
       "name": "guide-product-work",
@@ -68,5 +68,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.230.0"
+  "version": "1.231.0"
 }
