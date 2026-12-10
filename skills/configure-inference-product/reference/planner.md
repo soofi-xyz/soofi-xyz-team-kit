@@ -26,7 +26,8 @@ therefore follows the same [checks](#check-what-is-live-once-per-session),
    offers: usually goals, outcomes and initiatives, then risks and links between them.
 4. **Where to read from.** Meetings, email or both, and a recent date range with real
    planning talk in it, for the first dry run. Name any meetings or people to leave out.
-5. **The shared domain** and a daily cost cap (propose $2 a day).
+5. **A daily cost cap** (propose $2 a day). Never ask for the shared domain
+   ([Prerequisites](../SKILL.md#prerequisites)).
 
 Restate it as one sentence ("Draft a new PRISM plan, *Q1 delivery*, with goals, outcomes and
 initiatives from last month's planning meetings") and get a yes before writing anything.
@@ -49,12 +50,20 @@ initiatives from last month's planning meetings") and get a yes before writing a
 - `link_<kind>_to_<kind>`, such as `link_initiative_to_outcome`: `LINK_ADDED` with the
   relation (`advances`, `depends_on`).
 
+Link every new element into the plan from the start: an `add_outcome` names the goal it
+measures and holds a `LINK_ADDED` on that goal with `relation: "measured_by"` and the outcome
+as `target` (the link goes from the goal, never from the outcome); an `add_initiative` names
+the outcome it advances (`advances`, from the initiative). The goal or outcome may already be
+on the plan or be suggested in the same run, and the model sees the plan's current elements
+with their names, so it neither repeats nor misses them. Suggest an initiative only when
+people agree to the work (someone takes it on, or the group decides to start it).
+
 Before writing them, read the live schema with `describe_schema` for the labels involved:
 which event types each `planning_<kind>_event` allows, which values `ADDED` and the naming
-event require, and which relations link which kinds. Trust it over this page. Before offering
-a new plan, check the installed Inference version (read-only Deploy installs route): below
-0.9.3 approving `create_plan` is refused, so say so and offer to build out an existing plan
-instead. If the lexicon has no `has_sub_plan` relation, hand the gap to `uxie`. Kinds refused for now ([Suggestion kinds for a plan](#suggestion-kinds-for-a-plan))
+event require, and which relations link which kinds. Trust it over this page. Approving `create_plan` needs Inference 0.9.3 or later; an
+older one refuses it with `422 PLAN_CHANGES_INVALID` and writes nothing, so a refusal is the
+check: say so and offer to build out an existing plan instead. Inference does not report its
+version, so do not block on reading it. If the lexicon has no `has_sub_plan` relation, hand the gap to `uxie`. Kinds refused for now ([Suggestion kinds for a plan](#suggestion-kinds-for-a-plan))
 stay refused when creating.
 
 Dry-run it on the chosen window and show the drafted plan as a short outline (plan, then
@@ -233,8 +242,9 @@ write a free-form schema per kind.
 
 ## Testing a planner
 
-Dry-run it ([Test through the API](../SKILL.md#test-through-the-api)): `dryRun: true` with
-`sample: { "rowsPerReader": 20 }` over a recent window. For each proposal, `GET /runs/{run_id}`
+Dry-run it ([Test through the API](../SKILL.md#test-through-the-api)): `dryRun: true` on a
+window of one or a few whole meetings with real planning talk (not `sample` over a large window),
+so a real run on the same window reads the same lines. For each proposal, `GET /runs/{run_id}`
 also returns `plan`: `outcome` (`APPLIED`, `SKIPPED` because an element is locked, or `REFUSED`
 with `problems`) and each change's `result` (`APPLY`, `CONFLICT_FLAG`, `HELD_BACK`). Show the
 person, for each one, the element, before and after, the reason, the confidence, the cited
@@ -254,6 +264,10 @@ curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/js
   "$INFERENCE_URL/assertions/<assertion id>/outcome" | jq .
 ```
 
+- **Who decided:** before the first outcome, ask the person once for their work email and find
+  their account in Persist (the `persist` MCP server's `query_find_person`, or the account by email with `run_gremlin`), then send
+  its identifier as `decidedBy` for every answer they give. Use `agent:elgyem` only when they
+  have no account, and say so.
 - **`APPLIED`** writes the suggestion's changes as plan events in one ingest
   (prismteam-ai/inference#53): `origin: AGENT_AUTO`, `effective_at` the decision time, each
   event linked to the suggestion that proposed it and, when `decidedBy` is the person's
@@ -270,10 +284,10 @@ curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/js
 
 **Before the first `APPLIED`** in a session, make both
 [live checks](#check-what-is-live-once-per-session). Record `APPLIED` on a plan suggestion
-only when the lexicon lists the plan kinds and the installed Inference is 0.9.0 or later: an
-older Inference would mark it applied without changing the plan. When either check fails or
-cannot be made, say approving cannot be confirmed in this environment yet, record nothing,
-and offer a dry run instead.
+only when the lexicon lists the plan kinds. Inference does not report its version (one before
+0.9.0 would mark a suggestion applied without changing the plan), so after the first `APPLIED`
+read the suggestion's plan events back from Persist; when they are missing, say approving does
+not work in this environment yet and record no more.
 
 ## Example requests
 

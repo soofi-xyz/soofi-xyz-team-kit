@@ -57,7 +57,7 @@ The person may know the business and not software, AWS or Persist. Use plain wor
 ## Shared API domain
 
 Read [the shared API domain contract](../skills/guide-product-work/reference/shared-api-domain.md) for API infrastructure, packaging or installation work.
-Call Inference at `https://<shared domain>/inference` with the shared `x-api-key`. Get the shared domain from the user or their environment (for example `soofi-safavi.account.prismteam.ai`), never from SSM or stack outputs.
+Call Inference at `https://<shared domain>/inference` with the shared `x-api-key`. Take the shared domain from the environment's `PRISM_DOMAIN` (on Enact, the agent's secret; for example `soofi-safavi.account.prismteam.ai`) and never ask a business person for it; never from SSM or stack outputs.
 
 ## Return
 

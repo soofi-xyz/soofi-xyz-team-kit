@@ -58,9 +58,11 @@ together.
    (`export PRISM_API_KEY=...`) from a teammate or the shared usage plan's key. On Enact it
    is the agent's secret, which an operator sets: tell the person that, with no terminal
    steps. Never read it from AWS, print it or ask for it in chat.
-2. Get the shared domain from the user or their environment (`PRISM_DOMAIN`, for example
-   `soofi-safavi.account.prismteam.ai`); never from SSM or stack outputs. Confirm the key
-   with a read-only call that prints only the status code:
+2. Take the shared domain from the environment (`PRISM_DOMAIN`, for example
+   `soofi-safavi.account.prismteam.ai`; on Enact it is the agent's `PRISM_DOMAIN` secret) and
+   never ask a person for it: someone who knows the business may not know it. Ask only when
+   it is unset, and then say an operator should set it. Never take it from SSM or stack
+   outputs. Confirm the key with a read-only call that prints only the status code:
 
    ```bash
    INFERENCE_URL="https://$PRISM_DOMAIN/inference"
@@ -93,7 +95,11 @@ sources. Show results as what would change and why, citing the meeting or email.
    run that would start once the day's spend reaches the cap stops (`STOPPED`) before calling
    the model, costs nothing, is not a failure, and runs on a later request.
    Then create the bundle repository, write the configuration and show what it reads (row
-   counts for a recent window), before any run.
+   counts for a recent window), before any run. **Fit the window to the cap yourself:** when
+   the person's window holds more than one run can read within the cap (estimate it from the
+   row count and size), do not ask them to name meetings. Propose the most recent whole
+   meetings that fit, with their dates, attendee counts and line counts, and the estimated
+   cost; widen it only when they ask.
 2. **Example requests** to offer a first-time person, adapted to their destination, plan
    creation first:
    - "Create a plan for our Q1 work from last month's planning meetings."
@@ -105,7 +111,11 @@ sources. Show results as what would change and why, citing the meeting or email.
    - "That suggestion was wrong because …; fix it."
 3. **Test with a dry run.** Run it with `dryRun: true` on a sample of a recent window
    ([Test through the API](#test-through-the-api)): it calls the model and counts toward the daily cap, but writes
-   nothing. For each proposal show its kind, what it would change (before and after), the
+   nothing. **Sample by whole meetings, not by line count:** set the window to one or a few
+   whole meetings with real planning talk (the most lines and attendees), not the first lines
+   of the window. `sample` applies only to dry runs, and a real run reads its whole window, so
+   a window of whole meetings is what lets the real run read what the person saw in the dry
+   run. For each proposal show its kind, what it would change (before and after), the
    reason, the confidence and the meeting lines or emails it cites, then the run's cost; and
    say that nothing was written. A dry run needs the version saved in that environment: on
    your own dev/test stack save it directly; in a shared environment such as soofi-safavi
@@ -115,8 +125,8 @@ sources. Show results as what would change and why, citing the meeting or email.
    version starts no run.
 4. **Approve.** There are two approvals. The **configuration** is approved by merging its
    bundle pull request: the person, or whoever owns the repository, merges it once its checks
-   are green. You never merge. Publication and installation follow (`registeel`,
-   `skarmory`); name them when this run cannot ask them. Each **suggestion** of a real run is
+   are green. You never merge. Then follow publication and installation yourself, and say
+   when it is installed ([Deliver through a bundle](#deliver-through-a-bundle)). Each **suggestion** of a real run is
    approved or rejected by the person: show it as in step 3, ask, and record their answer as
    its outcome (`POST /inference/assertions/{id}/outcome`). Later runs see decided
    suggestions and do not propose them again. For a plan, approving one applies it
@@ -314,15 +324,39 @@ Ship configurations in a CONFIGURATION bundle repository created from
   `54ad9a54-ea96-4b30-a234-c7378bc1a6d0`, component `inference`, plus Connect when the
   configuration reads Connect flows.
 
+**A new repository from the template** needs these before its pull request asks for a merge;
+a person who knows only the business cannot do them, and nothing installs without them:
+
+- **Remove the template's example:** delete `connect/`, `system/` and `transform/` and every
+  `bundle.json` entry that names them, so the bundle holds only `inference/`, `versions/`,
+  `bundle.json`, `marketplace.product.json`, `README.md` and the CI workflows.
+- **Name the product, letters only:** set `marketplace.product.json` `component_id` to the
+  bundle name and `component_name` to a PascalCase name of letters only (Marketplace product
+  names match `^[A-Z][A-Za-z]*$`: no digits, spaces or punctuation), such as
+  `InferencePlannerQOneDelivery`. The publish workflow looks the product up by
+  `component_name` when the repository sets no `MARKETPLACE_PRODUCT_NAME`, so the repository
+  needs no variable.
+- **Register it:** with `MARKETPLACE_API_KEY` (on Enact the agent's secret; when it is unset,
+  say an operator must set it), register that product and its `CONFIGURATION` component in
+  the same category as the existing Inference planner products ([operate-marketplace
+  §2](../operate-marketplace/SKILL.md#2-register-ontology)), and read both back. A
+  `409 CatalogConflict` means it exists: use it.
+
 Then deliver in the shared order:
 
 1. **Bundle PR:** open it and work it until CI (`validate-configuration`) and reviews are
    clean; the user merges. Never push to `main` or merge. Use
    `prismteam-ai/inference-meet-to-asana` as the example. Read its checks
    ([Reading PR checks](#reading-pr-checks)).
-2. **Publish:** `registeel` confirms the Marketplace release is `VALID`.
-3. **Subscribe:** `skarmory` creates or updates the Deploy Puller subscription with
-   `update_policy: AUTO` and reads the install back.
+2. **Publish:** the merge publishes through the repository's `marketplace.yml` workflow.
+   Follow it in Marketplace: `GET .../components/<component_id>/bundles` until the new bundle
+   is `VALID` (about 3 minutes). A `FAILED` one carries Marketplace's reason: report it.
+3. **Subscribe:** the first time, create the Deploy Puller subscription yourself with the
+   environment's shared key ([configure-deploy-product, subscribe a handed-off
+   bundle](../configure-deploy-product/SKILL.md#subscribe-a-handed-off-bundle)):
+   `update_policy: AUTO`, then start a reconcile and follow it until the install is
+   `SUCCEEDED` (5 to 10 minutes). Later merges install on their own with the next poll; start
+   a reconcile to have it sooner. Tell the person how long it takes, so the wait is expected.
 4. **Verify:** read the installed configuration back through `GET
    /inference/configurations/<name>` and compare version and content with the bundle.
 5. **Report** test-only versions you saved directly that the bundle did not install;
