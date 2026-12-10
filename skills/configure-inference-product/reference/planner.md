@@ -11,8 +11,8 @@ for the plan side.
 ## Create a plan
 
 Plan creation is Elgyem's first option ([agents/elgyem.md](../../../agents/elgyem.md)). A
-planner inference creates a plan the same way it changes one: each suggestion holds `ADDED`
-(and link) events, and nothing is written until the person approves it. Creating a plan
+planner inference creates a plan the same way it changes one: each suggestion holds plan
+events, and nothing is written until the person approves it. Creating a plan
 therefore follows the same [checks](#check-what-is-live-once-per-session),
 [dry run](#testing-a-planner) and [approval](#approving-suggestions) as any planner.
 
@@ -33,10 +33,16 @@ initiatives from last month's planning meetings") and get a yes before writing a
 
 **Write it as suggestion kinds.** Start with two or three, each with `apply: "planEvents"`:
 
-- `create_plan` (`destination: "PLAN"`): `ADDED` on the new plan
-  `<system>:plan/<plan_key>`, the values its creation event requires, and the link that
-  hangs it below the system's root plan (`has_sub_plan` on the root's `planning_plan_event`).
-  Only for a new plan.
+- `create_plan` (`destination: "PLAN"`): plans have no `ADDED` event, so a new plan is three
+  changes in one suggestion, the way planning-app seeds one:
+  - `LINK_ADDED` on the system's root plan (`PRISM:plan/all` or `SOC:plan/all`) with
+    `link: {relation: "has_sub_plan", target: "<system>:plan/<plan_key>"}`
+  - `PROFILE_CHANGED` on `<system>:plan/<plan_key>` with its `name`
+  - `STATUS_CHANGED` on it with `status: "DRAFT"`
+
+  Approving it creates the plan below the root (Inference 0.9.3 and later). The plan key is
+  lower-case letters, digits and dashes; check with `run_gremlin` that Persist holds no
+  `planning_plan` with that `plan_identifier`. Only for a new plan.
 - `add_<kind>` (`destination: "PLAN_ELEMENT"`), such as `add_goal`, `add_outcome`,
   `add_initiative`: `ADDED` on `<system>:plan/<plan_key>/<kind>/<key>` plus the events that
   set its name and first values.
@@ -45,16 +51,17 @@ initiatives from last month's planning meetings") and get a yes before writing a
 
 Before writing them, read the live schema with `describe_schema` for the labels involved:
 which event types each `planning_<kind>_event` allows, which values `ADDED` and the naming
-event require, and which relations link which kinds. Trust it over this page. If the live
-lexicon does not let Inference add a new plan (no `ADDED` on `planning_plan_event`, or no
-`has_sub_plan` relation), say so, offer to build out an existing plan instead, and hand the
-gap to `uxie`. Kinds refused for now ([Suggestion kinds for a plan](#suggestion-kinds-for-a-plan))
+event require, and which relations link which kinds. Trust it over this page. Before offering
+a new plan, check the installed Inference version (read-only Deploy installs route): below
+0.9.3 approving `create_plan` is refused, so say so and offer to build out an existing plan
+instead. If the lexicon has no `has_sub_plan` relation, hand the gap to `uxie`. Kinds refused for now ([Suggestion kinds for a plan](#suggestion-kinds-for-a-plan))
 stay refused when creating.
 
 Dry-run it on the chosen window and show the drafted plan as a short outline (plan, then
 its goals, outcomes and initiatives with the meetings or emails each cites) rather than a
 list of events. Say that nothing was written. After a real run, approve the plan suggestion
-first, then its elements, because every element names its plan. If approving an element
+first, then its elements, because every element names its plan (or put the plan's first
+elements, `ADDED` under the new plan, in the same `create_plan` suggestion). If approving an element
 returns `422 PLAN_CHANGES_INVALID`, show the `problems` and record nothing.
 
 ## Check what is live, once per session
