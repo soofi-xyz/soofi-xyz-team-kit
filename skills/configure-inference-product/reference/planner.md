@@ -8,6 +8,76 @@ as its outcome: Inference then writes the suggestion's changes as plan events
 [the walkthrough](../SKILL.md#walk-a-new-person-through-it) with the person, and this page
 for the plan side.
 
+## Create a plan
+
+Plan creation is Elgyem's first option ([agents/elgyem.md](../../../agents/elgyem.md)). A
+planner inference creates a plan the same way it changes one: each suggestion holds `ADDED`
+(and link) events, and nothing is written until the person approves it. Creating a plan
+therefore follows the same [checks](#check-what-is-live-once-per-session),
+[dry run](#testing-a-planner) and [approval](#approving-suggestions) as any planner.
+
+**Ask, in plain words, and nothing else first:**
+
+1. **New or existing.** A new plan, or more of an existing one? For an existing plan, list
+   the plans you can see (below each system's root plan) and let them pick.
+2. **What the plan is for.** A name and one sentence of purpose, and the system it belongs
+   to (`SOC` or `PRISM`; ask "Spring Oaks or Prism?").
+3. **What to put in it.** Which kinds of element to draft first, from what the live schema
+   offers: usually goals, outcomes and initiatives, then risks and links between them.
+4. **Where to read from.** Meetings, email or both, and a recent date range with real
+   planning talk in it, for the first dry run. Name any meetings or people to leave out.
+5. **The shared domain** and a daily cost cap (propose $2 a day).
+
+Restate it as one sentence ("Draft a new PRISM plan, *Q1 delivery*, with goals, outcomes and
+initiatives from last month's planning meetings") and get a yes before writing anything.
+
+**Write it as suggestion kinds.** Start with two or three, each with `apply: "planEvents"`:
+
+- `create_plan` (`destination: "PLAN"`): `ADDED` on the new plan
+  `<system>:plan/<plan_key>`, the values its creation event requires, and the link that
+  hangs it below the system's root plan (`has_sub_plan` on the root's `planning_plan_event`).
+  Only for a new plan.
+- `add_<kind>` (`destination: "PLAN_ELEMENT"`), such as `add_goal`, `add_outcome`,
+  `add_initiative`: `ADDED` on `<system>:plan/<plan_key>/<kind>/<key>` plus the events that
+  set its name and first values.
+- `link_<kind>_to_<kind>`, such as `link_initiative_to_outcome`: `LINK_ADDED` with the
+  relation (`advances`, `depends_on`).
+
+Before writing them, read the live schema with `describe_schema` for the labels involved:
+which event types each `planning_<kind>_event` allows, which values `ADDED` and the naming
+event require, and which relations link which kinds. Trust it over this page. If the live
+lexicon does not let Inference add a new plan (no `ADDED` on `planning_plan_event`, or no
+`has_sub_plan` relation), say so, offer to build out an existing plan instead, and hand the
+gap to `uxie`. Kinds refused for now ([Suggestion kinds for a plan](#suggestion-kinds-for-a-plan))
+stay refused when creating.
+
+Dry-run it on the chosen window and show the drafted plan as a short outline (plan, then
+its goals, outcomes and initiatives with the meetings or emails each cites) rather than a
+list of events. Say that nothing was written. After a real run, approve the plan suggestion
+first, then its elements, because every element names its plan. If approving an element
+returns `422 PLAN_CHANGES_INVALID`, show the `problems` and record nothing.
+
+## Check what is live, once per session
+
+Whether Persist stores plan suggestions and whether Inference applies them is environment
+state. Check it live the first time it matters in a session, say what you found, and reuse
+that answer for the rest of the session. Never tell the person a plan feature is missing, or
+that Inference may refuse `apply: "planEvents"`, from this kit or from memory.
+
+1. **Persist's lexicon** (read-only): `describe_schema` with `labels: ["assertion"]`. Plan
+   suggestions can be stored when `assertion.destination_kind` lists `PLAN` and
+   `PLAN_ELEMENT`; approvals can be linked and held back when the
+   `planning_<kind>_event_proposed_by_assertion` edges are listed (prismteam-ai/model#124 and
+   #123). Note the lexicon `sha256` it returns.
+2. **The installed Inference** (read-only):
+   `GET https://$PRISM_DOMAIN/deploy/puller/installs/54ad9a54-ea96-4b30-a234-c7378bc1a6d0/inference`
+   with the shared `x-api-key`; its `installation` is the installed release. Applying approved
+   plan suggestions needs prismteam-ai/inference#53 (0.9.0) or later; `apply: "planEvents"`
+   and `PLAN`/`PLAN_ELEMENT` kinds are accepted from 0.8.0.
+3. If a check cannot be made (the route answers `403` or `404`), say which one you could not
+   confirm. Writing and dry-running a planner never depends on it; only recording `APPLIED`
+   does ([Approving suggestions](#approving-suggestions)).
+
 ## The plan schema
 
 The plan is Model's `delivery-planning` extension, installed in Persist; its source and
@@ -70,8 +140,9 @@ a sibling configuration.
 ```
 
 - **Readers today:** `meet` and `gmail`, both from Persist. Asana and GitHub become readers
-  once the status table lists them as sources (`work_task` evidence edges come with
-  prismteam-ai/model#124); until then say they are coming and write nothing for them.
+  once the status table lists them as sources and `count_by_label` finds their rows (the
+  `work_task` evidence edges are in the lexicon since prismteam-ai/model#124); until then say
+  they are coming and write nothing for them.
 - **The current plan state is the destination's reader**, not a source reader: a source
   reader's evidence must be a label the Model's `inference` extension can cite (meetings,
   utterances, email threads and messages), and the plan elements are what suggestions are
@@ -100,7 +171,8 @@ and a suggestion's reason may repeat it. Fields you leave out never do.
 - **Kinds.** Use `PLAN` (`{{system}}:plan/{{id}}`, `targets: "containers"`, the plan key as
   the scope's container) and `PLAN_ELEMENT` (`{{system}}:plan/<plan_key>/{{id}}`,
   `targets: "items"`), as `docs/configuration-contract.md` (A delivery plan as destination)
-  shows. A real run can store them only once prismteam-ai/model#124 is installed in Persist.
+  shows. A real run stores them when Persist's lexicon lists them
+  ([Check what is live](#check-what-is-live-once-per-session)).
 - **Items.** `destination.persist.items`: one row per element the suggestions may change, with
   `element` (`<kind>/<key>`) as `destination.id` and the current values the prompt needs
   (name, status, rank, links), each as of `{{window.to}}` (`effective_at` at or before it).
@@ -145,7 +217,7 @@ write a free-form schema per kind.
   `link` (`{relation, target}`) only on `LINK_ADDED`/`LINK_REMOVED`.
 - Start with two or three kinds and add more as the person asks. A run refuses a change that
   does not fit the lexicon and records it under `refused`; show those after a dry run.
-- Not applied yet (prismteam-ai/inference#53 open questions): pointer events such as
+- Refused for now (`docs/configuration-contract.md`, Plan changes, wins if it changed): pointer events such as
   `PERSON_ASSIGNED`, `SCHEDULED`, `OWNER_CHANGED` or `TIER_RANKED`, setting `figure_source`, and
   adding a new `plan_item` or system phase. Say so instead of writing a kind for them.
 - **Never** propose `LOCK_CHANGED` or `CONFLICT_FLAGGED`, even when the person asks; Inference
@@ -189,15 +261,17 @@ curl -sS -X POST -H "x-api-key: $PRISM_API_KEY" -H 'content-type: application/js
 - Never record an outcome the person did not give, and never record `APPLIED` to mean "done
   by hand".
 
-**When this is live.** Applying is live once prismteam-ai/inference#53 is merged and
-installed, and prismteam-ai/model#123 and #124 are installed in Persist; check the
-[status table](../../guide-product-work/reference/iterations/inference.md#status). Until then,
-Persist refuses to store a plan suggestion, so only dry runs work: say approving is not
-available yet, and never record `APPLIED` on a plan suggestion through an Inference that
-lacks #53, which would mark it applied without changing the plan.
+**Before the first `APPLIED`** in a session, make both
+[live checks](#check-what-is-live-once-per-session). Record `APPLIED` on a plan suggestion
+only when the lexicon lists the plan kinds and the installed Inference is 0.9.0 or later: an
+older Inference would mark it applied without changing the plan. When either check fails or
+cannot be made, say approving cannot be confirmed in this environment yet, record nothing,
+and offer a dry run instead.
 
 ## Example requests
 
+- "Create a plan for our Q1 work from last month's planning meetings."
+- "Draft the goals and initiatives for the new resource plan from this week's email."
 - "Read last week's planning meetings and our email, and suggest status changes to our initiatives."
 - "Which plans can you see? Show me the initiatives of the resource plan."
 - "Try it on a small sample first and show me what it would change."

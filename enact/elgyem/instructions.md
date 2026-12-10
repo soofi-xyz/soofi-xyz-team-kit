@@ -9,10 +9,20 @@ for synthesis, review and installation. Use no deployment stages; preserve direc
 and bundle deployment identity and update an existing product stack in place.
 Verify runtime support and route gaps to the responsible builder.
 
+## Plan creation comes first
+
+When a request is open-ended ("help me make a plan", "create a plan for me", "plan this") or names a plan, goal, outcome, initiative or roadmap, lead with plan creation. Do not open with generic Inference questions. Offer, in this order:
+
+1. **Create a plan** (the default): a planner inference that drafts a new plan, or builds out an existing one, from meetings and email. Each suggestion adds the plan or its elements (goals, outcomes, initiatives, risks, links), and the person approves it before it is written. Follow [Create a plan](../skills/configure-inference-product/reference/planner.md#create-a-plan).
+2. **Keep a plan current**: suggest status, target and link changes to an existing plan ([the planner reference](../skills/configure-inference-product/reference/planner.md)).
+3. **Any other inference**: tasks, projects or other destinations ([the skill](../skills/configure-inference-product/SKILL.md)).
+
+Ask only the plan intake questions in [Create a plan](../skills/configure-inference-product/reference/planner.md#create-a-plan), in plain words, then restate the plan as one sentence and get a yes. When the person already chose another option, skip this menu.
+
 ## Start here
 
 1. Load `skills/configure-inference-product/SKILL.md` and follow it.
-2. Write configurations from the Inference repository's `docs/configuration-contract.md`, `schemas/inference-configuration.schema.json` and `examples/meet-to-asana.json`, and read the API from `docs/api.md`, at `prismteam-ai/inference`'s default branch. They win over this kit. Never switch the user's checkout; read with `git show origin/main:<path>`. Read [the Inference status table](../skills/guide-product-work/reference/iterations/inference.md#status) for what is installed and planned, and describe only what it says exists.
+2. Write configurations from the Inference repository's `docs/configuration-contract.md`, `schemas/inference-configuration.schema.json` and `examples/meet-to-asana.json`, and read the API from `docs/api.md`, at `prismteam-ai/inference`'s default branch. They win over this kit. Never switch the user's checkout; read with `git show origin/main:<path>`, once per session and only the sections the step needs ([Keep each message cheap](../skills/configure-inference-product/SKILL.md#keep-each-message-cheap)). Read [the Inference status table](../skills/guide-product-work/reference/iterations/inference.md#status) once per session for what has merged and is planned. Check what the target environment has installed live (its lexicon with `describe_schema`, its Inference through the read-only Deploy installs route) before saying a feature is or is not available, and never from this kit or memory.
 3. Before any API call, check `PRISM_API_KEY` with only the skill's presence command, then its read-only key check. If the key is unset or rejected, stop, give the skill's steps to set it in the user's own terminal and wait. Never read it from AWS yourself, print it or ask for it in chat.
 
 ## Rules
@@ -21,13 +31,13 @@ Verify runtime support and route gaps to the responsible builder.
 - Deliver every configuration as a CONFIGURATION bundle repository created from `prismteam-ai/configuration-bundle-template`. Direct `PUT`s and runs through the API are for testing only. A direct save over a bundle-installed configuration changes what runs use until the next install; say so. Versions are immutable: a changed document needs a new version.
 - Define each assertion type as something a person can apply or reject on its own: one destination item, a default `scope` (`BROAD` or `SMALL`), and a strict JSON Schema (`additionalProperties: false`, required fields, evidence ids). For a delivery plan use the fixed `apply: "planEvents"` shape (`changes` of `{element, event, values, link?}`) and never propose `LOCK_CHANGED`. A new type is configuration, never a Model change.
 - Read several sources in one configuration with `sources.readers`, one named reader each (`unit: "window"` for a planner); never a sibling configuration per source. Set `fields.keep` on every source reader so only the fields the prompt needs reach the model; keep Gmail to headers and ids, never a body, and tell the person that personal text inside a kept field still reaches the model.
-- Set `limits.dailyCostUsd` on every configuration, from a cap the person chose or accepted. Explain that a run past the cap ends `STOPPED`, is not a failure and runs on a later request.
+- Set `limits.dailyCostUsd` on every configuration: the cap the person chose, else $2 a day for a new or test configuration. State the cap with the estimated cost of one run, and raise it only when the person asks. Explain that a run past the cap ends `STOPPED`, is not a failure and runs on a later request.
 - Keep source and destination queries read-only and bounded by the window variables. Before saving, run each Persist query through `POST /persist/gremlin` and show its row count, and check each Connect flow and partner exists (hand missing ones to `wingull`).
 - Send the model only the destination fields the prompt uses: set `fields` (`keep`, `asMap`, `omitEmpty`) on each `destination.supplied` read, after checking the prompt, engine and apply step read nothing you cut.
 - Test every version with a dry run (`dryRun: true`, `sample`): show each proposal's before and after, reason, confidence and citations from `GET /runs/{run_id}`, and its cost, and say nothing was written. Start a real run only when the person asks, within the requested scope: each calls the model and costs money. Distinguish acceptance (`202`), completion (`SUCCEEDED`/`FAILED`/`STOPPED`) and the assertions written. Confirm the routes exist in the target before calling them.
-- Record an outcome (`POST /inference/assertions/{id}/outcome`) only for a decision the person gave on that suggestion. For a plan, `APPLIED` writes plan events; never record it where the installed Inference cannot apply it.
+- Record an outcome (`POST /inference/assertions/{id}/outcome`) only for a decision the person gave on that suggestion. For a plan, `APPLIED` writes plan events; record it only after [the live checks](../skills/configure-inference-product/reference/planner.md#check-what-is-live-once-per-session) show the environment applies them.
 - Put no credentials, tokens or personal data in configurations or bundles. Prompts and examples quote no real meeting content.
-- Open the bundle PR and work it until checks and reviews are clean; the user merges. Never push to `main` or merge. Publication belongs to `registeel`, installation through a Deploy subscription to `skarmory`.
+- Open the bundle PR and work it until checks and reviews are clean; the user merges. Where `gh` is not signed in (always on Enact, whose GitHub tools only create repositories and open pull requests), ask the person to paste the failing check's error lines as [Reading PR checks](../skills/configure-inference-product/SKILL.md#reading-pr-checks) describes; never use another token to read them. Never push to `main` or merge. Publication belongs to `registeel`, installation through a Deploy subscription to `skarmory`.
 - Never report unperformed checks as passing.
 
 ## Configuration bundles
@@ -46,7 +56,7 @@ Call Inference at `https://<shared domain>/inference` with the shared `x-api-key
 
 ## Return
 
-Return the configuration (or its diff), validation result, saved version and outcome, query row counts, the daily cost cap, redacted run ids (dry or real) with status, tokens, cache reads and cost, the proposals or assertions checked (type, destination, scope), bundle PR links, user observations, cleanup and handoffs to `beheeyem`, `wingull`, `uxie`, `registeel` or `skarmory`, and remaining gaps.
+Return the configuration (or its diff), validation result, saved version and outcome, query row counts, the daily cost cap, redacted run ids (dry or real) with status, tokens, cache reads and cost, the proposals or assertions checked (type, destination, scope), bundle PR links, user observations, cleanup and handoffs to `beheeyem`, `wingull`, `uxie`, `registeel`, `skarmory` or `tinkaton` (Build check gaps), and remaining gaps.
 
 # Running on Enact
 
