@@ -355,13 +355,18 @@ Then deliver in the shared order:
    `prismteam-ai/inference-meet-to-asana` as the example. Read its checks
    ([Reading PR checks](#reading-pr-checks)).
 2. **Publish:** the merge publishes through the repository's `marketplace.yml` workflow.
-   Follow it in Marketplace: `GET .../components/<component_id>/bundles` until the new bundle
-   is `VALID` (about 3 minutes). A `FAILED` one carries Marketplace's reason: report it.
+   Follow it in Marketplace: `GET .../components/<component_id>/bundles` until the newest
+   entry's `bundle_status` (not `status`) is `VALID`, usually 3 minutes. Check every 30 seconds
+   for up to 10 minutes; a `FAILED` one carries Marketplace's reason: report it.
 3. **Subscribe:** the first time, create the Deploy Puller subscription yourself with the
    environment's shared key ([configure-deploy-product, subscribe a handed-off
    bundle](../configure-deploy-product/SKILL.md#subscribe-a-handed-off-bundle)):
-   `update_policy: AUTO`, then start a reconcile and follow it until the install is
-   `SUCCEEDED` (5 to 10 minutes). Later merges install on their own with the next poll; start
+   `update_policy: AUTO`, then start a reconcile and follow the install with
+   `GET /deploy/puller/installs/<product_id>/<component_id>`: it is done when
+   `data.installation.installed.bundle_id` equals `data.installation.declared.bundle_id` and
+   `data.attempts[0].status` is `SUCCEEDED` (`FAILED` carries the reason). It usually takes 2 to
+   5 minutes; check every 20 seconds for up to 15. The reconcile's own `SUCCEEDED` means only
+   that the install was submitted. Confirm with `GET /inference/configurations/<name>`. Later merges install on their own with the next poll; start
    a reconcile to have it sooner. Tell the person how long it takes, so the wait is expected.
 4. **Verify:** read the installed configuration back through `GET
    /inference/configurations/<name>` and compare version and content with the bundle.
