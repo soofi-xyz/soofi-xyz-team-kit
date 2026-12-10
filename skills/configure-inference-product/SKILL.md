@@ -183,10 +183,16 @@ labels with `describe_schema` and `count_by_label` before promising one.
 | ----------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Google Meet | `meeting` → `media` → `utterance` (as `examples/meet-to-asana.json` reads them) | Utterance id, meeting, title, time, speaker, text; cites `utterance` and `meeting`   |
 | Gmail       | `email_thread` → `email_mailbox_message`, with `email` for from and to          | Message id, thread, date, subject, sender, recipients; never a body (none in Persist) |
+| Asana       | `work_task` (`provider: ASANA`) → `work_task_event`, `work_task_in_work_project` | Task identifier, system, project identifier, latest name, status, completed, time of the change; cites `work_task` |
+| GitHub      | `work_task` (`provider: GITHUB`, a pull request) → `work_task_event`, `work_task_in_work_project` (its repository) | The same fields as Asana; cites `work_task` |
 
-A source the status table does not list as in Persist (Asana and GitHub are coming) is not
-readable yet: say so, write nothing for it, and offer to add it once it lands. Add a row
-here when one lands.
+Asana and GitHub are one `work_task` label told apart by `provider`. A task's name, status
+and completion are on its `work_task_event`s: read the latest by `effective_at`, and pick the
+window by the events' `effective_at`. Never read a description or comment: events hold only
+`description_artifact_uri` and `comment_artifact_uri`, and those stay out of `fields.keep`.
+
+A source the status table does not list as in Persist is not readable yet: say so, write
+nothing for it, and offer to add it once it lands. Add a row here when one lands.
 
 ### One configuration, named readers
 

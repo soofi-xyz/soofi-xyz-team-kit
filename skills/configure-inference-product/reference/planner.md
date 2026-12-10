@@ -155,10 +155,12 @@ a sibling configuration.
 }
 ```
 
-- **Readers today:** `meet` and `gmail`, both from Persist. Asana and GitHub become readers
-  once the status table lists them as sources and `count_by_label` finds their rows (the
-  `work_task` evidence edges are in the lexicon since prismteam-ai/model#124); until then say
-  they are coming and write nothing for them.
+- **Readers today:** `meet`, `gmail`, `asana` and `github`, all from Persist
+  ([Sources you can read](../SKILL.md#sources-you-can-read)). `asana` and `github` read
+  `work_task` with its `provider`, one task per row: its identifier, system, project, latest
+  name, status and completion from its `work_task_event`s, for tasks with an event in the
+  window. They cite `work_task` (`assertion_derived_from_work_task`). Offer all four when the
+  person asks what it can read, and check each with `count_by_label` before promising it.
 - **The current plan state is the destination's reader**, not a source reader: a source
   reader's evidence must be a label the Model's `inference` extension can cite (meetings,
   utterances, email threads and messages), and the plan elements are what suggestions are
