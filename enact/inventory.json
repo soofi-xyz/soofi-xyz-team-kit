@@ -325,7 +325,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 573327,
+      "library_pinned_bytes": 577464,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1123,7 +1123,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 14069,
+      "bytes": 14579,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -1134,7 +1134,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 573327,
+      "library_pinned_bytes": 577464,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1150,9 +1150,11 @@
       ],
       "model": "sonnet",
       "needs_secrets": [
-        "PRISM_API_KEY"
+        "MARKETPLACE_API_KEY",
+        "PRISM_API_KEY",
+        "PRISM_DOMAIN"
       ],
-      "needs_secrets_source": "role: configure",
+      "needs_secrets_source": "override",
       "omitted_files": [],
       "own_skills": [],
       "readonly": false,
@@ -3762,8 +3764,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.231.0",
-  "kit_version": "0.231.0",
+  "enact_version": "1.232.0",
+  "kit_version": "0.232.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4346,25 +4348,27 @@
       ]
     },
     "configure-inference-product": {
-      "bytes": 55969,
+      "bytes": 60058,
       "files": 3,
       "flags": {
         "curl": [
-          "skills/configure-inference-product/SKILL.md:67",
-          "skills/configure-inference-product/SKILL.md:264",
-          "skills/configure-inference-product/SKILL.md:277",
-          "skills/configure-inference-product/reference/planner.md:252"
+          "skills/configure-inference-product/SKILL.md:69",
+          "skills/configure-inference-product/SKILL.md:274",
+          "skills/configure-inference-product/SKILL.md:287",
+          "skills/configure-inference-product/reference/planner.md:262"
         ],
         "gh": [
-          "skills/configure-inference-product/SKILL.md:333",
-          "skills/configure-inference-product/SKILL.md:334",
-          "skills/configure-inference-product/SKILL.md:335"
+          "skills/configure-inference-product/SKILL.md:367",
+          "skills/configure-inference-product/SKILL.md:368",
+          "skills/configure-inference-product/SKILL.md:369"
         ]
       },
       "omitted": [],
       "references": [
         "build-product-deployer",
-        "guide-product-work"
+        "configure-deploy-product",
+        "guide-product-work",
+        "operate-marketplace"
       ]
     },
     "configure-model-product": {

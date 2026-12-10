@@ -14,5 +14,13 @@
   "requires_mcp": [
     "persist"
   ],
-  "requires_mcp_reason": "agents/elgyem.md reads the live schema of a configuration's source and destination with the hosted `persist` MCP server's read-only `describe_schema` (such as the `planning_*` plan, skills/configure-inference-product/reference/planner.md) and checks its queries with `run_gremlin` and `count_by_label` (skills/configure-inference-product/SKILL.md, \"Write a configuration\"). It creates its configuration bundle repository from prismteam-ai/configuration-bundle-template with Enact's create_repository tool (docs/repositories.md, \"New repositories\"), one per session."
+  "requires_mcp_reason": "agents/elgyem.md reads the live schema of a configuration's source and destination with the hosted `persist` MCP server's read-only `describe_schema` (such as the `planning_*` plan, skills/configure-inference-product/reference/planner.md) and checks its queries with `run_gremlin` and `count_by_label` (skills/configure-inference-product/SKILL.md, \"Write a configuration\"). It creates its configuration bundle repository from prismteam-ai/configuration-bundle-template with Enact's create_repository tool (docs/repositories.md, \"New repositories\"), one per session.",
+  "needs_secrets": [
+    "PRISM_API_KEY",
+    "PRISM_DOMAIN",
+    "MARKETPLACE_API_KEY"
+  ],
+  "appendix": [
+    "**Environment secrets.** `PRISM_DOMAIN` (the shared domain, such as `soofi-safavi.account.prismteam.ai`) and `MARKETPLACE_API_KEY` (to register a new bundle repository's product in Prism Marketplace) are this agent's Enact secrets, set by an operator. When one is unset, say that an operator must set it (`PUT /enact/agents/elgyem/secrets/<NAME>`); never ask the person for the domain or a key."
+  ]
 }
