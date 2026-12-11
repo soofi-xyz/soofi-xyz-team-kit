@@ -2,7 +2,17 @@
   "channels": [
     "direct"
   ],
-  "description": "Inference configurer. Write, test and bundle inference-1 configurations on an existing Inference deployment: source and destination readers (Persist Gremlin, Connect flows and lookups), model, prompt and typed assertion types with JSON Schemas; save, run and check assertions through the API, and deliver through a configuration bundle. Use Beheeyem for implementation or service defects.",
+  "create_repositories": {
+    "max": 1,
+    "permissions": {
+      "contents": "write",
+      "pull_requests": "write"
+    },
+    "templates": [
+      "prismteam-ai/configuration-bundle-template"
+    ]
+  },
+  "description": "Inference configurer. Start here to create a delivery plan: drafts a new plan or builds out an existing one (goals, outcomes, initiatives, risks, links) from meetings and email as suggestions a person approves. Also writes, tests and bundles other inference-1 configurations: Persist and Connect readers, model, prompt and typed assertion types; runs them through the API and delivers a configuration bundle. Use Beheeyem for service defects.",
   "hosts": [],
   "library_skills": [
     {
@@ -27,11 +37,11 @@
     },
     {
       "name": "configure-inference-product",
-      "version": "1.0.0-sha256-20807651ee24dab1"
+      "version": "1.0.0-sha256-42d97c4561693ef5"
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-6bc21da3aac7b023"
+      "version": "1.0.0-sha256-7a786e091ed11259"
     },
     {
       "name": "operate-marketplace",
@@ -42,6 +52,9 @@
     "max_cost_usd": 10,
     "max_turns": 100
   },
+  "mcp_servers": [
+    "persist"
+  ],
   "model": "sonnet",
   "name": "elgyem",
   "repositories": [],
@@ -53,7 +66,9 @@
     }
   },
   "secrets": [
-    "PRISM_API_KEY"
+    "MARKETPLACE_API_KEY",
+    "PRISM_API_KEY",
+    "PRISM_DOMAIN"
   ],
-  "version": "1.225.2"
+  "version": "1.233.1"
 }

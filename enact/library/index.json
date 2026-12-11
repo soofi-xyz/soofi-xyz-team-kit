@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.225.2",
+  "kit_version": "0.233.1",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -363,12 +363,12 @@
       "version": "1.0.0-sha256-0fb8850b217a9657"
     },
     "build-persist-service": {
-      "bytes": 284256,
-      "digest": "sha256:a76fbe60d1041279341749c46b91c35e7791cc664f5bf9e0648e55fa82d7ddee",
-      "encoded_bytes": 294689,
+      "bytes": 279286,
+      "digest": "sha256:4ccb9d222f41e4ebefbe85f7dba8ad78e675a40e74d8857dda36453a5bc9be59",
+      "encoded_bytes": 289551,
       "files": 10,
       "reason": "used by 6 packaged agents",
-      "stored_bytes": 289434,
+      "stored_bytes": 284380,
       "used_by": [
         "bronzong",
         "bronzor",
@@ -377,7 +377,7 @@
         "silvally",
         "uxie"
       ],
-      "version": "1.0.0-sha256-7df2e314da2d450a"
+      "version": "1.0.0-sha256-58070ecc3e333508"
     },
     "build-product-deployer": {
       "bytes": 61406,
@@ -735,17 +735,17 @@
       "version": "1.0.0-sha256-172c09d5e0815fca"
     },
     "configure-inference-product": {
-      "bytes": 10175,
-      "digest": "sha256:e4673ba809efeb2f04621c707040922bcb2bf3a9a5b90df7fd775eef7207b80c",
-      "encoded_bytes": 11145,
-      "files": 1,
+      "bytes": 61501,
+      "digest": "sha256:c7fc9283b07aadf94cab1c5a471fc246b16d84fbce2cb02531dbb3b292d52b24",
+      "encoded_bytes": 65821,
+      "files": 3,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 10884,
+      "stored_bytes": 63649,
       "used_by": [
         "beheeyem",
         "elgyem"
       ],
-      "version": "1.0.0-sha256-20807651ee24dab1"
+      "version": "1.0.0-sha256-42d97c4561693ef5"
     },
     "configure-model-product": {
       "bytes": 108863,
@@ -763,18 +763,18 @@
       "version": "1.0.0-sha256-4e6f5c3e1510a7bf"
     },
     "configure-persist-product": {
-      "bytes": 82186,
-      "digest": "sha256:b02f8053d1e141666bfbf5c3b632408aabd38f938914de78c3f9a4a13a4301a0",
-      "encoded_bytes": 88156,
+      "bytes": 82221,
+      "digest": "sha256:664ac00c939b1aa385aec2223bdff22ccb95f353aaee121bf280d7d09bae3b3b",
+      "encoded_bytes": 88191,
       "files": 11,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 85246,
+      "stored_bytes": 85281,
       "used_by": [
         "bronzong",
         "bronzor",
         "uxie"
       ],
-      "version": "1.0.0-sha256-a25ff8f52aceaf26"
+      "version": "1.0.0-sha256-945420054c8d5726"
     },
     "configure-report-product": {
       "bytes": 11000,
@@ -858,12 +858,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 295556,
-      "digest": "sha256:6af1380ea7fc02d14af6152c5e0572e0072738d335c6676670002a2c4302608e",
-      "encoded_bytes": 311429,
+      "bytes": 298827,
+      "digest": "sha256:6b124e4c5c672db4a7bb1f37e502bad33dfa62800e89c33ab2446968cf3c8933",
+      "encoded_bytes": 314730,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 302716,
+      "stored_bytes": 305999,
       "used_by": [
         "aegislash",
         "arceus",
@@ -907,7 +907,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-6bc21da3aac7b023"
+      "version": "1.0.0-sha256-7a786e091ed11259"
     },
     "integrate-ci-cd": {
       "bytes": 6805,

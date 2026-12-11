@@ -73,6 +73,7 @@ jobs:
           python3 -m py_compile scripts/test-enact-packaging.py
           node --check scripts/sync-enact-agents.mjs
           node --check skills/configure-console-product/scripts/edit-turn.mjs
+          node --check skills/configure-inference-product/scripts/compare-versions.mjs
 
       - name: Install Oracle runtime dependencies
         # `cd` (not `npm ci --prefix`): some npm releases (observed on 11.13.0)
@@ -91,6 +92,9 @@ jobs:
 
       - name: Test Console Edit Mode turn gate
         run: node --test scripts/test-console-edit-turn.mjs
+
+      - name: Test Inference version comparison
+        run: node --test scripts/test-inference-compare-versions.mjs
 
       - name: Check Enact test data
         run: node scripts/run-enact-tests.mjs --dry-run
