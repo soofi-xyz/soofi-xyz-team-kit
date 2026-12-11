@@ -24,6 +24,9 @@ HOUR_CAPACITIES = {
     ).items()
 }
 SELECTED_HOURS = tuple(sorted(HOUR_CAPACITIES))
+# Backup campaigns: rows sit under window=fixed (legal only in their hour) or
+# window=flex (dialable in every later staffed hour of the lane until it closes).
+CALL_WINDOWS = frozenset({"fixed", "flex"})
 LOCAL_DIALTIME_HOURS = frozenset(range(8, 21))
 PROHIBITED_PHONE_AREA_CODES = frozenset({"787", "939"})
 ROOT = Path(f"/var/tmp/normal-daily-live-primary-zip-{RUN_ID}")
@@ -135,17 +138,24 @@ for group in ("daily",):
         )
         if not hour_match or not priority_match:
             raise RuntimeError(f"missing hour/priority partition: {path}")
+        window_match = re.search(r"(?:^|/)window=([^/]+)(?:/|$)", str(path))
+        window = window_match.group(1) if window_match else None
+        if window is not None and window not in CALL_WINDOWS:
+            raise RuntimeError(f"unknown call window {window!r}: {path}")
         indexed_files.append(
             (
                 int(hour_match.group(1)),
                 int(priority_match.group(1)),
+                window or "",
                 str(path),
                 path,
             )
         )
     if not indexed_files:
         raise RuntimeError(f"no Solver output files found for {group}")
-    for hour, priority, _, path in sorted(indexed_files):
+    if len({bool(window) for _, _, window, _, _ in indexed_files}) != 1:
+        raise RuntimeError(f"{group} mixes window= and plain partitions")
+    for hour, priority, window, _, path in sorted(indexed_files):
         if hour not in SELECTED_HOURS:
             raise RuntimeError(f"unexpected Solver hour {hour}")
         with path.open(newline="", encoding="utf-8") as handle:
@@ -166,6 +176,7 @@ for group in ("daily",):
                         "group": group,
                         "source_hour": hour,
                         "source_priority": priority,
+                        "window": window or None,
                         "source_file": str(
                             path.relative_to(SOURCE_DIR / group)
                         ),
@@ -319,6 +330,7 @@ audit_fields = [
     "debt_id",
     "source_hour",
     "source_priority",
+    "window",
     "source_global_ordinal",
     "source_file",
     "source_file_ordinal",
@@ -375,6 +387,10 @@ for group in ("daily",):
                 classification = "excluded_unmapped_live_primary_zip"
             elif not legal_hours:
                 classification = "excluded_no_legal_hours"
+            elif record["window"] == "flex" and not {
+                hour for hour in SELECTED_HOURS if hour >= record["source_hour"]
+            } <= legal_hours:
+                classification = "excluded_flex_window_not_legal"
             elif record["source_hour"] in legal_hours:
                 classification = (
                     "unchanged"
@@ -493,6 +509,7 @@ for group in ("daily",):
                 "debt_id": record["debt_id"],
                 "source_hour": record["source_hour"],
                 "source_priority": record["source_priority"],
+                "window": record["window"] or "",
                 "source_global_ordinal": record["global_ordinal"],
                 "source_file": record["source_file"],
                 "source_file_ordinal": record["source_file_ordinal"],
@@ -542,19 +559,22 @@ for group in ("daily",):
         key = (
             record["destination_hour"],
             record["destination_priority"],
+            record["window"] or "",
         )
         partitions[key].append((record["global_ordinal"], row))
         destination_counts[key] += 1
     output_files = []
-    for (hour, priority), rows in sorted(partitions.items()):
+    for (hour, priority, window), rows in sorted(partitions.items()):
         output_path = (
             OUTPUT_DIR
             / group
             / "scheduled_calls"
             / f"hour={hour}"
             / f"priority={priority}"
-            / "part-00000.csv"
         )
+        if window:
+            output_path = output_path / f"window={window}"
+        output_path = output_path / "part-00000.csv"
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with output_path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle, lineterminator="\n")
@@ -570,7 +590,7 @@ for group in ("daily",):
     destination_hour_counts = {
         str(hour): sum(
             count
-            for (candidate_hour, _), count in destination_counts.items()
+            for (candidate_hour, _, _), count in destination_counts.items()
             if candidate_hour == hour
         )
         for hour in SELECTED_HOURS
@@ -613,10 +633,8 @@ for group in ("daily",):
             for (hour, priority), count in sorted(source_counts.items())
         },
         "destination_counts_by_hour_priority": {
-            f"{hour}:{priority}": count
-            for (hour, priority), count in sorted(
-                destination_counts.items()
-            )
+            ":".join(str(part) for part in key if part != ""): count
+            for key, count in sorted(destination_counts.items())
         },
         "destination_counts_by_hour": destination_hour_counts,
         "output_files": output_files,
@@ -687,6 +705,11 @@ manifest = {
             "as deterministic tie-breaker"
         ),
         "priority_preserved": True,
+        "call_window_preserved": True,
+        "flex_rows": (
+            "kept only when legal in their hour and every later lane hour; "
+            "otherwise excluded, never rescheduled"
+        ),
         "hour_capacities_enforced": True,
     },
     "groups": group_summaries,

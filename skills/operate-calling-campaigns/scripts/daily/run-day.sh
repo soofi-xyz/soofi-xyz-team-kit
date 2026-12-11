@@ -26,7 +26,7 @@ log "SCRUB_DONE $(grep '^{"counts' "$D/scrub.log" | python3 -c 'import sys,json;
 # 2. Solver: graph_catalog, four lane campaigns, explicit hours. No offshore split.
 if [ -s "$D/solver.txt" ] && [ "${NEW_SOLVER:-0}" != 1 ]; then N=$(cat "$D/solver.txt"); log "SOLVER_REUSE $N"; else
   N=normal-daily-graph-catalog-$(date -u +%Y%m%dT%H%M%SZ); echo "$N" > "$D/solver.txt"
-  IN="{\"input_s3_uri\": \"$MB/live-interprose-scrub/solver-input/parts/results/\", \"enrichment_source\": \"graph_catalog\", \"payfail_autodetect\": true, \"enable_score_tiers\": true, \"tier_size\": 15000, \"selected_day_of_week\": \"$DAY\", \"schedule_hours\": $HOURS_JSON, \"enable_phone_rotation\": false, \"enable_coverage_pools\": false, \"enable_lane_campaigns\": true}"
+  IN="{\"input_s3_uri\": \"$MB/live-interprose-scrub/solver-input/parts/results/\", \"enrichment_source\": \"graph_catalog\", \"payfail_autodetect\": true, \"enable_score_tiers\": true, \"tier_size\": 15000, \"selected_day_of_week\": \"$DAY\", \"schedule_hours\": $HOURS_JSON, \"enable_phone_rotation\": false, \"enable_coverage_pools\": false, \"enable_lane_campaigns\": true$([ "${ENABLE_BACKUP_CAMPAIGNS:-0}" = 1 ] && echo ', "enable_backup_campaigns": true' || true)}"
   echo "$IN" > "$D/solver-input.json"
   aws stepfunctions start-execution --state-machine-arn $SM --name "$N" --input "$IN" --query executionArn --output text > /dev/null
   log "SOLVER_STARTED $N"
@@ -125,5 +125,12 @@ for l in $LANES; do
   diff -r "$D/final-$l" "$D/verify/lanes/$l/scheduled_calls" >/dev/null && log "IDENTICAL $l rows=$(find "$D/final-$l" -name '*.csv' -exec cat {} + | wc -l | tr -d ' ')" || { log "MISMATCH $l"; exit 1; }
 done
 [ -z "$(aws s3 ls "$ROOT/scheduled_calls/" 2>/dev/null)" ] || { log "ROOT_SCHEDULED_CALLS_NOT_EMPTY"; exit 1; }
+if grep -q enable_backup_campaigns "$D/solver-input.json" 2>/dev/null; then
+  for l in $LANES; do
+    W=$(find "$D/verify/lanes/$l/scheduled_calls" -name '*.csv' 2>/dev/null | python3 -c 'import sys,re,collections;c=collections.Counter(re.search(r"/window=(fixed|flex)/",p).group(1) if re.search(r"/window=(fixed|flex)/",p) else "MISSING" for p in sys.stdin.read().split());print(dict(c))')
+    case "$W" in *MISSING*) log "WINDOW_MISSING $l $W"; exit 1;; esac
+    log "WINDOWS $l files $W"
+  done
+fi
 log "STAGED $ROOT"
 echo "Integrate ONLY after explicit approval:  $HERE/start-integrate.sh $D"

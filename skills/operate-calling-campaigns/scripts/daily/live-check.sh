@@ -1,8 +1,8 @@
 #!/bin/bash
 # live-check.sh <dir> <lookback YYYY-MM-DD>: live Interprose check of the scheduled rows in <dir>/today.tsv
 # (debt, phone10, hour, lane; tab-separated). Writes <dir>/fast-remove.csv (debt, phone, reasons).
-# Removes a debt for: account not single/active/ACT/positive balance, account DNC, worklist 1151, phone not on
-# the debt or unsafe anywhere in SPRING, 7+ outbound calls since lookback, DC/MA >=2, WA >=3, and for the
+# Removes a debt for: account not single/active/ACT/positive balance, account DNC, worklist 1151, phone neither on
+# the debt nor on another debt in its account bundle, or unsafe anywhere in SPRING, 7+ outbound calls since lookback, DC/MA >=2, WA >=3, and for the
 # india (offshore) lane a PRIMARY state in NV/CT/NC/MN/MD/IL. Lookback = business date minus 6 days.
 set -euo pipefail
 export AWS_PROFILE="${AWS_PROFILE:?set AWS_PROFILE to the verified prod profile}" AWS_REGION=us-east-2 PATH=$HOME/.local/bin:/opt/homebrew/opt/libpq/bin:$PATH
@@ -36,6 +36,11 @@ unsafe AS (
   FROM public.demographic_phone dp
   WHERE dp.customer_id='SPRING' AND (dp.phone_number IN (SELECT phone FROM p) OR dp.phone_number IN (SELECT '1'||phone FROM p))),
 same AS (SELECT t.debt, t.phone, count(u.*) m, count(u.*) FILTER (WHERE u.bad) b FROM t LEFT JOIN unsafe u ON u.debt_id=t.debt::bigint AND u.phone=t.phone GROUP BY 1,2),
+bundle AS (
+  SELECT t.debt, t.phone, count(u.*) m, count(u.*) FILTER (WHERE u.bad) b FROM t
+  JOIN spring.account own ON own.debt_id=t.debt::bigint AND own.customer_id='SPRING' AND own.bundle_id IS NOT NULL
+  JOIN spring.account mate ON mate.bundle_id=own.bundle_id AND mate.customer_id='SPRING' AND mate.debt_id<>own.debt_id
+  JOIN unsafe u ON u.debt_id=mate.debt_id AND u.phone=t.phone GROUP BY 1,2),
 glob AS (SELECT phone, count(*) b FROM unsafe WHERE bad GROUP BY 1)
 SELECT t.debt, t.phone, concat_ws(',',
   CASE WHEN coalesce(acct.n,0)<>1 THEN 'account_rows_'||coalesce(acct.n,0) END,
@@ -44,15 +49,17 @@ SELECT t.debt, t.phone, concat_ws(',',
   CASE WHEN acct.isact IS NOT TRUE THEN 'non_ACT:'||coalesce(acct.st,'NULL') END,
   CASE WHEN acct.dnc THEN 'account_dnc' END,
   CASE WHEN acct.wl THEN 'worklist_1151' END,
-  CASE WHEN same.m=0 THEN 'phone_not_on_debt' END,
+  CASE WHEN same.m=0 AND coalesce(bundle.m,0)=0 THEN 'phone_not_on_debt_or_bundle' END,
   CASE WHEN same.b>0 THEN 'phone_unsafe_same_debt' END,
+  CASE WHEN bundle.b>0 THEN 'phone_unsafe_bundle' END,
   CASE WHEN glob.b>0 THEN 'phone_unsafe_any_spring_debt' END,
   CASE WHEN state.s IN ('DC','MA') AND coalesce(calls.c,0)>=2 THEN 'state_weekly_cap_'||state.s END,
   CASE WHEN state.s='WA' AND coalesce(calls.c,0)>=3 THEN 'state_weekly_cap_WA' END,
   CASE WHEN coalesce(calls.c,0)>=7 THEN 'seven_in_seven' END,
   CASE WHEN t.lane='india' AND state.s IN ('NV','CT','NC','MN','MD','IL') THEN 'offshore_excluded_state_'||state.s END)
 FROM t LEFT JOIN acct ON acct.debt_id=t.debt::bigint LEFT JOIN calls ON calls.debt_id=t.debt::bigint LEFT JOIN state ON state.debt_id=t.debt::bigint
- LEFT JOIN same ON same.debt=t.debt AND same.phone=t.phone LEFT JOIN glob ON glob.phone=t.phone;
+ LEFT JOIN same ON same.debt=t.debt AND same.phone=t.phone LEFT JOIN bundle ON bundle.debt=t.debt AND bundle.phone=t.phone
+ LEFT JOIN glob ON glob.phone=t.phone;
 COMMIT;
 SELECT 'REMOVE', reasons, count(*) FROM out WHERE reasons<>'' GROUP BY 2 ORDER BY 3 DESC;
 SELECT 'KEEP', count(*) FROM out WHERE reasons='';

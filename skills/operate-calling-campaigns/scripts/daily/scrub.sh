@@ -161,9 +161,16 @@ CREATE TEMP TABLE eligible_audience(
 ) ON COMMIT PRESERVE ROWS;
 CREATE INDEX eligible_audience_phone_idx
   ON eligible_audience(phone_norm);
+CREATE TEMP TABLE audit_bundle_mates(
+  debt_identifier text NOT NULL,
+  mate_debt_id bigint NOT NULL
+) ON COMMIT PRESERVE ROWS;
+CREATE INDEX audit_bundle_mates_idx ON audit_bundle_mates(debt_identifier);
 CREATE TEMP TABLE audit_pair_matches(
   debt_identifier text NOT NULL,
   phone_norm text NOT NULL,
+  match_source text NOT NULL,
+  matched_debt_id bigint,
   demographic_phone_id bigint,
   status text,
   active boolean,
@@ -190,6 +197,8 @@ CREATE TEMP TABLE audit_phone_decisions(
   phone_norm text NOT NULL,
   matched_same_debt_rows integer,
   unsafe_same_debt_rows integer,
+  matched_bundle_rows integer,
+  unsafe_bundle_rows integer,
   globally_unsafe_rows integer,
   same_debt_statuses text,
   globally_unsafe_statuses text,
@@ -298,6 +307,8 @@ INSERT INTO audit_pair_matches
 SELECT DISTINCT
   audience.debt_identifier,
   audience.phone_norm,
+  'same_debt',
+  phone.debt_id,
   phone.demographic_phone_id,
   phone.status,
   phone.active,
@@ -310,6 +321,7 @@ FROM (
 JOIN LATERAL (
   SELECT
     dp.demographic_phone_id,
+    dp.debt_id,
     dp.phone_number,
     dp.status,
     dp.active,
@@ -338,6 +350,80 @@ JOIN eligible_audience audience
 ) = audience.phone_norm;
 ANALYZE audit_pair_matches;
 \echo STAGE audit_pair_matches COMPLETE
+
+-- A phone not on its own debt is still callable when it is on another debt in the same account bundle.
+\echo STAGE audit_bundle_matches START
+INSERT INTO audit_bundle_mates(debt_identifier, mate_debt_id)
+SELECT DISTINCT unmatched.debt_identifier, mate.debt_id
+FROM (
+  SELECT DISTINCT audience.debt_identifier
+  FROM eligible_audience audience
+  WHERE NOT EXISTS (
+    SELECT 1 FROM audit_pair_matches m
+    WHERE m.debt_identifier = audience.debt_identifier
+      AND m.phone_norm = audience.phone_norm
+  )
+) unmatched
+JOIN spring.account own
+  ON own.debt_id =
+    CASE
+      WHEN unmatched.debt_identifier ~ '^[0-9]+$'
+        THEN unmatched.debt_identifier::bigint
+      ELSE NULL
+    END
+ AND own.customer_id = 'SPRING'
+ AND own.bundle_id IS NOT NULL
+JOIN spring.account mate
+  ON mate.bundle_id = own.bundle_id
+ AND mate.customer_id = 'SPRING'
+ AND mate.debt_id <> own.debt_id;
+ANALYZE audit_bundle_mates;
+
+INSERT INTO audit_pair_matches
+SELECT DISTINCT
+  audience.debt_identifier,
+  audience.phone_norm,
+  'bundle',
+  phone.debt_id,
+  phone.demographic_phone_id,
+  phone.status,
+  phone.active,
+  phone.no_contact,
+  phone.last_update
+FROM eligible_audience audience
+JOIN audit_bundle_mates mates
+  ON mates.debt_identifier = audience.debt_identifier
+JOIN LATERAL (
+  SELECT
+    dp.demographic_phone_id,
+    dp.debt_id,
+    dp.phone_number,
+    dp.status,
+    dp.active,
+    dp.no_contact,
+    dp.last_update
+  FROM public.demographic_phone dp
+  WHERE dp.debt_id = mates.mate_debt_id
+    AND dp.customer_id = 'SPRING'
+) phone ON true
+WHERE NOT EXISTS (
+    SELECT 1 FROM audit_pair_matches m
+    WHERE m.debt_identifier = audience.debt_identifier
+      AND m.phone_norm = audience.phone_norm
+      AND m.match_source = 'same_debt'
+  )
+  AND (
+    CASE
+      WHEN length(regexp_replace(coalesce(phone.phone_number, ''), '[^0-9]', '', 'g')) = 10
+        THEN regexp_replace(coalesce(phone.phone_number, ''), '[^0-9]', '', 'g')
+      WHEN length(regexp_replace(coalesce(phone.phone_number, ''), '[^0-9]', '', 'g')) = 11
+        AND left(regexp_replace(coalesce(phone.phone_number, ''), '[^0-9]', '', 'g'), 1) = '1'
+        THEN right(regexp_replace(coalesce(phone.phone_number, ''), '[^0-9]', '', 'g'), 10)
+      ELSE ''
+    END
+  ) = audience.phone_norm;
+ANALYZE audit_pair_matches;
+\echo STAGE audit_bundle_matches COMPLETE
 
 \echo STAGE audit_unique_phones START
 INSERT INTO audit_unique_phones(phone_norm)
@@ -421,24 +507,30 @@ SELECT
   audience.phone_norm,
   coalesce(pair_summary.matched_rows, 0) AS matched_same_debt_rows,
   coalesce(pair_summary.unsafe_rows, 0) AS unsafe_same_debt_rows,
+  coalesce(pair_summary.matched_bundle_rows, 0) AS matched_bundle_rows,
+  coalesce(pair_summary.unsafe_bundle_rows, 0) AS unsafe_bundle_rows,
   coalesce(global_summary.unsafe_rows, 0) AS globally_unsafe_rows,
   pair_summary.statuses AS same_debt_statuses,
   global_summary.statuses AS globally_unsafe_statuses,
   concat_ws(
     ',',
     CASE WHEN coalesce(pair_summary.matched_rows, 0) = 0
-      THEN 'unmatched_same_debt_phone' END,
+      AND coalesce(pair_summary.matched_bundle_rows, 0) = 0
+      THEN 'unmatched_debt_and_bundle_phone' END,
     CASE WHEN coalesce(pair_summary.unsafe_rows, 0) > 0
       THEN 'unsafe_same_debt_phone_record' END,
+    CASE WHEN coalesce(pair_summary.unsafe_bundle_rows, 0) > 0
+      THEN 'unsafe_bundle_phone_record' END,
     CASE WHEN coalesce(global_summary.unsafe_rows, 0) > 0
       THEN 'globally_unsafe_phone' END
   ) AS reasons
 FROM eligible_audience audience
 LEFT JOIN LATERAL (
   SELECT
-    count(*)::integer AS matched_rows,
+    count(*) FILTER (WHERE m.match_source = 'same_debt')::integer AS matched_rows,
+    count(*) FILTER (WHERE m.match_source = 'bundle')::integer AS matched_bundle_rows,
     count(*) FILTER (
-      WHERE
+      WHERE m.match_source = 'bundle' AND (
         regexp_replace(
           upper(btrim(coalesce(m.status, ''))),
           '[^A-Z0-9]+', '_', 'g'
@@ -453,10 +545,29 @@ LEFT JOIN LATERAL (
         )
         OR m.no_contact IS DISTINCT FROM FALSE
         OR m.active IS NOT TRUE
+      )
+    )::integer AS unsafe_bundle_rows,
+    count(*) FILTER (
+      WHERE m.match_source = 'same_debt' AND (
+        regexp_replace(
+          upper(btrim(coalesce(m.status, ''))),
+          '[^A-Z0-9]+', '_', 'g'
+        ) IN (
+          'BAD', 'BAD_NUMBER',
+          'INVALID', 'INVALID_NUMBER',
+          'WRONG', 'WRONG_NUMBER',
+          'REASSIGNED', 'CONSUMER_BLOCKED',
+          'DNC', 'DO_NOT_CALL', 'DO_NOT_CONTACT', 'NO_CONTACT',
+          'INACTIVE', 'NOT_ACTIVE',
+          'DISCONNECTED', 'DISCONNECTED_NUMBER'
+        )
+        OR m.no_contact IS DISTINCT FROM FALSE
+        OR m.active IS NOT TRUE
+      )
     )::integer AS unsafe_rows,
     string_agg(
-      DISTINCT coalesce(m.status, '<NULL>'),
-      ',' ORDER BY coalesce(m.status, '<NULL>')
+      DISTINCT m.match_source || ':' || coalesce(m.status, '<NULL>'),
+      ','
     ) AS statuses
   FROM audit_pair_matches m
   WHERE m.debt_identifier = audience.debt_identifier
@@ -478,8 +589,8 @@ ANALYZE audit_phone_decisions;
 \copy (SELECT debt_identifier FROM eligible_accounts ORDER BY debt_identifier) TO '__ROOT__/eligible-account-debts.txt';
 \copy (SELECT debt_identifier, phone_norm FROM audit_phone_decisions WHERE reasons = '' ORDER BY debt_identifier, phone_norm) TO '__ROOT__/eligible-pairs.tsv' WITH (FORMAT csv, DELIMITER E'\t');
 \copy (SELECT debt_identifier, account_rows, min_currentbal, max_currentbal, all_active, all_act, own_do_not_call, any_bundle_do_not_call, consumer_do_not_call, worklist_id, cease_and_desist, status_codes, reasons FROM audit_account WHERE reasons <> '' ORDER BY debt_identifier) TO '__ROOT__/audit/account-exclusions.csv' WITH (FORMAT csv, HEADER true);
-\copy (SELECT debt_identifier, phone_norm, matched_same_debt_rows, unsafe_same_debt_rows, globally_unsafe_rows, same_debt_statuses, globally_unsafe_statuses, reasons FROM audit_phone_decisions WHERE reasons <> '' ORDER BY debt_identifier, phone_norm) TO '__ROOT__/audit/phone-exclusions.csv' WITH (FORMAT csv, HEADER true);
-\copy (SELECT debt_identifier, phone_norm, demographic_phone_id, status, active, no_contact, last_update FROM audit_pair_matches WHERE regexp_replace(upper(btrim(coalesce(status, ''))), '[^A-Z0-9]+', '_', 'g') IN ('BAD','BAD_NUMBER','INVALID','INVALID_NUMBER','WRONG','WRONG_NUMBER','REASSIGNED','CONSUMER_BLOCKED','DNC','DO_NOT_CALL','DO_NOT_CONTACT','NO_CONTACT','INACTIVE','NOT_ACTIVE','DISCONNECTED','DISCONNECTED_NUMBER') OR no_contact IS DISTINCT FROM FALSE OR active IS NOT TRUE ORDER BY debt_identifier, phone_norm, last_update DESC NULLS LAST) TO '__ROOT__/audit/unsafe-same-debt-phone-records.csv' WITH (FORMAT csv, HEADER true);
+\copy (SELECT debt_identifier, phone_norm, matched_same_debt_rows, unsafe_same_debt_rows, matched_bundle_rows, unsafe_bundle_rows, globally_unsafe_rows, same_debt_statuses, globally_unsafe_statuses, reasons FROM audit_phone_decisions WHERE reasons <> '' ORDER BY debt_identifier, phone_norm) TO '__ROOT__/audit/phone-exclusions.csv' WITH (FORMAT csv, HEADER true);
+\copy (SELECT debt_identifier, phone_norm, match_source, matched_debt_id, demographic_phone_id, status, active, no_contact, last_update FROM audit_pair_matches WHERE regexp_replace(upper(btrim(coalesce(status, ''))), '[^A-Z0-9]+', '_', 'g') IN ('BAD','BAD_NUMBER','INVALID','INVALID_NUMBER','WRONG','WRONG_NUMBER','REASSIGNED','CONSUMER_BLOCKED','DNC','DO_NOT_CALL','DO_NOT_CONTACT','NO_CONTACT','INACTIVE','NOT_ACTIVE','DISCONNECTED','DISCONNECTED_NUMBER') OR no_contact IS DISTINCT FROM FALSE OR active IS NOT TRUE ORDER BY debt_identifier, phone_norm, last_update DESC NULLS LAST) TO '__ROOT__/audit/unsafe-matched-phone-records.csv' WITH (FORMAT csv, HEADER true);
 \copy (SELECT phone_norm, demographic_phone_id, debt_id, status, active, no_contact, last_update FROM audit_global_unsafe ORDER BY phone_norm, debt_id, last_update DESC NULLS LAST) TO '__ROOT__/audit/global-unsafe-phone-records.csv' WITH (FORMAT csv, HEADER true);
 \copy (SELECT transaction_timestamp() AT TIME ZONE 'UTC' AS transaction_timestamp_utc, txid_current_snapshot()::text AS postgres_snapshot_id, current_setting('transaction_isolation') AS transaction_isolation, current_setting('transaction_read_only') AS transaction_read_only, 0::integer AS persistent_mutation_count, (SELECT count(*) FROM audit_debts) AS audience_debts, (SELECT count(*) FROM audit_audience) AS audience_pairs) TO '__ROOT__/audit/interprose-transaction.csv' WITH (FORMAT csv, HEADER true);
 \copy (SELECT status_codes, count(*) AS debts FROM audit_account GROUP BY status_codes ORDER BY count(*) DESC, status_codes) TO '__ROOT__/audit/account-status-counts.csv' WITH (FORMAT csv, HEADER true);
@@ -711,7 +822,7 @@ for audit_path in sorted(glob.glob(f"{root}/audit/*.csv")):
 
 summary = {
     "status": "PASS",
-    "audit_version": "normal-daily-calling-live-interprose-clean/v1",
+    "audit_version": "normal-daily-calling-live-interprose-clean/v2",
     "created_at_utc": datetime.now(timezone.utc).isoformat(),
     "business_date": os.environ["BUSINESS_DATE"],
     "source": {
@@ -752,10 +863,11 @@ summary = {
             "and every other non-ACT status"
         ),
         "phone_required": (
-            "valid normalized 10 digits; at least one same-debt "
-            "customer_id=SPRING public.demographic_phone match; "
+            "valid normalized 10 digits; at least one customer_id=SPRING "
+            "public.demographic_phone match on the same debt or, failing "
+            "that, on another debt in the same spring.account bundle_id; "
             "active=true; no_contact=false; remove the phone if any "
-            "same-debt or global SPRING row is unsafe"
+            "same-debt, bundle or global SPRING row is unsafe"
         ),
         "blocked_phone_statuses_canonicalized": [
             "BAD", "BAD_NUMBER", "INVALID", "INVALID_NUMBER",

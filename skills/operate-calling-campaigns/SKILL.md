@@ -214,10 +214,11 @@ Retain a debt only when:
 - exactly one current SPRING account exists;
 - account `active=true`, `debt_status_code=ACT`, `currentbal>0`;
 - `do_not_call` is not true;
-- at least one supplied phone same-debt matches a current
-  `demographic_phone` row;
+- at least one supplied phone matches a current `demographic_phone` row on
+  the same debt or, failing that, on another debt in the same account bundle
+  (`spring.account.bundle_id`);
 - phone is valid US 10 digits, `active=true`, and `no_contact=false`;
-- no same-debt or global SPRING record marks the number bad, invalid, wrong,
+- no same-debt, bundle or global SPRING record marks the number bad, invalid, wrong,
   reassigned, consumer-blocked, DNC, do-not-call, do-not-contact, inactive,
   not-active, or disconnected.
 

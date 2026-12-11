@@ -12,7 +12,7 @@ B=s3://filterstack-outputbucket7114eb27-iy8s5yb537tj
 FID=${FA##*:}
 # The Filter output prefix is filter/<start-timestamp>/<execution-name>; the timestamp is UTC and can fall on the previous day.
 PFX=$(for d in "$DATE" "$(python3 -c "import datetime as d;print(d.date.fromisoformat('$DATE')-d.timedelta(days=1))")"; do aws s3 ls $B/filter/ | awk '{print $2}' | grep "^$d"; done |
-  while read -r p; do aws s3 ls "$B/filter/$p$FID/aggregated-statistics.json" >/dev/null 2>&1 && echo "$p" && break; done)
+  while read -r p; do aws s3 ls "$B/filter/$p$FID/aggregated-statistics.json" >/dev/null 2>&1 && echo "$p" && break; done) || true
 [ -n "$PFX" ] || { echo "no Filter output for $FID"; exit 1; }
 P=$B/filter/$PFX$FID
 read -r I F PH RJ <<<"$(aws s3 cp "$P/aggregated-statistics.json" - | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d["input_debts_count"],d["filtered_debts_count"],d["filtered_phone_numbers_count"],d["not_passed_rules_debts_count"])')"

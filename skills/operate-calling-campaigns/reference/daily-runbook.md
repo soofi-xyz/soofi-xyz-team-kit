@@ -33,17 +33,36 @@ Integrate root, with the scripts in [`../scripts/daily/`](../scripts/daily/). Th
 |---|---|---|
 | 1. Filter | Nightly job at 00:00 ET, or the ARN the user gives you | CALLING Filter, rule_context `{consumer: call-solver, channel: PHONE, calling_lane: NORMAL_DAILY, campaign: HOURLY}` |
 | 2. Prepare | `prepare-day.sh <date> <filter-arn> [hours]` | Checks the Filter is SUCCEEDED, reads its stats, writes `calling-work/<date>/day.env`. Starts nothing |
-| 3. Run | `nohup run-day.sh calling-work/<date> > calling-work/<date>/run.log 2>&1 &` | Scrub, then Solver, then ZIP per lane, live check, final rows, staged root |
-| 4. Report | Read `run.log` | Report to the user and wait |
+| 3. Run | Detached launch below, with `ENABLE_BACKUP_CAMPAIGNS=1` when backup campaigns are wanted | Scrub, then Solver, then ZIP per lane, live check, final rows, staged root |
+| 4. Watch and report | Follow `run.log` until `STAGED` or a `*_FAILED` marker | Report to the user and wait |
 | 5. Integrate | `start-integrate.sh calling-work/<date>` | **Only after explicit approval** |
 
 Set `WORK=<dir>` to keep day folders somewhere other than `./calling-work`.
+
+Launch `run-day.sh` in its own session. A plain `nohup … &` dies when the agent session or the app restarts,
+and a run killed mid-scrub has to start over:
+
+```bash
+python3 -c 'import os,sys
+if os.fork(): sys.exit(0)
+os.setsid()
+if os.fork(): os._exit(0)
+fd=os.open(sys.argv[2], os.O_WRONLY|os.O_CREAT|os.O_TRUNC, 0o644); os.dup2(fd,1); os.dup2(fd,2)
+os.execvp("bash", ["bash", sys.argv[1], sys.argv[3]])' "$SKILL/scripts/daily/run-day.sh" "$WORK/<date>/run.log" "$WORK/<date>"
+```
+
+Then watch `run.log` for the whole run, not only at the end. On 12-11 a Solver failure sat unnoticed for three
+hours. Never edit `run-day.sh` while a run is using it: bash reads the script as it goes.
 
 ### What `run-day.sh` does
 
 1. **Live Interprose scrub** (`scrub.sh`). This is one read-only transaction over the Filter output. It drops
    debts whose account isn't a single active `ACT` account with a positive balance, or that is DNC, worklist
-   1151 or `SLDBCK`. It also drops unsafe phones. A debt is removed only when no safe phone remains. Output goes
+   1151 or `SLDBCK`. It also drops unsafe phones. A phone is kept when it is on the debt's own
+   `demographic_phone` rows or, failing that, on another debt in the same account bundle
+   (`spring.account.bundle_id`), and no same-debt, bundle or global SPRING row marks it unsafe. Since 12-11 this
+   keeps about 93k debts a day that the same-debt-only rule removed. A debt is removed only when no safe phone
+   remains. Output goes
    to `s3://filterstack-outputbucket7114eb27-iy8s5yb537tj/manual-inputs/normal-daily-calling/<date>/<R>/live-interprose-scrub/`.
 2. **Solver**, state machine `SolverWorkflowD77833FE-W3ZkCVfoMZko`, with this input:
    ```json
@@ -52,7 +71,10 @@ Set `WORK=<dir>` to keep day folders somewhere other than `./calling-work`.
     "selected_day_of_week": "<DAY>", "schedule_hours": [8, 9, ..., 21],
     "enable_phone_rotation": false, "enable_coverage_pools": false, "enable_lane_campaigns": true}
    ```
-   Don't pass `enable_offshore_split`, because the lane Solver refuses it. Always pass `schedule_hours`
+   With `ENABLE_BACKUP_CAMPAIGNS=1`, `run-day.sh` adds `"enable_backup_campaigns": true`. Each lane hour is then
+   split into `window=fixed` (legal only in that hour) and `window=flex` (legal until the lane closes) folders;
+   `zip.py` keeps the split and drops any flex row no longer legal for its whole window, and staging fails if a
+   lane file lacks `window=`. Don't pass `enable_offshore_split`, because the lane Solver refuses it. Always pass `schedule_hours`
    explicitly. Output goes to `snf-jobs/<N>/lanes/<lane>/{scheduled_calls,run_summaries}`. The root summary has
    `lane_campaigns_enabled: true`, `campaign_lane: "all"` and `lane_outputs`, and its own `scheduled_calls` is
    empty.
