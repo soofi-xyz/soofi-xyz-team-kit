@@ -199,7 +199,7 @@ describe("permit-bulk CLI", () => {
     expect(await main(["collectors"])).toEqual(
       permitBulkCollectorKeys.map((collector) => ({ collector, defaultDelayMs: COLLECTOR_DEFAULT_DELAY_MS[collector] })),
     );
-    expect(permitBulkCollectorKeys).toEqual(["accela-case-prefix", "arcgis-layer", "document-list", "energov-search"]);
+    expect(permitBulkCollectorKeys).toEqual(["accela-case-prefix", "arcgis-layer", "document-list", "energov-search", "mygov-locations"]);
     expect(delayFor("arcgis-layer", {})).toBe(2000);
     expect(delayFor("arcgis-layer", { "delay-ms": "5000" })).toBe(5000);
     expect(() => delayFor("arcgis-layer", { "delay-ms": "100" })).toThrow(/at least 2000/);

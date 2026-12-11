@@ -2302,7 +2302,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 619282,
+      "bytes": 619914,
       "files": 64,
       "flag_counts": {
         "aws-profile": 6,
@@ -3764,8 +3764,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.233.1",
-  "kit_version": "0.233.1",
+  "enact_version": "1.234.0",
+  "kit_version": "0.234.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4843,7 +4843,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 425999,
+      "bytes": 426631,
       "files": 45,
       "flags": {
         "aws-profile": [
