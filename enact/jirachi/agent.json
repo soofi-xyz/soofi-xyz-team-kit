@@ -31,7 +31,7 @@
     },
     {
       "name": "configure-model-product",
-      "version": "1.0.0-sha256-4e6f5c3e1510a7bf"
+      "version": "1.0.0-sha256-6dc5e89f41b52ceb"
     },
     {
       "name": "guide-product-work",
@@ -59,5 +59,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.233.1"
+  "version": "1.234.0"
 }
