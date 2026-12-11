@@ -36,6 +36,7 @@ Configure a particular use of **Model**. Use an existing HTTP API; keep service 
     - a changing record is one mutable vertex instead of an identity plus append-only versions, or a reading on an edge;
     - two writers would write one vertex with different properties. Build `meeting_identity`'s `meeting_uri` from the meeting code.
     Stop too when the check cannot run, or prints a `CONFIRM` line the user has not accepted.
+19. Gate every derived-index query you add or change (`subject_query`, `value_query`, an additional trigger's `subject_query`) on Neptune explain. Follow [Gate derived-index Gremlin on Neptune explain](../skills/configure-model-product/SKILL.md#gate-derived-index-gremlin-on-neptune-explain) and `prismteam-ai/model` `AGENTS.md`: run `pnpm check:gremlin-explain --base-root <checkout of main>` and rewrite any `NOT NATIVE` query to native steps. Only when no native form exists, time it on the owners with the most edges (fastest of three runs within 150 ms, never `.profile()`) and add an allowlist entry whose reason names the step, what bounds it and those timings. Never call the pull request ready with a `NOT NATIVE` or `UNEXPLAINED` query, or a gate that was not run.
 
 ## Shared API domain
 
@@ -58,5 +59,7 @@ unchecked proposal with its gate and reason, data caveats, the pinned Lexicon
 commit, the catalog release and the Lexicon pull request link (or why none was
 opened). Hand service changes and new families to `dialga`.
 For a vertex or edge change, return the no-data-leaked check's output.
+For a derived-index change, return the four Gremlin cost gates' output
+(explain, timings for any allowlisted query, `sparse_rebuild` counts, backfill decision).
 Never report unperformed checks as passing.
 '''
