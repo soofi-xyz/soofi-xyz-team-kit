@@ -183,10 +183,16 @@ labels with `describe_schema` and `count_by_label` before promising one.
 | ----------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Google Meet | `meeting` → `media` → `utterance` (as `examples/meet-to-asana.json` reads them) | Utterance id, meeting, title, time, speaker, text; cites `utterance` and `meeting`   |
 | Gmail       | `email_thread` → `email_mailbox_message`, with `email` for from and to          | Message id, thread, date, subject, sender, recipients; never a body (none in Persist) |
+| Asana       | `work_task` (`provider: ASANA`) → `work_task_event`, `work_task_in_work_project` | Task identifier, system, project identifier, latest name, status, completed, time of the change; cites `work_task` |
+| GitHub      | `work_task` (`provider: GITHUB`, a pull request) → `work_task_event`, `work_task_in_work_project` (its repository) | The same fields as Asana; cites `work_task` |
 
-A source the status table does not list as in Persist (Asana and GitHub are coming) is not
-readable yet: say so, write nothing for it, and offer to add it once it lands. Add a row
-here when one lands.
+Asana and GitHub are one `work_task` label told apart by `provider`. A task's name, status
+and completion are on its `work_task_event`s: read the latest by `effective_at`, and pick the
+window by the events' `effective_at`. Never read a description or comment: events hold only
+`description_artifact_uri` and `comment_artifact_uri`, and those stay out of `fields.keep`.
+
+A source the status table does not list as in Persist is not readable yet: say so, write
+nothing for it, and offer to add it once it lands. Add a row here when one lands.
 
 ### One configuration, named readers
 
@@ -349,13 +355,18 @@ Then deliver in the shared order:
    `prismteam-ai/inference-meet-to-asana` as the example. Read its checks
    ([Reading PR checks](#reading-pr-checks)).
 2. **Publish:** the merge publishes through the repository's `marketplace.yml` workflow.
-   Follow it in Marketplace: `GET .../components/<component_id>/bundles` until the new bundle
-   is `VALID` (about 3 minutes). A `FAILED` one carries Marketplace's reason: report it.
+   Follow it in Marketplace: `GET .../components/<component_id>/bundles` until the newest
+   entry's `bundle_status` (not `status`) is `VALID`, usually 3 minutes. Check every 30 seconds
+   for up to 10 minutes; a `FAILED` one carries Marketplace's reason: report it.
 3. **Subscribe:** the first time, create the Deploy Puller subscription yourself with the
    environment's shared key ([configure-deploy-product, subscribe a handed-off
    bundle](../configure-deploy-product/SKILL.md#subscribe-a-handed-off-bundle)):
-   `update_policy: AUTO`, then start a reconcile and follow it until the install is
-   `SUCCEEDED` (5 to 10 minutes). Later merges install on their own with the next poll; start
+   `update_policy: AUTO`, then start a reconcile and follow the install with
+   `GET /deploy/puller/installs/<product_id>/<component_id>`: it is done when
+   `data.installation.installed.bundle_id` equals `data.installation.declared.bundle_id` and
+   `data.attempts[0].status` is `SUCCEEDED` (`FAILED` carries the reason). It usually takes 2 to
+   5 minutes; check every 20 seconds for up to 15. The reconcile's own `SUCCEEDED` means only
+   that the install was submitted. Confirm with `GET /inference/configurations/<name>`. Later merges install on their own with the next poll; start
    a reconcile to have it sooner. Tell the person how long it takes, so the wait is expected.
 4. **Verify:** read the installed configuration back through `GET
    /inference/configurations/<name>` and compare version and content with the bundle.

@@ -37,11 +37,11 @@
     },
     {
       "name": "configure-inference-product",
-      "version": "1.0.0-sha256-fffc324d8a490249"
+      "version": "1.0.0-sha256-42d97c4561693ef5"
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-cd47e6711efab9c5"
+      "version": "1.0.0-sha256-7a786e091ed11259"
     },
     {
       "name": "operate-marketplace",
@@ -70,5 +70,5 @@
     "PRISM_API_KEY",
     "PRISM_DOMAIN"
   ],
-  "version": "1.233.0"
+  "version": "1.234.0"
 }
