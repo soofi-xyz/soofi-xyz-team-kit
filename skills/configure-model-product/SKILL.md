@@ -106,14 +106,20 @@ four gates and put their output in the pull request description:
    the same report; replace `__ID__` with `'0'`. Rewrite a non-native query to
    native steps first. A `count()` that replaces `constant(true)` returns `1`
    or `0`, never a boolean: make the index an `integer` (`absent_value` `0`)
-   whose readers filter on `1`. CI runs the same check on every pull request
+   whose readers filter on `1`. When readers need a true/false flag instead,
+   `constant(true)` may stay as an allowlisted exception if it is the last
+   step and receives at most one traverser (as after `limit(1)`): it reads no
+   data, so it cannot grow with the owner's edges. Its allowlist reason says
+   both, and that readers need the boolean. CI runs the same check on every pull request
    (the `gremlin-explain` job); it fails on a non-native query, and on a changed
    query when the `MODEL_GREMLIN_EXPLAIN_API_KEY` secret is missing.
 2. **Timing, when a step has no native form:** run the query as it runs for one
    owner (`g.V(__ID__)...`) three times on each of the owners with the most
    edges of the index's trigger label and, when the query hops first, on the
    owners that send the most traversers into the non-native step, and hold the
-   fastest `durationMs` to 150 ms. Never use `.profile()`. Only then add an allowlist entry in
+   fastest `durationMs` to 150 ms. Never use `.profile()`. A last-step
+   `constant(true)` fed at most one traverser (step 1) needs no timing when
+   there is no data to time yet; say so in the reason. Only then add an allowlist entry in
    `scripts/gremlin-gate/explain-allowlist.json` whose reason names the step,
    what bounds the traversers that reach it, and these timings.
 3. **`sparse_rebuild`:** count each candidate lane with `limit(5000001).count()`;
