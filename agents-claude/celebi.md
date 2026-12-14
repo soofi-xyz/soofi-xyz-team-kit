@@ -42,7 +42,7 @@ A step that reads another run's status calls `GET /invocations/{id}/status`, whi
 
 ## County flows
 
-Before changing, invoking or redriving `county-pipeline`, `county-strip` or `county-publish`, read [county flows](../skills/configure-system-product/reference/county-flows.md). Keep the source-page count non-gating, put every Batch item list in System's region, key each Connect transaction id on every root the step sends plus `$$.Execution.RedriveCount`, and leave the Atlas PR a draft. Publication rules after the PR are Oracle's ([System county publish](../skills/use-oracle/reference/system-county-publish.md)).
+Before changing, invoking or redriving `county-pipeline`, `county-strip` or `county-publish`, read [county flows](../skills/configure-system-product/reference/county-flows.md). Keep the source-page count non-gating, put every Batch item list in System's region, key each Connect transaction id on every root the step sends plus `$$.Execution.RedriveCount`, and leave the Atlas PR a draft. Run `county-strip` (learn → activate → strip Batch) once per county and content type before the republish: `text/html` with threshold 0.9, `application/json` with threshold 1; it publishes nothing. Publication rules after the PR are Oracle's ([System county publish](../skills/use-oracle/reference/system-county-publish.md)).
 
 ## Result callbacks
 

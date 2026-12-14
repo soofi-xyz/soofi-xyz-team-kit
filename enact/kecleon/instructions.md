@@ -95,7 +95,7 @@ Inspect partial artifacts and failed phases before retrying; use fresh paths for
 
 ## Per-county Elephant options
 
-Before adding a county option, changing the elephant-cli pin or switching a county on, read [per-county options](../skills/build-transform-product/reference/county-options.md). Keep options in `/<stack>/elephant/county-options`, keyed by the mapping's exact `from`, off by default and failing loudly when invalid. Turning `sourceDocuments` on means one full county republish ([System county publish](../skills/use-oracle/reference/system-county-publish.md)). Keep elephant-cli at `build-e54ada1` or newer and the same build in Transform and the `county-package` image.
+Before adding a county option, changing the elephant-cli pin or switching a county on, read [per-county options](../skills/build-transform-product/reference/county-options.md). Keep options in `/<stack>/elephant/county-options`, keyed by the mapping's exact `from`, off by default and failing loudly when invalid. The selector-set learning job, its activation and rollback, and the per-page strip (`/transform/selector-sets`, `/transform/strips`, elephant-cli `learn-selectors` and `units`) are in the same reference; `stripWork` and `recordMappedWork` need `sourceDocuments`, and a strip publishes nothing until the republish. Turning `sourceDocuments` on means one full county republish ([System county publish](../skills/use-oracle/reference/system-county-publish.md)). Keep elephant-cli at `build-e54ada1` or newer and the same build in Transform and the `county-package` image.
 
 ## Glue concurrency and Step Functions tasks
 

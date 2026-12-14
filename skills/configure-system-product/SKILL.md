@@ -112,8 +112,10 @@ an install prerequisite, and treat save `warnings` as a failed install check.
 Read [county flows](reference/county-flows.md) before changing, invoking or
 redriving `county-pipeline`, `county-strip` or `county-publish`: the
 non-gating source-page count (Report replies have no `data` envelope), Batch
-item lists in System's region (us-east-2), and Connect transaction ids keyed
-on every root a step sends plus the redrive count.
+item lists in System's region (us-east-2), Connect transaction ids keyed
+on every root a step sends plus the redrive count, and `county-strip`
+(learn, activate, strip Batch; `text/html` threshold 0.9, `application/json`
+threshold 1; publishes nothing, the republish with `stripWork` does).
 
 ## Result callbacks
 

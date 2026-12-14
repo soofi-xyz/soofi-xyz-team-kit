@@ -13,7 +13,7 @@ documents. Oracle's own local publication path stays in
 | --- | --- | --- |
 | 1 | Transform county option `sourceDocuments` | Per-county switch: embed each parcel's source pages in its property |
 | 2 | System flow `county-pipeline` | First step counts every county's source HTML pages (Report `county-source-files`), then converts each parcel |
-| 3 | System flow `county-strip` (optional) | Strips page boilerplate before the republish; the republish writes the strip as `work` records (`stripWork`) |
+| 3 | System flow `county-strip` (optional) | Strips page boilerplate before the republish and publishes nothing; the republish writes the strip as `work` records (`stripWork`, section 9) |
 | 4 | System flow `county-publish` | Transform packages `county.car` + `tables.car` and the Atlas page; Connect uploads both to Filebase and opens a **draft** Atlas PR (branch `repair/<st>-<county>`) |
 | 5 | People | Mark the PR ready, a member of `elephant-team` merges |
 | 6 | Atlas `publish.yml` | Pins, indexes, repoints the `elephant-atlas` IPNS |
@@ -162,3 +162,19 @@ paths.
   learn them, not old raw crawls in the prepare archive. Bexar and Wake publish JSON, Cobb
   HTML. Pick `county-strip` `contentType` and judge the HTML-only Source pages count from
   that.
+
+## 9. Stripping before the republish
+
+- Celebi runs `county-strip` once per county and content type before the republish
+  ([county flows](../../configure-system-product/reference/county-flows.md)): HTML counties
+  with `contentType: "text/html"`, `threshold: 0.9` (Cobb, 14 Dec); JSON counties with
+  `contentType: "application/json"`, `threshold: 1` (7 counties, 14 Dec). A JSON county that
+  learns an empty set (Wake) keeps every field; that is correct.
+- A strip publishes nothing. The pages' `work` records (`extracted` and `retained`, linked
+  to the `source_document`) are published only by the county's republish with Transform's
+  `stripWork` (and, if wanted, `recordMappedWork`) county options on: `county-pipeline`,
+  then `county-publish`, then the Atlas PR (sections 1 and 4). Set the options, which apply
+  within about a minute with no deploy, before starting the republish.
+- The HTML Stripping report counts **suspicious** pages (fewer than 10 removed) for
+  HTML pages only; every published page is stripped, HTML and JSON alike. Do not read a
+  JSON county's missing suspicious count as a missing strip.
