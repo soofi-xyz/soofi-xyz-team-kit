@@ -76,8 +76,9 @@ browser machine. Then:
 
 - keep checkpoints and outputs where the harvester writes them, and copy snapshots to the
   orchestrator or durable storage on a timer;
-- after an outage, check that every unit came back, that the tunnel exit IP is unchanged,
-  and that the tab count is still one per portal before resuming.
+- after an outage, check that every unit came back, that the connection works and that
+  each portal still has one tab. Resume from the checkpoint with existing cooldowns and
+  pauses intact, even if the network address changed.
 
 ## 4. Working on someone's machine
 

@@ -1,13 +1,13 @@
 # US egress for operators outside the US
 
 Many US county portals geo-block non-US visitors or score them as high risk. If you are
-outside the US, route **only the harvest browser** through one US egress you are allowed to
+outside the US, route **only the harvest browser** through a US connection you are allowed to
 use: a team machine, a colleague's home server with their consent, or an office line. Your
 own system traffic, chat and personal browsing stay on your normal connection.
 
-Do not use rotating residential-proxy pools or free proxy lists. One harvest uses one fixed
-egress. Get the operator's approval for the egress and record it in the county's
-`<county>-sources.yaml`.
+Use operator-approved connections and record them in the county's `<county>-sources.yaml`.
+Manual and automated harvests can change connections. Keep the site's pacing, cooldowns
+and access restrictions in effect across changes.
 
 ## 1. Requirements
 
@@ -82,12 +82,12 @@ history, cookies and logins; never start from an empty profile.
 
 1. The tunnel: `curl -s --socks5-hostname 127.0.0.1:1080 https://ipinfo.io/json`. Check
    `country` is `US`, and that `org` is the ISP you expect, not a hosting company.
-2. The browser: open `https://ipinfo.io/json` in the proxied browser. It must show the same
-   IP. ([`code-samples.md`](./code-samples.md) §1 checks it from the portal tab.)
+2. Open `https://ipinfo.io/json` in the proxied browser and confirm it uses an approved
+   connection. See [the browser check](./code-samples.md) in section 1.
 3. The portal: load it by hand in that browser and run one search.
 
-Record the egress IP and ISP in the run notes. If the exit IP ever changes, stop and find
-out why before continuing.
+Record the connection used in the run notes. An IP address change alone does not
+require stopping a run.
 
 ## 5. When it breaks
 

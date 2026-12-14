@@ -55,7 +55,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-9c15d7b1b10e771d"
+      "version": "1.0.0-sha256-3c15d8d9a36f449e"
     }
   ],
   "limits": {
@@ -75,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.235.0"
+  "version": "1.235.1"
 }

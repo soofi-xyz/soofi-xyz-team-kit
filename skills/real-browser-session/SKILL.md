@@ -49,8 +49,9 @@ escalating to one.
 - **No fingerprint spoofing.** Use a stock browser build. Do not inject stealth scripts,
   patch `navigator` properties, spoof canvas/WebGL, or use anti-detect browsers. The point
   of a real profile is that nothing needs hiding.
-- **One fixed egress.** No proxy rotation and no rotating residential proxy pools. One
-  harvest uses one line, the same one every time.
+- **Keep portal limits across network changes.** Manual and automated runs may change
+  networks or IP addresses. Preserve the portal's request budget, cooldowns and pauses.
+  Never use a network change to bypass a challenge or access denial.
 - **Measured, conservative pacing.** Measure with the ladder in `source-access.md` §5, set a
   floor and never go below it (section 6). A rate-limit or block response raises the floor;
   it is never retried faster.
@@ -301,8 +302,7 @@ Code: [`reference/code-samples.md`](./reference/code-samples.md) §6.
 
 - **Inside the US, on a residential or business line:** run the browser directly.
 - **Outside the US, or on a cloud VM whose IP is refused:** route only the browser through
-  one US egress over a SOCKS5 proxy:
-  [`reference/us-egress-proxy.md`](./reference/us-egress-proxy.md).
+  an approved US connection using the [proxy guide](./reference/us-egress-proxy.md).
 - **Prism employees:** use a US team machine on the company tailnet as that egress, or run
   the browser on it:
   [`reference/prism-tailscale-us-machine.md`](./reference/prism-tailscale-us-machine.md).

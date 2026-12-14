@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1247728,
+      "library_pinned_bytes": 1247805,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1538,7 +1538,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1786086,
+      "library_pinned_bytes": 1786163,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2329,7 +2329,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 87967,
+      "bytes": 88132,
       "files": 6,
       "flag_counts": {
         "aws-profile": 7,
@@ -2345,7 +2345,7 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 561401,
+      "library_pinned_bytes": 561478,
       "library_skills": [
         "build-county-transform",
         "migrate-elephant-cli-v2",
@@ -3793,8 +3793,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.235.0",
-  "kit_version": "0.235.0",
+  "enact_version": "1.235.1",
+  "kit_version": "0.235.1",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4786,14 +4786,14 @@
       "references": []
     },
     "real-browser-session": {
-      "bytes": 45940,
+      "bytes": 46105,
       "files": 5,
       "flags": {
         "curl": [
           "skills/real-browser-session/SKILL.md:31",
-          "skills/real-browser-session/SKILL.md:154",
-          "skills/real-browser-session/SKILL.md:283",
-          "skills/real-browser-session/reference/prism-tailscale-us-machine.md:99",
+          "skills/real-browser-session/SKILL.md:155",
+          "skills/real-browser-session/SKILL.md:284",
+          "skills/real-browser-session/reference/prism-tailscale-us-machine.md:100",
           "skills/real-browser-session/reference/us-egress-proxy.md:83",
           "skills/real-browser-session/reference/vendor-notes.md:64"
         ]
@@ -4872,7 +4872,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 436285,
+      "bytes": 436361,
       "files": 46,
       "flags": {
         "aws-profile": [

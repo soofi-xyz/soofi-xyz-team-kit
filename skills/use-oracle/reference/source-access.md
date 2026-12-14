@@ -37,14 +37,15 @@ Use only with operator approval, and record which route each source needs in
 1. **Cloudflare WARP in proxy mode**: a local SOCKS5 port, the VM routing is untouched.
    Try it first for firewall refusals.
 2. **A US machine over SSH SOCKS5** (`ssh -D`), for an operator outside the US or a
-   datacenter IP that is refused: one fixed residential or business egress for the browser
-   only. Setup: [`real-browser-session/reference/us-egress-proxy.md`](../../real-browser-session/reference/us-egress-proxy.md);
+   datacenter IP that is refused. Route only browser traffic through an approved
+   residential or business connection. Setup: [`real-browser-session/reference/us-egress-proxy.md`](../../real-browser-session/reference/us-egress-proxy.md);
    Prism team machines over Tailscale:
    [`prism-tailscale-us-machine.md`](../../real-browser-session/reference/prism-tailscale-us-machine.md).
 3. **Mullvad CLI**: a full tunnel. Use the connect → run → disconnect script with a
    failsafe. It reached Cobb County's ArcGIS server when the VM IP was refused.
-4. **Proxy rotation** (`PROXY_FILE` on the fetcher, `--proxy` on the CLI): for sustained
-   volume once a single egress is rate-limited. Needs written operator approval.
+4. **Proxy rotation** (`PROXY_FILE` on the fetcher, `--proxy` on the CLI) requires written
+   operator approval. Preserve the site's request budget, cooldowns and pauses across
+   network changes, including in automated runs.
 
 An alternate egress does not get past a Cloudflare challenge on its own: on qPublic, WARP
 and Mullvad behaved exactly like the VM IP. Egress fixes refusals; the browser profile fixes
