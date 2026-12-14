@@ -622,15 +622,15 @@
       "bytes": 12564,
       "files": 1,
       "flag_counts": {
-        "aws-profile": 8,
+        "aws-profile": 9,
         "curl": 18,
         "gh": 18,
-        "python3": 23
+        "python3": 24
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1233305,
+      "library_pinned_bytes": 1247728,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1528,15 +1528,15 @@
       "bytes": 27481,
       "files": 1,
       "flag_counts": {
-        "aws-profile": 10,
+        "aws-profile": 11,
         "curl": 20,
         "gh": 18,
-        "python3": 21
+        "python3": 22
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1769318,
+      "library_pinned_bytes": 1783198,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2329,10 +2329,10 @@
       "bytes": 87967,
       "files": 6,
       "flag_counts": {
-        "aws-profile": 6,
+        "aws-profile": 7,
         "curl": 21,
         "gh": 8,
-        "python3": 14
+        "python3": 15
       },
       "instruction_flags": {
         "python3": [
@@ -2342,7 +2342,7 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 551150,
+      "library_pinned_bytes": 561401,
       "library_skills": [
         "build-county-transform",
         "migrate-elephant-cli-v2",
@@ -2735,7 +2735,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2251458,
+      "library_pinned_bytes": 2255087,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -3750,7 +3750,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 682155,
+      "library_pinned_bytes": 686327,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -4212,8 +4212,8 @@
       ]
     },
     "build-transform-product": {
-      "bytes": 223266,
-      "files": 25,
+      "bytes": 226794,
+      "files": 26,
       "flags": {
         "aws-profile": [
           "skills/build-transform-product/reference/from-scratch.md:171",
@@ -4490,8 +4490,8 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 56740,
-      "files": 11,
+      "bytes": 60816,
+      "files": 12,
       "flags": {
         "aws-profile": [
           "skills/configure-system-product/reference/batch-fix-with-agent.md:33"
@@ -4868,15 +4868,16 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 426300,
-      "files": 45,
+      "bytes": 436285,
+      "files": 46,
       "flags": {
         "aws-profile": [
           "skills/use-oracle/reference/prepare-archive.md:217",
           "skills/use-oracle/reference/prepare-archive.md:218",
           "skills/use-oracle/reference/prepare-archive.md:302",
           "skills/use-oracle/reference/prepare-archive.md:304",
-          "skills/use-oracle/reference/prepare-archive.md:306"
+          "skills/use-oracle/reference/prepare-archive.md:306",
+          "skills/use-oracle/reference/system-county-publish.md:74"
         ],
         "curl": [
           "skills/use-oracle/SKILL.md:247",
@@ -4916,6 +4917,7 @@
           "skills/use-oracle/reference/pipeline-reporting.md:235",
           "skills/use-oracle/reference/readiness-and-completeness.md:60",
           "skills/use-oracle/reference/self-contained-ingestion.md:108",
+          "skills/use-oracle/reference/system-county-publish.md:77",
           "skills/use-oracle/scripts/validate-county-readiness.py:1"
         ]
       },

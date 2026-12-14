@@ -593,17 +593,17 @@
       "version": "1.0.0-sha256-03328ff6d4195200"
     },
     "build-transform-product": {
-      "bytes": 223266,
-      "digest": "sha256:0a1a6ea07cb715768942d3190fa3fcac81a6d48213f271808877ede9824f7f60",
-      "encoded_bytes": 247226,
-      "files": 25,
+      "bytes": 226794,
+      "digest": "sha256:07fd87d846b4dee8b2b7f0a133d22a3c498946ef84bc83b4e1a6ac0f90ba1dd2",
+      "encoded_bytes": 250935,
+      "files": 26,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 233888,
+      "stored_bytes": 237517,
       "used_by": [
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-2f58df824d6df8ec"
+      "version": "1.0.0-sha256-033c378f75f92a60"
     },
     "configure-access-product": {
       "bytes": 13895,
@@ -817,17 +817,17 @@
       "version": "1.0.0-sha256-4e773b4f8f030535"
     },
     "configure-system-product": {
-      "bytes": 56740,
-      "digest": "sha256:d18eaea9540c9828ed80dcb4d22eeebf42fe1d0e762fff5ab88a2e6d394c9276",
-      "encoded_bytes": 60841,
-      "files": 11,
+      "bytes": 60816,
+      "digest": "sha256:6fb4b3e3ae814fbab81d899c48d2dd9618e54b14bdd37d2a51aaf41d22d8d7c9",
+      "encoded_bytes": 65082,
+      "files": 12,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 58898,
+      "stored_bytes": 63070,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-3add87c78d6f2b99"
+      "version": "1.0.0-sha256-20e876af3c2e51a8"
     },
     "figma-to-code": {
       "bytes": 5675,
@@ -1130,18 +1130,18 @@
       "version": "1.0.0-sha256-2c1a2ad5b1474b0d"
     },
     "use-oracle": {
-      "bytes": 426300,
-      "digest": "sha256:0fff092b0bc0e2239c19b2071a69e8e90056a4e312f7d7f0e181e0c072c5341c",
-      "encoded_bytes": 457603,
-      "files": 45,
+      "bytes": 436285,
+      "digest": "sha256:8330ded38d9cf85f81fe558ddc22895bf7b6909599c1d8ccf2f6fd56344cbb6d",
+      "encoded_bytes": 468146,
+      "files": 46,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 441047,
+      "stored_bytes": 451298,
       "used_by": [
         "celebi",
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-267bacb9617a6e16"
+      "version": "1.0.0-sha256-9c15d7b1b10e771d"
     },
     "validate-transform-configuration": {
       "bytes": 977456,

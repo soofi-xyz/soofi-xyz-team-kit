@@ -35,7 +35,7 @@
     },
     {
       "name": "configure-system-product",
-      "version": "1.0.0-sha256-3add87c78d6f2b99"
+      "version": "1.0.0-sha256-20e876af3c2e51a8"
     },
     {
       "name": "guide-product-work",
@@ -55,7 +55,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-267bacb9617a6e16"
+      "version": "1.0.0-sha256-9c15d7b1b10e771d"
     }
   ],
   "limits": {
