@@ -87,6 +87,48 @@ request that adds or changes a vertex or edge ready, follow
 turn a block into a warning, and never invent bookkeeping or an exception to
 pass.
 
+## Gate derived-index Gremlin on Neptune explain
+
+A derived index runs its Gremlin in Persist every time a trigger is written.
+Neptune runs a step it cannot convert natively, and every step after it, one
+traverser at a time, so a slow index on a high-degree vertex stalls Persist;
+an index has disrupted the system this way before. Before you write, change or
+review any derived-index query (`subject_query`, `value_query`, an additional
+trigger's `subject_query`) in a `prismteam-ai/model`
+`configurations/<name>/composition.json` or shared base version
+(`assets/shared-base/v<version>/composition.json`), read that repository's `AGENTS.md`
+("Gremlin cost gates") and `docs/neptune-native-gremlin.md`, then pass all
+four gates and put their output in the pull request description:
+
+1. **Explain:** run `pnpm check:gremlin-explain --base-root <checkout of main>`
+   in `prismteam-ai/model`. It must print no `NOT NATIVE` and no `UNEXPLAINED`.
+   For one query, the Persist MCP `run_gremlin` tool with `explain: true` gives
+   the same report; replace `__ID__` with `'0'`. Rewrite a non-native query to
+   native steps first. A `count()` that replaces `constant(true)` returns `1`
+   or `0`, never a boolean: make the index an `integer` (`absent_value` `0`)
+   whose readers filter on `1`. When readers need a true/false flag instead,
+   `constant(true)` may stay as an allowlisted exception if it is the last
+   step and receives at most one traverser (as after `limit(1)`): it reads no
+   data, so it cannot grow with the owner's edges. Its allowlist reason says
+   both, and that readers need the boolean. CI runs the same check on every pull request
+   (the `gremlin-explain` job); it fails on a non-native query, and on a changed
+   query when the `MODEL_GREMLIN_EXPLAIN_API_KEY` secret is missing.
+2. **Timing, when a step has no native form:** run the query as it runs for one
+   owner (`g.V(__ID__)...`) three times on each of the owners with the most
+   edges of the index's trigger label and, when the query hops first, on the
+   owners that send the most traversers into the non-native step, and hold the
+   fastest `durationMs` to 150 ms. Never use `.profile()`. A last-step
+   `constant(true)` fed at most one traverser (step 1) needs no timing when
+   there is no data to time yet; say so in the reason. Only then add an allowlist entry in
+   `scripts/gremlin-gate/explain-allowlist.json` whose reason names the step,
+   what bounds the traversers that reach it, and these timings.
+3. **`sparse_rebuild`:** count each candidate lane with `limit(5000001).count()`;
+   5000001 or no answer in 30 seconds means plan a windowed rebuild.
+4. **Backfill or forward-only:** state it in the pull request.
+
+Never run `--write-allowlist` to pass the gate, never copy a baseline entry's
+reason, and report a gate that was not run as not run.
+
 ## Suggest Model-derived metrics for a KPI
 
 When a user provides a KPI and says what they want to measure, read the
