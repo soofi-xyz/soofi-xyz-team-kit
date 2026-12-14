@@ -76,8 +76,8 @@ CLI-exported tables are the MCP/public source.
     county data goes to, its layout, and how to backfill it.
 17. [`reference/system-county-publish.md`](./reference/system-county-publish.md) before a
     county is republished through System (`county-pipeline` → `county-publish`), its
-    source documents are switched on, its draft Atlas PR is reviewed, or its source
-    documents are counted or read back.
+    source documents are switched on, its draft Atlas PR is reviewed, its source
+    documents are counted or read back, or its `county-strip` work is republished.
 
 ## Prepare archive (all county data)
 

@@ -147,7 +147,11 @@ option, changing the elephant-cli pin or switching a county on. Options live in
 the SSM parameter `/<stack>/elephant/county-options`, keyed by the mapping's
 exact `from`, off when missing. `sourceDocuments` adds `--embed-captures` and
 `--decode-source-documents` and means one full county republish. Pin
-elephant-cli `build-e54ada1` or newer so table parts stay under 1 GiB.
+elephant-cli `build-e54ada1` or newer so table parts stay under 1 GiB. The same
+reference covers the selector-set learning job (`/transform/selector-sets`,
+activate and roll back), the per-page strip (`/transform/strips`), the
+`stripWork` and `recordMappedWork` options, and elephant-cli `units` and
+`learn-selectors` paths (XPath for HTML, JSONPath for JSON).
 
 ## Glue concurrency and Step Functions tasks
 

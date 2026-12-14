@@ -619,7 +619,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 12564,
+      "bytes": 12766,
       "files": 1,
       "flag_counts": {
         "aws-profile": 9,
@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1247728,
+      "library_pinned_bytes": 1251802,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1525,7 +1525,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 27481,
+      "bytes": 27795,
       "files": 1,
       "flag_counts": {
         "aws-profile": 11,
@@ -1536,7 +1536,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1783198,
+      "library_pinned_bytes": 1788594,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2326,7 +2326,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 87967,
+      "bytes": 88072,
       "files": 6,
       "flag_counts": {
         "aws-profile": 7,
@@ -2342,7 +2342,7 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 561401,
+      "library_pinned_bytes": 562619,
       "library_skills": [
         "build-county-transform",
         "migrate-elephant-cli-v2",
@@ -2735,7 +2735,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2255087,
+      "library_pinned_bytes": 2259265,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -3750,7 +3750,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 686327,
+      "library_pinned_bytes": 689183,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3789,8 +3789,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.234.0",
-  "kit_version": "0.234.0",
+  "enact_version": "1.236.0",
+  "kit_version": "0.236.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4212,7 +4212,7 @@
       ]
     },
     "build-transform-product": {
-      "bytes": 226794,
+      "bytes": 230913,
       "files": 26,
       "flags": {
         "aws-profile": [
@@ -4490,7 +4490,7 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 60816,
+      "bytes": 63631,
       "files": 12,
       "flags": {
         "aws-profile": [
@@ -4868,7 +4868,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 436285,
+      "bytes": 437483,
       "files": 46,
       "flags": {
         "aws-profile": [

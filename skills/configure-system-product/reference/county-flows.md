@@ -35,9 +35,44 @@ install's `ReadableBuckets` ([secrets and buckets](secrets-and-buckets.md)).
 
 ## county-strip before the republish
 
-Run it once per county and content type before the republish, with the content type the
-county's published captures hold (Oracle's reference, section 8). It publishes nothing; the
-republish writes its results as `work` when Transform's `stripWork` county option is on.
+`county-strip` strips the boilerplate (header, menu, footer) from every raw page of one
+county before the county is republished (county-pipeline-configuration#40,
+`system/county-strip/README.md` and `definition.json`; Transform API in
+prismteam-ai/transform#122). Keep the flow name: the HTML Stripping report looks for it.
+
+```text
+StartLearn / PollLearn  POST /transform/selector-sets, GET …/{job_id}     elephant-cli learn-selectors on Fargate over sampled parcels' pages
+Activate                POST /transform/selector-sets/{job_id}/activate  the version becomes the county's active set for that content type, no deploy
+Strip (Batch)           POST /transform/strips, one item per parcel line  elephant-cli units with the run's version: per page extracted + retained paths
+```
+
+- Input: `{county, parcelsUri, contentType, sampleSize, threshold, concurrency?}`. Start it
+  once per county and content type, with the content type the county's published captures
+  hold (Oracle's reference, section 8). `parcelsUri` is the county's split list in us-east-2
+  (previous section).
+- Content type and threshold, as proven on 14 Dec: HTML (Cobb) `contentType: "text/html"`,
+  `threshold: 0.9`; JSON (7 counties) `contentType: "application/json"`, `threshold: 1`.
+  JSON accepts only 1: a JSON part is boilerplate only when every sample has the same value
+  there. A JSON county can learn an empty set (Wake): every field is kept, which is correct,
+  not a failure.
+- The learning job samples `sampleSize` parcels spread across the list; neighbouring parcels
+  share real values such as the city, which a sample of neighbours strips wrongly.
+- Selector sets are immutable versions (`ss-<sha256 prefix>`, same set same version). The
+  active set is per county **and** content type, so an HTML run and a JSON run never replace
+  each other's set, and each strip sends its own run's `version`. Roll back by activating an
+  earlier stored version (`POST …/{job_id}/activate` with `{version}`).
+- Failures stop at a step a redrive runs again: `LEARN_START_FAILED`, `LEARN_POLL_FAILED`,
+  `SELECTORS_NOT_LEARNED` (the job's reason, e.g. fewer than 3 pages),
+  `SELECTORS_NOT_ACTIVATED`. A failed strip item fails the Batch and a redrive reruns only the
+  failed items; a strip past 25 s answers a retryable `503 StripTimeout`. The learning job id
+  is new per redrive, and a page result
+  (`runs/strips/<county>/<version>/pages/<sha256 of the page bytes>.json`) is rewritten in
+  place.
+- It **publishes nothing** and opens no Atlas PR. Never add a Connect, Filebase or Atlas step
+  to it. The pages' `work` records (`extracted` and `retained`, linked to their
+  `source_document`) are published only by the county's republish (`county-pipeline`, then
+  `county-publish`, then the Atlas PR) with Transform's `stripWork` county option on
+  (Kecleon's [county options](../../build-transform-product/reference/county-options.md)).
 
 ## county-publish: idempotency keys
 

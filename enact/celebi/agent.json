@@ -35,7 +35,7 @@
     },
     {
       "name": "configure-system-product",
-      "version": "1.0.0-sha256-20e876af3c2e51a8"
+      "version": "1.0.0-sha256-9f363e0979594ab1"
     },
     {
       "name": "guide-product-work",
@@ -55,7 +55,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-9c15d7b1b10e771d"
+      "version": "1.0.0-sha256-086ef7283413d67b"
     }
   ],
   "limits": {
@@ -75,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.234.0"
+  "version": "1.236.0"
 }

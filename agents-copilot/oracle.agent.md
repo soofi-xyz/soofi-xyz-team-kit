@@ -447,7 +447,8 @@ separate, and stop. Do not continue into the pipeline below.
 - Public publish: `use-oracle` and `car-publication.md` only.
 - A county republished through System (`county-pipeline` → `county-publish`), switching
   its source documents on, its draft Atlas PR, Atlas publish and Persist checks after the
-  merge, or counting and reading back source documents:
+  merge, counting and reading back source documents, or a republish that carries
+  `county-strip` work (set `stripWork` first; a strip alone publishes nothing):
   `use-oracle/reference/system-county-publish.md`. Its PRs differ from Oracle's own: a
   person marks the draft ready after `validate` is green and every tables part is within
   `part_size_bytes`, and a member of `elephant-team` merges.

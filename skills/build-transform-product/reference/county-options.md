@@ -40,6 +40,58 @@ republish; set `stripWork` (and `recordMappedWork`) before that run so one repub
 carries everything. Switching a county on is configuration: ask before writing the
 parameter and leave it to the operator or Silvally.
 
+`recordMappedWork` (transform#121) publishes every field the county's script reads with
+`map` as a `work` record (`stage: mapped`) linked to its entity and `source_document`.
+
+## Selector sets and the per-page strip
+
+Transform serves the strip that System's `county-strip` flow drives
+(prismteam-ai/transform#122; flow rules in Celebi's
+[county flows](../../configure-system-product/reference/county-flows.md)). Each route is on
+both the IAM API and the shared-key API.
+
+| Route | Body | Answer |
+| --- | --- | --- |
+| `POST /transform/selector-sets` | `{jobId?, county, parcelsUri, contentType: text/html \| application/json, sampleSize? (3–2000, default 200), threshold? (HTML default 0.9; JSON only 1), timeoutMinutes?}` | `202 {jobId, status, replayed}`; same `jobId` with other inputs `409` |
+| `GET /transform/selector-sets/{job_id}` | | `{jobId, county, status: RUNNING\|SUCCEEDED\|FAILED, version, result, error}` |
+| `POST /transform/selector-sets/{job_id}/activate` | `{version?}` (default: the job's) | `{county, contentType, version, previous}`; rollback = activate an earlier stored version |
+| `POST /transform/strips` | `{county, parcel: {county, zip}, version?}` (or `contentType` for the active version) | `{county, version, zip, pages: [{name, fingerprint, units, kept, stripped, outputUri}], skipped}` |
+
+- **Learning job**: the `<stack>-selector-set` state machine on the elephant-package Fargate
+  task (`RUN_KIND=selector-set`) samples `sampleSize` parcels spread across `parcelsUri`,
+  reads each zip's pages from its `captures.json`, runs elephant-cli `learn-selectors` on the
+  pages of `contentType` and stores `selector-sets/<county>/ss-<sha256 prefix>.json` once.
+- **Active version**: one SSM parameter per county and content type,
+  `/<stack>/elephant/selector-sets/<county>/<html|json>`, read with the same 60 s cache as
+  the county options. Only the selector-sets API may `ssm:PutParameter` there.
+- **Strip**: RunTransactionFunction runs elephant-cli `units --selectors` on each page of the
+  set's content type and writes `runs/strips/<county>/<version>/pages/<sha256 of the page
+  bytes>.json` (`extracted`, `retained`, the version): paths only, never the page. It answers
+  within 25 s (else a retryable `503 StripTimeout`); a broken or oversized zip is
+  `422 BadParcel`; another county's line is skipped.
+- **`stripWork`**: before `package --embed-captures`, Transform looks up each embedded page
+  by the county's active version for its content type and the page's sha256, wraps the
+  county handler and writes the `extracted` and `retained` `work` records, each linked by
+  `work_has_source_document`. It also links the page from the parcel's request so
+  `source_http_request_has_source_document` stays. A page with no result is skipped and
+  logged, never stripped inline. A strip itself publishes nothing; the work reaches Atlas
+  only through the county's republish.
+
+### elephant-cli `units` and `learn-selectors`
+
+elephant-xyz/elephant-cli#279 (branch `v2`) names every piece of a page, a source unit, by
+one path ([`docs/source-units.md`](https://github.com/elephant-xyz/elephant-cli/blob/v2/docs/source-units.md)):
+
+- HTML: an absolute XPath with every step indexed, e.g.
+  `/html[1]/body[1]/table[1]/tbody[1]/tr[2]/td[2]/text()[1]`.
+- JSON: a JSONPath from the root, e.g. `$.owners[0].name`.
+- `units <page> [--selectors set.json]` lists every unit of one page and whether it is kept
+  or stripped; `learn-selectors <samples>... --output-json set.json` learns a county's
+  boilerplate: a part (path and value) seen identically on at least the threshold share of
+  samples (HTML 0.9, JSON every sample).
+- Strip and mapping must write the same path for the same unit, so use the shared
+  `assets/units.js` (`require('units')` in county scripts); never build paths another way.
+
 ## elephant-cli pin
 
 - Pin `build-e54ada1a6e5f15edf4f85618f3469d3892f248b9` or newer (transform#123). Older builds can
