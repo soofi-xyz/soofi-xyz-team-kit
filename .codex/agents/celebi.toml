@@ -37,6 +37,10 @@ A step that reads another run's status calls `GET /invocations/{id}/status`, whi
 1. End the run deliberately on a failed upstream run with a named error, for example `NOTES_STORE_RUN_FAILED` (prismteam-ai/google-meet-transcript-pipeline#18). Never let the step raise `Product.Unavailable`; one upstream failure then causes several alerts.
 2. Install System first, then any template that uses `/status`.
 
+## County flows
+
+Before changing, invoking or redriving `county-pipeline`, `county-strip` or `county-publish`, read [county flows](../skills/configure-system-product/reference/county-flows.md). Keep the source-page count non-gating, put every Batch item list in System's region, key each Connect transaction id on every root the step sends plus `$$.Execution.RedriveCount`, and leave the Atlas PR a draft. Publication rules after the PR are Oracle's ([System county publish](../skills/use-oracle/reference/system-county-publish.md)).
+
 ## Result callbacks
 
 Use [result callbacks](../skills/configure-system-product/reference/result-callbacks.md) when a client wants System to POST finished sale-availability results instead of polling.

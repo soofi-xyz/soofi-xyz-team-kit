@@ -107,6 +107,14 @@ shared-domain api step and list their ARNs in `StepSecretArns`, never in input,
 bindings or staged files; list every bucket a flow reads in `ReadableBuckets` as
 an install prerequisite, and treat save `warnings` as a failed install check.
 
+## County flows
+
+Read [county flows](reference/county-flows.md) before changing, invoking or
+redriving `county-pipeline`, `county-strip` or `county-publish`: the
+non-gating source-page count (Report replies have no `data` envelope), Batch
+item lists in System's region (us-east-2), and Connect transaction ids keyed
+on every root a step sends plus the redrive count.
+
 ## Result callbacks
 
 Read [result callbacks](reference/result-callbacks.md) to enable a client's

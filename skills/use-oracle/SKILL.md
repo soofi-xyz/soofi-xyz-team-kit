@@ -74,6 +74,10 @@ CLI-exported tables are the MCP/public source.
     written during the run.
 16. [`reference/prepare-archive.md`](./reference/prepare-archive.md): the S3 bucket all
     county data goes to, its layout, and how to backfill it.
+17. [`reference/system-county-publish.md`](./reference/system-county-publish.md) before a
+    county is republished through System (`county-pipeline` → `county-publish`), its
+    source documents are switched on, its draft Atlas PR is reviewed, or its source
+    documents are counted or read back.
 
 ## Prepare archive (all county data)
 
