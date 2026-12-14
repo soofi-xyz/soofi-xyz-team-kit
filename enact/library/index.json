@@ -762,19 +762,19 @@
       "version": "1.0.0-sha256-42d97c4561693ef5"
     },
     "configure-model-product": {
-      "bytes": 110708,
-      "digest": "sha256:21ec6fdd29b63b21a512853bfbbb9f2631c4c86a1069eb6ea561ba142d8d53a0",
-      "encoded_bytes": 118624,
+      "bytes": 111245,
+      "digest": "sha256:6e31ebfd2ff46c36fcbf758ea923abecef83ade78421a217a703738643998f6c",
+      "encoded_bytes": 119173,
       "files": 8,
       "reason": "used by 4 packaged agents",
-      "stored_bytes": 114634,
+      "stored_bytes": 115177,
       "used_by": [
         "dialga",
         "jirachi",
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-6dc5e89f41b52ceb"
+      "version": "1.0.0-sha256-ba91110d710bc22e"
     },
     "configure-persist-product": {
       "bytes": 82221,

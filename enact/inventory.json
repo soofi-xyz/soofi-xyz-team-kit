@@ -923,7 +923,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 701777,
+      "library_pinned_bytes": 702320,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -946,7 +946,8 @@
       "requires_mcp_reason": "No mcp__ tool reference and no instruction that calls an MCP server.",
       "secret_env_mentions": [
         "MARKETPLACE_API_KEY",
-        "MODEL_API_KEY"
+        "MODEL_API_KEY",
+        "MODEL_GREMLIN_EXPLAIN_API_KEY"
       ],
       "skills": [
         "apply-engineering-guidelines",
@@ -1408,7 +1409,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 18703,
+      "bytes": 18964,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
@@ -1419,7 +1420,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 701777,
+      "library_pinned_bytes": 702320,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -1444,7 +1445,8 @@
       "requires_mcp_reason": "No mcp__ tool reference and no instruction that calls an MCP server.",
       "secret_env_mentions": [
         "MARKETPLACE_API_KEY",
-        "MODEL_API_KEY"
+        "MODEL_API_KEY",
+        "MODEL_GREMLIN_EXPLAIN_API_KEY"
       ],
       "skills": [
         "apply-engineering-guidelines",
@@ -1536,7 +1538,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1785075,
+      "library_pinned_bytes": 1785618,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1568,6 +1570,7 @@
         "IPFS_API_TOKEN",
         "MARKETPLACE_API_KEY",
         "MODEL_API_KEY",
+        "MODEL_GREMLIN_EXPLAIN_API_KEY",
         "OPENAI_API_KEY",
         "PRISM_API_KEY",
         "SERPER_API_KEY"
@@ -2735,7 +2738,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2256964,
+      "library_pinned_bytes": 2257507,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -2767,6 +2770,7 @@
         "AWS_SESSION_TOKEN",
         "MARKETPLACE_API_KEY",
         "MODEL_API_KEY",
+        "MODEL_GREMLIN_EXPLAIN_API_KEY",
         "PRISM_API_KEY"
       ],
       "skills": [
@@ -4397,7 +4401,7 @@
       ]
     },
     "configure-model-product": {
-      "bytes": 110708,
+      "bytes": 111245,
       "files": 8,
       "flags": {},
       "omitted": [],
