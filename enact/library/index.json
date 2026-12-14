@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.233.1",
+  "kit_version": "0.234.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -239,6 +239,20 @@
         "vivillon"
       ],
       "version": "1.0.0-sha256-34f1182d28f0ec0d"
+    },
+    "build-county-transform": {
+      "bytes": 34571,
+      "digest": "sha256:c9dcd58730fefb6d2935d11da712543659bf2dad52e420d547c91720b7ef159d",
+      "encoded_bytes": 36908,
+      "files": 7,
+      "reason": "used by 3 packaged agents",
+      "stored_bytes": 36103,
+      "used_by": [
+        "celebi",
+        "kecleon",
+        "oracle"
+      ],
+      "version": "1.0.0-sha256-93358f98a4ce444f"
     },
     "build-documentation-product": {
       "bytes": 24372,
@@ -579,17 +593,17 @@
       "version": "1.0.0-sha256-03328ff6d4195200"
     },
     "build-transform-product": {
-      "bytes": 222780,
-      "digest": "sha256:f6fb0675ddc8b22657fb4b5ec6f19b2df289048ba256deb588dfef94cfbabe6c",
-      "encoded_bytes": 246722,
+      "bytes": 223266,
+      "digest": "sha256:0a1a6ea07cb715768942d3190fa3fcac81a6d48213f271808877ede9824f7f60",
+      "encoded_bytes": 247226,
       "files": 25,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 233393,
+      "stored_bytes": 233888,
       "used_by": [
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-2915d91937bdbbef"
+      "version": "1.0.0-sha256-2f58df824d6df8ec"
     },
     "configure-access-product": {
       "bytes": 13895,
@@ -803,17 +817,17 @@
       "version": "1.0.0-sha256-4e773b4f8f030535"
     },
     "configure-system-product": {
-      "bytes": 56372,
-      "digest": "sha256:e05fa7d72ad5ce00712d8fa99cb5bd1ad320208d8cddd22236d248c61ab5d06c",
-      "encoded_bytes": 60457,
+      "bytes": 56740,
+      "digest": "sha256:d18eaea9540c9828ed80dcb4d22eeebf42fe1d0e762fff5ab88a2e6d394c9276",
+      "encoded_bytes": 60841,
       "files": 11,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 58522,
+      "stored_bytes": 58898,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-2b76dced3342b75b"
+      "version": "1.0.0-sha256-3add87c78d6f2b99"
     },
     "figma-to-code": {
       "bytes": 5675,
@@ -968,6 +982,34 @@
       ],
       "version": "1.0.0-sha256-f991bb5accadcb16"
     },
+    "migrate-elephant-cli-v2": {
+      "bytes": 13639,
+      "digest": "sha256:943afc45c97e6ea4f296f886aace0a2896330b76dfe28c544697aae434efa2ab",
+      "encoded_bytes": 14711,
+      "files": 1,
+      "reason": "used by 3 packaged agents",
+      "stored_bytes": 14442,
+      "used_by": [
+        "celebi",
+        "kecleon",
+        "oracle"
+      ],
+      "version": "1.0.0-sha256-a9a335b1d015415b"
+    },
+    "mortgage-index-harvest": {
+      "bytes": 57579,
+      "digest": "sha256:ceed731086c21c2d76664040c749f7171cfebe512d8fc5ec5d40fd89e479ba1a",
+      "encoded_bytes": 60811,
+      "files": 5,
+      "reason": "used by 3 packaged agents",
+      "stored_bytes": 59558,
+      "used_by": [
+        "celebi",
+        "kecleon",
+        "oracle"
+      ],
+      "version": "1.0.0-sha256-0e3ed76e094443dc"
+    },
     "operate-marketplace": {
       "bytes": 43669,
       "digest": "sha256:df57ccf9cb5bfda82a11b45c014070b66da4b8a015ad6bf51356a4d77fb5d083",
@@ -1086,6 +1128,20 @@
         "mew"
       ],
       "version": "1.0.0-sha256-2c1a2ad5b1474b0d"
+    },
+    "use-oracle": {
+      "bytes": 426300,
+      "digest": "sha256:0fff092b0bc0e2239c19b2071a69e8e90056a4e312f7d7f0e181e0c072c5341c",
+      "encoded_bytes": 457603,
+      "files": 45,
+      "reason": "used by 3 packaged agents",
+      "stored_bytes": 441047,
+      "used_by": [
+        "celebi",
+        "kecleon",
+        "oracle"
+      ],
+      "version": "1.0.0-sha256-267bacb9617a6e16"
     },
     "validate-transform-configuration": {
       "bytes": 977456,

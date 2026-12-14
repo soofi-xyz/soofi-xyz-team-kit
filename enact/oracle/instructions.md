@@ -439,6 +439,12 @@ separate, and stop. Do not continue into the pipeline below.
   whose buyer is the borrower); never from a name alone or the plain neighbouring deed;
   never by reading the document.
 - Public publish: `use-oracle` and `car-publication.md` only.
+- A county republished through System (`county-pipeline` → `county-publish`), switching
+  its source documents on, its draft Atlas PR, Atlas publish and Persist checks after the
+  merge, or counting and reading back source documents:
+  `use-oracle/reference/system-county-publish.md`. Its PRs differ from Oracle's own: a
+  person marks the draft ready after `validate` is green and every tables part is within
+  `part_size_bytes`, and a member of `elephant-team` merges.
 - MCP deployment or synchronization: `deploy-open-data-mcp`.
 - Public data exploration: `use-elephant-mcp`.
 - Status or stalls: `monitoring-county-ingestion` for local runs or

@@ -619,20 +619,21 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 11936,
+      "bytes": 12564,
       "files": 1,
       "flag_counts": {
-        "aws-profile": 2,
-        "curl": 3,
-        "gh": 10,
-        "python3": 11
+        "aws-profile": 8,
+        "curl": 18,
+        "gh": 18,
+        "python3": 23
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 681779,
+      "library_pinned_bytes": 1233305,
       "library_skills": [
         "apply-engineering-guidelines",
+        "build-county-transform",
         "build-marketplace-puller",
         "build-product-deployer",
         "build-saas-marketplace",
@@ -640,7 +641,10 @@
         "configure-deploy-product",
         "configure-system-product",
         "guide-product-work",
-        "operate-marketplace"
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "operate-marketplace",
+        "use-oracle"
       ],
       "mcp_servers": [],
       "model": "sonnet",
@@ -654,10 +658,15 @@
       "requires_mcp": [],
       "requires_mcp_reason": "No mcp__ tool reference and no instruction that calls an MCP server.",
       "secret_env_mentions": [
-        "MARKETPLACE_API_KEY"
+        "FIRECRAWL_API_KEY",
+        "IPFS_API_TOKEN",
+        "MARKETPLACE_API_KEY",
+        "OPENAI_API_KEY",
+        "SERPER_API_KEY"
       ],
       "skills": [
         "apply-engineering-guidelines",
+        "build-county-transform",
         "build-marketplace-puller",
         "build-product-deployer",
         "build-saas-marketplace",
@@ -665,7 +674,10 @@
         "configure-deploy-product",
         "configure-system-product",
         "guide-product-work",
-        "operate-marketplace"
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "operate-marketplace",
+        "use-oracle"
       ],
       "wave": "2",
       "wave_reason": "role: configure"
@@ -1513,20 +1525,21 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 26786,
+      "bytes": 27481,
       "files": 1,
       "flag_counts": {
-        "aws-profile": 4,
-        "curl": 5,
-        "gh": 10,
-        "python3": 9
+        "aws-profile": 10,
+        "curl": 20,
+        "gh": 18,
+        "python3": 21
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1217673,
+      "library_pinned_bytes": 1769318,
       "library_skills": [
         "apply-engineering-guidelines",
+        "build-county-transform",
         "build-lexicon-product",
         "build-marketplace-puller",
         "build-persist-service",
@@ -1536,7 +1549,10 @@
         "configure-deploy-product",
         "configure-model-product",
         "guide-product-work",
-        "operate-marketplace"
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "operate-marketplace",
+        "use-oracle"
       ],
       "mcp_servers": [],
       "model": "sonnet",
@@ -1548,12 +1564,17 @@
       "requires_mcp": [],
       "requires_mcp_reason": "No mcp__ tool reference and no instruction that calls an MCP server.",
       "secret_env_mentions": [
+        "FIRECRAWL_API_KEY",
+        "IPFS_API_TOKEN",
         "MARKETPLACE_API_KEY",
         "MODEL_API_KEY",
-        "PRISM_API_KEY"
+        "OPENAI_API_KEY",
+        "PRISM_API_KEY",
+        "SERPER_API_KEY"
       ],
       "skills": [
         "apply-engineering-guidelines",
+        "build-county-transform",
         "build-lexicon-product",
         "build-marketplace-puller",
         "build-persist-service",
@@ -1563,7 +1584,10 @@
         "configure-deploy-product",
         "configure-model-product",
         "guide-product-work",
-        "operate-marketplace"
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "operate-marketplace",
+        "use-oracle"
       ],
       "wave": "3",
       "wave_reason": "role: build"
@@ -2302,8 +2326,8 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 619282,
-      "files": 64,
+      "bytes": 87967,
+      "files": 6,
       "flag_counts": {
         "aws-profile": 6,
         "curl": 21,
@@ -2318,19 +2342,20 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 0,
-      "library_skills": [],
+      "library_pinned_bytes": 551150,
+      "library_skills": [
+        "build-county-transform",
+        "migrate-elephant-cli-v2",
+        "mortgage-index-harvest",
+        "use-oracle"
+      ],
       "mcp_servers": [],
       "model": "opus",
       "needs_secrets": [],
       "needs_secrets_source": "none declared",
       "omitted_files": [],
       "own_skills": [
-        "build-county-transform",
-        "migrate-elephant-cli-v2",
-        "mortgage-index-harvest",
-        "real-browser-session",
-        "use-oracle"
+        "real-browser-session"
       ],
       "readonly": false,
       "requires_mcp": [],
@@ -2710,7 +2735,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2250963,
+      "library_pinned_bytes": 2251458,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -3725,7 +3750,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 681779,
+      "library_pinned_bytes": 682155,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3764,8 +3789,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.233.1",
-  "kit_version": "0.233.1",
+  "enact_version": "1.234.0",
+  "kit_version": "0.234.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4187,7 +4212,7 @@
       ]
     },
     "build-transform-product": {
-      "bytes": 222780,
+      "bytes": 223266,
       "files": 25,
       "flags": {
         "aws-profile": [
@@ -4465,7 +4490,7 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 56372,
+      "bytes": 56740,
       "files": 11,
       "flags": {
         "aws-profile": [
@@ -4843,7 +4868,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 425999,
+      "bytes": 426300,
       "files": 45,
       "flags": {
         "aws-profile": [
@@ -4854,9 +4879,9 @@
           "skills/use-oracle/reference/prepare-archive.md:306"
         ],
         "curl": [
-          "skills/use-oracle/SKILL.md:243",
-          "skills/use-oracle/SKILL.md:246",
           "skills/use-oracle/SKILL.md:247",
+          "skills/use-oracle/SKILL.md:250",
+          "skills/use-oracle/SKILL.md:251",
           "skills/use-oracle/reference/car-publication.md:70",
           "skills/use-oracle/reference/car-publication.md:79",
           "skills/use-oracle/reference/cookbooks/qpublic.md:27",

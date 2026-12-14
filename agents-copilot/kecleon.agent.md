@@ -100,6 +100,10 @@ Discover any existing caller contract before migration. Serve a legacy request s
 
 Inspect partial artifacts and failed phases before retrying; use fresh paths for full replay. Respect the effective cost ceiling and existing spend authorization. Verify output manifests separately from consumer delivery. Use Persist only when graph ingestion is requested.
 
+## Per-county Elephant options
+
+Before adding a county option, changing the elephant-cli pin or switching a county on, read [per-county options](../skills/build-transform-product/reference/county-options.md). Keep options in `/<stack>/elephant/county-options`, keyed by the mapping's exact `from`, off by default and failing loudly when invalid. Turning `sourceDocuments` on means one full county republish ([System county publish](../skills/use-oracle/reference/system-county-publish.md)). Keep elephant-cli at `build-e54ada1` or newer and the same build in Transform and the `county-package` image.
+
 ## Glue concurrency and Step Functions tasks
 
 Production hits the Glue concurrency limit: over 30 days, 178 runs failed with `Glue.ConcurrentRunsExceededException` against `maxConcurrentRuns` 25 on `Transform-transform-pipeline` (prismteam-ai/transform#89).

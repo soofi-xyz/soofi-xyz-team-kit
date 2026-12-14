@@ -140,6 +140,15 @@ registering with `"activate": true`. Keep every default identical to the
 previous behaviour, and make new checks opt-in or warnings. Never make the
 newest version win implicitly, and prove the unchanged default with a test.
 
+## Per-county Elephant options
+
+Read [per-county options](reference/county-options.md) before adding a county
+option, changing the elephant-cli pin or switching a county on. Options live in
+the SSM parameter `/<stack>/elephant/county-options`, keyed by the mapping's
+exact `from`, off when missing. `sourceDocuments` adds `--embed-captures` and
+`--decode-source-documents` and means one full county republish. Pin
+elephant-cli `build-e54ada1` or newer so table parts stay under 1 GiB.
+
 ## Glue concurrency and Step Functions tasks
 
 Production hits the Glue concurrency limit: over 30 days, 178 runs failed
