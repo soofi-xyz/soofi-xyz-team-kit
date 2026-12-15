@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://wrightgis.integritygis.com/Geocortex/Essentials/REST/sites/Wright_County_MO_Public/map/mapservices/4/rest/services/x/MapServer/26/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCELPIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

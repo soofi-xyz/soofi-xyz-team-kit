@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://atchisongis.integritygis.com/Geocortex/Essentials/REST/sites/Atchison_County_MO/map/mapservices/5/rest/services/x/MapServer/11/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_PID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

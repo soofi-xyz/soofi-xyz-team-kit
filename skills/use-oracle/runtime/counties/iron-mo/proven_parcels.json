@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-4.2-19-00-00-000-002.0100",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Southeast Missouri Regional Planning Commission (SEMO RPC) GIS for Iron County Assessor public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-6.0-23-00-00-000-001.0000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Southeast Missouri Regional Planning Commission (SEMO RPC) GIS for Iron County Assessor public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-7.0-26-00-00-000-013.0000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Southeast Missouri Regional Planning Commission (SEMO RPC) GIS for Iron County Assessor public GIS parcel layer"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "GisParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://propertyviewer.andersoncountysc.org/arcgis/rest/services/PropertyViewer/MapServer/36/query",
+        "multiValueQueryString": {
+          "where": [
+            "TMS='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

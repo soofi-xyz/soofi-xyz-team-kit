@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://webstergis.integritygis.com/Geocortex/Essentials/REST/sites/Webster_County_MO/map/mapservices/1/rest/services/x/MapServer/14/query",
+        "multiValueQueryString": {
+          "where": [
+            "PID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

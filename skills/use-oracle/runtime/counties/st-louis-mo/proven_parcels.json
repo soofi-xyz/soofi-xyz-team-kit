@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "09D130058",
+    "property_type": "R",
+    "prepare_result": "pass",
+    "source": "St. Louis County, MO GIS Service Center (stlcogis) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "10E530370",
+    "property_type": "C",
+    "prepare_result": "pass",
+    "source": "St. Louis County, MO GIS Service Center (stlcogis) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "09G510820",
+    "property_type": "W",
+    "prepare_result": "pass",
+    "source": "St. Louis County, MO GIS Service Center (stlcogis) public GIS parcel layer"
+  }
+]

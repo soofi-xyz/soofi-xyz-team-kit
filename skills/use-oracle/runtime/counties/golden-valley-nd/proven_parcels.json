@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "4500000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "North Dakota GIS Hub (ND Information Technology) - Statewide Parcel Program public GIS parcel layer"
+  },
+  {
+    "parcel_id": "4973000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "North Dakota GIS Hub (ND Information Technology) - Statewide Parcel Program public GIS parcel layer"
+  },
+  {
+    "parcel_id": "224500",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "North Dakota GIS Hub (ND Information Technology) - Statewide Parcel Program public GIS parcel layer"
+  }
+]

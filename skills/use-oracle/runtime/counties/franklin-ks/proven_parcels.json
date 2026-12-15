@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "030-087-36-0-30-17-003.00-0",
+    "property_type": "R",
+    "prepare_result": "pass",
+    "source": "Franklin County, KS Appraiser (Wallace.William.FRCo) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "030-224-18-0-20-02-002.00-0",
+    "property_type": "A",
+    "prepare_result": "pass",
+    "source": "Franklin County, KS Appraiser (Wallace.William.FRCo) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "030-123-05-0-00-00-004.00-0",
+    "property_type": "F",
+    "prepare_result": "pass",
+    "source": "Franklin County, KS Appraiser (Wallace.William.FRCo) public GIS parcel layer"
+  }
+]

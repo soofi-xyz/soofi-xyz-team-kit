@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "010005196",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Adams County, NE public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010008203",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Adams County, NE public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010010834",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Adams County, NE public GIS parcel layer"
+  }
+]

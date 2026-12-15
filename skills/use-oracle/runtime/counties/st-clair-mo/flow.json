@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://stclairgis.integritygis.com/Geocortex/Essentials/REST/sites/St_Clair_County_MO/map/mapservices/0/rest/services/x/MapServer/26/query",
+        "multiValueQueryString": {
+          "where": [
+            "PID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "218033000000007000",
+    "property_type": "sample",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "218034000000004000",
+    "property_type": "unknown",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "219032000000002000",
+    "property_type": "unknown",
+    "prepare_result": "pass"
+  }
+]

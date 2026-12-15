@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "02-018-0100",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "MnGeo (Minnesota IT Services) - Parcels Compiled from Opt-In Open Data Counties public GIS parcel layer"
+  },
+  {
+    "parcel_id": "18-351-0230",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "MnGeo (Minnesota IT Services) - Parcels Compiled from Opt-In Open Data Counties public GIS parcel layer"
+  },
+  {
+    "parcel_id": "18-350-0210",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "MnGeo (Minnesota IT Services) - Parcels Compiled from Opt-In Open Data Counties public GIS parcel layer"
+  }
+]

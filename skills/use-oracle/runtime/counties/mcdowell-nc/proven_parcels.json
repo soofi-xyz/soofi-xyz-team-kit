@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "170111659873",
+    "property_type": "sample from county-status.json",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "161600720862",
+    "property_type": "unknown",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "162600930728",
+    "property_type": "unknown",
+    "prepare_result": "pass"
+  }
+]

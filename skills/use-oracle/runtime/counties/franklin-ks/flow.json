@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/Cdr6tOjJ99MjOR6x/arcgis/rest/services/Z_PARCELS_NAMES_ORION/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PropertyNu='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

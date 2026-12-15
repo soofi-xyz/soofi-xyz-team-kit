@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "30210242303000000",
+    "property_type": "2235",
+    "prepare_result": "pass",
+    "source": "Jackson County, MO GIS (jacoadmin) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "30340193400003001",
+    "property_type": "1112",
+    "prepare_result": "pass",
+    "source": "Jackson County, MO GIS (jacoadmin) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "30330172800000000",
+    "property_type": "1110",
+    "prepare_result": "pass",
+    "source": "Jackson County, MO GIS (jacoadmin) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "010010600",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Mahnomen County, MN (MahnomenCountyMN) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010060300",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Mahnomen County, MN (MahnomenCountyMN) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010140600",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Mahnomen County, MN (MahnomenCountyMN) public GIS parcel layer"
+  }
+]

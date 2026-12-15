@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services2.arcgis.com/yxqWib8HJGkXh9Vt/arcgis/rest/services/StoneCounty/FeatureServer/25/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_NUM='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

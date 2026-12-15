@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.bttaxpayerportal.com/ITSPublicMD/BasicSearch/ViewParcel/{{=it.request_identifier}}/2027"
+      }
+    }
+  ]
+}

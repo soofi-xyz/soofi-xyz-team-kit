@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "49-0000-024-0015-024-2-0-00001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Dewey County, SD (deweycounty.biz account) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "30-0000-003-0013-025-2-0-00001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Dewey County, SD (deweycounty.biz account) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "71-0000-006-0017-026-1-0-00101",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Dewey County, SD (deweycounty.biz account) public GIS parcel layer"
+  }
+]

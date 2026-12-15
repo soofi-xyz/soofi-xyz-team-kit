@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "108-0017",
+    "property_type": "1",
+    "prepare_result": "pass",
+    "source": "Wisconsin Department of Administration (Statewide Parcel Map Database, V12 2026; ArcGIS org n6uYoouQZW75n5WI = 'WI Department of Administration') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "108-0003.D",
+    "property_type": "2",
+    "prepare_result": "pass",
+    "source": "Wisconsin Department of Administration (Statewide Parcel Map Database, V12 2026; ArcGIS org n6uYoouQZW75n5WI = 'WI Department of Administration') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "108-0057",
+    "property_type": "1,4",
+    "prepare_result": "pass",
+    "source": "Wisconsin Department of Administration (Statewide Parcel Map Database, V12 2026; ArcGIS org n6uYoouQZW75n5WI = 'WI Department of Administration') public GIS parcel layer"
+  }
+]

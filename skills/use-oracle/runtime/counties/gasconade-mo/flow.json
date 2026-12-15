@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://gasconadegis.integritygis.com/Geocortex/Essentials/REST/sites/Gasconade_County_MO/map/mapservices/0/rest/services/x/MapServer/7/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_NUMBER='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

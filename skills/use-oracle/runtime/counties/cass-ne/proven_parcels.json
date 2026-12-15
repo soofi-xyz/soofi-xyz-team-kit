@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "130022705",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cass County, NE GIS (CassNEGIS) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "130023094",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cass County, NE GIS (CassNEGIS) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "130023981",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cass County, NE GIS (CassNEGIS) public GIS parcel layer"
+  }
+]

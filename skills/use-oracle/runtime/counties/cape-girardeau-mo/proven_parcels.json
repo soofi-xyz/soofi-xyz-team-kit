@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "162000300006000000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Southeast Missouri Regional Planning Commission (SEMO RPC) GIS for Cape Girardeau County public GIS parcel layer"
+  },
+  {
+    "parcel_id": "151020003005000000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Southeast Missouri Regional Planning Commission (SEMO RPC) GIS for Cape Girardeau County public GIS parcel layer"
+  },
+  {
+    "parcel_id": "165121500001000000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Southeast Missouri Regional Planning Commission (SEMO RPC) GIS for Cape Girardeau County public GIS parcel layer"
+  }
+]

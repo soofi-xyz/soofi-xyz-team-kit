@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://douglasgis.integritygis.com/Geocortex/Essentials/REST/sites/Douglas_County_MO_Public/map/mapservices/2/rest/services/x/MapServer/23/query",
+        "multiValueQueryString": {
+          "where": [
+            "parcel_no='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

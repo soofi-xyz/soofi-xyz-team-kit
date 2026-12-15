@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-9.0-31-000-000-009.000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Stone County Emergency Services (911) - sces911 public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-9.0-30-000-000-015.003",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Stone County Emergency Services (911) - sces911 public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-9.0-29-000-000-006.004",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Stone County Emergency Services (911) - sces911 public GIS parcel layer"
+  }
+]

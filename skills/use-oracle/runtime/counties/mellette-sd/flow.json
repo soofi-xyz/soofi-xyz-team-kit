@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.districtiii.org/server/rest/services/MELLETTE_COUNTY_WEB_LAYERS/MapServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "CAMA_OWNERNAME IS NOT NULL AND PIDLINK='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

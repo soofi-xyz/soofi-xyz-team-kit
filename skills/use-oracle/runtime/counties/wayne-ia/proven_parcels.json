@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "010L14300005",
+    "property_type": "Ag Land",
+    "prepare_result": "pass",
+    "source": "City of Corydon, IA (county seat) - Wayne Co parcels public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010K22300002",
+    "property_type": "Ag Dwelling",
+    "prepare_result": "pass",
+    "source": "City of Corydon, IA (county seat) - Wayne Co parcels public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010J16300005",
+    "property_type": "Residential",
+    "prepare_result": "pass",
+    "source": "City of Corydon, IA (county seat) - Wayne Co parcels public GIS parcel layer"
+  }
+]
