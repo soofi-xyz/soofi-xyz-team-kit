@@ -311,4 +311,40 @@ describe("acclaim doc-type listing", () => {
     const stale = await acclaimDocTypeFetcher({ baseUrl: profile.baseUrl, docTypeIds: [110], profile, fetchImpl: fake("<html>ok</html>", [gridRow("2026/11/02", 1)]) })("20250101", "20250131");
     expect(stale.complete).toBe(false);
   });
+
+  // Classic Acclaim (Lake FL, observed 2026-12-15): lowercase {data, total}, /Date(ms)/ dates,
+  // DocType code only, TransactionId closing id. The old code saved this as a ready 0-row window.
+  const lake = { county: "lake", state: "FL", requestIdentifierPrefix: "lake-or", baseUrl: "https://or.example", timeZone: "America/New_York" };
+  const lakeRow = {
+    TransactionItemId: 9001, TransactionId: 7001, InstrumentNumber: "2026123456",
+    RecordDate: `/Date(${Date.UTC(2026, 11, 1, 13, 39)})/`, DocType: "MTG", BookType: "O",
+    BookPage: "6500/1200", NumberOfPages: 12, DirectName: "DOE JOHN", IndirectName: "EXAMPLE LENDER LLC",
+    Consideration: "$310,000.00", ParcelNumber: "",
+  };
+  const classic = (body) => async (url) => {
+    if (url.includes("/search/Disclaimer")) return new Response("", { status: 302, headers: { location: "/search/SearchTypeDocType", "set-cookie": "s=1; path=/" } });
+    if (url.includes("/search/SearchTypeDocType")) return new Response("<html>ok</html>", { status: 200 });
+    return json(body);
+  };
+
+  it("reads the classic {data, total} grid with /Date(ms)/ dates", async () => {
+    const { acclaimDocTypeFetcher } = await import("../src/mortgage/acclaim.mjs");
+    const result = await acclaimDocTypeFetcher({ baseUrl: lake.baseUrl, docTypeIds: [41], profile: lake, fetchImpl: classic({ data: [lakeRow], total: 1 }) })("20261201", "20261201");
+    expect(result).toMatchObject({ complete: true, expected: 1 });
+    expect(result.records[0]).toMatchObject({ requestIdentifier: "lake-or:2026123456", recordDate: "2026-12-01", docType: "MTG", source: { transactionId: 7001 } });
+  });
+
+  it("never reports a grid without a readable total as complete", async () => {
+    const { acclaimDocTypeFetcher } = await import("../src/mortgage/acclaim.mjs");
+    const result = await acclaimDocTypeFetcher({ baseUrl: lake.baseUrl, docTypeIds: [41], profile: lake, fetchImpl: classic({ rows: [] }) })("20261201", "20261201");
+    expect(result.complete).toBe(false);
+  });
+
+  it("reads /Date(ms)/ in the county's time zone", async () => {
+    const { acclaimGridDate } = await import("../src/mortgage/acclaim.mjs");
+    // 2026-12-02 02:00 UTC is still 2026-12-01 in Florida.
+    expect(acclaimGridDate(`/Date(${Date.UTC(2026, 11, 2, 2, 0)})/`, "America/New_York")).toBe("2026/12/01");
+    expect(acclaimGridDate("2026/11/02 08:00:00")).toBe("2026/11/02");
+    expect(acclaimGridDate("garbage")).toBeNull();
+  });
 });

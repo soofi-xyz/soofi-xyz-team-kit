@@ -23,6 +23,7 @@
  *   mortgageDocTypeCodes: readonly string[],
  *   extraMortgageDocTypeCodes?: readonly string[],
  *   acclaimDocTypeIds?: readonly number[],
+ *   timeZone?: string,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -126,6 +127,32 @@ export const MORTGAGE_PROFILES = Object.freeze({
     earliest: "19600101",
     verifiedAt: "2026-11-26",
     notes: "ASP.NET WebForms search, 200 rows per page with Next postbacks. Multi-day ranges warn 'too many records'. Images need login. Bulk FTP sold by County Clerk Data Sales.",
+  }),
+  // New counties carry the state in the key (lake-fl), so same-name counties in other
+  // states never collide. Existing keys above are unchanged.
+  "lake-fl": Object.freeze({
+    county: "lake-fl",
+    state: "FL",
+    vendor: "acclaim",
+    baseUrl: "https://officialrecords.lakecountyclerk.org",
+    host: "officialrecords.lakecountyclerk.org",
+    bookType: "O",
+    requestIdentifierPrefix: "lake-fl-or",
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    // MTGE "exempt from both mtg docs and int tax", MTGED "exempt from mtg docs",
+    // MTGEI "exempt from int tax", MTGC "consideration amounts different".
+    extraMortgageDocTypeCodes: Object.freeze(["MTGE", "MTGED", "MTGEI", "MTGC"]),
+    // Acclaim doc-type ids from the form's own list (61 types): MTG 41, MTGE 160, MTGED 161,
+    // MTGEI 162, MTGC 163. Not harvested: MOD 39, ASG 17, SAT 55, REL 52, PR 50, FIN 29.
+    // Closing deeds: D 26, DE 159, TD 122.
+    acclaimDocTypeIds: Object.freeze([41, 160, 161, 162, 163]),
+    defaultWindow: "day",
+    // Form default From Record Date (10/11/1884); not a written coverage statement.
+    earliest: "18841011",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Lake County Clerk on classic Acclaim (Telerik 2012) at the host root. Disclaimer per session (operator-approved). Grid JSON is lowercase {data,total}, RecordDate is /Date(ms)/, DocType is the code; rows carry TransactionId (closing id) and an empty ParcelNumber. 2026-12-01 one-day window: 69 rows = portal total 69. robots.txt returns HTTP 500 (no file). No CAPTCHA seen.",
   }),
 });
 

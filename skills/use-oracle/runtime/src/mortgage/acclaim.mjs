@@ -294,15 +294,34 @@ export function createAcclaimSession(options) {
 }
 
 /**
+ * Read a GridResults RecordDate as YYYY/MM/DD. Newer Acclaim builds (Duval) send
+ * "YYYY/MM/DD hh:mm:ss"; classic builds (Lake FL, Telerik 2012) send "/Date(<epoch ms>)/",
+ * which is read as a calendar date in the county's time zone.
+ *
+ * @param {unknown} value - RecordDate as the grid sent it.
+ * @param {string} [timeZone] - IANA time zone of the county; defaults to America/New_York.
+ * @returns {string | null} YYYY/MM/DD, or null when the value is neither form.
+ */
+export function acclaimGridDate(value, timeZone = "America/New_York") {
+  const text = String(value ?? "");
+  const plain = /^(\d{4})\/(\d{2})\/(\d{2})/.exec(text);
+  if (plain) return `${plain[1]}/${plain[2]}/${plain[3]}`;
+  const epoch = /^\/Date\((-?\d+)\)\/$/.exec(text);
+  if (!epoch) return null;
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+  return day.format(new Date(Number(epoch[1]))).replaceAll("-", "/");
+}
+
+/**
  * Normalize one Acclaim GridResults row into the mortgage index shape.
  *
  * @param {Record<string, any>} row - GridResults Data entry.
- * @param {{ county: string, state: string, requestIdentifierPrefix: string, baseUrl: string }} profile
+ * @param {{ county: string, state: string, requestIdentifierPrefix: string, baseUrl: string, timeZone?: string }} profile
  * @param {string} capturedAt - ISO timestamp.
  * @returns {Record<string, unknown>} Mortgage index record.
  */
 export function normalizeAcclaimGridRow(row, profile, capturedAt) {
-  const date = /^(\d{4})\/(\d{2})\/(\d{2})/.exec(row.RecordDate ?? "");
+  const date = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(acclaimGridDate(row.RecordDate, profile.timeZone) ?? "");
   const [book, page] = String(row.BookPage ?? "").split("/");
   const instrument = String(row.InstrumentNumber ?? "").trim();
   return {
@@ -316,7 +335,8 @@ export function normalizeAcclaimGridRow(row, profile, capturedAt) {
     page: page?.trim() || null,
     bookType: row.BookType ?? null,
     pageCount: Number.isInteger(row.NumberOfPages) ? row.NumberOfPages : null,
-    docType: row.DocTypeDescription ?? null,
+    // Classic builds send only the code (DocType "MTG"), newer ones the description.
+    docType: row.DocTypeDescription ?? row.DocType ?? null,
     // The grid shows the first party on each side; the detail page lists all of them.
     grantors: row.DirectName ? [row.DirectName] : [],
     grantees: row.IndirectName ? [row.IndirectName] : [],
@@ -325,6 +345,8 @@ export function normalizeAcclaimGridRow(row, profile, capturedAt) {
     source: {
       vendor: "acclaim",
       transactionItemId: row.TransactionItemId ?? null,
+      // Clerk closing id: documents recorded in one closing share it (mortgage-index-harvest 3c).
+      transactionId: row.TransactionId ?? null,
       detailUrl: `${profile.baseUrl}/Details/GetDocumentByInstrumentNumber/${row.BookType ?? "OR"}/${instrument}`,
       capturedAt,
     },
@@ -338,9 +360,11 @@ export function normalizeAcclaimGridRow(row, profile, capturedAt) {
  * the record-date range, then POST /Search/GridResults (Kendo JSON {Data, Total}). Too
  * large a range returns "exceeded the maximum limit" while the grid still serves the
  * previous search, so that message (or any row outside the window) marks the window
- * truncated and it is split.
+ * truncated and it is split. Classic builds (Lake FL) answer {data, total} with
+ * /Date(ms)/ dates; both shapes are read. A grid with no readable total is never
+ * reported complete.
  *
- * @param {{ baseUrl: string, docTypeIds: readonly (string | number)[], profile: { county: string, state: string, requestIdentifierPrefix: string, baseUrl: string }, fetchImpl?: typeof fetch, now?: () => Date }} options
+ * @param {{ baseUrl: string, docTypeIds: readonly (string | number)[], profile: { county: string, state: string, requestIdentifierPrefix: string, baseUrl: string, timeZone?: string }, fetchImpl?: typeof fetch, now?: () => Date, userAgent?: string }} options
  * @returns {(from: string, to: string) => Promise<{ records: Record<string, unknown>[], complete: boolean, expected: number | null }>}
  *   Window fetcher for the shared windowed harvest.
  */
@@ -356,7 +380,7 @@ export function acclaimDocTypeFetcher(options) {
       redirect: "manual",
       signal: AbortSignal.timeout(180_000),
       headers: {
-        "user-agent": DEFAULT_USER_AGENT,
+        "user-agent": options.userAgent ?? DEFAULT_USER_AGENT,
         cookie: jar.header(),
         "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
         "x-requested-with": "XMLHttpRequest",
@@ -393,19 +417,27 @@ export function acclaimDocTypeFetcher(options) {
     }
     const grid = await call("/Search/GridResults", "page=1&pageSize=5000&sort=&group=&filter=");
     const body = await grid.json();
-    const rows = Array.isArray(body.Data) ? body.Data : [];
+    const data = body.Data ?? body.data;
+    const rows = Array.isArray(data) ? data : [];
+    const total = Number(body.Total ?? body.total);
+    // No readable total: fail loud instead of saving an empty window as complete.
+    if (!Number.isFinite(total)) return { records: [], complete: false, expected: null };
     const lo = `${from.slice(0, 4)}/${from.slice(4, 6)}/${from.slice(6, 8)}`;
     const hi = `${to.slice(0, 4)}/${to.slice(4, 6)}/${to.slice(6, 8)}`;
-    if (rows.some((row) => String(row.RecordDate).slice(0, 10) < lo || String(row.RecordDate).slice(0, 10) > hi)) {
+    const outside = (row) => {
+      const day = acclaimGridDate(row.RecordDate, options.profile.timeZone);
+      return day === null || day < lo || day > hi;
+    };
+    if (rows.some(outside)) {
       // The grid still holds an earlier search: never save it as this window.
       return { records: [], complete: false, expected: null };
     }
-    if (rows.length < Number(body.Total)) return { records: [], complete: false, expected: null };
+    if (rows.length < total) return { records: [], complete: false, expected: null };
     const capturedAt = now().toISOString();
     return {
       records: rows.map((row) => normalizeAcclaimGridRow(row, options.profile, capturedAt)),
       complete: true,
-      expected: Number.isFinite(Number(body.Total)) ? Number(body.Total) : null,
+      expected: total,
     };
   };
 }

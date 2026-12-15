@@ -1027,7 +1027,12 @@ async function runMortgageWindowHarvestCommand(argv) {
     "maricopa-recorder-api": () => maricopaFetcher({ withNames: Boolean(flags["with-names"]) }),
     "harris-cclerk-rp": () => harrisFetcher(),
     acclaim: () =>
-      acclaimDocTypeFetcher({ baseUrl: profile.baseUrl, docTypeIds: profile.acclaimDocTypeIds ?? [], profile }),
+      acclaimDocTypeFetcher({
+        baseUrl: profile.baseUrl,
+        docTypeIds: profile.acclaimDocTypeIds ?? [],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
   };
   let closeSession = async () => {};
   if (profile.vendor === "aumentum-recorder") {
