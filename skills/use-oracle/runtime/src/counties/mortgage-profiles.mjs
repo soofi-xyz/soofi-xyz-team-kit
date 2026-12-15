@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -2227,6 +2227,20 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "RecorderWorks (crsecurepayment.com/RW), no login, no disclaimer, robots.txt 404, no CAPTCHA. Document Type search by recording date; distinct documents match the site's own 'N Result(s)'. Copies sold through the site cart. Assignments, reconveyances, modifications, amended and fictitious deeds of trust are not harvested.",
+  }),
+  "monmouth-nj": Object.freeze({
+    county: "monmouth-nj",
+    state: "NJ",
+    vendor: "monmouth-oprs",
+    baseUrl: "https://oprs.co.monmouth.nj.us/oprs/clerk/ClerkHome.aspx?op=basic",
+    host: "oprs.co.monmouth.nj.us",
+    requestIdentifierPrefix: "monmouth-nj-clerk",
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    defaultWindow: "day",
+    timeZone: "America/New_York",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Monmouth County Clerk OPRS (oprs.co.monmouth.nj.us), no login, no disclaimer, robots.txt 404, no CAPTCHA. Document Type search, COUNTY WIDE, type MORTGAGE (MTG), by recorded date. The site shows no total and stops at the 2000-row result limit, so the count is every page's distinct instruments, the same at 20 and 100 rows a page. Assignments, discharges, cancellations, extensions, amendments, modifications, assumptions, postponements and subordinations are not harvested; MB_CONV is the 1976-1996 converted index.",
   }),
 });
 
