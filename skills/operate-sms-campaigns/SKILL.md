@@ -1,6 +1,6 @@
 ---
 name: operate-sms-campaigns
-description: Prepares, certifies, and starts SOCAPITAL SMS campaigns through the mandatory standard or payfail Filter contract, live Interprose SMS cleanup (including person-level bankruptcy, SLDBCK, worklist 1151, and SMS opt-out/STOP history), PRIMARY ZIP validation, operator opt-out suppression lists with Quiq opt-outs after the list cut-off, same-day provider dedupe, final-build DNT recount, template checks, reservation, and SMS orchestration. Use for bulk SMS, trigger SMS, credit-reporting sets, portfolio SMS, payfail SMS, suppression-list scrubs, workflow payloads, or SMS send readiness.
+description: Prepares, certifies, and starts SOCAPITAL SMS campaigns through the mandatory standard or payfail Filter contract, live Interprose SMS cleanup (including person-level bankruptcy, SLDBCK, worklist 1151, and SMS opt-out/STOP history), PRIMARY ZIP validation, operator opt-out suppression lists with Quiq opt-outs after the list cut-off, the daily SMS cap applied in SMS type rank order, final-build DNT recount, template checks, reservation, and SMS orchestration. Use for bulk SMS, trigger SMS, credit-reporting sets, portfolio SMS, payfail SMS, suppression-list scrubs, workflow payloads, or SMS send readiness.
 ---
 
 # Operate SMS campaigns
@@ -14,7 +14,7 @@ source membership
   -> live PRIMARY ZIP gate
   -> opt-out suppression list + Quiq after list cut-off (when a list is supplied)
   -> operator-requested debt removals
-  -> same-day provider/admission dedupe
+  -> daily SMS cap (5 per phone) in SMS type rank order
   -> final build: Quiq refresh + read-only account DNT recount
   -> template/campaign collision checks
   -> encrypted final audience + reservation + payload
@@ -334,7 +334,7 @@ values with fewer than five digits.
 
 When the operator supplies a phone suppression list (for example an incident
 `combined-suppression-<date>/union_suppression.csv` with its `summary.json`),
-apply it after the PRIMARY ZIP gate and before dedupe. Do not skip it because
+apply it after the PRIMARY ZIP gate and before the daily cap. Do not skip it because
 Filter and the Interprose scrub already removed opt-outs; the list carries
 sources neither reads.
 
@@ -357,42 +357,38 @@ phone-level removal detail local only. See
 
 ## Apply operator-requested removals
 
-Remove debts the operator names after the suppression step and before dedupe,
+Remove debts the operator names after the suppression step and before the daily cap,
 so a removed debt cannot keep a shared phone that another debt needed. Confirm
 every requested debt was present, record counts in a final-build audit, and
 never echo the debt ids into shared reports.
 
-## Deduplicate against today's sends
+## Apply the daily SMS cap in rank order
 
-Before creating the final payload, build a current provider/admission
-inventory from lifecycle executions, selected-action artifacts, dispatch
-backlog, and active reservations. Re-run it immediately before starting SMS
-when time has passed since the audience was built: trigger campaigns started
-later the same day add new overlaps.
+Follow the Lexicon `daily_sms_limit` rule: at most 5 SMS per phone number per
+day. Do not add a stricter same-day rule such as zero overlap. When a phone is
+eligible for more texts than it has slots left, keep the higher-ranked SMS
+types: payment-recovery triggers first, then the other triggers, then
+pre-legal and welcome, broadcast last.
 
-- Include running/succeeded and actually admitted/enqueued/submitted
-  campaigns.
-- Include aborted campaigns when they have real admission/submission.
-- Ignore aborted campaigns with zero admission/enqueue/submission.
-- Exclude exact debt overlap.
-- Remove shared normalized phones.
-- Drop a debt if no phone remains.
-- Enforce globally unique final phones.
-
-Default to zero overlap. Proceed with known overlap only when the user
-explicitly authorizes it; record that exception in the final audit.
+Build today's provider/admission inventory with each entry's SMS type rank,
+count each phone's used slots, process this launch's sets in rank order, and
+remove phones at the cap. Re-cut a lower-ranked set that is prepared but not
+started rather than dropping a higher-ranked one. Start higher-ranked sets
+first. Follow [reference/daily-sms-cap.md](reference/daily-sms-cap.md) for the
+rank table, inventory rules, and per-set audit counts.
 
 ## Run the final build
 
-After dedupe, and again whenever the audience is rebuilt:
+After the daily cap, and again whenever the audience is rebuilt:
 
 - re-read Quiq opt-out events since the suppression step's read and remove any
   matching final phones;
 - recount in a fresh read-only `REPEATABLE READ` Interprose transaction over
   the final debts: accounts with `do_not_txt=true` and final phones currently
   SMS opted out on any SPRING debt must both be 0;
-- prove unique final debts and phones and 0 overlap with the suppression list
-  and today's inventory;
+- prove unique final debts and phones within each set, 0 overlap with the
+  suppression list, and no final phone above the daily cap counting today's
+  inventory;
 - write a debt-phone reservation and a counts-only final-build audit.
 
 ## Certify template, campaign, and payload
@@ -467,7 +463,9 @@ Do not use `steps_to_skip:["filter"]` until Filter and every downstream
 certification gate above have passed.
 
 Campaign identifiers beginning with `payfail` automatically enter the SMS
-`PRIORITY` dispatch lane. There is no supported priority input field.
+`PRIORITY` dispatch lane. Within a lane, the workflow orders work by the SMS
+type rank of the template and campaign identifier. There is no supported
+priority input field.
 
 ## Start only with approval
 
@@ -487,7 +485,7 @@ changes, unless the operator explicitly waives it.
 Return source, Filter pass/reject/not-loaded (and any part retry), Interprose
 exclusions including person-bankruptcy (same debt, same bundle, same SSN
 hash), SLDBCK and worklist 1151 counts, safe phones, ZIP
-exclusions, suppression-list and Quiq removals, operator removals, provider
-debt/phone overlaps, account DNT recount, final debt/phone counts, rule
+exclusions, suppression-list and Quiq removals, operator removals, daily-cap
+drops by set and any re-cut lower-ranked sets, account DNT recount, final debt/phone counts, rule
 contract name/count, execution links, final/audit/reservation URIs, payload,
 and whether SMS was started.
