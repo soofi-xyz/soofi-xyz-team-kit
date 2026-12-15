@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -31,6 +31,7 @@
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
  *   helionSubtypes?: ReadonlyArray<readonly [string, string]>,
  *   computerArtsGroup?: string,
+ *   recorderWorksTypes?: ReadonlyArray<readonly [string, string]>,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -2208,6 +2209,25 @@ export const MORTGAGE_PROFILES = Object.freeze({
     "MORTGAGE - MTGS",
   ]),
   "washington-id": computerArts("washington-id", "https://recording.washingtoncountyid.gov", ["MORTGAGE"]),
+  "contra-costa-ca": Object.freeze({
+    county: "contra-costa-ca",
+    state: "CA",
+    vendor: "recorderworks",
+    baseUrl: "https://crsecurepayment.com/RW",
+    host: "crsecurepayment.com",
+    requestIdentifierPrefix: "contra-costa-ca-rec",
+    mortgageDocTypeCodes: Object.freeze(["DEED OF TRUST", "CONSTRUCTION DEED OF TRUST", "MORTGAGE"]),
+    recorderWorksTypes: Object.freeze([
+      Object.freeze(["7", "DEED OF TRUST"]),
+      Object.freeze(["101", "CONSTRUCTION DEED OF TRUST"]),
+      Object.freeze(["25", "MORTGAGE"]),
+    ]),
+    defaultWindow: "day",
+    timeZone: "America/Los_Angeles",
+    verifiedAt: "2026-12-15",
+    notes:
+      "RecorderWorks (crsecurepayment.com/RW), no login, no disclaimer, robots.txt 404, no CAPTCHA. Document Type search by recording date; distinct documents match the site's own 'N Result(s)'. Copies sold through the site cart. Assignments, reconveyances, modifications, amended and fictitious deeds of trust are not harvested.",
+  }),
 });
 
 /**
