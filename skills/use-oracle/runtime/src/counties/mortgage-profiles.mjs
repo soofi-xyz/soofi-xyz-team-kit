@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "compiled-idx" | "nebraska-deeds-online" | "thecountyrecorder",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -29,6 +29,8 @@
  *   tylerDateField?: string,
  *   humanCheck?: boolean,
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
+ *   idxTypeNames?: readonly string[],
+ *   tcrCountyKey?: string, tcrCountyName?: string, ndoCountyId?: string,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -58,6 +60,80 @@ function texasPublicsearch(county, name, extra = []) {
 }
 
 /** @type {Readonly<Record<string, MortgageProfile>>} */
+/**
+ * Compiled Technologies IDX Search county (WV clerks, some OH recorders).
+ *
+ * @param {string} county - County key with state suffix.
+ * @param {string} baseUrl - The site's own IDX Search page.
+ * @param {readonly string[]} typeNames - New-loan document types exactly as the site lists them.
+ * @param {string} [notes] - Extra notes.
+ * @returns {MortgageProfile} Profile.
+ */
+function compiledIdx(county, baseUrl, typeNames, notes = "") {
+  return Object.freeze({
+    county,
+    state: county.slice(-2).toUpperCase(),
+    vendor: "compiled-idx",
+    baseUrl,
+    host: new URL(baseUrl).host,
+    requestIdentifierPrefix: `${county}-rec`,
+    timeZone: "America/New_York",
+    idxTypeNames: Object.freeze([...typeNames]),
+    mortgageDocTypeCodes: Object.freeze([...typeNames]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-16",
+    notes:
+      "Compiled Technologies IDX Search. Public index, no login, no disclaimer; robots.txt 404; no CAPTCHA. The site's Date Range key covers its last 365 days only. " +
+      "Assignments, releases, modifications, memoranda and trustee papers are not harvested." +
+      (notes ? ` ${notes}` : ""),
+  });
+}
+
+function theCountyRecorder(county, countyKey, countyName, timeZone) {
+  return Object.freeze({
+    county,
+    state: county.slice(-2).toUpperCase(),
+    vendor: "thecountyrecorder",
+    baseUrl: `https://www.thecountyrecorder.com/Introduction.aspx?CK=${countyKey}`,
+    host: "www.thecountyrecorder.com",
+    tcrCountyKey: String(countyKey),
+    tcrCountyName: countyName,
+    requestIdentifierPrefix: `${county}-rec`,
+    timeZone,
+    mortgageDocTypeCodes: Object.freeze(["DEED OF TRUST", "MORTGAGE"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-16",
+    notes:
+      "theCountyRecorder.com (Saul's Creek Engineering), one shared site for small AZ and CO recorders. As-is disclaimer only " +
+      "(accepting approved by Richard), no login, no CAPTCHA, robots.txt 404, no terms on automated use. Searches the Mortgage " +
+      "document group, checks every document the site counts was read, keeps deeds of trust and mortgages (subordinations, " +
+      "notes and the like are left out). One shared website: run one county at a time.",
+  });
+}
+
+function nebraskaDeeds(county, countyId, typeCodes) {
+  return Object.freeze({
+    county,
+    state: "NE",
+    vendor: "nebraska-deeds-online",
+    baseUrl: `https://www.nebraskadeedsonline.us/search.aspx?county=${countyId}`,
+    host: "www.nebraskadeedsonline.us",
+    ndoCountyId: String(countyId),
+    requestIdentifierPrefix: `${county}-rod`,
+    timeZone: "America/Chicago",
+    mortgageDocTypeCodes: Object.freeze([...typeCodes]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-16",
+    notes:
+      "Nebraska Deeds Online (one shared site for Nebraska Registers of Deeds). Public index, no login, no CAPTCHA, robots.txt 404, no terms page. " +
+      "Type codes differ by county; the codes kept are the ones named deed of trust, trust deed or mortgage (including second, third and subordinate). " +
+      "Assignments, releases, modifications and trustee papers are not harvested. One shared website: run one Nebraska county at a time.",
+  });
+}
+
 export const MORTGAGE_PROFILES = Object.freeze({
   duval: Object.freeze({
     county: "duval",
@@ -1925,6 +2001,111 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Tyler EagleWeb (county-hosted). Site's own Enter / public login (no account); plain disclaimer; no robots.txt; no CAPTCHA.",
   }),
+  "boone-wv": compiledIdx("boone-wv", "http://129.71.203.53/", ["DEED OF TRUST", "TRUST DEED"]),
+  "brooke-wv": compiledIdx("brooke-wv", "http://129.71.117.252/", ["DEED OF TRUST"]),
+  "cabell-wv": compiledIdx("cabell-wv", "http://recordscabellcountyclerk.org/", ["TRUST DEED"]),
+  "crawford-oh": compiledIdx("crawford-oh", "https://crawfordoh.compiled-technologies.com/", ["MORTGAGE"]),
+  "fayette-wv": compiledIdx("fayette-wv", "http://129.71.202.7/", ["TRUST DEED"]),
+  "gallia-oh": compiledIdx("gallia-oh", "https://recorder.galliacountyoh.gov/Default.aspx", ["MORTGAGE"]),
+  "gilmer-wv": compiledIdx("gilmer-wv", "https://www.gilmercountywv.gov/idxsearch/", ["DEED OF TRUST", "DEED OF TRUST NO FEE"]),
+  "grant-wv": compiledIdx("grant-wv", "http://129.71.112.124/", ["TRUST DEED", "TRUST DEED (NO FEE)", "MORTGAGE"]),
+  "greenbrier-wv": compiledIdx("greenbrier-wv", "http://129.71.205.208/", ["TRUST DEED"]),
+  "hancock-wv": compiledIdx("hancock-wv", "https://hancockwv.compiled-technologies.com/", ["TRUST DEEDS"]),
+  "jefferson-wv": compiledIdx("jefferson-wv", "http://documents.jeffersoncountywv.org/", ["DEED OF TRUST", "PRE PRINTED DEED OF TRUST", "MORTGAGE"]),
+  "lewis-wv": compiledIdx("lewis-wv", "http://inquiry.lewiscountywv.org/", ["DEED OF TRUST", "DEED OF TRUST NO FEE"]),
+  "lincoln-wv": compiledIdx("lincoln-wv", "http://129.71.206.62/Default.aspx", ["DEED OF TRUST", "DEED OF TRUST NO FEE"]),
+  "logan-wv": compiledIdx("logan-wv", "https://loganwv.compiled-technologies.com/", ["TRUST DEED"]),
+  "marion-wv": compiledIdx("marion-wv", "http://129.71.118.22/", ["DEED OF TRUST", "DEED OF TRUST W PLAT"]),
+  "marshall-wv": compiledIdx("marshall-wv", "http://129.71.117.225/Default.aspx", ["DEED OF TRUST", "DEED OF TRUST NO FEE"]),
+  "mason-wv": compiledIdx("mason-wv", "http://129.71.206.28/", ["TRUST DEED"]),
+  "mineral-wv": compiledIdx("mineral-wv", "http://129.71.112.118/Default.aspx", ["DEED OF TRUST", "MORTGAGE"], "Mineral indexes only the borrower; the lender is the first words of the description."),
+  "mingo-wv": compiledIdx("mingo-wv", "https://mingowv.compiled-technologies.com/", ["TRUST DEED"]),
+  "morgan-wv": compiledIdx("morgan-wv", "http://129.71.118.67/", ["DEED OF TRUST"]),
+  "nicholas-wv": compiledIdx("nicholas-wv", "https://nicholaswv.compiled-technologies.com/", ["TRUST DEED", "DEEDS OF TRUST"]),
+  "ohio-wv": compiledIdx("ohio-wv", "http://129.71.117.182/", ["DEED OF TRUST", "CREDIT LINE D/T", "DEED OF TRUST RESTRICTED"]),
+  "pleasants-wv": compiledIdx("pleasants-wv", "https://pleasantswv.compiled-technologies.com/IDXSearch/", ["TRUST DEED"]),
+  "preston-wv": compiledIdx("preston-wv", "https://prestonwv.compiled-technologies.com/IDXSearch/", ["TRUST DEED"]),
+  "randolph-wv": compiledIdx("randolph-wv", "http://129.71.117.90/", ["DEED OF TRUST"]),
+  "roane-wv": compiledIdx("roane-wv", "http://129.71.205.30/", ["DEED OF TRUST"]),
+  "taylor-wv": compiledIdx("taylor-wv", "https://taylorwv.compiled-technologies.com/", ["DEED OF TRUST"]),
+  "tyler-wv": compiledIdx("tyler-wv", "https://tylerwv.compiled-technologies.com/IDXSearch/", ["DEED OF TRUST"]),
+  "wayne-wv": compiledIdx("wayne-wv", "http://www.waynecountywv.us/IDXSearch/Default.aspx", ["TRUST DEED"]),
+  "wood-wv": compiledIdx("wood-wv", "https://inquiries.woodcountywv.com/legacywebinquiry/default.aspx", ["TRUST"], "Wood lists two types named TRUST; both are read. Check a few documents before relying on it."),
+  "cochise-az": theCountyRecorder("cochise-az", 18, "COCHISE", "America/Phoenix"),
+  "graham-az": theCountyRecorder("graham-az", 1, "GRAHAM", "America/Phoenix"),
+  "greenlee-az": theCountyRecorder("greenlee-az", 2, "GREENLEE", "America/Phoenix"),
+  "la-paz-az": theCountyRecorder("la-paz-az", 3, "LA PAZ", "America/Phoenix"),
+  "navajo-az": theCountyRecorder("navajo-az", 4, "NAVAJO", "America/Phoenix"),
+  "santa-cruz-az": theCountyRecorder("santa-cruz-az", 8, "SANTA CRUZ", "America/Phoenix"),
+  "baca-co": theCountyRecorder("baca-co", 13, "BACA", "America/Denver"),
+  "cheyenne-co": theCountyRecorder("cheyenne-co", 15, "CHEYENNE", "America/Denver"),
+  "dolores-co": theCountyRecorder("dolores-co", 20, "DOLORES", "America/Denver"),
+  "huerfano-co": theCountyRecorder("huerfano-co", 17, "HUERFANO", "America/Denver"),
+  "kiowa-co": theCountyRecorder("kiowa-co", 12, "KIOWA", "America/Denver"),
+  "lincoln-co": theCountyRecorder("lincoln-co", 14, "LINCOLN", "America/Denver"),
+  "san-juan-co": theCountyRecorder("san-juan-co", 9, "SAN JUAN", "America/Denver"),
+  "sedgwick-co": theCountyRecorder("sedgwick-co", 21, "SEDGWICK", "America/Denver"),
+  "washington-co": theCountyRecorder("washington-co", 22, "WASHINGTON", "America/Denver"),
+  "adams-ne": nebraskaDeeds("adams-ne", 14, ["MTG"]),
+  "antelope-ne": nebraskaDeeds("antelope-ne", 26, ["DOT", "MOR", "SUBMTG", "TD"]),
+  "banner-ne": nebraskaDeeds("banner-ne", 85, ["DOT", "MOR", "TD"]),
+  "boone-ne": nebraskaDeeds("boone-ne", 23, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "box-butte-ne": nebraskaDeeds("box-butte-ne", 65, ["DOT", "MTG", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "TRUSTD"]),
+  "boyd-ne": nebraskaDeeds("boyd-ne", 63, ["DOT", "MOR", "TD"]),
+  "brown-ne": nebraskaDeeds("brown-ne", 75, ["DOT", "MOR", "SDOT", "TD"]),
+  "burt-ne": nebraskaDeeds("burt-ne", 31, ["DOT", "MOR", "SB MTG", "TD"]),
+  "butler-ne": nebraskaDeeds("butler-ne", 25, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "cass-ne": nebraskaDeeds("cass-ne", 20, ["DOT", "MTG", "SECDOT", "SECMTG", "SUBMTG", "TD"]),
+  "cedar-ne": nebraskaDeeds("cedar-ne", 13, ["DOT", "MOR", "TD"]),
+  "chase-ne": nebraskaDeeds("chase-ne", 72, ["DOT", "MOR", "SDOT", "TD"]),
+  "clay-ne": nebraskaDeeds("clay-ne", 30, ["DOT", "MOR", "SDOT", "SM", "TD"]),
+  "colfax-ne": nebraskaDeeds("colfax-ne", 43, ["DOT", "MOR"]),
+  "cuming-ne": nebraskaDeeds("cuming-ne", 24, ["D T", "MTG", "SUBOMO"]),
+  "dakota-ne": nebraskaDeeds("dakota-ne", 70, ["DT", "MTG", "SUBMTG"]),
+  "dawes-ne": nebraskaDeeds("dawes-ne", 69, ["DOT", "MTG", "SUBMOR", "TD"]),
+  "dawson-ne": nebraskaDeeds("dawson-ne", 18, ["DOT", "MTGE"]),
+  "fillmore-ne": nebraskaDeeds("fillmore-ne", 34, ["DOT", "MOR", "SMTG", "T/D", "TRDEED"]),
+  "frontier-ne": nebraskaDeeds("frontier-ne", 60, ["DOT", "MOR", "TD"]),
+  "furnas-ne": nebraskaDeeds("furnas-ne", 38, ["DOT", "MTG", "SUBDOT", "TD"]),
+  "gage-ne": nebraskaDeeds("gage-ne", 3, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "garden-ne": nebraskaDeeds("garden-ne", 77, ["DOT", "MOR", "TD"]),
+  "garfield-ne": nebraskaDeeds("garfield-ne", 83, ["DOT", "MOR", "TD"]),
+  "gosper-ne": nebraskaDeeds("gosper-ne", 73, ["DOT", "MOR", "SM", "TD"]),
+  "greeley-ne": nebraskaDeeds("greeley-ne", 62, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "hall-ne": nebraskaDeeds("hall-ne", 8, ["DOT", "MORTG", "SECMGT"]),
+  "hamilton-ne": nebraskaDeeds("hamilton-ne", 28, ["DOT", "MOR", "SDOT", "SUBDOT", "SM", "TD"]),
+  "harlan-ne": nebraskaDeeds("harlan-ne", 51, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "hitchcock-ne": nebraskaDeeds("hitchcock-ne", 67, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "howard-ne": nebraskaDeeds("howard-ne", 49, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "TRDEED"]),
+  "jefferson-ne": nebraskaDeeds("jefferson-ne", 33, ["DOT", "MOR", "TD"]),
+  "johnson-ne": nebraskaDeeds("johnson-ne", 57, ["DOT", "MTG", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "TD"]),
+  "kearney-ne": nebraskaDeeds("kearney-ne", 52, ["DOT", "MTG", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "TRUSTD"]),
+  "keith-ne": nebraskaDeeds("keith-ne", 68, ["DOT", "MOR", "SECDOT", "SBDOT", "SUBMOR", "TD"]),
+  "madison-ne": nebraskaDeeds("madison-ne", 7, ["DOT", "MTG", "SUBDOT", "TRDEED"]),
+  "merrick-ne": nebraskaDeeds("merrick-ne", 46, ["DOT", "MTG", "SMTG", "TD"]),
+  "nance-ne": nebraskaDeeds("nance-ne", 58, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "nemaha-ne": nebraskaDeeds("nemaha-ne", 44, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "nuckolls-ne": nebraskaDeeds("nuckolls-ne", 42, ["DOT", "MOR", "SDOT", "SM", "TD"]),
+  "pawnee-ne": nebraskaDeeds("pawnee-ne", 54, ["DOT", "MOR", "TD"]),
+  "perkins-ne": nebraskaDeeds("perkins-ne", 74, ["DOT", "MOR", "TD"]),
+  "phelps-ne": nebraskaDeeds("phelps-ne", 37, ["DOT", "MOR", "TD"]),
+  "pierce-ne": nebraskaDeeds("pierce-ne", 40, ["DOT", "MOR", "TD"]),
+  "platte-ne": nebraskaDeeds("platte-ne", 10, ["DOT", "MTGE", "SDOT", "SUBMG"]),
+  "red-willow-ne": nebraskaDeeds("red-willow-ne", 48, ["DOT", "MOR", "TD"]),
+  "rock-ne": nebraskaDeeds("rock-ne", 81, ["DOT", "MTGE", "TRDEED"]),
+  "saline-ne": nebraskaDeeds("saline-ne", 22, ["DOT", "MTG", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "THMTGE", "TRDEED"]),
+  "saunders-ne": nebraskaDeeds("saunders-ne", 6, ["DOT", "MTG", "SECDOT", "SECMTG"]),
+  "scotts-bluff-ne": nebraskaDeeds("scotts-bluff-ne", 21, ["DOT", "MTG", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG"]),
+  "seward-ne": nebraskaDeeds("seward-ne", 16, ["DOT", "MTGE", "SECDOT", "SECMTG", "SUBDOT", "SUBMTG", "TRDEED"]),
+  "sioux-ne": nebraskaDeeds("sioux-ne", 80, ["DOT", "MORT", "MOR", "TRUST"]),
+  "stanton-ne": nebraskaDeeds("stanton-ne", 53, ["DOT", "MOR", "SBM", "TD"]),
+  "thayer-ne": nebraskaDeeds("thayer-ne", 32, ["TD", "DOT", "MOR", "SDOD", "SM"]),
+  "thurston-ne": nebraskaDeeds("thurston-ne", 55, ["DOT", "MOR", "SDOT", "SECMTG", "SMTG", "TD"]),
+  "valley-ne": nebraskaDeeds("valley-ne", 47, ["DOT", "MTG", "SUBDOT", "TD"]),
+  "washington-ne": nebraskaDeeds("washington-ne", 29, ["DOT", "MOR", "SMTG"]),
+  "wayne-ne": nebraskaDeeds("wayne-ne", 27, ["DOT", "MTG", "SMTG", "TD"]),
+  "webster-ne": nebraskaDeeds("webster-ne", 45, ["DOT", "MOR", "SM", "TD"]),
+  "york-ne": nebraskaDeeds("york-ne", 17, ["DOT", "MOR", "TRD"]),
 });
 
 /**

@@ -48,6 +48,9 @@ import {
 } from "../src/mortgage/harvest.mjs";
 import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
+import { openIdxSession } from "../src/mortgage/compiled-idx.mjs";
+import { nebraskaDeedsFetcher } from "../src/mortgage/nebraska-deeds.mjs";
+import { theCountyRecorderFetcher } from "../src/mortgage/thecountyrecorder.mjs";
 import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browserview.mjs";
 import { tylerSelfServiceFetcher, tylerHttpSession } from "../src/mortgage/tyler-selfservice.mjs";
 import { pascoFetcher } from "../src/mortgage/pasco.mjs";
@@ -1064,6 +1067,21 @@ async function runMortgageWindowHarvestCommand(argv) {
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
+    thecountyrecorder: () =>
+      theCountyRecorderFetcher({
+        countyKey: profile.tcrCountyKey,
+        countyName: profile.tcrCountyName,
+        typeNames: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    "nebraska-deeds-online": () =>
+      nebraskaDeedsFetcher({
+        countyId: profile.ndoCountyId,
+        typeCodes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
     browserview: () =>
       browserViewFetcher({
         baseUrl: profile.baseUrl,
@@ -1140,6 +1158,23 @@ async function runMortgageWindowHarvestCommand(argv) {
         fetchImpl,
       });
   }
+  if (profile.vendor === "compiled-idx") {
+    // West Virginia / Ohio IDX Search: DevExpress client state, so the site's own page runs in
+    // headless Chrome (honest user agent); the site's Excel export gives every row of its
+    // 365-day Date Range, checked per window against the site's own grid count.
+    const chromePath =
+      typeof flags.chrome === "string" ? flags.chrome : process.env.CHROME_EXECUTABLE_PATH?.trim();
+    if (!chromePath) throw new Error("Pass --chrome <path> or set CHROME_EXECUTABLE_PATH");
+    const session = await openIdxSession({
+      baseUrl: profile.baseUrl,
+      typeNames: profile.idxTypeNames ?? [],
+      chromePath,
+      profile,
+      userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+    });
+    fetchers["compiled-idx"] = () => session.fetchWindow;
+    closeSession = session.close;
+  }
   if (profile.vendor === "aumentum-recorder") {
     const chromePath =
       typeof flags.chrome === "string" ? flags.chrome : process.env.CHROME_EXECUTABLE_PATH?.trim();
@@ -1166,7 +1201,7 @@ async function runMortgageWindowHarvestCommand(argv) {
     fetchWindow: makeFetcher(),
     // Older records can share an instrument number; prefer the portal's own record id.
     keyOf: (record) =>
-      String(record.source?.globalId ?? record.source?.uuid ?? record.source?.transactionItemId ?? record.instrumentNumber),
+      String(record.source?.globalId ?? record.source?.uuid ?? record.source?.transactionItemId ?? record.instrumentNumber ?? record.source?.partyKey),
     delayMs,
     onProgress: (event) => console.log(JSON.stringify(event)),
   }).finally(closeSession);
