@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -103,6 +103,29 @@ function helion(county, baseUrl, subtypes, timeZone) {
     verifiedAt: "2026-12-15",
     notes:
       "Helion Digital Research Room, no account. Plain as-is disclaimer (I Agree, approved). robots.txt 404, no CAPTCHA. One search per document subtype; each matches the site's own 'N Results Found'. Assignments, reconveyances, releases, modifications, corrections and trustee notices are not harvested.",
+  });
+}
+
+/**
+ * @param {string} county - County key (state suffix).
+ * @param {string} baseUrl - BIS "The Lookup" site root.
+ * @param {string[]} codes - The site's own Instrument Types codes for new loans.
+ * @returns {MortgageProfile} BIS Lookup profile.
+ */
+function bisLookup(county, baseUrl, codes) {
+  return Object.freeze({
+    county,
+    state: county.slice(-2).toUpperCase(),
+    vendor: "bis-lookup",
+    baseUrl,
+    host: new URL(baseUrl).host,
+    requestIdentifierPrefix: `${county}-rod`,
+    mortgageDocTypeCodes: Object.freeze(codes),
+    defaultWindow: "day",
+    timeZone: "America/New_York",
+    verifiedAt: "2026-12-15",
+    notes:
+      "BIS The Lookup register of deeds, no login. Plain as-is disclaimer (Accept, approved). robots.txt has no rules, no CAPTCHA. Instrument Types search by recording date; one row per document and party, rows match the site's own Record Count (cap 2000). Assignments, releases, modifications, re-recordings and trustee papers are not harvested.",
   });
 }
 
@@ -2152,6 +2175,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     [["15", "DEED OF TRUST"], ["29", "MORTGAGE"]],
     "America/Los_Angeles",
   ),
+  "mcdowell-nc": bisLookup("mcdowell-nc", "https://search.mcdowelldeeds.com", ["D/T", "D/T & ASGMT", "MORTG", "MTG", "MTG/D", "S/D/T"]),
+  "transylvania-nc": bisLookup("transylvania-nc", "https://search.transylvaniadeeds.com", ["D/T", "MORTG", "MG", "MORTGAGE", "MTG", "MTG/D", "S/D/T"]),
+  "yancey-nc": bisLookup("yancey-nc", "https://search.yanceydeeds.com", ["DT", "MG"]),
 });
 
 /**

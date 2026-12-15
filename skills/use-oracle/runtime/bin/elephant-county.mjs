@@ -55,6 +55,7 @@ import { clearviewFetcher, clearviewPageGet } from "../src/mortgage/clearview.mj
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { duProcessFetcher } from "../src/mortgage/duprocess.mjs";
 import { helionFetcher } from "../src/mortgage/helion.mjs";
+import { bisLookupFetcher } from "../src/mortgage/bis-lookup.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1059,6 +1060,13 @@ async function runMortgageWindowHarvestCommand(argv) {
       helionFetcher({
         baseUrl: profile.baseUrl,
         searches: (profile.helionSubtypes ?? []).map(([key]) => ["Criteria.Filter.SubtypeKey", key]),
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    "bis-lookup": () =>
+      bisLookupFetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
