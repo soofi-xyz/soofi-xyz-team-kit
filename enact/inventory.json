@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1248547,
+      "library_pinned_bytes": 1248774,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1538,7 +1538,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1786905,
+      "library_pinned_bytes": 1787132,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2345,7 +2345,7 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 562220,
+      "library_pinned_bytes": 562447,
       "library_skills": [
         "build-county-transform",
         "migrate-elephant-cli-v2",
@@ -4708,7 +4708,7 @@
       ]
     },
     "mortgage-index-harvest": {
-      "bytes": 58391,
+      "bytes": 58617,
       "files": 5,
       "flags": {
         "aws-profile": [

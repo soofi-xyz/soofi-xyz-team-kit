@@ -997,18 +997,18 @@
       "version": "1.0.0-sha256-a9a335b1d015415b"
     },
     "mortgage-index-harvest": {
-      "bytes": 58391,
-      "digest": "sha256:5b12181cd73dcad3f89e318e9639c2c6b3d9198a690c4f09f00867d28a9b97c9",
-      "encoded_bytes": 61637,
+      "bytes": 58617,
+      "digest": "sha256:fefa6e62d627e2e57650960128afb85744c2803b86ac7609b3575a84c65946c2",
+      "encoded_bytes": 61865,
       "files": 5,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 60377,
+      "stored_bytes": 60604,
       "used_by": [
         "celebi",
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-97519c9427dc81a1"
+      "version": "1.0.0-sha256-93640b527a14563e"
     },
     "operate-marketplace": {
       "bytes": 43669,
