@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -104,6 +104,27 @@ function avenuI2(o) {
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes: `Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-warranty/no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA. ${o.note}`,
+  });
+}
+
+/**
+ * @param {{county: string, state: string, baseUrl: string, timeZone: string, codes: string[], extra?: string[], note: string}} o
+ * @returns {MortgageProfile} Pioneer/Catalis LandmarkWeb profile (anonymous index search, no CAPTCHA).
+ */
+function landmarkWeb(o) {
+  return Object.freeze({
+    county: o.county,
+    state: o.state,
+    vendor: "landmarkweb",
+    baseUrl: o.baseUrl,
+    host: new URL(o.baseUrl).host,
+    requestIdentifierPrefix: `${o.county}-rec`,
+    timeZone: o.timeZone,
+    mortgageDocTypeCodes: Object.freeze(o.codes),
+    extraMortgageDocTypeCodes: Object.freeze(o.extra ?? []),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes: `LandmarkWeb. Anonymous index search after the site's own as-is disclaimer (no indemnity); robots.txt 404; no CAPTCHA key on the search panel. One search returns at most 2000 rows. ${o.note}`,
   });
 }
 
@@ -2015,6 +2036,36 @@ export const MORTGAGE_PROFILES = Object.freeze({
     codes: ["101728"],
     extra: ["79", "101523", "101522", "75", "101735"],
     note: "DEED OF TRUST 101728, DEED TRUST 79, DEED TRUST MORTG 101523, DEED TRUST SEC AGR 101522, DEED TRUST FINANCIAL STATE 75, D/T TO SEC ASMPT 101735.",
+  }),
+  // LandmarkWeb Document Type ids read from each site's own list on 2026-12-15. Assignments, releases,
+  // satisfactions, modifications and re-recordings are not harvested.
+  "sussex-de": landmarkWeb({
+    county: "sussex-de", state: "DE", timeZone: "America/New_York",
+    baseUrl: "https://deeds.sussexcountyde.gov/LandmarkWeb",
+    codes: ["219"],
+    extra: ["99", "218", "323", "324", "100", "101", "325", "102", "220", "70", "306"],
+    note: "MTG-M 219 (the type in use), MORTGAGE 99/218/323/324, MTG 100, MTGE 101/325, MTGG 102/220, DOT 70/306 (-M/-D/-I are book series). Rows carry the parcel id in the legal.",
+  }),
+  "jefferson-al": landmarkWeb({
+    county: "jefferson-al", state: "AL", timeZone: "America/Chicago",
+    baseUrl: "https://landmarkweb.jccal.org/LandmarkWeb",
+    codes: ["340"],
+    extra: ["10832", "10889", "11098"],
+    note: "MTG 340/10832, MTG_MAPBIR 10889, MTG_LR 11098, all labelled MTG OR AMEND OF MTG by the Probate Court: the index does not separate new mortgages from amendments. Behind Imperva (cookies only, no challenge).",
+  }),
+  "hernando-fl": landmarkWeb({
+    county: "hernando-fl", state: "FL", timeZone: "America/New_York",
+    baseUrl: "https://or.hernandoclerk.com/LandmarkWeb",
+    codes: ["1015"],
+    extra: ["1016", "1017", "1018", "1019", "1020", "1231", "1251", "1140", "1141", "1142", "1143", "1144", "1145"],
+    note: "MTG 1015, MTG1-MTG6 1016-1020/1231, MTG8 1251 (new money only), MTGX-MTGX5 1140-1145.",
+  }),
+  "indian-river-fl": landmarkWeb({
+    county: "indian-river-fl", state: "FL", timeZone: "America/New_York",
+    baseUrl: "https://ori.indian-river.org",
+    codes: ["126"],
+    extra: ["678", "679", "716"],
+    note: "MTG 126, MTGNOI 678, MTGTEX 679, MTGA 716 (mortgage with affidavit).",
   }),
 });
 
