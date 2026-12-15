@@ -26,6 +26,8 @@
  *   timeZone?: string,
  *   encryptsInBrowser?: boolean,
  *   tylerSearchId?: string,
+ *   tylerDateField?: string,
+ *   humanCheck?: boolean,
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
  *   verifiedAt: string,
  *   notes: string,
@@ -997,6 +999,7 @@ export const MORTGAGE_PROFILES = Object.freeze({
     county: "pima-az",
     state: "AZ",
     vendor: "tyler-selfservice",
+    humanCheck: true,
     baseUrl: "https://pimacountyaz-web.tylerhost.net/web",
     host: "pimacountyaz-web.tylerhost.net",
     requestIdentifierPrefix: "pima-az-rec",
@@ -1019,6 +1022,7 @@ export const MORTGAGE_PROFILES = Object.freeze({
     county: "san-bernardino-ca",
     state: "CA",
     vendor: "tyler-selfservice",
+    humanCheck: true,
     baseUrl: "https://arcselfservice.sbcounty.gov/web",
     host: "arcselfservice.sbcounty.gov",
     requestIdentifierPrefix: "san-bernardino-ca-rec",
@@ -1226,6 +1230,346 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Avenu 20/20 Perfect Vision I2. Searching is free with no account; robots.txt 404; no CAPTCHA. Disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15.",
+  }),
+  "apache-az": Object.freeze({
+    county: "apache-az",
+    state: "AZ",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://eaglerecorder.co.apache.az.us/web",
+    host: "eaglerecorder.co.apache.az.us",
+    requestIdentifierPrefix: "apache-az-rec",
+    timeZone: "America/Phoenix",
+    tylerSearchId: "DOCSEARCH138S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MG", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MG", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "mariposa-ca": Object.freeze({
+    county: "mariposa-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://mariposacountyca-web.tylerhost.net/web",
+    host: "mariposacountyca-web.tylerhost.net",
+    requestIdentifierPrefix: "mariposa-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH630S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MORT", "MORTGAGE"], ["CDTR", "CONSTRUCTION DEED OF TRUST"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MORT", "CDTR", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the plain disclaimer; robots.txt allows; no terms against automated access.",
+  }),
+  "broomfield-co": Object.freeze({
+    county: "broomfield-co",
+    state: "CO",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://selfservice.broomfield.org/web",
+    host: "selfservice.broomfield.org",
+    requestIdentifierPrefix: "broomfield-co-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH335S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "montezuma-co": Object.freeze({
+    county: "montezuma-co",
+    state: "CO",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://recordspublicaccess.co.montezuma.co.us:8445/web",
+    host: "recordspublicaccess.co.montezuma.co.us:8445",
+    requestIdentifierPrefix: "montezuma-co-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH2762S1",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTGE", "Mortgage"], ["MTGED", "Mortgage Deed"], ["REMTGE", "Real Estate Mortgage"], ["TRUSTD", "Trust Deed"], ["DT", "Deed Of Trust"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTGE", "MTGED", "REMTGE", "TRUSTD", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "lyon-nv": Object.freeze({
+    county: "lyon-nv",
+    state: "NV",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://records.lyon-county.org/web",
+    host: "records.lyon-county.org",
+    requestIdentifierPrefix: "lyon-nv-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH197S2",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["440", "MORTGAGE"], ["270", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["440", "270"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "rio-arriba-nm": Object.freeze({
+    county: "rio-arriba-nm",
+    state: "NM",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://erecords.rio-arriba.org/web",
+    host: "erecords.rio-arriba.org",
+    requestIdentifierPrefix: "rio-arriba-nm-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH146S6",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "Mortgage"], ["REM", "Real Estate Mortgage"], ["DTRST", "Deed Of Trust"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "REM", "DTRST"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "cleveland-ok": Object.freeze({
+    county: "cleveland-ok",
+    state: "OK",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://clerk.clevelandcountyok.com/web",
+    host: "clerk.clevelandcountyok.com",
+    requestIdentifierPrefix: "cleveland-ok-rec",
+    timeZone: "America/Chicago",
+    tylerSearchId: "DOCSEARCH26S3",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["M", "MORTGAGE"]]),
+    mortgageDocTypeCodes: Object.freeze(["M"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "mason-wa": Object.freeze({
+    county: "mason-wa",
+    state: "WA",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://recording.masoncountywa.gov:8443/web",
+    host: "recording.masoncountywa.gov:8443",
+    requestIdentifierPrefix: "mason-wa-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH675S2",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTGE", "Mortgage"], ["DEDTR", "Deed Of Trust"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTGE", "DEDTR"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "sevier-ut": Object.freeze({
+    county: "sevier-ut",
+    state: "UT",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://docs.sevier.utah.gov:8443/web",
+    host: "docs.sevier.utah.gov:8443",
+    requestIdentifierPrefix: "sevier-ut-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH3094S3",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["100", "Mortgage"], ["102", "Trust Deed"], ["103", "Deed of Trust"]]),
+    mortgageDocTypeCodes: Object.freeze(["100", "102", "103"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "shasta-ca": Object.freeze({
+    county: "shasta-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://recorderselfservice.shastacounty.gov/web",
+    host: "recorderselfservice.shastacounty.gov",
+    requestIdentifierPrefix: "shasta-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH344S6",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DTR", "DEED OF TRUST"], ["CDT", "CONSTRUCTION DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "DTR", "CDT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "sonoma-ca": Object.freeze({
+    county: "sonoma-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://crarecords.sonomacounty.ca.gov/Web",
+    host: "crarecords.sonomacounty.ca.gov",
+    requestIdentifierPrefix: "sonoma-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH429S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["TRD", "TRUST DEED"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "TRD"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "kent-mi": Object.freeze({
+    county: "kent-mi",
+    state: "MI",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://deedsselfservice.kentcountymi.gov/web",
+    host: "deedsselfservice.kentcountymi.gov",
+    requestIdentifierPrefix: "kent-mi-rec",
+    timeZone: "America/Detroit",
+    tylerSearchId: "DOCSEARCH138S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MORTGAGE", "MORTGAGE"]]),
+    mortgageDocTypeCodes: Object.freeze(["MORTGAGE"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "nye-nv": Object.freeze({
+    county: "nye-nv",
+    state: "NV",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://nyecountynv-web.tylerhost.net/web",
+    host: "nyecountynv-web.tylerhost.net",
+    requestIdentifierPrefix: "nye-nv-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH2633S4",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["DT", "Deed of Trust"]]),
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "durham-nc": Object.freeze({
+    county: "durham-nc",
+    state: "NC",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://rodweb.dconc.gov/web",
+    host: "rodweb.dconc.gov",
+    requestIdentifierPrefix: "durham-nc-rec",
+    timeZone: "America/New_York",
+    tylerSearchId: "DOCSEARCH5S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the plain disclaimer; robots.txt allows; no terms against automated access.",
+  }),
+  "wayne-ny": Object.freeze({
+    county: "wayne-ny",
+    state: "NY",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://waynecountyclerk.waynecountyny.gov/web",
+    host: "waynecountyclerk.waynecountyny.gov",
+    requestIdentifierPrefix: "wayne-ny-rec",
+    timeZone: "America/New_York",
+    tylerSearchId: "DOCSEARCH872S7",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["M", "Mortgage"]]),
+    mortgageDocTypeCodes: Object.freeze(["M"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "navarro-tx": Object.freeze({
+    county: "navarro-tx",
+    state: "TX",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://navarrocountytx-web.tylerhost.net/web",
+    host: "navarrocountytx-web.tylerhost.net",
+    requestIdentifierPrefix: "navarro-tx-rec",
+    timeZone: "America/Chicago",
+    tylerSearchId: "DOCSEARCH144S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["M", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["M", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "rockwall-tx": Object.freeze({
+    county: "rockwall-tx",
+    state: "TX",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://rockwalltx-web.tylerhost.net/web",
+    host: "rockwalltx-web.tylerhost.net",
+    requestIdentifierPrefix: "rockwall-tx-rec",
+    timeZone: "America/Chicago",
+    tylerSearchId: "DOCSEARCH542S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["DOT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["DOT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
   }),
 });
 

@@ -49,7 +49,7 @@ import {
 import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
 import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browserview.mjs";
-import { tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
+import { tylerSelfServiceFetcher, tylerHttpSession } from "../src/mortgage/tyler-selfservice.mjs";
 import { pascoFetcher } from "../src/mortgage/pasco.mjs";
 import { clearviewFetcher, clearviewPageGet } from "../src/mortgage/clearview.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
@@ -1114,17 +1114,31 @@ async function runMortgageWindowHarvestCommand(argv) {
   if (profile.vendor === "tyler-selfservice") {
     // Pima AZ, San Bernardino CA: reCAPTCHA before the disclaimer. Every request goes from the
     // operator's own Chrome tab, after the operator ticked the box and accepted (real-browser-session).
-    if (typeof flags.cdp !== "string") throw new Error(`${profile.county} runs only through the operator's Chrome: pass --cdp`);
-    const chrome = await attachOperatorChrome({ cdpUrl: flags.cdp, host: profile.host });
+    // Sites without a human check run over plain HTTP: accept the disclaimer, keep the cookie.
+    let fetchImpl;
+    if (profile.humanCheck) {
+      if (typeof flags.cdp !== "string") throw new Error(`${profile.county} runs only through the operator's Chrome: pass --cdp`);
+      const chrome = await attachOperatorChrome({ cdpUrl: flags.cdp, host: profile.host });
+      fetchImpl = pageFetchImpl(chrome.page);
+      closeSession = chrome.close;
+    } else {
+      fetchImpl = await tylerHttpSession({
+        baseUrl: profile.baseUrl,
+        userAgent:
+          typeof flags["user-agent"] === "string"
+            ? flags["user-agent"]
+            : "Mozilla/5.0 (compatible; prism-oracle-mortgage-index/1.0; public records research)",
+      });
+    }
     fetchers["tyler-selfservice"] = () =>
       tylerSelfServiceFetcher({
         baseUrl: profile.baseUrl,
         searchId: profile.tylerSearchId,
         docTypes: profile.tylerDocTypes,
+        dateField: profile.tylerDateField,
         profile,
-        fetchImpl: pageFetchImpl(chrome.page),
+        fetchImpl,
       });
-    closeSession = chrome.close;
   }
   if (profile.vendor === "aumentum-recorder") {
     const chromePath =

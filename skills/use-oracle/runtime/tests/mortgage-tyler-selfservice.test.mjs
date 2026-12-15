@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseTylerResults, tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
+import { parseTylerResults, tylerHttpSession, tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
 
 const page = `
 <div>Description (1)</div><ul><li><a>DEED OF TRUST <span>2</span></a><span>, 2 results</span></li></ul>
@@ -76,5 +76,31 @@ describe("Tyler Self-Service", () => {
 
   it("refuses to run with no document types", () => {
     expect(() => tylerSelfServiceFetcher({ baseUrl: "x", searchId: "x", docTypes: [], profile, fetchImpl: fetch })).toThrow();
+  });
+
+  it("reads the 'number • book • date' layout with the type in a column and the header total", () => {
+    const html = `<div class="selfServiceSearchResultHeaderLeft">Showing page 1 of 1 for 1 Total Results</div>
+<li class="ss-search-row" data-documentid="DOC1"><h1> 2026194615 &nbsp;&#149;&nbsp; BT: OPR B: 10666 P: 439 &nbsp;&#149;&nbsp; 12/01/2026 04:44 PM</h1>
+<ul class="c"><li>Document Type </li><li><b>DEED OF TRUST</b></li></ul>
+<ul class="c"><li>Grantor/Party 1 (1)</li><li><b>SMITH JOHN</b></li></ul>
+<ul class="c"><li>Grantee/Party 2 (1)</li><li><b>BANK NA</b></li></ul></li>`;
+    const r = parseTylerResults(html);
+    expect(r.total).toBe(1);
+    expect(r.rows[0]).toMatchObject({ docNumber: "2026194615", docType: "DEED OF TRUST", recordDate: "2026-12-01", recordedAt: "2026-12-01T16:44", grantors: ["SMITH JOHN"], grantees: ["BANK NA"] });
+  });
+
+  it("plain-HTTP session posts the disclaimer accept and keeps the cookie; refuses a real reCAPTCHA", async () => {
+    const seen = [];
+    const fake = async (url, init = {}) => {
+      seen.push(`${init.method ?? "GET"} ${url} ${new Headers(init.headers).get("cookie") ?? ""}`);
+      if ((init.method ?? "GET") === "POST") return new Response("{}", { headers: { "set-cookie": "disclaimerAccepted=true" } });
+      return new Response("<script>$('.g-recaptcha').each(()=>{})</script>", { headers: { "set-cookie": "JSESSIONID=abc" } });
+    };
+    const call = await tylerHttpSession({ baseUrl: "https://x.test/web", userAgent: "ua", fetchImpl: fake });
+    await call("https://x.test/web/search/DOCSEARCH1");
+    expect(seen[1]).toBe("POST https://x.test/web/user/disclaimer JSESSIONID=abc");
+    expect(seen[2]).toContain("JSESSIONID=abc; disclaimerAccepted=true");
+    const captcha = async () => new Response('<div class="g-recaptcha" data-sitekey="k"></div>');
+    await expect(tylerHttpSession({ baseUrl: "https://x.test/web", userAgent: "ua", fetchImpl: captcha })).rejects.toThrow(/human check/);
   });
 });
