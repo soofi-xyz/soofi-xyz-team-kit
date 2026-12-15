@@ -8,14 +8,14 @@ description: Prepares, certifies, and starts SOCAPITAL SMS campaigns through the
 Prepare every SMS campaign as:
 
 ```text
-warn on open templates-inventory body PRs (never stop prep)
+warn on open templates-inventory template PRs (never stop prep)
   -> source membership -> mandatory SMS Filter contract
   -> live Interprose SMS scrub (person bankruptcy, SLDBCK, 1151, opt-out/STOP)
   -> live PRIMARY ZIP gate -> opt-out suppression + Quiq (when supplied)
   -> operator removals -> same-day provider/admission dedupe
   -> final build (Quiq refresh + DNT recount) -> collision checks
   -> encrypted final audience + reservation + payload
-  -> re-check open body PRs; non-draft blocks send (drafts warn only)
+  -> re-check open template PRs; non-draft blocks send (drafts warn only)
   -> SMS workflow only with explicit approval
 ```
 
@@ -27,11 +27,11 @@ command, use `us-east-2`, and stop unless STS returns account
 
 At the start and again right before the SMS workflow: check open
 `templates-inventory` PRs that change this campaign's template **body**
-(`sms/<name>.json`); ignore `.query.json`. Start check **warns only** (show
-number, URL, Asana task id; campaign/foreign when Asana can label) and never
-stops Filter/scrubs/build/payload. Send check: non-draft open body PRs
-**block the send** (no override — merge, close, or convert to draft; audience
-and payload stay ready). Drafts never block; list them in the final report.
+(`sms/<name>.json`) or **query** (`sms/<name>.query.json`). Start check
+**warns only** (number, URL, Asana task id, body/query; campaign/foreign when
+Asana can label) and never stops prep. Send check: non-draft open PRs for
+either file **block the send** (no override — merge, close, or convert to
+draft; audience/payload stay ready). Drafts never block; list in the report.
 See [reference/open-template-prs.md](reference/open-template-prs.md).
 
 ## Choose exactly one Filter contract
@@ -480,7 +480,7 @@ Campaign ids beginning with `payfail` enter the SMS `PRIORITY` dispatch lane.
 ## Start only with approval
 
 Preparing a payload does not authorize starting SMS. Before start, pass the
-send-time open body-PR check (non-drafts block; drafts warn). Start
+send-time open template-PR check (non-drafts block; drafts warn). Start
 `SmsOrchestrationWorkflowStateMachine` only after explicit start/send approval
 and that gate passes; verify `RUNNING` and return the execution link. Do not
 separately start assignment, rendering, dispatch, or provider sending. When
@@ -494,7 +494,7 @@ new revision when the audience changes unless waived.
 Return source, Filter pass/reject/not-loaded (and any part retry), Interprose
 exclusions (person-bankruptcy same debt/bundle/SSN hash, SLDBCK, 1151), safe
 phones, ZIP/suppression/Quiq/operator/provider removals, DNT recount, final
-debt/phone counts, rule contract, open body PRs at start and send gate
-(number, URL, Asana task id, draft/non-draft, campaign/foreign when labeled),
-send blocked by non-draft PR with audience/payload still ready, execution
-links, final/audit/reservation URIs, payload, and whether SMS was started.
+debt/phone counts, rule contract, open template PRs at start and send gate
+(number, URL, Asana task id, body/query, draft/non-draft, campaign/foreign
+when labeled), send blocked by non-draft PR with audience/payload still ready,
+execution links, final/audit/reservation URIs, payload, and whether SMS started.
