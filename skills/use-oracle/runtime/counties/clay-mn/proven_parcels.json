@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "529000480",
+    "property_type": "958 Muni Srvc Other (exempt municipal)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "160290266",
+    "property_type": "300 Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "040292600",
+    "property_type": "200 Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "529000500",
+    "property_type": "100 Res 1 unit",
+    "prepare_result": "pass"
+  }
+]

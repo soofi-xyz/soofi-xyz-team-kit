@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "01-0001-000",
+    "property_type": "AGRICULTURE (class 101; also 120 RURAL VACANT LAND, 233 COMM LAND / BLD)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23-0093-000",
+    "property_type": "COMM LAND / BLD (class 233)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28-0084-000",
+    "property_type": "COMM LAND / BLD (class 233)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23-0784-000",
+    "property_type": "RESIDENTIAL \\ SINGLE UNIT (class 201)",
+    "prepare_result": "pass"
+  }
+]

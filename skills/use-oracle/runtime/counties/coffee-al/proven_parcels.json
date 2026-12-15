@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "19 09 09 31 3 000 001.001",
+    "property_type": "vacant land (no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19 01 01 02 0 000 003.001",
+    "property_type": "residential - 111 single family, 18 ac",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19 16 07 25 0 000 001.022",
+    "property_type": "commercial - 511 wholesale/warehouse + 500 retail mixed",
+    "prepare_result": "pass"
+  }
+]

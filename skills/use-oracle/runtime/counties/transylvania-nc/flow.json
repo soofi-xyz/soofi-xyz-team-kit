@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.transylvaniacounty.org/server/rest/services/Parcels/FeatureServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "07 04 06 24 0 000 003.000",
+    "property_type": "vacant land (no building, 1.5 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07 05 04 17 0 000 004.000",
+    "property_type": "residential - 0111 single family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07 02 04 17 0 000 003.011",
+    "property_type": "commercial - 0610 office",
+    "prepare_result": "pass"
+  }
+]

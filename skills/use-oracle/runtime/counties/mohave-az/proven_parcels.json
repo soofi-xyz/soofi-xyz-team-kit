@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "334-02-198",
+    "property_type": "0003-VL-UNDET-RURAL-SUBDIVIDED (vacant land, class 02R)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "320-11-145",
+    "property_type": "1320-JR DEPT/DISC STR OR EQUIV (commercial, class 0112)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "227-16-009C",
+    "property_type": "0181-SFR+RES URBAN-SUBDIVID (residential, class 0401)",
+    "prepare_result": "pass"
+  }
+]

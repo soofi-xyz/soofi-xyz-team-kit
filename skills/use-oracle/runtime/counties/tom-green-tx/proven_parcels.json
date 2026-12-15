@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R000000144",
+    "property_type": "Vacant land (alley strip, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000020983",
+    "property_type": "Multi-family (APARTMENT, Main Place Apts)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000021036",
+    "property_type": "Commercial (RTST4 retail store)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000104996",
+    "property_type": "Commercial (RTST2 retail store 2020)",
+    "prepare_result": "pass"
+  }
+]

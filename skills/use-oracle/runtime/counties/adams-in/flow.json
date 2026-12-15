@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://adamsingis.adams.in.us/acgarcgis/rest/services/TaxParcels/MapServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "StateNbr='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Sales",
+      "request": {
+        "method": "GET",
+        "url": "https://adamsingis.adams.in.us/acgarcgis/rest/services/TaxParcels/MapServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "StateParcelNumber='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

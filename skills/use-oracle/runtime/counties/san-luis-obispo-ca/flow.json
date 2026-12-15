@@ -1,0 +1,36 @@
+{
+  "requests": [
+    {
+      "key": "FeeAssessment",
+      "request": {
+        "method": "POST",
+        "url": "https://propertyinquiryportal.slocounty.ca.gov/api/PropertyInquiry/feeassessment",
+        "headers": {
+          "content-type": "application/json",
+          "accept": "application/json"
+        },
+        "json": {
+          "id": 0,
+          "apn": "{{=it.request_identifier}}",
+          "situsAddress": ""
+        }
+      }
+    },
+    {
+      "key": "Characteristics",
+      "request": {
+        "method": "POST",
+        "url": "https://propertyinquiryportal.slocounty.ca.gov/api/PropertyInquiry/characteristics",
+        "headers": {
+          "content-type": "application/json",
+          "accept": "application/json"
+        },
+        "json": {
+          "id": 0,
+          "apn": "{{=it.request_identifier}}",
+          "situsAddress": ""
+        }
+      }
+    }
+  ]
+}

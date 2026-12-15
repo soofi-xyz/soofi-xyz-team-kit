@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "29050_010-029-00B",
+    "property_type": "Improved (BLDG_VAL>0; LAND_USE_D blank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "29060_021-067-000",
+    "property_type": "Vacant small lot (BLDG_VAL 0, 0.67 ac; LAND_USE_D blank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "29090_012-001-000",
+    "property_type": "Vacant large acreage (BLDG_VAL 0, 191 ac; LAND_USE_D blank)",
+    "prepare_result": "pass"
+  }
+]

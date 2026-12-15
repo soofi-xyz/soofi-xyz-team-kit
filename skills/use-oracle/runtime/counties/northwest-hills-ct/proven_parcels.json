@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "02760-47-19-5B",
+    "property_type": "unlabeled (State_Use_Description null)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02760-47-19-3",
+    "property_type": "Single Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02760-1-2-16",
+    "property_type": "Commercial Improv",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02760-47A-14-L1-AA",
+    "property_type": "Vacant w OB",
+    "prepare_result": "pass"
+  }
+]

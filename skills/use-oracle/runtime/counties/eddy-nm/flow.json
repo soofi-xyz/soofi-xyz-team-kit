@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAssessment",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/jT60P9xoPbrtgXey/arcgis/rest/services/Parcel_Eddy/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UPC='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

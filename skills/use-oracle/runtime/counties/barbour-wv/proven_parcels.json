@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01080001014300000000",
+    "property_type": "R - Residential (Land Use 101 - Residential 1 Family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01110004000300000000",
+    "property_type": "C - Commercial (Land Use 610 - Recreational/Health)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01110008000200050000",
+    "property_type": "F - Farm (Land Use 100 - Residential Vacant)",
+    "prepare_result": "pass"
+  }
+]

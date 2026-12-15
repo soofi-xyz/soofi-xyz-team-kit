@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "26531192601916",
+    "property_type": "residential (WI class 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "26533240162098",
+    "property_type": "commercial (WI class 2, self storage)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "040313102652",
+    "property_type": "agricultural (WI class 4,5)",
+    "prepare_result": "pass"
+  }
+]

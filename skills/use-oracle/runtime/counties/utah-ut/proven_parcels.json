@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "350010001",
+    "property_type": "residential (RP - RES PRIMARY), serial 35:001:0001",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "343710004",
+    "property_type": "commercial (C - COMMERCIAL, Walmart), serial 34:371:0004",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "250350001",
+    "property_type": "vacant agricultural land (V - VACANT, greenbelt), serial 25:035:0001",
+    "prepare_result": "pass"
+  }
+]

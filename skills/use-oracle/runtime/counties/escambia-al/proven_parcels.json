@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "30 10 01 01 2 002 035.001",
+    "property_type": "Vacant lot (original sample; Building Total $0, nbhd COUNTY SUBDIVISIONS)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "30 15 08 28 3 011 006.000",
+    "property_type": "Commercial - Bldg use 530 RETAIL STORE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "30 05 01 11 0 200 011.000",
+    "property_type": "Residential - Bldg use 111 SINGLE FAMILY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "30 08 01 02 0 000 001.000",
+    "property_type": "Agricultural/timber - land use TIMBER (AVG C2), nbhd MIXED USE LARGE TRACT",
+    "prepare_result": "pass"
+  }
+]

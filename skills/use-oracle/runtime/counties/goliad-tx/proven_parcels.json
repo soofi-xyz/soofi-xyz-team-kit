@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "902",
+    "property_type": "residential (A1 single family residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6966",
+    "property_type": "commercial (F1 commercial real property)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3836",
+    "property_type": "agricultural (D1 qualified ag land, 50 ac)",
+    "prepare_result": "pass"
+  }
+]

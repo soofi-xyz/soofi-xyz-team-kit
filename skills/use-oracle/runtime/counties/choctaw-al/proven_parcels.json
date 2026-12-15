@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "15 10 06 14 2 001 024.000",
+    "property_type": "residential - 111 single family on 24 ac",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15 10 01 11 2 001 006.000",
+    "property_type": "commercial - 611 bank",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15 13 04 18 1 002 021.000",
+    "property_type": "multi-family - 112 duplex",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15 13 04 17 3 001 001.009",
+    "property_type": "residential - 111 single family (2 bldgs, 10.92 ac)",
+    "prepare_result": "pass"
+  }
+]

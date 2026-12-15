@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "01-001-1100",
+    "property_type": "Federal Public Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02-009-3100",
+    "property_type": "Commercial Preferred",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-002-2103",
+    "property_type": "Residential 1 unit",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-001-3200",
+    "property_type": "Agricultural",
+    "prepare_result": "pass"
+  }
+]

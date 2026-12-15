@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "07-7.0-35-000-000-002.000",
+    "property_type": "residential lot (0.21 ac, individual owner; layer has no class code)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "08-1.0-11-000-000-001.000",
+    "property_type": "agricultural acreage (229 ac; inferred)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-7.0-36-000-000-008.001",
+    "property_type": "exempt/institutional (church trustee; inferred)",
+    "prepare_result": "pass"
+  }
+]

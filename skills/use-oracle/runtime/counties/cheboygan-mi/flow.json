@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services6.arcgis.com/j6ueqNZduqQcCpQQ/arcgis/rest/services/Relationship_class/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_NO='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

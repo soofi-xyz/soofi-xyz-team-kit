@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "E - RURAL LAND - NOT AG",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "105",
+    "property_type": "D1 - REAL RANCH W/ AG",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1500",
+    "property_type": "D2 - REAL IMP ON AG LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "613",
+    "property_type": "A1 - REAL RES.SINGLE FAM.",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "436",
+    "property_type": "F1 - REAL, COMMERCIAL",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "053500003400",
+    "property_type": "Residential (SINGLE FAMILY RESIDENCE)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "053200000201",
+    "property_type": "Agricultural (AGRICULTURAL LAND II, 153.22 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "030320003900",
+    "property_type": "Multi-family (APARTMENTS, 60 units)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "305300005400",
+    "property_type": "Commercial (COMMERCIAL BLDG or STORE)",
+    "prepare_result": "pass"
+  }
+]

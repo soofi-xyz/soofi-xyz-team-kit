@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "01401900000001702",
+    "property_type": "Residential/rural homesite (individual owner, 0.86 ac); inferred, layer has no class field",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01402000106000100",
+    "property_type": "Commercial (owner Legends Bank, Belle); inferred from owner",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16401700000001201",
+    "property_type": "Exempt/religious (owner Seaton Faith Fellowship Church); inferred from owner",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03903200000000100",
+    "property_type": "Agricultural land (170.6 ac, no situs address); inferred from acreage",
+    "prepare_result": "pass"
+  }
+]

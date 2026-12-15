@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1133300000002",
+    "property_type": "Vacant land (6.75 Acres, Building value 0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11058000B0001",
+    "property_type": "Commercial (100 N MAIN ST downtown Lexington, 3 buildings, LLC owner, 0 Lots)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1633100000023",
+    "property_type": "Residential single-family (890 OLD GREENSBORO RD, 1 building, 1.61 AC)",
+    "prepare_result": "pass"
+  }
+]

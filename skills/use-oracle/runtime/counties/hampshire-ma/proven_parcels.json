@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "431444",
+    "property_type": "101 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "435852",
+    "property_type": "304 Nursing Homes (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "431611",
+    "property_type": "130 Developable Residential Land",
+    "prepare_result": "pass"
+  }
+]

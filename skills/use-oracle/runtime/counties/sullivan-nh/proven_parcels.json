@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "4001-244-005-000",
+    "property_type": "commercial (Commercial L&B)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4001-247-039-000",
+    "property_type": "vacant land (Residential Land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4001-232-004-000",
+    "property_type": "industrial (Industrial L&B)",
+    "prepare_result": "pass"
+  }
+]

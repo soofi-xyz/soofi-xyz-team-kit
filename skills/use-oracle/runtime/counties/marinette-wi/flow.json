@@ -1,0 +1,32 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://ascent.marinettecountywi.gov/LandRecords/api/RealEstateTaxParcelService/{{=it.request_identifier}}",
+        "headers": {
+          "accept": "application/json"
+        }
+      }
+    },
+    {
+      "key": "TaxBills",
+      "request": {
+        "method": "GET",
+        "url": "https://ascent.marinettecountywi.gov/LandRecords/api/TaxBillService/{{=it.request_identifier}}",
+        "headers": {
+          "accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "month": [
+            "0"
+          ],
+          "year": [
+            "0"
+          ]
+        }
+      }
+    }
+  ]
+}

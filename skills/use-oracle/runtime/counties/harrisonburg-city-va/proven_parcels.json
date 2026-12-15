@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "271 Duplex (multi-family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10348",
+    "property_type": "304 Bank (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "805",
+    "property_type": "000V (vacant, city-owned)",
+    "prepare_result": "pass"
+  }
+]

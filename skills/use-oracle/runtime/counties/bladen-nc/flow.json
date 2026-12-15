@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributesJson",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.bladenco.org/server/rest/services/BladenCounty/MapServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

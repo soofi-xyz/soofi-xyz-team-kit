@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "782273400",
+    "property_type": "COMMERCIAL (OFF BLD N/PKG N/COM MASON)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "651273700",
+    "property_type": "SINGLE FAMILY (SEMI/DET 2 STY MASONRY)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "884462385",
+    "property_type": "INDUSTRIAL (IND WAREHOUSE MASONRY)",
+    "prepare_result": "pass"
+  }
+]

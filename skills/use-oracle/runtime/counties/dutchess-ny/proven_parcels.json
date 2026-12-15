@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "13260000706300129115670000",
+    "property_type": "residential (210 1 Family Res)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13240000626700001805700000",
+    "property_type": "commercial (484 one-use small building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13260000706300129955860000",
+    "property_type": "vacant land (311 residential vacant land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13220000675700003267750000",
+    "property_type": "agricultural (120 field crops)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "BeaufortParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/oXsk9nimtmSEU8Ko/arcgis/rest/services/Beaufort_Service/FeatureServer/4/query",
+        "multiValueQueryString": {
+          "where": [
+            "GPIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

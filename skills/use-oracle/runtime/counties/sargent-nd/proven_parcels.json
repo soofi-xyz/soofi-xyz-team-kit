@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "319677000",
+    "property_type": "iTax list type RE; residential (Gwinner, Asche Subdivision, TIF parcel)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "288590000",
+    "property_type": "iTax list type RE; town lots owned by community development corp (Havana)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "062380000",
+    "property_type": "iTax list type RE; agricultural (NE1/4 28-132-53, 152.95 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "268283000",
+    "property_type": "iTax list type RE; residential (Forman, East Side Addition)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "319304000",
+    "property_type": "iTax list type RE; industrial/commercial (Clark Equipment Co.-Melroe Div, Gwinner)",
+    "prepare_result": "pass"
+  }
+]

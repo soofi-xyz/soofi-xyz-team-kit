@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "key": "ParcelTaxRoll",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/ArcGIS/rest/services/NDGISHUB_Parcels/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "CountyFIPS='38069' AND ParcelID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ParcelPolygonAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/ArcGIS/rest/services/NDGISHUB_Parcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "CountyFIPS='38069' AND GISID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

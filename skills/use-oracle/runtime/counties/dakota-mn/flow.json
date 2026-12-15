@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://services2.arcgis.com/CfhoRi2v351nuUH7/arcgis/rest/services/DC_OL_DCPIAdvanced_VIEW/FeatureServer/6/query",
+        "multiValueQueryString": {
+          "where": [
+            "TAXPIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

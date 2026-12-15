@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "2077-16-2-00-045",
+    "property_type": "County Non-Residential (exempt; land use Parking Structures, Areas)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1975-17-1-21-001",
+    "property_type": "Commercial Condo (land use Industrial/Condo)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1975-01-1-00-016",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1989-00-0-00-063",
+    "property_type": "Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2063-00-0-00-066",
+    "property_type": "Single Family (land use Traditional)",
+    "prepare_result": "pass"
+  }
+]

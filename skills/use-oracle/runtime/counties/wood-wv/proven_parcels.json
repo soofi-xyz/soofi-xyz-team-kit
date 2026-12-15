@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "54120011002800000000",
+    "property_type": "R-Residential / 109 - Auxiliary Improvement (tax class 2)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54050053002400000000",
+    "property_type": "C-Commercial / 373 - Retail-Single Occupancy (tax class 4)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54010180000H00000000",
+    "property_type": "X-Exempt / 620 - Religious (tax class 3)",
+    "prepare_result": "pass"
+  }
+]

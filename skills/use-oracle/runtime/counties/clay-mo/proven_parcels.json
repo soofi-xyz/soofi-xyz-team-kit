@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "247765",
+    "property_type": "COMM (use code 92, county-owned juvenile facility)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "318468",
+    "property_type": "RES (use code 02)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "267306",
+    "property_type": "FARM (use code 20, land only)",
+    "prepare_result": "pass"
+  }
+]

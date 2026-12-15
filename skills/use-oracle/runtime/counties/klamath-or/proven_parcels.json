@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "128766",
+    "property_type": "residential (101 Residential Improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "476229",
+    "property_type": "commercial (201 Commercial Improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "126722",
+    "property_type": "agricultural (541 Farm Use Non-EFU Improved)",
+    "prepare_result": "pass"
+  }
+]

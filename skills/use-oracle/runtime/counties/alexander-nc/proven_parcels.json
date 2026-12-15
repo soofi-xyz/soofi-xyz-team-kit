@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "3840004540",
+    "property_type": "vacant land (lot; STRUCTURE_VALUE 0, 0.73 ac) - GIS layer has no land-use code, type inferred from values",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3705775929",
+    "property_type": "residential (single house, 5586 Icard Ridge Rd, 0.595 ac) - inferred",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3716483769",
+    "property_type": "commercial (DEHART ENTERPRISES INC, 7738 NC 127 Hwy, structure $1.3M) - inferred",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3706548817",
+    "property_type": "agricultural/rural acreage (90.1 ac, no structures) - inferred",
+    "prepare_result": "pass"
+  }
+]

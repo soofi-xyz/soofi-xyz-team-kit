@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0440465715",
+    "property_type": "Residential (CITY LOTS + CITY HOME)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0440359955",
+    "property_type": "Commercial (COMMERCIAL LOT + MISC. IMP.-C)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0440093150",
+    "property_type": "Vacant land (CITY LOTS only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0400173400",
+    "property_type": "Commercial (COMMERCIAL ACREAGE + RETAIL BUS.-R)",
+    "prepare_result": "pass"
+  }
+]

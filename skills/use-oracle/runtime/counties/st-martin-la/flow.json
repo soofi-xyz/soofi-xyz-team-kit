@@ -1,0 +1,26 @@
+{
+  "requests": [
+    {
+      "key": "CompleteParcel",
+      "request": {
+        "method": "POST",
+        "url": "http://smpapro2.w32.wh-2.com/PropertySearch/Complete_Parcel_list.asp",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "masterkey=%27{{=it.request_identifier}}%27"
+      }
+    },
+    {
+      "key": "AssessedValues",
+      "request": {
+        "method": "POST",
+        "url": "http://smpapro2.w32.wh-2.com/PropertySearch/Avalue_list.asp",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "masterkey=%27{{=it.request_identifier}}%27"
+      }
+    }
+  ]
+}

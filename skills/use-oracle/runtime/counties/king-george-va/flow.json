@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelCama",
+      "request": {
+        "method": "GET",
+        "url": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/Parcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PID={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

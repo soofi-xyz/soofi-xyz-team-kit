@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "007890",
+    "property_type": "5360 DISCOUNT DEPARTMENT STORE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "035632",
+    "property_type": "9110 VACANT LAND",
+    "prepare_result": "pass"
+  }
+]

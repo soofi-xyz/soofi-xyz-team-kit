@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "012999635735",
+    "property_type": "Residential, improved (building value 147,400; no land-use field on layer)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "013909152118",
+    "property_type": "Vacant land (building value 0, 30.2 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "013909167159",
+    "property_type": "Agricultural/forestry present-use deferred, unimproved (ParcelDeferredValue 114,000)",
+    "prepare_result": "pass"
+  }
+]

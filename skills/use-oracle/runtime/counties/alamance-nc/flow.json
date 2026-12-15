@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributesJson",
+      "request": {
+        "method": "GET",
+        "url": "https://apps.alamance-nc.com/arcgis/rest/services/GISWebsite/MapServer/28/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

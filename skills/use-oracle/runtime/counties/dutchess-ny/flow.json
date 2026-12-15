@@ -1,0 +1,37 @@
+{
+  "requests": [
+    {
+      "key": "RpsByParcelgrid",
+      "request": {
+        "method": "POST",
+        "url": "https://gis.dutchessny.gov/parcelaccess/asp/search_extract_parcelgrids.asp",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+          "Accept": "application/json, text/javascript, */*; q=0.01"
+        },
+        "body": "parcelgrid={{=it.request_identifier}}&primary_only=true"
+      }
+    },
+    {
+      "key": "ParcelFeature",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.dutchessny.gov/server/rest/services/ParcelAccess_Public/MapServer/3/query",
+        "multiValueQueryString": {
+          "where": [
+            "Parcelgrid='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

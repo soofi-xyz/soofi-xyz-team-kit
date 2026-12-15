@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "9706",
+    "property_type": "RESIDENTIAL VACANT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9701",
+    "property_type": "RURAL VACANT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9708",
+    "property_type": "RESIDENTAL IMPROVED",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "353",
+    "property_type": "COMMERCIAL IMPROVED",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "285-090-11083",
+    "property_type": "R1 (101 1 FAMILY)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "285-090-13621",
+    "property_type": "C (313 AUTO REPAIR)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "285-090-13598",
+    "property_type": "M (800 VAC LAND)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "310-003 -016",
+    "property_type": "RS (residential; Land_Use_Code 121)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "230-001A-063",
+    "property_type": "CM (commercial; Land_Use_Code 314)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "310-003 -021",
+    "property_type": "V (vacant land; Land_Use_Code 113, Clean and Green Y)",
+    "prepare_result": "pass"
+  }
+]

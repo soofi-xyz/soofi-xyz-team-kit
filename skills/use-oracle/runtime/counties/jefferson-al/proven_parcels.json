@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "09 00 32 3 001 045.000",
+    "property_type": "residential (Class III, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14 00 13 3 003 022.000",
+    "property_type": "commercial (Class II, improved, 734 Main St)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13 00 17 3 000 041.000",
+    "property_type": "vacant land (Class II, no improvements)",
+    "prepare_result": "pass"
+  }
+]

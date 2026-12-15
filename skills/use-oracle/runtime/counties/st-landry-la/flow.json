@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "AssessmentListing",
+      "request": {
+        "method": "GET",
+        "url": "https://www.stlandryassessor.org/Details/{{=it.request_identifier}}/0"
+      }
+    }
+  ]
+}

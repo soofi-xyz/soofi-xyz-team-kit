@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://keyweb.pittgov.net/WebPAAS/",
+        "multiValueQueryString": {
+          "DEST": [
+            "pDetail"
+          ]
+        },
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "pKEY={{=it.request_identifier}}"
+      }
+    }
+  ]
+}

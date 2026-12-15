@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "530001131",
+    "property_type": "Property Class RA (agricultural land, Agland Inventory, 52.04 acres, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "530005133",
+    "property_type": "Property Class UC (urban commercial, improved lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "530005876",
+    "property_type": "Property Class UR (urban residential, Mobile Home)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "530013969",
+    "property_type": "Property Class RR (rural residential, 2.07 acres)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "000005073500000000600",
+    "property_type": "Ag Dwelling",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "090104020901005000900",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "000005083300000000201",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  }
+]

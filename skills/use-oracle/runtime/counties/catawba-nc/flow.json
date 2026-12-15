@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "ParcelReportJson",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.catawbacountync.gov/_ws/v2/ws_ims_attribute_query.php",
+        "multiValueQueryString": {
+          "table": [
+            "bitek_parcel_report_view"
+          ],
+          "fields": [
+            "*"
+          ],
+          "where": [
+            "where pinc like '{{=it.request_identifier}}%'"
+          ]
+        }
+      }
+    }
+  ]
+}

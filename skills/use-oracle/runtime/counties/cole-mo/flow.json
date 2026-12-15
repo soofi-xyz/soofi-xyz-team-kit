@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "AssessorParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/k5ZxPyOENfo6kVaE/arcgis/rest/services/Assessor_Data/FeatureServer/11/query",
+        "multiValueQueryString": {
+          "where": [
+            "parcelid='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "19-1-01.0-0-015-066.000",
+    "property_type": "CITY zoning, subdivision residential lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19-2-09.0-0-000-019.100",
+    "property_type": "A agricultural zoning",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-3-06.0-0-000-007.277",
+    "property_type": "B business zoning (Hagedorn Signs Inc)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19-2-04.0-0-000-004.200",
+    "property_type": "B zoning, cemetery",
+    "prepare_result": "pass"
+  }
+]

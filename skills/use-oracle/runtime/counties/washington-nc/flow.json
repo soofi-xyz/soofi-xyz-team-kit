@@ -1,0 +1,26 @@
+{
+  "requests": [
+    {
+      "key": "PropertyRecordCard",
+      "request": {
+        "method": "GET",
+        "url": "http://taxweb.washconc.org/Parcel.aspx?{{=it.request_identifier}}",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        }
+      }
+    },
+    {
+      "key": "Details",
+      "request": {
+        "method": "GET",
+        "url": "http://taxweb.washconc.org/Details.aspx",
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

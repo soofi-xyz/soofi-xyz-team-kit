@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributesJson",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/eWu49l4aPlhvQwvs/arcgis/rest/services/Service/FeatureServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

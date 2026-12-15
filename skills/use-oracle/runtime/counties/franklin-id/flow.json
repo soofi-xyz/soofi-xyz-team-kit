@@ -1,0 +1,97 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services9.arcgis.com/pf67TISFO3iTjgFX/arcgis/rest/services/fr_parcels_090226/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Deeds",
+      "request": {
+        "method": "GET",
+        "url": "https://services9.arcgis.com/pf67TISFO3iTjgFX/arcgis/rest/services/fr_parcels_090226/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN_1 LIKE '{{=it.request_identifier}}%'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Category",
+      "request": {
+        "method": "GET",
+        "url": "https://services9.arcgis.com/pf67TISFO3iTjgFX/arcgis/rest/services/fr_parcels_090226/FeatureServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN LIKE '{{=it.request_identifier}}%'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Improvements",
+      "request": {
+        "method": "GET",
+        "url": "https://services9.arcgis.com/pf67TISFO3iTjgFX/arcgis/rest/services/fr_parcels_090226/FeatureServer/3/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN LIKE '{{=it.request_identifier}}%'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Land",
+      "request": {
+        "method": "GET",
+        "url": "https://services9.arcgis.com/pf67TISFO3iTjgFX/arcgis/rest/services/fr_parcels_090226/FeatureServer/4/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN LIKE '{{=it.request_identifier}}%'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

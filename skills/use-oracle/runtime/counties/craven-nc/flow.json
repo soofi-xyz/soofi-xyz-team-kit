@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "TaxCardJson",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.cravencountync.gov/giswebservices/WebService.asmx/GetParcelByParcelPREFN2",
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "multiValueQueryString": {
+          "prefn": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

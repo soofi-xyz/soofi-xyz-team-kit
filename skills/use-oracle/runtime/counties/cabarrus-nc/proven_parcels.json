@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "56212329150000",
+    "property_type": "SINGLE FAMILY RESIDENTIAL (use code SFR 0100, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "55093235030000",
+    "property_type": "SUPER MARKET COMMERCIAL (use code SUPERMARKT 0714)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "55088935090000",
+    "property_type": "Vacant lot (vacantorimproved=V, building value 0; best use SFR 0100)",
+    "prepare_result": "pass"
+  }
+]

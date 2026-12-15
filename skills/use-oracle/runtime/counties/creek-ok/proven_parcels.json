@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "190001493",
+    "property_type": "RA - Rural Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "190005613",
+    "property_type": "RA - Rural Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "190021315",
+    "property_type": "RR - Rural Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "190056394",
+    "property_type": "UC - Urban Commercial",
+    "prepare_result": "pass"
+  }
+]

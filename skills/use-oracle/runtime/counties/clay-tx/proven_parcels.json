@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "4740",
+    "property_type": "residential (A1 single family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1050",
+    "property_type": "commercial (F1 commercial improvement)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "142",
+    "property_type": "agricultural (D1 open space ag land)",
+    "prepare_result": "pass"
+  }
+]

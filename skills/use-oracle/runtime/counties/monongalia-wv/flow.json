@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "WVAssessmentDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://mapwv.gov/Assessment/Detail/",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "PID": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

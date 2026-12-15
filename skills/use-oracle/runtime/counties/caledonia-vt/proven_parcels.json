@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "558-176-10309",
+    "property_type": "R2 residential >6 acres (\"HOUSE GARAGE BARN 19.4A\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "558-176-10462",
+    "property_type": "C commercial (\"DAY CARE\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "558-176-10332",
+    "property_type": "M miscellaneous/land (\"LAND .76A\")",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "05188728104160000",
+    "property_type": "Improved Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "05233621407080000",
+    "property_type": "Industrial Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "05188818301470000",
+    "property_type": "Apartment",
+    "prepare_result": "pass"
+  }
+]

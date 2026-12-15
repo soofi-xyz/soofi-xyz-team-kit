@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "5000",
+    "property_type": "residential (A1 REAL RES)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2000",
+    "property_type": "vacant land (C1 REAL VACANT PLATTED)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "100",
+    "property_type": "agricultural (D1 REAL AC-QUALIFIED AG)",
+    "prepare_result": "pass"
+  }
+]

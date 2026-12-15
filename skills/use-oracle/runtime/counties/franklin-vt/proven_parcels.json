@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "639-201-14126",
+    "property_type": "R1 (residential, 1 unit)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "639-201-10843",
+    "property_type": "C (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "639-201-12210",
+    "property_type": "MHL (mobile home with land)",
+    "prepare_result": "pass"
+  }
+]

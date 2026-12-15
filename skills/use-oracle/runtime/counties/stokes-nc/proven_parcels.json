@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "5070439398",
+    "property_type": "VACANT (LAND_CLASS)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5080077991",
+    "property_type": "COMMERCIAL (LAND_CLASS; exempt RELIGIOUS)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5070519569",
+    "property_type": "SINGLE FAMILY RES (LAND_CLASS)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "VisionParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.vgsi.com/northamptonva/Parcel.aspx",
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "52-2510-24-3-03-01-0000",
+    "property_type": "residential (Improved Property, house at 321 Hwy 261)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "52-2409-01-4-03-24-0000",
+    "property_type": "vacant land (Vacant Land, 0.84 ac town lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "52-2957-22-2-01-01-0000",
+    "property_type": "agricultural (Vacant Land, 489.64 grazing acres)",
+    "prepare_result": "pass"
+  }
+]

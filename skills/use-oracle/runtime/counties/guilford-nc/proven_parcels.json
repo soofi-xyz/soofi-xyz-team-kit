@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "565",
+    "property_type": "GOV OWNED (county building, CB zoning)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "571",
+    "property_type": "COMM",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "200000",
+    "property_type": "TOWNHOUSE (residential)",
+    "prepare_result": "pass"
+  }
+]

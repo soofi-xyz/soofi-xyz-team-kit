@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcels",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/OqdQxdZa7T1cTgDz/arcgis/rest/services/Walthall_Service/FeatureServer/11/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

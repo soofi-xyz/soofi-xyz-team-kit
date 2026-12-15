@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "023-029-29-0-00-00-002.00-0",
+    "property_type": "Residential, 1 living unit on 73 acres (county OrionCustomLayers Living Units=1; not in Vacant Land layer)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "023-027-35-0-30-01-001.01-0",
+    "property_type": "Vacant land (county OrionCustomLayers Vacant Land PropertyTypeCode=V)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "023-052-03-0-10-07-005.00-0",
+    "property_type": "Multi-family, 55 living units (county OrionCustomLayers Living Units=55)",
+    "prepare_result": "pass"
+  }
+]

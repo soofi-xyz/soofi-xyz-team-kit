@@ -1,0 +1,31 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDashboard",
+      "request": {
+        "method": "GET",
+        "url": "https://www.utahcounty.gov/LandRecords/property.asp",
+        "multiValueQueryString": {
+          "av_serial": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropertyValues",
+      "request": {
+        "method": "GET",
+        "url": "https://www.utahcounty.gov/LandRecords/PropertyValues.asp",
+        "multiValueQueryString": {
+          "av_serial": [
+            "{{=it.request_identifier}}"
+          ],
+          "av_year": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

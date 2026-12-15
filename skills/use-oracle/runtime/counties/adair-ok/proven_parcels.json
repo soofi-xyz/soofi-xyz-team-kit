@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "010009457",
+    "property_type": "RR (rural residential) - mobile home",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "010011862",
+    "property_type": "UC (urban commercial) - storage warehouse",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "010000030",
+    "property_type": "RA (rural agricultural) - land, no building",
+    "prepare_result": "pass"
+  }
+]

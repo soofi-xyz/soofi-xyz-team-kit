@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001003",
+    "property_type": "6910 RELIGIOUS SERVICES (exempt)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "004640",
+    "property_type": "5900 OTHER RETAIL TRADE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "016415",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  }
+]

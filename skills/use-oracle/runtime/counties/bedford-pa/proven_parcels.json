@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "B.14-E.05-049",
+    "property_type": "R residential (vacant lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "B.15-0.00-049-C",
+    "property_type": "C commercial (\"TRAILER WAREHOUSE\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "B.15-0.00-026",
+    "property_type": "F farm",
+    "prepare_result": "pass"
+  }
+]

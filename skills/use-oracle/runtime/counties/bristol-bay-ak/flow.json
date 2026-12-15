@@ -1,0 +1,88 @@
+{
+  "requests": [
+    {
+      "key": "MarsAssessment",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/MqzStQjDmKoNl0E6/arcgis/rest/services/TaxParcels_Related/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "Parcel_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "CaselleTax",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/MqzStQjDmKoNl0E6/arcgis/rest/services/TaxParcels_Related/FeatureServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "Parcel_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "CaselleTaxBalance",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/MqzStQjDmKoNl0E6/arcgis/rest/services/TaxParcels_Related/FeatureServer/3/query",
+        "multiValueQueryString": {
+          "where": [
+            "Parcel_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/MqzStQjDmKoNl0E6/arcgis/rest/services/TaxParcels_Related/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "Name='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.chisagocountymn.gov/arcgis/rest/services/DynamicData/MapServer/44/query",
+        "multiValueQueryString": {
+          "where": [
+            "DOTPIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

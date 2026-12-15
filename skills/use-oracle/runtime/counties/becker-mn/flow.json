@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://gis-server.co.becker.mn.us/www/parcel_info.aspx",
+        "multiValueQueryString": {
+          "PARCEL": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

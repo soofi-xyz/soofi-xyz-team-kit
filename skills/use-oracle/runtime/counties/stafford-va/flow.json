@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://va-stafford-assessor.publicaccessnow.com/PropertySearch/PropertyDetails.aspx",
+        "multiValueQueryString": {
+          "p": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

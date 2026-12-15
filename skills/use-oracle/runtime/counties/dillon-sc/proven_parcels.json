@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "005-00-00-075",
+    "property_type": "Legal Res. Not Qualified (vacant residential lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "033-00-00-427",
+    "property_type": "Legal Residence Owner Occ (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "032-11-09-009",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "031-00-00-003",
+    "property_type": "Agr. Qual. For Use 4%-Agricultural Market Value (agricultural)",
+    "prepare_result": "pass"
+  }
+]

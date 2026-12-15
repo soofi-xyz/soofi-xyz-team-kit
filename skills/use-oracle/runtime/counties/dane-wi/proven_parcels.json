@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "070924208014",
+    "property_type": "Exempt / no class (N/A, City of Madison public building; Classification blank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "051001496402",
+    "property_type": "G2 Commercial (City of Stoughton)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "060819180015",
+    "property_type": "G4 Agricultural + G5 Undeveloped (Town of Verona, 29.92 ac, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "060815310239",
+    "property_type": "G1 Residential (City of Verona)",
+    "prepare_result": "pass"
+  }
+]

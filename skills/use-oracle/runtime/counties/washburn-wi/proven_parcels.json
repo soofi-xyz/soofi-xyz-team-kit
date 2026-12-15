@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "29815",
+    "property_type": "commercial (WI class 2, 102 MAIN ST Minong)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "22621",
+    "property_type": "residential (WI class 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2932",
+    "property_type": "agricultural (WI class 4)",
+    "prepare_result": "pass"
+  }
+]

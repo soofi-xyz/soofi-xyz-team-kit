@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "ParcelCard",
+      "request": {
+        "method": "GET",
+        "url": "https://assessor.hamiltontn.gov/card/{{=it.request_identifier}}"
+      }
+    }
+  ]
+}

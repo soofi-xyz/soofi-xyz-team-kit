@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "MS341001000202600",
+    "property_type": "improved non-homestead (tax roll prints no class; inferred from owner Sullivan Properties LLC, improvements 84,490)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS342015858202600",
+    "property_type": "commercial (tax roll prints no class; inferred from owner Wal-Mart, improvements 8.3M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS342042296202600",
+    "property_type": "residential (tax roll prints no class; inferred from homestead REG, improvements 137,950)",
+    "prepare_result": "pass"
+  }
+]

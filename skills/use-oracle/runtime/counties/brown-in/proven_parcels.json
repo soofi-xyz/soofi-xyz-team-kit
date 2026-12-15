@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "07-07-18-300-318.000-005",
+    "property_type": "Property Class 510 - RES ONE FAMILY PLATTED LOT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-07-18-400-203.001-004",
+    "property_type": "Property Class 101 - AG CASH GRAIN/GENERAL FARM (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-07-19-100-672.000-005",
+    "property_type": "Property Class 447 - COM OFF BLDG 1 OR 2 STY (commercial)",
+    "prepare_result": "pass"
+  }
+]

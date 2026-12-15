@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "02-00001.000",
+    "property_type": "residential (land 'FA Fractional Acreage', dwelling additions, attached garage, no CAUV)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "37-00685.000",
+    "property_type": "multi-family/commercial (land 'PS Building Site', 3 cards, asphalt paving; GIS owner ST CLAIR APARTMENTS LLC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "61-07396.028",
+    "property_type": "agricultural vacant land (CAUV soil-type land lines, 102.78 acres, 'No Improvements Found')",
+    "prepare_result": "pass"
+  }
+]

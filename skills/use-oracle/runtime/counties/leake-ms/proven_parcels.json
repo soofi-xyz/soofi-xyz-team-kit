@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001010001",
+    "property_type": "Class I improved homestead residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001110004",
+    "property_type": "Class II improved (non-homestead)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001010002",
+    "property_type": "Vacant uncultivated acreage (77 ac, no improvements)",
+    "prepare_result": "pass"
+  }
+]

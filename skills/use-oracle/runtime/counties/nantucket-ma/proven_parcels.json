@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "89094",
+    "property_type": "1010 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "89408",
+    "property_type": "3220 Discount/Department Stores (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "89095",
+    "property_type": "132R Unbuildable Land Locked",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0430306001",
+    "property_type": "RE-COMM: Real Estate-Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0420332009",
+    "property_type": "RE-RES: Real Estate-Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1304006001",
+    "property_type": "RE-LAND: Real Estate-Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0429261009",
+    "property_type": "RE-MU: Real Estate-Multi Unit",
+    "prepare_result": "pass"
+  }
+]

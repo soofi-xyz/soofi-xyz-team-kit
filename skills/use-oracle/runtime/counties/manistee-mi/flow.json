@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services5.arcgis.com/QwUGi3frbpIwhPdx/arcgis/rest/services/6_16_26_BSA_Parcels_legals/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "BSA_PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

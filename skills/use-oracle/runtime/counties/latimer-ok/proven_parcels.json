@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "390013799",
+    "property_type": "EXSRA - Exempt (state-owned rural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "390005409",
+    "property_type": "RA - Rural Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "390008824",
+    "property_type": "RR - Rural Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "390010309",
+    "property_type": "UC - Urban Commercial",
+    "prepare_result": "pass"
+  }
+]

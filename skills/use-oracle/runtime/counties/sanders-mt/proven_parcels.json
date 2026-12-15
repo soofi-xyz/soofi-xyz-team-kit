@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "35253001101010000",
+    "property_type": "Tribal Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "35264213103010000",
+    "property_type": "Improved Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "35309012201340000",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  }
+]

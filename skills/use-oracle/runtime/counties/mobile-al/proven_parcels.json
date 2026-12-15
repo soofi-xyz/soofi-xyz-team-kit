@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "44 07 38 0 001 011.01X",
+    "property_type": "commercial (land use 52 COMMERCIAL, class 2)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24 01 11 0 000 052.008",
+    "property_type": "residential single-family homesite (land use H/S(L), class 3)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28 05 22 1 001 003.032",
+    "property_type": "residential condominium unit (APT 32, land use 05, class 3)",
+    "prepare_result": "pass"
+  }
+]

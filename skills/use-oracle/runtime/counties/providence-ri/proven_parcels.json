@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "1010 Single Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "31426",
+    "property_type": "4000 Industrial (Ind/Offc/Whse)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17420",
+    "property_type": "1040 Two Family (multi-family)",
+    "prepare_result": "pass"
+  }
+]

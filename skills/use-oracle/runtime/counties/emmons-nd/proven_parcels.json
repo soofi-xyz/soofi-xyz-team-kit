@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "52-0003-00147-000",
+    "property_type": "residential (Linton town lot with address, 4.5%) (iTax labels every record Type RE only; type inferred from legal description, owner and ND taxable ratio 4.5% residential / 5% ag-commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "50-0001-00093-000",
+    "property_type": "vacant residential lot (Hague, $1,700 TFV)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10-0000-06406-000",
+    "property_type": "rural residential tract (7.99 ac, 4.5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "51-0001-00047-000",
+    "property_type": "commercial (Bank of Hazelton, 5%)",
+    "prepare_result": "pass"
+  }
+]

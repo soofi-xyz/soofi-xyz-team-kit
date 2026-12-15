@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "28-11-14-000-008.001-010",
+    "property_type": "Property Class 501 (residential vacant land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28-01-28-000-016.000-001",
+    "property_type": "Property Class 100 - Vacant Land, AGRICULTURAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28-01-28-000-023.006-001",
+    "property_type": "Property Class 400 (commercial vacant land)",
+    "prepare_result": "pass"
+  }
+]

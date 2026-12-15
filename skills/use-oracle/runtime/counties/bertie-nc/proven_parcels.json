@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "6863878402",
+    "property_type": "RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5941017766",
+    "property_type": "BUSINESS",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6901728528",
+    "property_type": "EXEMPT",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "387-120-11277",
+    "property_type": "R1 residential (\".34 AC & DWL\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "387-120-11278",
+    "property_type": "C commercial (\"COMM CONDO #1\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "387-120-10460",
+    "property_type": "F farm (\"81.4 AC & FARM\")",
+    "prepare_result": "pass"
+  }
+]

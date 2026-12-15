@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "650002125",
+    "property_type": "Property Class UE (urban exempt, Single Family Residence data)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "650001509",
+    "property_type": "Property Class UC (urban commercial, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "650003252",
+    "property_type": "Property Class RA (agricultural land, Agland Inventory, 23.948 acres)",
+    "prepare_result": "pass"
+  }
+]

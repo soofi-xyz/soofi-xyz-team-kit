@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "Profile",
+      "request": {
+        "method": "GET",
+        "url": "https://propertyaccess.summitoh.net/Datalets/Datalet.aspx",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "UseSearch": [
+            "no"
+          ],
+          "pin": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

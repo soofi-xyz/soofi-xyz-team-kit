@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "41240",
+    "property_type": "1010 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43266",
+    "property_type": "3400 General Office Buildings",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "41592",
+    "property_type": "1320 Undevelopable Residential Land",
+    "prepare_result": "pass"
+  }
+]

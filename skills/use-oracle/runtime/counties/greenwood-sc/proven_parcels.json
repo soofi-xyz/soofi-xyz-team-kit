@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "6913-674-230",
+    "property_type": "PropType Residential (PropUseCode AC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6913-935-269",
+    "property_type": "PropType Commercial (PropUseCode BZ)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6913-945-090",
+    "property_type": "PropType Mobile Home (PropUseCode MH)",
+    "prepare_result": "pass"
+  }
+]

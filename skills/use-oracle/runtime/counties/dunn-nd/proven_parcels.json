@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "059992330",
+    "property_type": "residential - mobile home (2012 Timberlake 28x76, Skunk Bay lot) (iTax labels every record Type RE only; type inferred from legal description, owner and ND taxable ratio 4.5% residential / 5% ag-commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "108097003",
+    "property_type": "residential (Killdeer town lot with house, 4.5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "107664001",
+    "property_type": "commercial (bank-owned Killdeer townsite lots, 5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "035494000",
+    "property_type": "agricultural (SW4 T142 R91 S4, 5%)",
+    "prepare_result": "pass"
+  }
+]

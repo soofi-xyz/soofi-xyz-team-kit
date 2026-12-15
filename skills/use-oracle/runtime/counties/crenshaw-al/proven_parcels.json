@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "24 01 02 03 0 000 010.000",
+    "property_type": "mobile home on acreage (no site-built building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24 01 01 01 0 000 008.002",
+    "property_type": "residential - 0111 single family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24 03 01 12 2 000 010.005",
+    "property_type": "commercial - 0611 bank",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24 12 08 33 3 006 050.000",
+    "property_type": "mixed commercial/multi-family - 0610 office + 0113 apartment bldgs",
+    "prepare_result": "pass"
+  }
+]

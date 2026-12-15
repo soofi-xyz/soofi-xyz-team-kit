@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1R - GRASSLAND W/AG EXEMP (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1044",
+    "property_type": "A1 - SINGLE FAMILY RESIDE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "523",
+    "property_type": "F1 - COMMERCIAL REAL ESTA",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1048",
+    "property_type": "A2 - MOBILE HOME W/LAND",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0856-00-20-1077           ",
+    "property_type": "PropClas 101 (residential improved; dwelling value 420,900, 11.82 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0880-20-91-5887           ",
+    "property_type": "PropClas 421 (commercial; Ingles Markets supermarket)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0861-00-60-0046           ",
+    "property_type": "PropClas 100 (vacant land; no dwelling, 37.74 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0777-00-24-4851           ",
+    "property_type": "PropClas 690 (exempt/institutional; church and cemetery)",
+    "prepare_result": "pass"
+  }
+]

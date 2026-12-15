@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "49 01 05 16 0 200 022.000",
+    "property_type": "Original sample (improved parcel, 539 MAIN ST; use not labeled on detail)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "49 09 08 28 3 000 030.001",
+    "property_type": "Commercial - Bldg 530 RETAIL STORE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "49 03 02 10 0 000 005.001",
+    "property_type": "Residential - Bldg 111 SINGLE FAMILY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "49 13 03 08 0 000 013.001",
+    "property_type": "Agricultural - land class A1 GOOD ROW/CROP, CU value, Building Total $0",
+    "prepare_result": "pass"
+  }
+]

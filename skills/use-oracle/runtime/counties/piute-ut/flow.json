@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelLIR",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Piute_LIR/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

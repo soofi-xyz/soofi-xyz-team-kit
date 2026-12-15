@@ -1,0 +1,34 @@
+{
+  "requests": [
+    {
+      "key": "ParcelListing",
+      "request": {
+        "method": "GET",
+        "url": "https://novus.bayfieldcounty.wi.gov/access/REAL%20ESTATE/listing.asp",
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ],
+          "tyr": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "TaxListing",
+      "request": {
+        "method": "GET",
+        "url": "https://novus.bayfieldcounty.wi.gov/access/REAL%20ESTATE/tax_listing.asp",
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ],
+          "tyr": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

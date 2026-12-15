@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "640020545",
+    "property_type": "Property Class RA (agricultural land, Agland Inventory, 15.81 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "640013731",
+    "property_type": "Property Class E (exempt, improved 6.15 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "640021614",
+    "property_type": "Property Class RA (agricultural land with improvements, 64.581 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "640011641",
+    "property_type": "Property Class RR (rural residential, Single Family Residence)",
+    "prepare_result": "pass"
+  }
+]

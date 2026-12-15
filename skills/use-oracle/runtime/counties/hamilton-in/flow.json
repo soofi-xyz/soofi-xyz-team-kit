@@ -1,0 +1,73 @@
+{
+  "requests": [
+    {
+      "key": "PropertyGeneral",
+      "request": {
+        "method": "GET",
+        "url": "https://secure2.hamiltoncounty.in.gov/PropertyReports/api/Property",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "selector": [
+            "general"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropertyAssessments",
+      "request": {
+        "method": "GET",
+        "url": "https://secure2.hamiltoncounty.in.gov/PropertyReports/api/Property",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "selector": [
+            "assessments"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "StatementList",
+      "request": {
+        "method": "GET",
+        "url": "https://secure2.hamiltoncounty.in.gov/PropertyReports/api/Statement",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "selector": [
+            "list"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PaymentYears",
+      "request": {
+        "method": "GET",
+        "url": "https://secure2.hamiltoncounty.in.gov/PropertyReports/api/Payment",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

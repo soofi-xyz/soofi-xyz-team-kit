@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "H1 - PERSONAL AUTOMOBILES (personal property account)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1500",
+    "property_type": "D1 - LAND - AG QUALIFIED (160 ac, no buildings)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6000",
+    "property_type": "A1 - SINGLE FAMILY RESIDENCE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8000",
+    "property_type": "A2 - MH ON OWNED LAND (mobile home)",
+    "prepare_result": "pass"
+  }
+]

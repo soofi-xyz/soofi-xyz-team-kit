@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "15050003009600010000",
+    "property_type": "X-Exempt / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1506W43G002400040000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1502CH7C006900001001",
+    "property_type": "C-Commercial / 325 - Franchise Food",
+    "prepare_result": "pass"
+  }
+]

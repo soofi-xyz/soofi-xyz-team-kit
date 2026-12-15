@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://propertysearch.trueautomation.com/PropertyAccess/Property.aspx",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "cid": [
+            "10"
+          ],
+          "year": [
+            "2026"
+          ],
+          "prop_id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

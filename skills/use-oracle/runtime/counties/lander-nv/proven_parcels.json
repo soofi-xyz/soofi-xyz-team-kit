@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "00101102",
+    "property_type": "480: Commercial with Minor Improvements",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00101304",
+    "property_type": "200: Single Family Residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00210416",
+    "property_type": "300: Duplex",
+    "prepare_result": "pass"
+  }
+]

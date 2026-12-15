@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "12693",
+    "property_type": "Single Family Residence (Suburban)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34203",
+    "property_type": "Commercial/Industrial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "36680",
+    "property_type": "Agricultural (20-99 AC)",
+    "prepare_result": "pass"
+  }
+]

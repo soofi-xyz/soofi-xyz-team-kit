@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcels",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/GatesParcelService/FeatureServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "pin='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

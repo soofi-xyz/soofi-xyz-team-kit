@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "710011859",
+    "property_type": "UR - Urban Residential (Single Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "710001086",
+    "property_type": "RA - Rural Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "710000082",
+    "property_type": "E - Exempt (City of Frederick owned)",
+    "prepare_result": "pass"
+  }
+]

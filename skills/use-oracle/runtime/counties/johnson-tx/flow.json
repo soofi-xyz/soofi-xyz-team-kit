@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://johnsoncad.com/property-search/",
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "CamaRecord",
+      "request": {
+        "method": "GET",
+        "url": "https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/3/query",
+        "multiValueQueryString": {
+          "where": [
+            "nhgis_id='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

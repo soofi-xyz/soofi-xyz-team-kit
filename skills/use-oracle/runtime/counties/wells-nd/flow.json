@@ -1,0 +1,15 @@
+{
+  "requests": [
+    {
+      "key": "ParcelSearchResult",
+      "request": {
+        "method": "POST",
+        "url": "https://ndtax.biz/wells/index.php",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "dropdownYear=2023&dropdownPayer=ALL&MyRadio=SearchParcel&parcelid={{=it.request_identifier}}&SearchButton=Search"
+      }
+    }
+  ]
+}

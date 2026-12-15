@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "25300_0R1-017-000",
+    "property_type": "unlabeled (LAND_USE_D null, BLDG_VAL 0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "25010_018 042   B",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "25010_018 037   B",
+    "property_type": "Farmland",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "25010_002 037A",
+    "property_type": "Resid. or Vacant",
+    "prepare_result": "pass"
+  }
+]

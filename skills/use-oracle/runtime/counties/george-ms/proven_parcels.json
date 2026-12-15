@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001001",
+    "property_type": "9200 FORESTS (vacant Y)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "016692",
+    "property_type": "commercial (STORE building, Wal-Mart; land use code blank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "015489",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "20000",
+    "property_type": "E1 - RESIDENTIAL RURAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16625",
+    "property_type": "F1 - REAL COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11255",
+    "property_type": "D1 - QUALIFIED AG LAND",
+    "prepare_result": "pass"
+  }
+]

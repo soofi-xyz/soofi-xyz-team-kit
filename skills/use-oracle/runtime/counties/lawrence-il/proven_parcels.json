@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01-31-400-001",
+    "property_type": "Farmland without Buildings",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-32-400-007",
+    "property_type": "Residential with Dwelling",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-29-476-005",
+    "property_type": "Commercial Business",
+    "prepare_result": "pass"
+  }
+]

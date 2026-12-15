@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "RPBB001001001B",
+    "property_type": "Commercial (21 City com lot/ac, 42 Comm imp on 21)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPBB0010060040",
+    "property_type": "Residential (20H City Res Lot, 41H Res imp on 20; SINGLE FAM 1 STORY)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP12S24E012400",
+    "property_type": "Agricultural (01 Irrigated Land, 03 Non-irr Ag, 05 Dry grazing, 10 Homesite)",
+    "prepare_result": "pass"
+  }
+]

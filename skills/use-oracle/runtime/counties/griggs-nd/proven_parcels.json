@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "17000003965000",
+    "property_type": "Ag-101",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3000000527000",
+    "property_type": "Residential-206",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21400605190010",
+    "property_type": "Exempt-900",
+    "prepare_result": "pass"
+  }
+]

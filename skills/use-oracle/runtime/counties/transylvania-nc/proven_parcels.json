@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "7489-69-9271-000",
+    "property_type": "Vacant residential lot (USE_MODEL 0100, UNIT_TYPE LT, building value 0; original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7489-79-1329-000",
+    "property_type": "Residential improved (USE_MODEL 0101, 2 bed, 1,993 heated sq ft)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8500-02-3364-000",
+    "property_type": "Commercial (USE_MODEL 7104, USECODE 0120, commercial/apartment fixtures, 2 cards; both card rows returned)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6/query",
+        "multiValueQueryString": {
+          "where": [
+            "MapID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

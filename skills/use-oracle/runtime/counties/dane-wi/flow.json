@@ -1,0 +1,14 @@
+{
+  "requests": [
+    {
+      "key": "AccessDaneParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://accessdane.danecounty.gov/{{=it.request_identifier}}",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        }
+      }
+    }
+  ]
+}

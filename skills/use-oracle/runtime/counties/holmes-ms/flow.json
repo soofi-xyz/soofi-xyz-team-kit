@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcels",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Holmes_Service/FeatureServer/8/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

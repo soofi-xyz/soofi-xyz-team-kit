@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R060202020",
+    "property_type": "agricultural (inferred: Winnemucca Farms Inc, 160 acres, no site address; layer has no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R223000270",
+    "property_type": "commercial (inferred: Holiday Stationstores Inc, 117 Jefferson St N; layer has no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R200253033",
+    "property_type": "multi-family (inferred: Staples Square Apartments; layer has no class field)",
+    "prepare_result": "pass"
+  }
+]

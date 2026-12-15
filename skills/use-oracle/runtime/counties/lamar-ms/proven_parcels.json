@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "9510 RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "000112",
+    "property_type": "4830 WATER UTILITIES (City of Hattiesburg, exempt)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "014885",
+    "property_type": "8180 FARMS (GENERAL) (agricultural, vacant Y)",
+    "prepare_result": "pass"
+  }
+]

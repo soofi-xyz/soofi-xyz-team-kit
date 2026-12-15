@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "41036",
+    "property_type": "residential (111 single family residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8650",
+    "property_type": "commercial (611 bank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13871",
+    "property_type": "agricultural/vacant land (pasture and timber, no improvements)",
+    "prepare_result": "pass"
+  }
+]

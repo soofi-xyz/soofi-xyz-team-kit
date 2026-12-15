@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "45 10 06 13 0 002 021.000",
+    "property_type": "Original sample (improved parcel, Lowndesboro; use not labeled on detail)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45 26 09 29 0 004 008.000",
+    "property_type": "Commercial - Bldg 530 RETAIL STORE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45 04 07 36 4 001 022.000",
+    "property_type": "Residential - Bldg 111 SINGLE FAMILY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45 09 03 06 0 000 004.003",
+    "property_type": "Vacant acreage - 128 AC, Imp $0 (Basic summary)",
+    "prepare_result": "pass"
+  }
+]

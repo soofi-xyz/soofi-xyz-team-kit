@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services6.arcgis.com/wGmVYwBpZBpXLfsK/arcgis/rest/services/PARCEL_MAINT_ExportFeatures8_view/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UPC='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1 - REAL ACREAGE PASTURE (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "875",
+    "property_type": "F1 - COMMERCIAL REAL PROP (631 Main St, Stinnett; office building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "871",
+    "property_type": "C1 - REAL VACANT LOT (vacant land)",
+    "prepare_result": "pass"
+  }
+]

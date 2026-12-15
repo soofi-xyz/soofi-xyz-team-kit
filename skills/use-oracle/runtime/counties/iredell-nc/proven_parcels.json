@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "4734958354.000",
+    "property_type": "Exempt/government (land use 8600, building use 86, COURT HOUSE)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4755745728.000",
+    "property_type": "Residential single-family (land use 100, building use 1, 1.0 Story w/ basement)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4755554755.000",
+    "property_type": "Commercial (land use 700, building use 19, ANIMAL HOSP)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3796280968.000",
+    "property_type": "Agricultural / vacant (land use 120, present-use value code 5210, no building)",
+    "prepare_result": "pass"
+  }
+]

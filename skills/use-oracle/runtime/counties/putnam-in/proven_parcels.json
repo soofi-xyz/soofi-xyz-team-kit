@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "67-09-15-402-001.820-008",
+    "property_type": "Condominium Unit - Platted Lot (class 550, residential condo)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "67-01-01-100-013.000-009",
+    "property_type": "Vacant Land (class 100, agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "67-01-04-400-018.001-009",
+    "property_type": "Commercial Parcel Classified as Vacant but is Part of the Support Land for Another Parcel (class 409, commercial)",
+    "prepare_result": "pass"
+  }
+]

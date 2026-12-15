@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "RP06N41E362405",
+    "property_type": "Irrigated Agricultural Land (category 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPSUGCA0337782",
+    "property_type": "Commercial Lot or Acreage",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPS6N40E087201",
+    "property_type": "Residential Lot or Acreage",
+    "prepare_result": "pass"
+  }
+]

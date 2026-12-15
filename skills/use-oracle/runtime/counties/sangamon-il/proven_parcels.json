@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "29070304012",
+    "property_type": "60 IMPROVED COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23180206034",
+    "property_type": "40 IMPROVED RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "33360400005",
+    "property_type": "40 IMPROVED RESIDENTIAL (6.51 acres, rural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27130200007",
+    "property_type": "40 IMPROVED RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20100400002",
+    "property_type": "21 UNIMPROVED FARM LAND",
+    "prepare_result": "pass"
+  }
+]

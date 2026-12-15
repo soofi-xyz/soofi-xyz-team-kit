@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01-400-026-00",
+    "property_type": "Class 401 residential improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-027-005-00",
+    "property_type": "Class 201 commercial improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-025-001-00",
+    "property_type": "Class 101 agricultural",
+    "prepare_result": "pass"
+  }
+]

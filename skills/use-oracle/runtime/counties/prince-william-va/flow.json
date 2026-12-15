@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://pwc.publicaccessnow.com/PropertyDetail.aspx",
+        "multiValueQueryString": {
+          "mpropertynumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "mtab": [
+            "property"
+          ]
+        }
+      }
+    }
+  ]
+}

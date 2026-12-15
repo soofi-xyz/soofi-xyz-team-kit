@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "200R Single Family Suburb - Res",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "371",
+    "property_type": "400C Commercial/Industrial - Com",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2736",
+    "property_type": "200V Single Family Suburb - Vac (Vacant Land)",
+    "prepare_result": "pass"
+  }
+]

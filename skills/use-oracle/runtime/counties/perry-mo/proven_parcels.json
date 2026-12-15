@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01-4.0-019-000-000-001.00000",
+    "property_type": "Rural acreage, unincorporated, 29.21 ac, no city zoning (parcel layer carries no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10-4.0-018-000-002-013.00000",
+    "property_type": "Commercial - Perryville zoning C-2 (bank, 1010 N Main St)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10-4.0-018-004-002-020.51000",
+    "property_type": "Residential - Perryville zoning R-2 (individual owner)",
+    "prepare_result": "pass"
+  }
+]

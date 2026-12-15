@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "002284",
+    "property_type": "Residential lot less than one acre (154), no dwellings",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "015135",
+    "property_type": "Bank (611)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "103459",
+    "property_type": "Mobile home in mobile home park (141)",
+    "prepare_result": "pass"
+  }
+]

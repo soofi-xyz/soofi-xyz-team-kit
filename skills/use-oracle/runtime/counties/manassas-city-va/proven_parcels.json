@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "101 SFDD (Residential, Split Foyer)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3950",
+    "property_type": "411 Food Store (Commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "104645",
+    "property_type": "103 Row Hse/Townhouse",
+    "prepare_result": "pass"
+  }
+]

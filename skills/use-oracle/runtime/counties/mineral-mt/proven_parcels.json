@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "54197001101010000",
+    "property_type": "Exempt Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54208808201040000",
+    "property_type": "Improved Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54252413201010000",
+    "property_type": "Industrial Property",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "791500844573",
+    "property_type": "A1 agricultural zoning",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "782300157585",
+    "property_type": "B1 business zoning (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "780500283082",
+    "property_type": "R10 residential zoning",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "688400797387",
+    "property_type": "I1 industrial zoning",
+    "prepare_result": "pass"
+  }
+]

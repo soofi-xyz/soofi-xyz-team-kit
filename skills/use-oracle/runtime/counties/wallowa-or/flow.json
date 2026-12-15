@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "LotDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.cci400web.com:8183/WallowaCo_PropertyInq/lot_names?{{=it.request_identifier}}"
+      }
+    }
+  ]
+}

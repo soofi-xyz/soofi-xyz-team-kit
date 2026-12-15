@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelFeature",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/MeckParcels_TammyTest20221101/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PRN={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

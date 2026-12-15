@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "07-5.0-021-01-004-0001.00",
+    "property_type": "Exempt (city-owned; RES/COMM/AG assessed values all 0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-5.0-021-02-008-0004.00",
+    "property_type": "Residential (ASSESSED RES VALUE only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-5.0-021-04-014-0002.00",
+    "property_type": "Commercial (ASSESSED COMM VALUE only)",
+    "prepare_result": "pass"
+  }
+]

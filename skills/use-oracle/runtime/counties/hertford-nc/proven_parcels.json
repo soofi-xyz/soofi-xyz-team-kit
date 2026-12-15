@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "5977190758",
+    "property_type": "LAND_CLASS blank (no tax join on this PIN)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6925520277",
+    "property_type": "RES",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5992388837",
+    "property_type": "COM",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5968454053",
+    "property_type": "VACANT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5972133241",
+    "property_type": "FARM/USE VALUE",
+    "prepare_result": "pass"
+  }
+]

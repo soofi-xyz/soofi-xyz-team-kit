@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "212000000130",
+    "property_type": "Residential Qualified-Residential Qualified",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001000000128",
+    "property_type": "Commercial Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "083000000006",
+    "property_type": "Agricultural Use-Agricultural Market Value-Exempt",
+    "prepare_result": "pass"
+  }
+]

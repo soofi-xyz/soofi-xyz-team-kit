@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "AssessmentListing",
+      "request": {
+        "method": "GET",
+        "url": "https://washingtonassessor.azurewebsites.net/Details/{{=it.request_identifier}}/0"
+      }
+    }
+  ]
+}

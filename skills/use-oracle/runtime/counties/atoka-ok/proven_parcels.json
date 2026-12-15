@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "030011021",
+    "property_type": "UR (urban residential) - single family residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "030018675",
+    "property_type": "RC (rural commercial) - office building/industrial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "030000424",
+    "property_type": "RA (rural agricultural) - single family residence",
+    "prepare_result": "pass"
+  }
+]

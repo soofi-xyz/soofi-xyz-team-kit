@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R0011626",
+    "property_type": "Commercial (Warehouse Storage improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0003055",
+    "property_type": "Residential (Single Family Residence, site built)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0002704",
+    "property_type": "Com Vacant Land (Vacant Land - Commercial Vacant)",
+    "prepare_result": "pass"
+  }
+]

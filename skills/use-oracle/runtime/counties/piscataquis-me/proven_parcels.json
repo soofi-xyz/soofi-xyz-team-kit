@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "21070_027-008",
+    "property_type": "Parcel (sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21070_004-034",
+    "property_type": "Improved residential (building 1,820 sf)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21070_008-036",
+    "property_type": "Vacant land (252.5 ac, no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21070_008-086A",
+    "property_type": "Church / exempt (LDS church)",
+    "prepare_result": "pass"
+  }
+]

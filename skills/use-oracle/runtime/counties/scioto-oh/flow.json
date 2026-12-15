@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "PropertyInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://oh-scioto-auditor.publicaccessnow.com/PropertyInfo.aspx",
+        "multiValueQueryString": {
+          "mpropertynumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "mtab": [
+            "property"
+          ],
+          "p": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

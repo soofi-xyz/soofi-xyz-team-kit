@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0101 02  0158",
+    "property_type": "Single-family, Detached (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0293 01  0002B",
+    "property_type": "Other public NEC (public/exempt land, 18.2 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0293 16  0019",
+    "property_type": "Whsle, wrhsing & stg (not in IP/in condo) (commercial/industrial condo, I-5 zoning)",
+    "prepare_result": "pass"
+  }
+]

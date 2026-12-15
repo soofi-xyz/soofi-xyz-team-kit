@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "83-02-07-400-003.000-009",
+    "property_type": "Vacant - Unplatted (0 to 9.99 Acres), class 501 (residential vacant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "83-02-28-240-028.000-009",
+    "property_type": "Vacant - Unplatted (0 to 9.99 Acres), class 501 (residential vacant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "83-02-07-100-003.000-009",
+    "property_type": "Vacant Land, class 100 (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "83-13-15-240-119.000-002",
+    "property_type": "Other Commercial Structures, class 499 (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "83-13-09-430-060.000-002",
+    "property_type": "1 Family Dwell - Unplatted (0 to 9.99 Acres), class 511 (residential)",
+    "prepare_result": "pass"
+  }
+]

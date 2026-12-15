@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "A1 - SINGLE FAMILY RESIDE (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "869",
+    "property_type": "D1C - COMBINED AG AND TIMB (agricultural, 185.08 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1756",
+    "property_type": "C1 - VACANT LOT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1305",
+    "property_type": "XVF - EXEMPT COMMERCIAL PR (exempt commercial, church)",
+    "prepare_result": "pass"
+  }
+]

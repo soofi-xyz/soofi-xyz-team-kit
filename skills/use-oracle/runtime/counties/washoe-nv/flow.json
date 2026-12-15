@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "ParcelJson",
+      "request": {
+        "method": "POST",
+        "url": "https://www.washoecounty.gov/assessor/cama/search.php",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "multiValueQueryString": {
+          "command": [
+            "get_parcel"
+          ]
+        },
+        "json": {
+          "parcel_id": "{{=it.request_identifier}}"
+        }
+      }
+    }
+  ]
+}

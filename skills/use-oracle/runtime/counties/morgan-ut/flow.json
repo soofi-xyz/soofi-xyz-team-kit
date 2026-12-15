@@ -1,0 +1,133 @@
+{
+  "requests": [
+    {
+      "key": "ReportMaster",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportMaster.js",
+        "multiValueQueryString": {
+          "db": [
+            "MORG"
+          ],
+          "prepay": [
+            "true"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ],
+          "_t": [
+            "1765700000000"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportValues",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportValues.js",
+        "multiValueQueryString": {
+          "db": [
+            "MORG"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ],
+          "_t": [
+            "1765700000000"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportOwners",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportOwners.js",
+        "multiValueQueryString": {
+          "db": [
+            "MORG"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ],
+          "_t": [
+            "1765700000000"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportLegals",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportLegals.js",
+        "multiValueQueryString": {
+          "db": [
+            "MORG"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ],
+          "_t": [
+            "1765700000000"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportHistory",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportHistory.js",
+        "multiValueQueryString": {
+          "db": [
+            "MORG"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ],
+          "_t": [
+            "1765700000000"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportTrans",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportTrans.js",
+        "multiValueQueryString": {
+          "db": [
+            "MORG"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ],
+          "_t": [
+            "1765700000000"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1346",
+    "property_type": "residential (A1 single family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3837",
+    "property_type": "commercial (F1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2869",
+    "property_type": "exempt government (XVG city/county)",
+    "prepare_result": "pass"
+  }
+]

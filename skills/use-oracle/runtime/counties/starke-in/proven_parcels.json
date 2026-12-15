@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "75-06-05-200-003.100-003",
+    "property_type": "Cash Grain/General Farm (class 101, agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "75-05-12-400-008.200-007",
+    "property_type": "1 Family Dwell - Unplatted (0 to 9.99 Acres) (class 511, residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "75-05-34-400-048.000-007",
+    "property_type": "Vacant Land (class 400, commercial vacant)",
+    "prepare_result": "pass"
+  }
+]

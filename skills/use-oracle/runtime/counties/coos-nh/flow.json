@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "CamaRecord",
+      "request": {
+        "method": "GET",
+        "url": "https://granit24a.sr.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/3/query",
+        "multiValueQueryString": {
+          "where": [
+            "nhgis_id='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

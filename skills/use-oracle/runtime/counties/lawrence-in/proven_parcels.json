@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "47-06-24-232-052.000-010",
+    "property_type": "Residential: 510 1 Family Dwell - Platted Lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "47-06-14-411-029.000-010",
+    "property_type": "Commercial: 400 Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "47-13-11-100-025.000-013",
+    "property_type": "Agricultural: 100 Vacant Land",
+    "prepare_result": "pass"
+  }
+]

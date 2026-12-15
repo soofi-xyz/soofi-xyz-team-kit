@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "01080-206",
+    "property_type": "1010 Single Fam",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01080-1011",
+    "property_type": "322I Shop/Store",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01080-1525",
+    "property_type": "1040 Two Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01080-1039",
+    "property_type": "3900 Devel Land",
+    "prepare_result": "pass"
+  }
+]

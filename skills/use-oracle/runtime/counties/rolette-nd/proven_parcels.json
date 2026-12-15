@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "30-0009-30742-000",
+    "property_type": "iTax list type RE; residential subdivision lot (Woodland Meadows Addition)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27-0001-27102-000",
+    "property_type": "iTax list type RE; town lot (Rolette OTS lot 1 blk 10, 201 Main)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21-0000-21001-000",
+    "property_type": "iTax list type RE; agricultural (S1/2 NE1/4 lots 1-2, 01-161-71)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02-0000-02056-000",
+    "property_type": "iTax list type RE; lake/recreational lot (Lake View Beach)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16-0000-16024-750",
+    "property_type": "iTax list type RE; commercial (airport hangar on leased land, Dakota Air Spray LLC)",
+    "prepare_result": "pass"
+  }
+]

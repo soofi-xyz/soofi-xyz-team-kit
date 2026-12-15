@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "540-170-20338",
+    "property_type": "M mobile home",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "540-170-10645",
+    "property_type": "R1 residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "540-170-12099",
+    "property_type": "C commercial",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "557100077982",
+    "property_type": "residential (improved subdivision lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "555100677385",
+    "property_type": "vacant land (6.79 ac, no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "558200527094",
+    "property_type": "agricultural (54.85 ac farm tract)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "558200207880",
+    "property_type": "exempt/institutional (fire station)",
+    "prepare_result": "pass"
+  }
+]

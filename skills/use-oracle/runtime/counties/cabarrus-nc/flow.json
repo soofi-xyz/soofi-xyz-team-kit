@@ -1,0 +1,31 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcelJson",
+      "request": {
+        "method": "GET",
+        "url": "https://postgisapi.cabarruscounty.us/collections/public.taxparcels/items.json",
+        "multiValueQueryString": {
+          "pin14": [
+            "{{=it.request_identifier}}"
+          ],
+          "limit": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "AppraisalCard",
+      "request": {
+        "method": "GET",
+        "url": "https://tax.cabarruscounty.us/AppraisalCard.aspx",
+        "multiValueQueryString": {
+          "Parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

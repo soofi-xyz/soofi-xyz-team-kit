@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "OpaProperty",
+      "request": {
+        "method": "GET",
+        "url": "https://phl.carto.com/api/v2/sql",
+        "multiValueQueryString": {
+          "q": [
+            "SELECT * FROM opa_properties_public WHERE parcel_number = '{{=it.request_identifier}}'"
+          ]
+        }
+      }
+    }
+  ]
+}

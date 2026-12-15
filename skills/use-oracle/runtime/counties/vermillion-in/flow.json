@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://vermillionin.wthgis.com/tgis/search.aspx",
+        "multiValueQueryString": {
+          "S": [
+            "{{=it.request_identifier}}"
+          ],
+          "M": [
+            "3"
+          ],
+          "U": [
+            "0"
+          ],
+          "redir": [
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}

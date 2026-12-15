@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "621-195-11687",
+    "property_type": "CAT R1 residential (1.15 AC & DWL)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "621-195-10784",
+    "property_type": "CAT C commercial (COMM BLDG)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "414-129-12242",
+    "property_type": "CAT F farm (FARM/DWL/APT)",
+    "prepare_result": "pass"
+  }
+]

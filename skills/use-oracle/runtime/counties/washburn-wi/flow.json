@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "PropertyListing",
+      "request": {
+        "method": "GET",
+        "url": "https://tax.co.washburn.wi.us/access/REAL%20ESTATE/listing.asp",
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ],
+          "tyr": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

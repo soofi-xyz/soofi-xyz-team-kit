@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1 - Acreage with production (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "197",
+    "property_type": "F1C - Automotive shops (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "338",
+    "property_type": "A1 - Single family residence",
+    "prepare_result": "pass"
+  }
+]

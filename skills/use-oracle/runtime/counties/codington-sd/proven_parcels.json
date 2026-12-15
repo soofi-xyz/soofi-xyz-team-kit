@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "15337",
+    "property_type": "NON-AG (rural residential, built 1903)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "552",
+    "property_type": "AGRI (agricultural land, no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15901",
+    "property_type": "CITY (city residential lot, built 2002)",
+    "prepare_result": "pass"
+  }
+]

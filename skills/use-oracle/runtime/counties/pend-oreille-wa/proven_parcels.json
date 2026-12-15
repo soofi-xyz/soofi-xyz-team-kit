@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "18907",
+    "property_type": "Real / Land Use Code 64 (Newport Area Commercial 1 neighborhood) - commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "18720",
+    "property_type": "Real / Land Use Code 11 - single-family residential (Improvement RESIDENTIAL)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16031",
+    "property_type": "Real / Land Use Code 11 - residential, Improvement MANUFACTURED/MOBILE HOME",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "18717",
+    "property_type": "Real / Land Use Code 91 - undeveloped land, Exempt neighborhood",
+    "prepare_result": "pass"
+  }
+]

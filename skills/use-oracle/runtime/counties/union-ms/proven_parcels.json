@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "001001",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "013299",
+    "property_type": "5310 DEPARTMENT STORES-RETAIL (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "008068",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001064",
+    "property_type": "vacant Y; 1110 + 8100 AGRICULTURAL, no buildings",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "CamaParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "COG='Southeastern CT' AND CAMA_Link LIKE '{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

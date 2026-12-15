@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "PropertyRecordCard",
+      "request": {
+        "method": "GET",
+        "url": "https://oklmrecords.com/latimer/map/details.php",
+        "multiValueQueryString": {
+          "account": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "RP003630010050",
+    "property_type": "Residential (categories 15|37: rural subdivision land + residential improvements; original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP04N34E241800",
+    "property_type": "Agricultural (category 1: irrigated agricultural land, 120 ac, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP006090030010",
+    "property_type": "Commercial (categories 16|38, CHARISTIC C|L: commercial land + commercial improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPA03900010210",
+    "property_type": "Vacant land (category 20: city residential lot, Rigby, no improvements)",
+    "prepare_result": "pass"
+  }
+]

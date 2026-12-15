@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "04 06 23 4 002 009.001",
+    "property_type": "residential (land use 111 Single Family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "05 02 04 2 001 004.004",
+    "property_type": "commercial (land use 500, retail store)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16 08 27 0 000 002.000",
+    "property_type": "agricultural (land use 810 Agricultural Mixed)",
+    "prepare_result": "pass"
+  }
+]

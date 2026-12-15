@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0410000100803",
+    "property_type": "Land Use 940 (Warehouse General)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0167000105100",
+    "property_type": "Land Use 1100 (Single Family), Legal Residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0171001300301",
+    "property_type": "Land Use 6800 (Commercial Vacant)",
+    "prepare_result": "pass"
+  }
+]

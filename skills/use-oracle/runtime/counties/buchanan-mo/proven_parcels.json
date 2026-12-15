@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "069032001004015000",
+    "property_type": "Residential city lot (St. Joseph, 905 Garden St, 0.30 ac); no class field on layer, inferred",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "188027000000009000",
+    "property_type": "Agricultural (County Zoning A-1 General Agricultural District, 73 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "125015000000010000",
+    "property_type": "Commercial (County Zoning B-3 Highway Business District)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "038034004000033000",
+    "property_type": "Multi-family / condominium (parent parcel of units in 'Multi Family Use Public' layer; owner Pembroke Garden Condominium)",
+    "prepare_result": "pass"
+  }
+]

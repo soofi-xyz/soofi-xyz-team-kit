@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "349500040",
+    "property_type": "EXEMPT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "348600090",
+    "property_type": "COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "348950320",
+    "property_type": "AG DWELLING",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "349210110",
+    "property_type": "RESIDENTIAL",
+    "prepare_result": "pass"
+  }
+]

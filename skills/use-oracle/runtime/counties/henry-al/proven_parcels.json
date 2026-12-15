@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "24 03 08 3 000 002.003",
+    "property_type": "residential (single family, land use 1110)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20 08 34 0 000 008.000",
+    "property_type": "agricultural (crop land 62 acres, current use, with residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10 04 17 4 001 047.000",
+    "property_type": "commercial (bank/ATM)",
+    "prepare_result": "pass"
+  }
+]

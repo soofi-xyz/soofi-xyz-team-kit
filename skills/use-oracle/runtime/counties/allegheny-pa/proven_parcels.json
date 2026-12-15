@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0002J00002000000",
+    "property_type": "GOVERNMENT / MUNICIPAL GOVERNMENT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0001G00224120300",
+    "property_type": "RESIDENTIAL / CONDOMINIUM",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0001D00128000000",
+    "property_type": "COMMERCIAL / SMALL DETACHED RET(UNDER 10000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0171N00010000001",
+    "property_type": "AGRICULTURAL / >10 ACRES VACANT",
+    "prepare_result": "pass"
+  }
+]

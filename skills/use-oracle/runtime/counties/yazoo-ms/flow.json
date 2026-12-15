@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/0oqRafB0aackAz0d/arcgis/rest/services/YAZOO_Service_v104/FeatureServer/11/query",
+        "multiValueQueryString": {
+          "where": [
+            "PPIN={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

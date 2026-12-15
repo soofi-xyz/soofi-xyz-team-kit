@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "UnionParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/UnionParcels02102026/FeatureServer/269/query",
+        "multiValueQueryString": {
+          "where": [
+            "ParcelNumber='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

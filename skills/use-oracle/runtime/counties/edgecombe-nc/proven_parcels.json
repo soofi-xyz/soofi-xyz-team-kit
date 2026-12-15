@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "3747723650",
+    "property_type": "original sample: town lot with small building (pclass 06, 120 E MAIN ST, bldgval 15607)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4738243644",
+    "property_type": "commercial (zone B3, pclass 02, bldgval 321057)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4738695554",
+    "property_type": "vacant land / timber tract (zone RA20, pclass 05, 87.51 ac, bldgval 0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4738033917",
+    "property_type": "multi-family apartments (zone RA12, pclass 07, 701-713 HENRY LANE, bldgval 1378011)",
+    "prepare_result": "pass"
+  }
+]

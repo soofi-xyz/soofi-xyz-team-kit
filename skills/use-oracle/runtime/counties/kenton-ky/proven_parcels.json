@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001000000200",
+    "property_type": "Commercial (land use: Public Utilities)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "009000000400",
+    "property_type": "Residential (land use: Single Family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "009000000100",
+    "property_type": "Agricultural (land use: W/Residence)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10008.00314.00000",
+    "property_type": "Use Code A4: Other Storage/Garage/Extra Features; land line VACANT LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13355.00010.02000",
+    "property_type": "Use Code F5: Hotel / Motel (commercial; land line COMMERCIAL)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17300.02750.00000",
+    "property_type": "Use Code A1: Single Family Residence (land line RESIDENTIAL)",
+    "prepare_result": "pass"
+  }
+]

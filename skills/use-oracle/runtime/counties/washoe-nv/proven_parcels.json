@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "101943",
+    "property_type": "single family residential (use 200)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "41613",
+    "property_type": "general commercial (use 400)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "84209",
+    "property_type": "agricultural (use 600)",
+    "prepare_result": "pass"
+  }
+]

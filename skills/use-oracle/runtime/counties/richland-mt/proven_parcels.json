@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "27392214201010000",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27393329201010000",
+    "property_type": "Improved Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27344432141090000",
+    "property_type": "Apartment",
+    "prepare_result": "pass"
+  }
+]

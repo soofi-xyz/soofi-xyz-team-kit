@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "PropertyLinkTaxDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.deltacomputersystems.com/cgi-lrm5/LRMCGI02",
+        "multiValueQueryString": {
+          "HTMCNTY": [
+            "MS53"
+          ],
+          "HTMBASE": [
+            "C"
+          ],
+          "HTMKEY": [
+            "MS53{{=it.request_identifier}}202600"
+          ]
+        }
+      }
+    }
+  ]
+}

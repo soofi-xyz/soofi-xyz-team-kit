@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "587",
+    "property_type": "SINGLE FAMILY SUBURB (double-wide dwelling), GIS PIN 85 8 1",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "740",
+    "property_type": "COMMERICAL/INDUSTRAL (bank building), GIS PIN 41 15 C1",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "926",
+    "property_type": "AGR/UNDDEV 20-99 ACR, GIS PIN 21 11 C",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1185",
+    "property_type": "Vacant land (SINGLE FAMILY SUBURB class, no building, 15 acres), GIS PIN 11 59",
+    "prepare_result": "pass"
+  }
+]

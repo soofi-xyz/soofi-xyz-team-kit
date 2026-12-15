@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://apps.jeffersoncountywi.gov/jc/JCLRS/parcel_info",
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://lincolngis.integritygis.com/Geocortex/Essentials/REST/sites/Lincoln_County_MO/map/mapservices/2/rest/services/x/MapServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "PID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

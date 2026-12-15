@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "65-000-00-05-11-070",
+    "property_type": "iTax list type RE; exempt church (Alamo Evangelical Lutheran Church)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12-000-00-36-00-702",
+    "property_type": "iTax list type PL; centrally assessed pipeline (Cenex Pipeline LLC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-420-00-25-81-000",
+    "property_type": "iTax list type RE; residential (Marmon Add, Williston)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-159-03-00-32-010",
+    "property_type": "iTax list type RE; agricultural (NW sec 32 T159 R103)",
+    "prepare_result": "pass"
+  }
+]

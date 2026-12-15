@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "660001445",
+    "property_type": "Property Class RRP (residential, Single Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "660003075",
+    "property_type": "Property Class UC (urban commercial, 27.513 acres improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "660027686",
+    "property_type": "Property Class RA (agricultural land, Agland Inventory, 331.43 acres)",
+    "prepare_result": "pass"
+  }
+]

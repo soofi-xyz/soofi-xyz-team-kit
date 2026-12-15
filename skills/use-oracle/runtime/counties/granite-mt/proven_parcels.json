@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "46-2099-06-1-01-01-0000",
+    "property_type": "Exempt Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "46-2099-03-4-01-15-0000",
+    "property_type": "Improved Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "46-2099-07-1-01-01-0000",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "46-1573-25-4-18-21-0000",
+    "property_type": "Apartment",
+    "prepare_result": "pass"
+  }
+]

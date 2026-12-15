@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "18 001 01 003",
+    "property_type": "R3 - RESIDENTIAL LOT; land use 101-Residential 1 family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "06 248 01 003",
+    "property_type": "C3 - COMMERCIAL LOT; land use 332-Auto Service Garage",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "06 249 01 003",
+    "property_type": "I3 - INDUSTRIAL LOT; land use 398-Warehouse (bulk)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16 146 01 013",
+    "property_type": "V5 - CONSERVATION USE > 30AC; land use 119-Vacant 30.00 to 99.99 acres",
+    "prepare_result": "pass"
+  }
+]

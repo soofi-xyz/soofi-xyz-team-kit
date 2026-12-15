@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "SecuredValue",
+      "request": {
+        "method": "GET",
+        "url": "https://assessedvalue.ocassessor.gov/query.php",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "apn": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

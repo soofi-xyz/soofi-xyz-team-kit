@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "12-01733",
+    "property_type": "LOT M/H (mobile home lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-00690",
+    "property_type": "HOUSES + COMM BLDG (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-00652",
+    "property_type": "vacant land (454 ac, conservancy)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-00456",
+    "property_type": "HOUSE (Rental) residential",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://www.jpassessor.net/Parcel/Details",
+        "multiValueQueryString": {
+          "ParcelID": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

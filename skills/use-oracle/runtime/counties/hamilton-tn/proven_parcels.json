@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "129P B 011",
+    "property_type": "EXEMPT (Property Type 01, Land Use 670, county-owned land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "146M M 027",
+    "property_type": "COMMERCIAL (Property Type 08, Land Use 520, Retail Store)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "157A A 018",
+    "property_type": "RESIDENTIAL (Property Type 22, Land Use 111, Single-Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "147P C 009",
+    "property_type": "COMMERCIAL vacant land (Property Type 08, Land Use 914, no structure)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "146M N 007.01",
+    "property_type": "COMMERCIAL split parcel with .01 suffix (Property Type 08, Land Use 530)",
+    "prepare_result": "pass"
+  }
+]

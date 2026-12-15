@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "09020_001-001-000",
+    "property_type": "LAND_USE 0 (unlabeled)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "09030_101-001-000",
+    "property_type": "3000 HOTELS (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "09030_265-004-000",
+    "property_type": "1092 MULTI HSES OCEAN (residential)",
+    "prepare_result": "pass"
+  }
+]

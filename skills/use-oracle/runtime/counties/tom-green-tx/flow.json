@@ -1,0 +1,34 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://iswdataclient.azurewebsites.net/webProperty.aspx",
+        "multiValueQueryString": {
+          "dbkey": [
+            "TOMGREENCAD"
+          ],
+          "id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropertyTaxes",
+      "request": {
+        "method": "GET",
+        "url": "https://iswdataclient.azurewebsites.net/webPropertyTaxes.aspx",
+        "multiValueQueryString": {
+          "dbkey": [
+            "TOMGREENCAD"
+          ],
+          "id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

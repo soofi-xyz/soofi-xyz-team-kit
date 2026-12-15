@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01087023S",
+    "property_type": "COMMERCIAL (Land Use 450: C - Condominium Office Units)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0203777",
+    "property_type": "RESIDENTIAL (Land Use 510: R - Single Family Dwelling, Platted Lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0984431",
+    "property_type": "EXEMPT (Land Use 660: E - Exempt Owned Park Districts (Public))",
+    "prepare_result": "pass"
+  }
+]

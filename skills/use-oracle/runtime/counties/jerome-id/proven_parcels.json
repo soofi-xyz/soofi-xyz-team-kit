@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "RP10S18E011202A",
+    "property_type": "101 Irrigated Crop Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP10S18E019200A",
+    "property_type": "512 Res Rural Tract Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP10S18E019402A",
+    "property_type": "413 Comm Rural Tract Vacant",
+    "prepare_result": "pass"
+  }
+]

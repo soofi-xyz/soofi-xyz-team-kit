@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/96Dq0JXOtjNW10pz/arcgis/rest/services/Tax_Parcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "GPin='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

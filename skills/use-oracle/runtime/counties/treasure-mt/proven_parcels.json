@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "33-1535-09-2-32-05-0000",
+    "property_type": "residential (improved town lot, Hysham)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "33-1535-04-3-06-04-0000",
+    "property_type": "commercial (improved, petroleum/convenience business)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "33-1534-10-2-03-01-0000",
+    "property_type": "agricultural (ranch, irrigated and grazing acres)",
+    "prepare_result": "pass"
+  }
+]

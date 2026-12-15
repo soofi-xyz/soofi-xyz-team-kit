@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "39-08-34-443-137.000-007",
+    "property_type": "Residential: 511 1 Family Dwell - Unplatted (0 to 9.99 Acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "39-13-01-000-004.000-006",
+    "property_type": "Agricultural: 100 Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "39-13-01-223-067.000-007",
+    "property_type": "Commercial: 400 Vacant Land",
+    "prepare_result": "pass"
+  }
+]

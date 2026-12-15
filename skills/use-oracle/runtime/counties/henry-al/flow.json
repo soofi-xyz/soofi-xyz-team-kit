@@ -1,0 +1,104 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://prodexpress.capturecama.com/GetParcelDetail",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "tenantUrl": "https://henry.capturecama.com",
+          "expressUrl": "https://prodexpress.capturecama.com",
+          "reserved": "",
+          "parcelno": "{{=it.request_identifier}}",
+          "recordyear": "2026"
+        }
+      }
+    },
+    {
+      "key": "LandDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://prodexpress.capturecama.com/GetLandDetail",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "tenantUrl": "https://henry.capturecama.com",
+          "expressUrl": "https://prodexpress.capturecama.com",
+          "reserved": "",
+          "parcelno": "{{=it.request_identifier}}",
+          "recordyear": "2026"
+        }
+      }
+    },
+    {
+      "key": "BldgDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://prodexpress.capturecama.com/GetBldgDetail",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "tenantUrl": "https://henry.capturecama.com",
+          "expressUrl": "https://prodexpress.capturecama.com",
+          "reserved": "",
+          "parcelno": "{{=it.request_identifier}}",
+          "recordyear": "2026"
+        }
+      }
+    },
+    {
+      "key": "MiscImpDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://prodexpress.capturecama.com/GetMiscImpDetail",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "tenantUrl": "https://henry.capturecama.com",
+          "expressUrl": "https://prodexpress.capturecama.com",
+          "reserved": "",
+          "parcelno": "{{=it.request_identifier}}",
+          "recordyear": "2026"
+        }
+      }
+    },
+    {
+      "key": "DeedDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://prodexpress.capturecama.com/GetDeedDetail",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "tenantUrl": "https://henry.capturecama.com",
+          "expressUrl": "https://prodexpress.capturecama.com",
+          "reserved": "",
+          "parcelno": "{{=it.request_identifier}}"
+        }
+      }
+    },
+    {
+      "key": "OwnershipHistory",
+      "request": {
+        "method": "POST",
+        "url": "https://prodexpress.capturecama.com/GetOwnershipHistory",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "tenantUrl": "https://henry.capturecama.com",
+          "expressUrl": "https://prodexpress.capturecama.com",
+          "reserved": "",
+          "parcelno": "{{=it.request_identifier}}"
+        }
+      }
+    }
+  ]
+}

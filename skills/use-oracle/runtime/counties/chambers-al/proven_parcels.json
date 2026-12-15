@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "12 18 04 19 2 003 018.000",
+    "property_type": "residential - 111 single family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12 12 06 13 2 203 002.000",
+    "property_type": "commercial - 611 bank (Lafayette Downtown)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12 10 01 12 0 001 009.000",
+    "property_type": "multi-family - 112 duplex",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12 04 03 08 0 000 012.000",
+    "property_type": "rural acreage with dwelling - 111 single family, 80.4 ac",
+    "prepare_result": "pass"
+  }
+]

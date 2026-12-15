@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "156850",
+    "property_type": "Commercial (C) - PUBLIC/GOVERNMENT BUILDINGS (county-owned, GOV exemption)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "033462",
+    "property_type": "Commercial (C) - BANK/SAVINGS INSTITUTION",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "163905",
+    "property_type": "Residential (R) - improved single-family lot (L62 Heron Watch at Queens Creek)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "046928",
+    "property_type": "Residential (R) - vacant land, building value 0, 0.85 acres",
+    "prepare_result": "pass"
+  }
+]

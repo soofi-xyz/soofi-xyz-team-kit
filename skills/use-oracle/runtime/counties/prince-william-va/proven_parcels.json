@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "002351",
+    "property_type": "land only / exempt (GIS CAMA use code 971; no improvements, land-only assessments)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "090850",
+    "property_type": "residential (GIS CAMA use code 710; improvement 'POR Porch, Open')",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "015691",
+    "property_type": "commercial (GIS CAMA use code 421; improvements loading dock platform, canopy, asphalt paving)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "065615",
+    "property_type": "GIS CAMA use code 215 (zero-value parcel, no improvements)",
+    "prepare_result": "pass"
+  }
+]

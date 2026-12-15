@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "LR000160000010",
+    "property_type": "residential (county Blaine_County_Parcels: ttl_resval>0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPK07210000010",
+    "property_type": "commercial (ttl_comval 1,023,458)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP07S260316750",
+    "property_type": "farm (ttl_frmval 113,672)",
+    "prepare_result": "pass"
+  }
+]

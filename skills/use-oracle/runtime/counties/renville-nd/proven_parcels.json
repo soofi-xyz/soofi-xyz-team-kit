@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "27-0018-06176-010",
+    "property_type": "residential (Glenburn with address, 4.5%) (iTax labels every record Type RE only; type inferred from legal description, owner and ND taxable ratio 4.5% residential / 5% ag-commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "26-0001-05914-000",
+    "property_type": "residential town lots (Mohall townsite, homestead credit)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02-0000-00250-000",
+    "property_type": "agricultural (150 ac SE 1/4 10-163-85, 5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "26-0001-05749-000",
+    "property_type": "commercial (Farmers Union Oil Co lots, 5%)",
+    "prepare_result": "pass"
+  }
+]

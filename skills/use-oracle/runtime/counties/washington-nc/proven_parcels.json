@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "1000",
+    "property_type": "SGL FAM (single-family residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "934",
+    "property_type": "STORE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4803",
+    "property_type": "GARDEN APTS (multi-family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4349",
+    "property_type": "SERVICE GARAGE (commercial)",
+    "prepare_result": "pass"
+  }
+]

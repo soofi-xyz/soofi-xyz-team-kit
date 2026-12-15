@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "17201C4442",
+    "property_type": "Residential (assessed value lines: LOT + RES. BLDG; 138 Labbe St)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02001A3052",
+    "property_type": "Commercial (assessed value lines: COMMERCIAL BLDG + LOT; 1012 Sloan St)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1560004567",
+    "property_type": "Timberland / agricultural use-value (assessed value line: WOODLAND 3, 23 units; Aubrey Ozenne Rd, vacant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01649685",
+    "property_type": "Business personal property account (MDSE INVENTORY, MACH & EQUIP, FURNITURE & FIXTURES; not real property)",
+    "prepare_result": "pass"
+  }
+]

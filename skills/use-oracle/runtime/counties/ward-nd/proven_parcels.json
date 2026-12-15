@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "MI202882520041",
+    "property_type": "iTax list type RE; commercial (2808 East Burdick LLC, outlots, $467,000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MI133830200022",
+    "property_type": "iTax list type RE; residential (Springfield Addition, Minot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MI510464800000",
+    "property_type": "iTax list type MH; mobile home (Jefferson MHP lot D31)",
+    "prepare_result": "pass"
+  }
+]

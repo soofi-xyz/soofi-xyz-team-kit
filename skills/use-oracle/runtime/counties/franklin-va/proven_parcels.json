@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0010000300",
+    "property_type": "Vacant Land / AGR/UNDDEV 20-99 ACR - VAC (agricultural vacant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0010000700",
+    "property_type": "Double Wide / SINGLE FAMILY SUBURB - RES (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0010002100",
+    "property_type": "Warehouse / COMMERICAL/INDUSTRAL - COM (commercial)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxLot",
+      "request": {
+        "method": "GET",
+        "url": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Tax_Lot_Parcels_Public/FeatureServer/54/query",
+        "multiValueQueryString": {
+          "where": [
+            "ACCOUNT='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

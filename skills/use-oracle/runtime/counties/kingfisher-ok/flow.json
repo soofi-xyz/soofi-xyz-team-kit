@@ -1,0 +1,34 @@
+{
+  "requests": [
+    {
+      "key": "OklmDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://oklmrecords.com/kingfisher/map/details.php",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "account": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "OklmParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://oklmrecords.com/kingfisher/map/parcels.php",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "account": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

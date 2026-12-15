@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "530",
+    "property_type": "residential (A1 single family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "345",
+    "property_type": "commercial (F1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1557",
+    "property_type": "vacant lot (C1)",
+    "prepare_result": "pass"
+  }
+]

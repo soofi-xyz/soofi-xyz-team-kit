@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "73-03-01-100-004.000-007",
+    "property_type": "511 1 Family Dwell - Unplatted (0 to 9.99 Acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "73-03-09-300-001.000-020",
+    "property_type": "100 Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "73-03-10-200-143.000-008",
+    "property_type": "350 Industrial Warehouse",
+    "prepare_result": "pass"
+  }
+]

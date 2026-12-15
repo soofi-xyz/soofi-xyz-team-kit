@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "key": "ItspeRecord",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer/0/query",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "where": [
+            "SSL='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

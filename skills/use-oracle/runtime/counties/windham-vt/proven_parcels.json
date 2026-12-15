@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "081-025-11547",
+    "property_type": "R1 (residential: DWELLING/LAND)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "081-025-11673",
+    "property_type": "C (commercial: BUILDINGS/LAND)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "081-025-11610",
+    "property_type": "M (miscellaneous/vacant: LAND ONLY)",
+    "prepare_result": "pass"
+  }
+]

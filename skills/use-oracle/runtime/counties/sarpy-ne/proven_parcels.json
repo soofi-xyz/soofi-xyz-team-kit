@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "011134291",
+    "property_type": "RESIDENTIAL AND SUBURBAN RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "011137061",
+    "property_type": "COMMERCIAL AND SUBURBAN COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "011591163",
+    "property_type": "AGRICULTURAL (GRNBLT)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "53665",
+    "property_type": "Class II improved (LLC-owned, non-homestead)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "56525",
+    "property_type": "Class I improved homestead residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "57524",
+    "property_type": "Vacant agricultural acreage (57 ac cultivated/uncultivated, no improvements)",
+    "prepare_result": "pass"
+  }
+]

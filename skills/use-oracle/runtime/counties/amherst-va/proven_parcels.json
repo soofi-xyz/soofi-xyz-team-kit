@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "14034",
+    "property_type": "SINGLE FAMILY SUBURB (occupancy VACANT)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5992",
+    "property_type": "COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5001",
+    "property_type": "AGR/UNDEV 100 UP ACR",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3816",
+    "property_type": "MULTI FAMILY",
+    "prepare_result": "pass"
+  }
+]

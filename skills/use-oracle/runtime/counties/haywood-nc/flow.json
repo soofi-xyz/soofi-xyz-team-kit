@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributesJson",
+      "request": {
+        "method": "GET",
+        "url": "https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/ParcelWebMap5/MapServer/21/query",
+        "multiValueQueryString": {
+          "where": [
+            "ALPHA='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

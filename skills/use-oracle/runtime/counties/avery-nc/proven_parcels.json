@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "089100969128",
+    "property_type": "vacant land (inferred: building value 0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "089400686927",
+    "property_type": "improved residential (inferred: individual owner, building value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "183900867007",
+    "property_type": "commercial (inferred: corporate owner, building value 743,000)",
+    "prepare_result": "pass"
+  }
+]

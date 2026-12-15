@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "120002279",
+    "property_type": "RA (rural agricultural) - land, no building",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "120000334",
+    "property_type": "RA (rural agricultural) - land, no building",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "120009357",
+    "property_type": "E (exempt) - medical office",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "120009628",
+    "property_type": "UR (urban residential) - single family residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "120009346",
+    "property_type": "UC (urban commercial) - motel/office",
+    "prepare_result": "pass"
+  }
+]

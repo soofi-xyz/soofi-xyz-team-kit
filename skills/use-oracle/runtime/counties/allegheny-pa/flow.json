@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "GeneralInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.alleghenycounty.us/GeneralInfo.aspx",
+        "multiValueQueryString": {
+          "ID": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

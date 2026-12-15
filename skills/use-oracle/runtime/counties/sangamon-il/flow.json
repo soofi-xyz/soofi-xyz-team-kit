@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelSummary",
+      "request": {
+        "method": "GET",
+        "url": "https://tax.sangamonil.gov/SangamonCountyWeb/app/displayParcelSummary.action",
+        "multiValueQueryString": {
+          "parcelNumber": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "14060001002000000000",
+    "property_type": "R - Residential (100 Residential Vacant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14010004001000000000",
+    "property_type": "C-Commercial (321 Restaurant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14010003000100000000",
+    "property_type": "F - Farm (113 Inactive Farm)",
+    "prepare_result": "pass"
+  }
+]

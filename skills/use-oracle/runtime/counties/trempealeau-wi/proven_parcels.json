@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "107",
+    "property_type": "residential (WI class 1, 002-00075-0002)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "258",
+    "property_type": "commercial (WI class 2, 002-00180-0005)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1043",
+    "property_type": "agricultural (WI class 4,6, 002-00816-0000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1000",
+    "property_type": "undeveloped/vacant (WI class 5, 002-00777-0000)",
+    "prepare_result": "pass"
+  }
+]

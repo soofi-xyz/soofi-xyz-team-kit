@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "02100200000000200",
+    "property_type": "Agricultural/rural (63.37 ac, Highway 100); inferred, layer has no class field",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03101202007000100",
+    "property_type": "Commercial (owner Heritage Community Bank, 101 S Main St Chamois); inferred from owner",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03101101010000200",
+    "property_type": "Religious/exempt (owner First Baptist Church of Chamois); inferred from owner",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10401704004001011",
+    "property_type": "Residential city lot (215 Gavin Lane, Linn, 0.47 ac); inferred",
+    "prepare_result": "pass"
+  }
+]

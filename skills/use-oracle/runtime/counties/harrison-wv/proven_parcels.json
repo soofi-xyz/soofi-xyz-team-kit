@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "17200385012900000000",
+    "property_type": "F-Farm / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17120446003100050000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17160269002600010000",
+    "property_type": "C-Commercial / 300 - Vacant Commercial Land",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "16540",
+    "property_type": "residential (101 Res Improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11402",
+    "property_type": "commercial (201 Comm Improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20180",
+    "property_type": "farm (581 Farm Multi Special Improved)",
+    "prepare_result": "pass"
+  }
+]

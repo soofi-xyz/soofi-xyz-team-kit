@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0403403000",
+    "property_type": "Agricultural/woodland (AGRI. CLASS 3, AGRI. CLASS 4, WOODLAND CL 4)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0201630500",
+    "property_type": "Residential (LAND ALL OTHER + RES IMP OTHER)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0501923333",
+    "property_type": "Commercial (LAND COMM SITE DEVELOPMENT + IMPS ALL OTHER)",
+    "prepare_result": "pass"
+  }
+]

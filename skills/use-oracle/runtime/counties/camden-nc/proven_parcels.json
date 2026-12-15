@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "038953033241370000",
+    "property_type": "Single Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "038974007254440000",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "038973000882760000",
+    "property_type": "Farm with No Housing",
+    "prepare_result": "pass"
+  }
+]

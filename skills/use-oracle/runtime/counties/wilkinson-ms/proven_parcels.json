@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "11E1011  0303000",
+    "property_type": "Improved non-homestead (Class II)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11E10002 0000100",
+    "property_type": "Homestead residential (HOMESTEAD=1, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11E10002 0002700",
+    "property_type": "Agricultural cultivated land (CULT_AC1>0, unimproved)",
+    "prepare_result": "pass"
+  }
+]

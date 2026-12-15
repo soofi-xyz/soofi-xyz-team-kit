@@ -1,0 +1,97 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.crockettcad.org/Home/Details",
+        "multiValueQueryString": {
+          "parcelId": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Buildings",
+      "request": {
+        "method": "GET",
+        "url": "https://www.crockettcad.org/Home/Buildings",
+        "multiValueQueryString": {
+          "ParcelId": [
+            "{{=it.request_identifier}}"
+          ],
+          "OwnershipId": [
+            "0"
+          ],
+          "OwnershipSequence": [
+            "1"
+          ],
+          "TaxYear": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Lands",
+      "request": {
+        "method": "GET",
+        "url": "https://www.crockettcad.org/Home/Lands",
+        "multiValueQueryString": {
+          "ParcelId": [
+            "{{=it.request_identifier}}"
+          ],
+          "OwnershipId": [
+            "0"
+          ],
+          "OwnershipSequence": [
+            "1"
+          ],
+          "TaxYear": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Sales",
+      "request": {
+        "method": "GET",
+        "url": "https://www.crockettcad.org/Home/Sales",
+        "multiValueQueryString": {
+          "ParcelId": [
+            "{{=it.request_identifier}}"
+          ],
+          "OwnershipId": [
+            "0"
+          ],
+          "OwnershipSequence": [
+            "1"
+          ],
+          "TaxYear": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropertyValue",
+      "request": {
+        "method": "GET",
+        "url": "https://www.crockettcad.org/Home/PropertyValue",
+        "multiValueQueryString": {
+          "parcelId": [
+            "{{=it.request_identifier}}"
+          ],
+          "ownershipId": [
+            "0"
+          ],
+          "taxYear": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

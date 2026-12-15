@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "65-04-06-300-034.000-020",
+    "property_type": "taxPropertyClass 399 (Other Industrial Structures, industrial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "65-06-11-300-012.000-016",
+    "property_type": "taxPropertyClass 499 (Other Commercial Structures, commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "65-14-12-200-044.004-019",
+    "property_type": "taxPropertyClass 511 (1 Family Dwell - Unplatted, residential)",
+    "prepare_result": "pass"
+  }
+]

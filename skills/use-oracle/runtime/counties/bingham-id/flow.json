@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "BinghamParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://web.binghamid.gov/arcgis/rest/services/Public/Bingham_County_Parcel_Map_Public/MapServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "RP_Num='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

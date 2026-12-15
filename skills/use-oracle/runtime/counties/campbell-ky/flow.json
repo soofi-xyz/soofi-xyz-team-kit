@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://pva.campbellcountykentucky.com/ParcelView/Detail",
+        "multiValueQueryString": {
+          "parcelNatKey": [
+            "{{=it.request_identifier}}"
+          ],
+          "searchType": [
+            "location"
+          ]
+        }
+      }
+    }
+  ]
+}

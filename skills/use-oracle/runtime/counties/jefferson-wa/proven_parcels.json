@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "39300",
+    "property_type": "Land Use Code 53 (commercial retail, Water St, Port Townsend)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21969",
+    "property_type": "Land Use Code 11 (single-family residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17199",
+    "property_type": "Land Use Code 88 (designated forest land / timber)",
+    "prepare_result": "pass"
+  }
+]

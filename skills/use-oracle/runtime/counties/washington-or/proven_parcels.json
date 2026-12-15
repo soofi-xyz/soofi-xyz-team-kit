@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R1000106",
+    "property_type": "Residential (1010: RESIDENTIAL IMPROVED)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R124270",
+    "property_type": "Commercial (2210: COMMERCIAL IMPROVED)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R573793",
+    "property_type": "Rural (9110: EXEMPT CHURCH IMPROVED)",
+    "prepare_result": "pass"
+  }
+]

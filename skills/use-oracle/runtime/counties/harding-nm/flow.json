@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAssessment",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/4ZPzS5PXstvPqi0G/arcgis/rest/services/Parcel_HardingNM/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UPC='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ValueHistory",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/4ZPzS5PXstvPqi0G/arcgis/rest/services/parcels_value_history_36645/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "lowparcelid='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

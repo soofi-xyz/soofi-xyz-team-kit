@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10240",
+    "property_type": "Residential (Apt/Garage, 3 buildings)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1739",
+    "property_type": "Commercial (Apartments, multi-family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20373",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  }
+]

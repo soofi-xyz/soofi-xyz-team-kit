@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "15 04 20 0 013 019.000",
+    "property_type": "residential (single family, land use 111)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24 03 07 0 001 020.005",
+    "property_type": "commercial (warehouse storage, land use 637)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17 03 08 0 000 013.000",
+    "property_type": "industrial (light manufacturing, land use 200)",
+    "prepare_result": "pass"
+  }
+]

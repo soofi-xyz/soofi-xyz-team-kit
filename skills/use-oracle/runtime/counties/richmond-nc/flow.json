@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.richmondnc.com/server/rest/services/GISWebsite/ParcelViewer/MapServer/12/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "OBJECTID,PIN,Name,MailingAddress,City,State,ZipCode,SaleDate,DeedBook,DeedPage,FireDistrict,Township,CalculatedAcres,AssessedAcreage,PlatReference"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

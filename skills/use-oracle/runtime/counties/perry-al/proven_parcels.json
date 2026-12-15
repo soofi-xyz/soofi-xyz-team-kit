@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "53 03 09 30 0 000 002.001",
+    "property_type": "vacant land (50 deeded acres; Building Total $0, no building rows)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "53 13 01 11 0 000 004.000",
+    "property_type": "residential (Bldg Use Type 0111, single-family dwelling built 1858, 19 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "53 13 01 12 4 003 036.000",
+    "property_type": "commercial (Bldg Use Type 0611, bank building with commercial paving/canopy, Marion)",
+    "prepare_result": "pass"
+  }
+]

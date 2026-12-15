@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "35182.4601",
+    "property_type": "Service - Governmental",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01021.9025",
+    "property_type": "Single Unit",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01021.9026",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "04031.9035",
+    "property_type": "Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03324.0302",
+    "property_type": "Retail - Food",
+    "prepare_result": "pass"
+  }
+]

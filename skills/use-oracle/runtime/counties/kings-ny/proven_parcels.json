@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "3000010001",
+    "property_type": "Tax Class 4, Building Class Q1 - PARK",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3061820072",
+    "property_type": "Tax Class 1, Building Class C0 - THREE FAMILIES (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3063140076",
+    "property_type": "Tax Class 4, Building Class O1 - OFFICE ONLY, 1 STORY (commercial)",
+    "prepare_result": "pass"
+  }
+]

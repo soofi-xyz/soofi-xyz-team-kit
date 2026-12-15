@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "28050024013300010000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28100001007300000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28050017025300000000",
+    "property_type": "C-Commercial / 321 - Restaurant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "28100001008700000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "18070001000300000000",
+    "property_type": "F-Farm / 112 - Active Farm",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "18030012000700020000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "18030008004700020000",
+    "property_type": "C-Commercial / 620 - Religious",
+    "prepare_result": "pass"
+  }
+]

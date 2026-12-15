@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcels",
+      "request": {
+        "method": "GET",
+        "url": "https://maps.semogis.com/server/rest/services/Perry_CO/PerryCo_PublicBase/MapServer/39/query",
+        "multiValueQueryString": {
+          "where": [
+            "Parcel_Number='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

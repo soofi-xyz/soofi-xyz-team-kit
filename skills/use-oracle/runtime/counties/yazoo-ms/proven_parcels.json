@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "11622",
+    "property_type": "Vacant/uncultivated land, no improvements, 546 ac (derived: IMP_VAL1/2=0; layer has no type label)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7692",
+    "property_type": "Residential homestead (HOMESTEAD=1, Class I improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10629",
+    "property_type": "Exempt religious (EXEMPT_COD 15, church owner, Class II improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20456",
+    "property_type": "Agricultural/commercial (32.3 cultivated ac, Class II improvements, corporate owner)",
+    "prepare_result": "pass"
+  }
+]

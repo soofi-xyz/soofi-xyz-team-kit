@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "MassGisParcelAssess",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "objectIds": [
+            "{{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

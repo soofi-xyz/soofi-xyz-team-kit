@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "OWC-0141-2-022-025",
+    "property_type": "Zoning M (layer has no property-class field; zoning is the site's only use label)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "OWC-1966-0-018-045",
+    "property_type": "Zoning I (industrial), 16.84 acres, has property address",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "OWC-0475-0-006-035",
+    "property_type": "Zoning A-20 (agricultural), 2.66 acres",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "OWC-0797-2-034-035",
+    "property_type": "Zoning RA-1 (residential-agricultural), 3.6 acres, has property address",
+    "prepare_result": "pass"
+  }
+]

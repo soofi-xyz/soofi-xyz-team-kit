@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "key": "AssessorReport",
+      "request": {
+        "method": "GET",
+        "url": "https://reports.gworks.com/report.ashx",
+        "multiValueQueryString": {
+          "county": [
+            "custer"
+          ],
+          "id": [
+            "{{=it.request_identifier}}"
+          ],
+          "type": [
+            "assessor"
+          ],
+          "subs": [
+            "true"
+          ],
+          "format": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

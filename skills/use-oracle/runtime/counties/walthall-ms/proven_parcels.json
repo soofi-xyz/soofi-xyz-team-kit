@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "110-35-000-06.00",
+    "property_type": "Unimproved non-agricultural land (39 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "110-35-000-13.00",
+    "property_type": "Homestead residential (HOMESTEAD=1, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "094-15-000-16.00",
+    "property_type": "Agricultural cultivated land (CULT_AC1>0, unimproved)",
+    "prepare_result": "pass"
+  }
+]

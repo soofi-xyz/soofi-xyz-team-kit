@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "22605140411082",
+    "property_type": "RESIDENTIAL (class 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14107150711002",
+    "property_type": "COMMERCIAL (class 2)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00207143631000",
+    "property_type": "AGRICULTURAL (class 4) + UNDEVELOPED (class 5)",
+    "prepare_result": "pass"
+  }
+]

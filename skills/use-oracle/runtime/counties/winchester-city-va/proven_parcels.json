@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "9619",
+    "property_type": "400C Comm - Indl (Commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "911",
+    "property_type": "300R Dwelling - Multi Fam (Duplex)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9918",
+    "property_type": "400V Comm - Indl - Vac (Vacant Land)",
+    "prepare_result": "pass"
+  }
+]

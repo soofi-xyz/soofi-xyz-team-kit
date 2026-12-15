@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "29-1236.000",
+    "property_type": "exempt (GIS class 620; land 'Primary Commercial Square Footage', stoop, paving)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34-1261.000",
+    "property_type": "commercial (GIS class 429; land 'Primary Commercial Square Footage', no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34-1804.000",
+    "property_type": "residential vacant land (GIS class 500; land 'Rear Lot', no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34-1345.000",
+    "property_type": "agricultural (GIS class 160; land Pasture/Homesite/Woodland with CAUV Crop/Woodland lines)",
+    "prepare_result": "pass"
+  }
+]

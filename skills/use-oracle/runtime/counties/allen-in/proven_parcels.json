@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "020710406004000073",
+    "property_type": "residential (510 1 Family Dwell - Platted Lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "020232126001003057",
+    "property_type": "commercial (429 Other Retail Structures)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "020104227006000044",
+    "property_type": "agricultural (101 Cash Grain/General Farm)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "15 01 02 2 001 047.000",
+    "property_type": "residential (class 3, single family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07 09 30 3 002 036.000",
+    "property_type": "commercial (class 2, bank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14 09 32 0 000 004.000",
+    "property_type": "agricultural/timber (class 3 acreage)",
+    "prepare_result": "pass"
+  }
+]

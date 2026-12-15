@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "RealPropertyDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://www.greenvillecounty.org/appsAS400/RealProperty/Details.aspx",
+        "multiValueQueryString": {
+          "MapNumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "TaxYear": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

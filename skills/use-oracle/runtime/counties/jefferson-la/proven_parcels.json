@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "9700001384",
+    "property_type": "Commercial (STORES & COMMERCIAL BUILDINGS; Type EXEMPT)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0820017223",
+    "property_type": "Residential (SINGLE FAMILY RESIDENCE)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0300002510",
+    "property_type": "Multi-family (MULTI-FAMILY APARTMENTS, 232 units)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0600000042",
+    "property_type": "Residential (SINGLE FAMILY RESIDENCE, low value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0410002436",
+    "property_type": "Commercial (STORES & COMMERCIAL BUILDINGS; river tract)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "428372501060",
+    "property_type": "RESIDENTIAL-TOWNHOUSE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "106810001010",
+    "property_type": "COMMERCIAL-PREFERRED",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "106806001010",
+    "property_type": "APARTMENT",
+    "prepare_result": "pass"
+  }
+]

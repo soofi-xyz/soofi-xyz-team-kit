@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "62-04-27-201-003.000-002",
+    "property_type": "Other Residential Structures (class 599, residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "62-04-27-201-006.000-002",
+    "property_type": "Other Commercial Structures (class 499, commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "62-10-05-200-003.000-001",
+    "property_type": "Vacant Land (class 100, agricultural)",
+    "prepare_result": "pass"
+  }
+]

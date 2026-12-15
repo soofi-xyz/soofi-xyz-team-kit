@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R000000134",
+    "property_type": "Multi-family (MFAB DUPLEX buildings)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000000505",
+    "property_type": "Residential (RES1 residence 1891)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000005687",
+    "property_type": "Agricultural (29.41 acres with Agricultural Loss)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000028508",
+    "property_type": "Commercial (MTS3 metal discount store 2018)",
+    "prepare_result": "pass"
+  }
+]

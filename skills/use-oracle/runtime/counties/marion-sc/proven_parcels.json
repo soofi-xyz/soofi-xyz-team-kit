@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0070000008000",
+    "property_type": "Agricultural: Property Class1 A4 (Class2 MV)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4100609000000",
+    "property_type": "Commercial: Property Class1 C6",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6070247000000",
+    "property_type": "Residential: Property Class1 R4",
+    "prepare_result": "pass"
+  }
+]

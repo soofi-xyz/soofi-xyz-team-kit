@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PropertyInformation",
+      "request": {
+        "method": "GET",
+        "url": "https://gisportal.co.jefferson.id.us/archost/rest/services/Assessor/Property_Information/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "DBO.T_PARCEL.PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

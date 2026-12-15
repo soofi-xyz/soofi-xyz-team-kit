@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "664",
+    "property_type": "residential (single family residence, 0.56 acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "61694",
+    "property_type": "commercial (Walmart Market Place retail)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8771",
+    "property_type": "agricultural/forestry vacant land (present-use value, 50 acres, use value deferred)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "AssessmentListing",
+      "request": {
+        "method": "GET",
+        "url": "https://www.desotoassessor.org/Details",
+        "multiValueQueryString": {
+          "parcelNumber": [
+            "{{=it.request_identifier}}/2025"
+          ]
+        }
+      }
+    }
+  ]
+}

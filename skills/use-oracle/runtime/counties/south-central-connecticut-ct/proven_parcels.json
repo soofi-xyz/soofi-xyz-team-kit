@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "04580-00000100",
+    "property_type": "Residential (State_Use 100)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "82870-9185",
+    "property_type": "APARTMENTS",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "46520-16896",
+    "property_type": "490 Forest",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "35650-100187",
+    "property_type": "ACC COMM LND (commercial land)",
+    "prepare_result": "pass"
+  }
+]

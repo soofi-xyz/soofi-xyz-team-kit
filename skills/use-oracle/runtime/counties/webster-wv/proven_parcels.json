@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "51040001002000000000",
+    "property_type": "R - Residential / 108 - Mobile Home",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "51020003008800000000",
+    "property_type": "C-Commercial / 351 - Bank",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "51010003014400000000",
+    "property_type": "X-Exempt / 620 - Religious",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "51040001002000010000",
+    "property_type": "R - Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "51020002003500000000",
+    "property_type": "F - Farm / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  }
+]

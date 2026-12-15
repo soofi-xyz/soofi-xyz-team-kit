@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "08030013005600020000",
+    "property_type": "R - Residential (101 Residential 1 Family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0801001A000400010000",
+    "property_type": "C-Commercial (374 Retail-Multiple Occupancy)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "08010001001200000000",
+    "property_type": "F - Farm (112 Active Farm)",
+    "prepare_result": "pass"
+  }
+]

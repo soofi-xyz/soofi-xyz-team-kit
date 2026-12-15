@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "key": "ParcelRecord",
+      "request": {
+        "method": "GET",
+        "url": "https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/Madison_Service/FeatureServer/5/query",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "where": [
+            "PPIN={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

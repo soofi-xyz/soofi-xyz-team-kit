@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "57371",
+    "property_type": "Residential (Property Class: LOT(S) + RES. (H/E))",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "53651",
+    "property_type": "Commercial (Property Class: COMM LOT(S) + RETAIL BLDG)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19281",
+    "property_type": "Vacant land (Property Class: LOT(S) only, no improvement)",
+    "prepare_result": "pass"
+  }
+]

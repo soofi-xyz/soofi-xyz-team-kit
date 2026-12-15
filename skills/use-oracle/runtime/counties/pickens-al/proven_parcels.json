@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "54 02 03 05 0 000 006.000",
+    "property_type": "vacant land / acreage (140 total acres; Building Total $0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54 03 06 23 0 000 002.011",
+    "property_type": "residential (Bldg Use Type 0111, single-family dwelling built 2004)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54 09 04 20 3 000 033.000",
+    "property_type": "commercial (Bldg Use Type 0611, bank building with ATM and commercial paving)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "54 09 04 20 4 000 108.000",
+    "property_type": "vacant commercial lot (bank-owned, Building Total $0)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "30T  1   205",
+    "property_type": "OFFICE CONDO (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "29D  8    61",
+    "property_type": "2-Single Family- Suburban (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "44       120H",
+    "property_type": "WAREHOUSE MINI - STORAGE (commercial/industrial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "29        49L",
+    "property_type": "74-Local Govt (exempt)",
+    "prepare_result": "pass"
+  }
+]

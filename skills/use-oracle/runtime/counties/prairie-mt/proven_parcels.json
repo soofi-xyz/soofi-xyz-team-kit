@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "45184905202020000",
+    "property_type": "improved agricultural (farmstead)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45217316437310000",
+    "property_type": "industrial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45184701101010000",
+    "property_type": "vacant land (grazing)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45217316307340000",
+    "property_type": "apartment (multi-family residential)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "494640001285",
+    "property_type": "vacant residential subdivision lot (layer has no use code; lot in Stout Landing, 0.6 ac, $30,140 total, no address number)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "494450001012",
+    "property_type": "commercial retail (Wal-Mart, 4545 Fayetteville Rd, 'RAEFORD RETAIL', $14.3M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "184900001001",
+    "property_type": "timber/agricultural acreage (Weyerhaeuser Forest Holdings, 114.78 ac, no address number)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "494760301381",
+    "property_type": "residential improved (767 Adcox Rd, subdivision lot, $244,240)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "03062801101010000",
+    "property_type": "Tribal Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03082108105080000",
+    "property_type": "Apartment",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03082101107010010",
+    "property_type": "Industrial Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "03062801217010000",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  }
+]

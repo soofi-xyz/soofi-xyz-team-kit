@@ -1,0 +1,31 @@
+{
+  "requests": [
+    {
+      "key": "ParcelData",
+      "request": {
+        "method": "GET",
+        "url": "https://webmaps.sjcounty.net/arcgis/rest/services/Parcel_Data_with_Child/MapServer/0/query",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "where": [
+            "ACCOUNTNO='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "true"
+          ],
+          "outSR": [
+            "4326"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

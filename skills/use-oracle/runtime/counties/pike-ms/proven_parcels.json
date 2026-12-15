@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "901402F",
+    "property_type": "LUC 1110 single-family residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "901484D",
+    "property_type": "LUC 5480 commercial/retail",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "900214",
+    "property_type": "LUC 9100 agricultural/undeveloped",
+    "prepare_result": "pass"
+  }
+]

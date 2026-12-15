@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "5863635243",
+    "property_type": "Vacant land (no class code on layer; ParcelBuildingValue 0, 3.22 ac, '3 AC OFF YADKIN VALLEY RD')",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5843646012",
+    "property_type": "Residential subdivision lot with dwelling (no class code; building value 165,260, 0.87 ac, 'LOT 7 + P/O 8 OTIS C HOLT')",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5863691281",
+    "property_type": "Farm/agricultural (no class code; BUDD FARM LLC, 282.55 ac, buildings 815,060)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5841032463",
+    "property_type": "Vacant rural acreage (no class code; building value 0, 33.32 ac)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "13044",
+    "property_type": "Rural residential/agricultural acreage, 14.34 ac, Town of Darlington, lottery credit claimed (original sample; site shows no public class code)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10205",
+    "property_type": "Commercial: bank (First National Bank at Darlington, 243 Main St, City of Darlington)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10108",
+    "property_type": "Condominium unit (425 Main St Unit 201, multi-unit building, City of Darlington)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10048",
+    "property_type": "Tax-exempt government: Lafayette County Courthouse",
+    "prepare_result": "pass"
+  }
+]

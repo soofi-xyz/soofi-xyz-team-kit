@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "112779",
+    "property_type": "residential (BASE RESIDENCES)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "115328",
+    "property_type": "commercial (BASE CONVENIENCE STORES)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "112745",
+    "property_type": "vacant land (VACANT, 292 ac)",
+    "prepare_result": "pass"
+  }
+]

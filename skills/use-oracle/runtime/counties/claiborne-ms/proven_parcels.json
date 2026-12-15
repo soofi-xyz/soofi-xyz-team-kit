@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "MS110010979202600",
+    "property_type": "improved residential (tax roll prints no class; inferred from individual owner, improvements 56,410)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS110000372202600",
+    "property_type": "commercial (tax roll prints no class; inferred from owner Dolgencorp (Dollar General), improvements 299,780)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS110015364202600",
+    "property_type": "rural land, minor improvement (tax roll prints no class; inferred from no street address, improvements 630)",
+    "prepare_result": "pass"
+  }
+]

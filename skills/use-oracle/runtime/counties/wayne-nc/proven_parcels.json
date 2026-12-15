@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "2874867",
+    "property_type": "Vacant land (lot, Building value 0, zoning C-1, last sale 'Vacant'; PIN 2572868995)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2875631",
+    "property_type": "Commercial (appraisal card TYPE: BIG BOX STORE Commercial; PIN 26719333911)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2842408",
+    "property_type": "Residential (appraisal card TYPE: RURAL SINGLE FAMILY RESIDENTIAL, Single Family Residential; PIN 3630094997)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2863043",
+    "property_type": "Agricultural (present-use value farmland, 33.15 AC, present use value 41,650; PIN 2546461506)",
+    "prepare_result": "pass"
+  }
+]

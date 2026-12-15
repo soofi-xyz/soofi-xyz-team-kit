@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "27-020-097-000-00",
+    "property_type": "MIXED OFFICE BUILDING (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "05-080-038-000-00",
+    "property_type": "2 STORY HOUSE (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23-020-013-000-00",
+    "property_type": "AGRICULTURE DWELLING",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12-010-108-001-00",
+    "property_type": "VACANT LAND",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "140-N19-000-033-00",
+    "property_type": "401 Residential improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "210-007-400-003-01",
+    "property_type": "201 Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "140-016-400-001-00",
+    "property_type": "101 Agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "140-N19-000-030-00",
+    "property_type": "402 Residential vacant",
+    "prepare_result": "pass"
+  }
+]

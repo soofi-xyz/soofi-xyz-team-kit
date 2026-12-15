@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0100010000000100",
+    "property_type": "C - COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0100020000000100",
+    "property_type": "R - RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6000010000000100",
+    "property_type": "A - AGRICULTURAL",
+    "prepare_result": "pass"
+  }
+]

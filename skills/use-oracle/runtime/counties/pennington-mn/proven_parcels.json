@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0100100100",
+    "property_type": "agricultural/rural land (inferred: 154 deeded acres, no site address, township; layer has no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1102814200",
+    "property_type": "commercial (inferred: cooperative business owner, 1536 Main Ave N; layer has no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2500400110",
+    "property_type": "multi-family (inferred: L & B Apartments Inc, city lot; layer has no class field)",
+    "prepare_result": "pass"
+  }
+]

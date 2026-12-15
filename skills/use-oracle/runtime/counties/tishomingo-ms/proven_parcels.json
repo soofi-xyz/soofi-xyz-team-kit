@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0105-  -22-002.",
+    "property_type": "Exempt (EXEMPT_COD 17)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0202-  -09-004.",
+    "property_type": "Homestead residential (HOMESTEAD=1, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0301-14-02-027.",
+    "property_type": "Agricultural cultivated land (CULT_AC1>0, unimproved)",
+    "prepare_result": "pass"
+  }
+]

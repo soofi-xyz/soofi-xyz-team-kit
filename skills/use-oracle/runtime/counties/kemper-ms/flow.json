@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/4C6bpFAz4fV1m5BK/arcgis/rest/services/NEW_Kemper_Web_Map/FeatureServer/3/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

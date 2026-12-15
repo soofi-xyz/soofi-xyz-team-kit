@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "4120-0091 0030 00000",
+    "property_type": "residential (Single Family Home)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4120-0110 0012 00000",
+    "property_type": "commercial (Commercial L&B)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4003-403-006-000",
+    "property_type": "vacant land (Residential Land)",
+    "prepare_result": "pass"
+  }
+]

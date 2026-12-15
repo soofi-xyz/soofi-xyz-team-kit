@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "001-079-007.A0000",
+    "property_type": "504 Ag Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001-079-009.29000",
+    "property_type": "100 Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001-079-003.00000",
+    "property_type": "409 Comm Store",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001-079-013.70000",
+    "property_type": "201 Lot < 1 Acre",
+    "prepare_result": "pass"
+  }
+]

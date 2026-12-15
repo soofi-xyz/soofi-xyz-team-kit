@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "3598867385",
+    "property_type": "CLASS R (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3598873256",
+    "property_type": "CLASS C (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5370895196",
+    "property_type": "CLASS PU (present use / agricultural)",
+    "prepare_result": "pass"
+  }
+]

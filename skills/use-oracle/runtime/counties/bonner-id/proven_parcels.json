@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "RP00298000009BA",
+    "property_type": "residential subdivision lot (inferred: no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPS00000226472A",
+    "property_type": "religious/exempt institutional (church, Sandpoint)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP54N01W144200A",
+    "property_type": "timber land (inferred: timber LLC, 120 ac)",
+    "prepare_result": "pass"
+  }
+]

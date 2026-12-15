@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "740007716",
+    "property_type": "RR - Rural Residential (Single Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "740010474",
+    "property_type": "UC - Urban Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "740000291",
+    "property_type": "RA - Rural Agricultural (with residence)",
+    "prepare_result": "pass"
+  }
+]

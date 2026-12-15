@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "2056063465110",
+    "property_type": "Non-Residential Improvement / Grazing",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2046074198099",
+    "property_type": "Single Family Res Bldg",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2054063439052",
+    "property_type": "Commercial Building",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2115024462462",
+    "property_type": "Agricultural Land",
+    "prepare_result": "pass"
+  }
+]

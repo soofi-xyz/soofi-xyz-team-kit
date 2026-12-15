@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "37-8018-02000-000",
+    "property_type": "iTax list type MH; mobile home (1978 Marshfield)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "37-0000-08985-000",
+    "property_type": "iTax list type RE; residential (Grafton First Addition)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01-0000-00165-000",
+    "property_type": "iTax list type RE; agricultural (W1/2 SW1/4 80A 25-155-51)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "38-8007-01760-000",
+    "property_type": "iTax list type MH; mobile home (1977 Marshfield, Park River)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "196932",
+    "property_type": "USE_CODE 9311 (exempt, municipal/public; MassGIS use code)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "55750",
+    "property_type": "USE_CODE 1010 (single-family residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "213170",
+    "property_type": "USE_CODE 3400 (commercial office building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "57160",
+    "property_type": "USE_CODE 1300 (developable residential vacant land)",
+    "prepare_result": "pass"
+  }
+]

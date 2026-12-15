@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.sgassessor.com/ps/details.aspx",
+        "multiValueQueryString": {
+          "Search": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

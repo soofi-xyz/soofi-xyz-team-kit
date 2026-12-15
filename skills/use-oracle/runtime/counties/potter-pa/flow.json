@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "Map_Number='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

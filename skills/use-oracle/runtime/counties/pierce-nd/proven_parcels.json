@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10347000",
+    "property_type": "residential (Rugby house, residential structure value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10424000",
+    "property_type": "commercial (Farmers Union Elevator, commercial structure value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3149000",
+    "property_type": "agricultural (SE1/4 farmland, ag land value only)",
+    "prepare_result": "pass"
+  }
+]

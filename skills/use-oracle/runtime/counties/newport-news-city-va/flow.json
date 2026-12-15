@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ProfileAll",
+      "request": {
+        "method": "GET",
+        "url": "https://assessment.nnva.gov/PT/Datalets/Datalet.aspx",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "mode": [
+            "profileall"
+          ],
+          "UseSearch": [
+            "no"
+          ],
+          "pin": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

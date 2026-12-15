@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "001 Abutter - ResNV (Vacant Land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "203146",
+    "property_type": "101 Single Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9427",
+    "property_type": "814 Comm Apts (Comm/Ind)",
+    "prepare_result": "pass"
+  }
+]

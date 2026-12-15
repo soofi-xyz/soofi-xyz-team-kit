@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "1-001 -06-001.00",
+    "property_type": "Class II vacant uncultivated land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1-002 -01-001.01",
+    "property_type": "Class I homestead residential (improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1-026 -14-002.04",
+    "property_type": "Class II improved commercial (Hotspot Market)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1-002 -02-002.02",
+    "property_type": "Class II cultivated agricultural land",
+    "prepare_result": "pass"
+  }
+]

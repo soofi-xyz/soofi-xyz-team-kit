@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "034746",
+    "property_type": "commercial (STORE building, Wal-Mart; land use code blank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "037153",
+    "property_type": "8100 AGRICULTURAL",
+    "prepare_result": "pass"
+  }
+]

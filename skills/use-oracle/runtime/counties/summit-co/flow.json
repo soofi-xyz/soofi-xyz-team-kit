@@ -1,0 +1,37 @@
+{
+  "requests": [
+    {
+      "key": "DetailData",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.summitcountyco.gov/map/DetailData.aspx",
+        "multiValueQueryString": {
+          "Schno": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ParcelPoint",
+      "request": {
+        "method": "GET",
+        "url": "https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/PrISM_APParcelPts_View_Layer_for_Query/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PropertyScheduleText='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

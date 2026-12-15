@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "173-0614-05.01",
+    "property_type": "uncultivated land, no improvements (no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "096-0419-07.00",
+    "property_type": "improved with homestead (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "118-0903-02.00",
+    "property_type": "cultivated agricultural, no improvements",
+    "prepare_result": "pass"
+  }
+]

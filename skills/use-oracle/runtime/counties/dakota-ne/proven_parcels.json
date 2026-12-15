@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "220000964",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "220028184",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "220088691",
+    "property_type": "Agricultural (Unimproved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "220000840",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  }
+]

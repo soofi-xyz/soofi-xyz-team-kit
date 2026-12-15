@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0502046",
+    "property_type": "residential (inferred: individual owner, 1 acre, house address; layer has no land-use field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0505780",
+    "property_type": "commercial (inferred: Walmart Real Estate Business Trust, 1529 Washington St; layer has no land-use field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0600698",
+    "property_type": "agricultural (inferred: Barnhill Farms Inc, 139.35 acres; layer has no land-use field)",
+    "prepare_result": "pass"
+  }
+]

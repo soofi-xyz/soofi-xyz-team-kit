@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "RP0080900",
+    "property_type": "Residential (Res_Value>0, zone A)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP0579600",
+    "property_type": "Commercial (Comm_Value, zone NR)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP0080100",
+    "property_type": "Agricultural (Farm_Value only)",
+    "prepare_result": "pass"
+  }
+]

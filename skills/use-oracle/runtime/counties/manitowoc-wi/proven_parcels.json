@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "16548",
+    "property_type": "1,5 Residential + Undeveloped",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23266",
+    "property_type": "2 Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23319",
+    "property_type": "4 Agricultural",
+    "prepare_result": "pass"
+  }
+]

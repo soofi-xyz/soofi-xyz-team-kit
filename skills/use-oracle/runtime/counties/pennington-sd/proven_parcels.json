@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R30571",
+    "property_type": "NAC1S - residential, 1 living unit (original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R10565",
+    "property_type": "NADC2 - commercial (Wal-Mart Subd, Lot 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R14404",
+    "property_type": "AGA - agricultural",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R15363",
+    "property_type": "NAC - non-ag vacant (reservoir lot)",
+    "prepare_result": "pass"
+  }
+]

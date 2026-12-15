@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "010130028",
+    "property_type": "residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "113000001",
+    "property_type": "commercial (supermarket)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "071090020",
+    "property_type": "agricultural (FAA greenbelt land)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0010020400",
+    "property_type": "LOTS (vacant land, Real Property, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0010020500",
+    "property_type": "LOTS + RL IMPS. HOME (residential, homestead)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0010020900",
+    "property_type": "AGRI. CLASS 3/4 + TIMBER CLASS 3 (agricultural/timber, 106 units)",
+    "prepare_result": "pass"
+  }
+]

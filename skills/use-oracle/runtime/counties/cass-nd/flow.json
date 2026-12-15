@@ -1,0 +1,17 @@
+{
+  "requests": [
+    {
+      "key": "PropertyByParcelNumber",
+      "request": {
+        "method": "POST",
+        "url": "https://proptax.casscountynd.gov/_wcf/PropertyTaxService.svc/GetPropertyByParcelNumber",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "parcelNumber": "{{=it.request_identifier}}"
+        }
+      }
+    }
+  ]
+}

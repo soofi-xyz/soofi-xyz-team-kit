@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "100R Single Family Urban - Res",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2043",
+    "property_type": "400C Commercial/Industrial - Com",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2384",
+    "property_type": "100V Single Family Urban - Vac (Vacant Land)",
+    "prepare_result": "pass"
+  }
+]

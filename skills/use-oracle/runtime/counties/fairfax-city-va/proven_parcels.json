@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "23176",
+    "property_type": "Shopping Center (commercial, CONVEN MKT)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "684948",
+    "property_type": "Res - Single Family Detached (Split Foyer)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "68817",
+    "property_type": "COMM CONDO (CONDO-OFC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "39732",
+    "property_type": "Parking Lot (no building)",
+    "prepare_result": "pass"
+  }
+]

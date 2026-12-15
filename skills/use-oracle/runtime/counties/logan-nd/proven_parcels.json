@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "7080050",
+    "property_type": "Residential (residential land+structure value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7066020",
+    "property_type": "Commercial (commercial structure value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2853001",
+    "property_type": "Agricultural land (80 ac, no structures)",
+    "prepare_result": "pass"
+  }
+]

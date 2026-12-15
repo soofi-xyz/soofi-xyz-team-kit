@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100B(1)BK1-5",
+    "property_type": "residential dwelling (NumDwlg 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "101-109C",
+    "property_type": "commercial (LLC, 0 dwellings, 5 other improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "101-107",
+    "property_type": "vacant land (NumImp 0, 20.8 ac)",
+    "prepare_result": "pass"
+  }
+]

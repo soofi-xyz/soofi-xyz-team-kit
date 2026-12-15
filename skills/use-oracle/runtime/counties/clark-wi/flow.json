@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "key": "AscentParcelSearch",
+      "request": {
+        "method": "GET",
+        "url": "https://ascent.co.clark.wi.us/LandRecords/api/RealEstateTaxParcelService",
+        "headers": {
+          "accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "municipality": [
+            ""
+          ],
+          "parcelNum": [
+            "{{=it.request_identifier}}"
+          ],
+          "streetNum": [
+            ""
+          ],
+          "streetName": [
+            ""
+          ],
+          "streetAddress": [
+            ""
+          ],
+          "UsplsNum": [
+            ""
+          ],
+          "townlocation": [
+            ""
+          ],
+          "locationtype": [
+            ""
+          ],
+          "firstName": [
+            ""
+          ],
+          "lastName": [
+            ""
+          ],
+          "note": [
+            ""
+          ],
+          "sortBy": [
+            "PAR_NUM_SRT"
+          ],
+          "numRecords": [
+            "20"
+          ],
+          "inactive": [
+            "true"
+          ],
+          "deleted": [
+            "false"
+          ],
+          "page": [
+            "1"
+          ],
+          "bankrupt": [
+            "false"
+          ],
+          "StateAssessed": [
+            "false"
+          ],
+          "privateParcels": [
+            "false"
+          ],
+          "tags": [
+            ""
+          ],
+          "tagInd": [
+            "0"
+          ]
+        }
+      }
+    },
+    {
+      "key": "StatewideParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "CONAME='CLARK' AND PARCELID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "CountyParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services7.arcgis.com/4LbiazNcRaSJw3X0/arcgis/rest/services/Lincoln_County__New_Mexico_Property_Map_WFL1/FeatureServer/8/query",
+        "multiValueQueryString": {
+          "where": [
+            "GPGEO='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

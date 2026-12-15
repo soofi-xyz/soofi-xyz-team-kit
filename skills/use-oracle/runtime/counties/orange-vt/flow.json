@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "VcgiParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "SPAN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "NcOneMapParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "cntyname='Yadkin' AND altparno='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

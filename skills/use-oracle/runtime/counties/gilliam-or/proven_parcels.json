@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "738",
+    "property_type": "residential (101)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "747",
+    "property_type": "commercial (207 manufactured housing/RV park)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1122",
+    "property_type": "farm (551)",
+    "prepare_result": "pass"
+  }
+]

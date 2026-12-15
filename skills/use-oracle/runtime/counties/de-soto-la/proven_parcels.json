@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0200211912B",
+    "property_type": "Agricultural/timber (Property Class: 07 TIMBER CLASS 3, 03 AGRI. CLASS 3, 04 AGRI. CLASS 4; no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0400518200E",
+    "property_type": "Commercial (Property Class: 17 COMMERCIAL ACR + 32 CITY STORE)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0400462980B",
+    "property_type": "Residential (Property Class: 21 RURAL HOME + 02 AGRI. CLASS 2, homestead)",
+    "prepare_result": "pass"
+  }
+]

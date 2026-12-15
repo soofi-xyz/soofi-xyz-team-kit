@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01010_230-041",
+    "property_type": "residential (single-family, 1 living unit)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01010_261-019",
+    "property_type": "commercial (bank, LAND_USE 15)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01010_053-007",
+    "property_type": "vacant land (39.4 ac, no building value)",
+    "prepare_result": "pass"
+  }
+]

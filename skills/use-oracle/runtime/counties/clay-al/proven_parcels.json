@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "17 23 01 11 0 000 005.000",
+    "property_type": "vacant land (no building, 15 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17 01 09 31 0 000 009.000",
+    "property_type": "rural acreage with dwellings - 111 single family, 85.5 ac",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17 10 03 06 3 000 028.000",
+    "property_type": "commercial - 611 bank (Ashland/Lineville)",
+    "prepare_result": "pass"
+  }
+]

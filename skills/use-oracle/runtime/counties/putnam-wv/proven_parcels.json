@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "4004240B000700000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40010001005400000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40010001005300000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40060001009200000000",
+    "property_type": "X-Exempt / 600 - Vacant Exempt Land",
+    "prepare_result": "pass"
+  }
+]

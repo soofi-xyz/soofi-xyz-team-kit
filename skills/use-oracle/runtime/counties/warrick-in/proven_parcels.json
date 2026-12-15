@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "87-03-32-302-010.000-016",
+    "property_type": "599 Residential - other structures (Indiana property class, original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "87-01-28-300-010.000-009",
+    "property_type": "100 Agricultural - vacant land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "87-09-28-404-001.000-003",
+    "property_type": "422 Commercial - discount/department store (Wal-Mart)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "87-04-20-102-007.000-007",
+    "property_type": "510 Residential - one family dwelling",
+    "prepare_result": "pass"
+  }
+]

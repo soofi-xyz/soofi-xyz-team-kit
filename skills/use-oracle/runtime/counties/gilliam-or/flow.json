@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxlotOwnership",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Gilliam01_TL/FeatureServer/6/query",
+        "multiValueQueryString": {
+          "where": [
+            "ACCNUM={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

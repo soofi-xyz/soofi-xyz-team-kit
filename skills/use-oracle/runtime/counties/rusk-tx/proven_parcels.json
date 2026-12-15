@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "F1 - COMMERCIAL - REAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "150",
+    "property_type": "D1 - QUALIFIED AG/TIM LND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "101",
+    "property_type": "A1 - SINGLE FAMILY RESID",
+    "prepare_result": "pass"
+  }
+]

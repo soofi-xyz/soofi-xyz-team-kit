@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01010100001000",
+    "property_type": "rural land, no improvements (inferred: no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01010200008000",
+    "property_type": "improved residential (inferred: individual owner, improvement value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01011200001000",
+    "property_type": "commercial (inferred: corporate owner, improved, Hwy 12 frontage)",
+    "prepare_result": "pass"
+  }
+]

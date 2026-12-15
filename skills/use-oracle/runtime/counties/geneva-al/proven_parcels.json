@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "34 01 07 36 0 007 009.000",
+    "property_type": "Residential (original sample; nbhd 0001R001)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34 09 08 28 1 026 005.000",
+    "property_type": "Commercial - Bldg 0530 RETAIL STORE (nbhd 0006C000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34 10 01 11 0 007 004.000",
+    "property_type": "Residential - Bldg 0111 SINGLE FAMILY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34 07 08 34 0 000 013.002",
+    "property_type": "Agricultural/timber current use - 47 AC, land schedules C11/B25, CU value",
+    "prepare_result": "pass"
+  }
+]

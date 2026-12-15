@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0100010011",
+    "property_type": "private trust parcel (no class published)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01001A0001",
+    "property_type": "school district (exempt/government, by owner)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01003A0009",
+    "property_type": "company-owned (commercial, by owner)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0100020014",
+    "property_type": "church (exempt religious, by owner)",
+    "prepare_result": "pass"
+  }
+]

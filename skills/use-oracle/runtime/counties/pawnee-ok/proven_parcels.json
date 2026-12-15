@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "590014900",
+    "property_type": "Property Class UR (urban residential, Single Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "590011211",
+    "property_type": "Property Class RR (vacant residential lot, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "590001716",
+    "property_type": "Property Class RA (agricultural/rural acreage, 20 acres, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "590007428",
+    "property_type": "Property Class UC (urban commercial, improved)",
+    "prepare_result": "pass"
+  }
+]

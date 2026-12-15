@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "RP01763.01",
+    "property_type": "Cat 20/41 residential lot with improvements",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP01841.03",
+    "property_type": "Cat 21 commercial lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP03140.01",
+    "property_type": "Cat 42 improvements",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP00007.00",
+    "property_type": "Cat 4 agricultural land",
+    "prepare_result": "pass"
+  }
+]

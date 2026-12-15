@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "AppraisalDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.deltacomputersystems.com/cgi-apM5/APMCGI02",
+        "multiValueQueryString": {
+          "HTMCNTY": [
+            "MS38"
+          ],
+          "HTMBASE": [
+            "C"
+          ],
+          "HTMKEY": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

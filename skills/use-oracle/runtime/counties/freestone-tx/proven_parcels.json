@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D2 - IMPS ON QUALIFIED OPEN-SPACE LAND (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3673",
+    "property_type": "F1 - COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3596",
+    "property_type": "A1 - SINGLE-FAMILY RESIDENTIAL",
+    "prepare_result": "pass"
+  }
+]

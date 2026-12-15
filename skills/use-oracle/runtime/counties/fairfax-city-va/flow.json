@@ -1,0 +1,79 @@
+{
+  "requests": [
+    {
+      "key": "Summary",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.fairfaxva.gov/Summary.asp",
+        "multiValueQueryString": {
+          "AccountNumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "Card": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Interior",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.fairfaxva.gov/interior.asp",
+        "multiValueQueryString": {
+          "AccountNumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "Card": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Exterior",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.fairfaxva.gov/exterior.asp",
+        "multiValueQueryString": {
+          "AccountNumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "Card": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Sales",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.fairfaxva.gov/g_sales.asp",
+        "multiValueQueryString": {
+          "AccountNumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "Card": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PreviousAssessments",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.fairfaxva.gov/g_previous.asp",
+        "multiValueQueryString": {
+          "AccountNumber": [
+            "{{=it.request_identifier}}"
+          ],
+          "Card": [
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}

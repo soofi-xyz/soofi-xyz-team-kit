@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcels",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Greene_Service/FeatureServer/4/query",
+        "multiValueQueryString": {
+          "where": [
+            "pin='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

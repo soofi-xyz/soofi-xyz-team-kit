@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "000740000090",
+    "property_type": "unlabeled (LIR PROP_CLASS null; no address)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "000620000110",
+    "property_type": "Private ownership (OWN_TYPE), addressed parcel; PROP_CLASS null",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "29S23E037201",
+    "property_type": "State ownership (OWN_TYPE); PROP_CLASS null",
+    "prepare_result": "pass"
+  }
+]

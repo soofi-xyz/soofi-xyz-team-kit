@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "61-06-26-000-103.000-009",
+    "property_type": "Agricultural: Class 120 (site shows code only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "61-10-12-000-419.000-001",
+    "property_type": "Agricultural: Class 100 (site shows code only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "61-11-07-208-011.100-002",
+    "property_type": "Agricultural: Class 100 (site shows code only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "61-11-07-206-030.100-002",
+    "property_type": "Commercial: Class 400 (site shows code only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "61-05-36-310-018.000-013",
+    "property_type": "Residential: Class 510 (site shows code only)",
+    "prepare_result": "pass"
+  }
+]

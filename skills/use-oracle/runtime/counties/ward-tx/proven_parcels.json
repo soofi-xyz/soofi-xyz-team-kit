@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "7266",
+    "property_type": "residential (single-family, RS09F)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4578",
+    "property_type": "commercial (bank building, CM)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "662",
+    "property_type": "agricultural (native pastureland ranch, 407 ac)",
+    "prepare_result": "pass"
+  }
+]

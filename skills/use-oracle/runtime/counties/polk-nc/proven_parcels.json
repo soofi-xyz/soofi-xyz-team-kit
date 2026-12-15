@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "C4-B8",
+    "property_type": "Residential (Columbus Res Area)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS-71A-E05",
+    "property_type": "Commercial (Bus Clust Mill Spring)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "P67-35",
+    "property_type": "Vacant rural land (40 ac, no building)",
+    "prepare_result": "pass"
+  }
+]

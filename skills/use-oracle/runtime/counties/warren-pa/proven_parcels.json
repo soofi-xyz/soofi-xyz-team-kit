@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "19775",
+    "property_type": "101R Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14597",
+    "property_type": "100V Residential Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16269",
+    "property_type": "102R Residential 2 Family (multi-family)",
+    "prepare_result": "pass"
+  }
+]

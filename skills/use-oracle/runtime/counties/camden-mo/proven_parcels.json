@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "07-2.0-09.0-003.0-009-007.003",
+    "property_type": "01 RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "08-8.0-28.0-000.0-002-028.001",
+    "property_type": "03 COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "18-5.0-22.0-000.0-000-002.000",
+    "property_type": "02 AG LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "08-5.0-15.0-000.0-001-015.000",
+    "property_type": "33 CONDOMINIUM",
+    "prepare_result": "pass"
+  }
+]

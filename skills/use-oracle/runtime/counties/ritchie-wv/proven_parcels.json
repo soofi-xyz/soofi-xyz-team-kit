@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "43080001000100000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43080001000400000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43020001005400000000",
+    "property_type": "R-Residential / 108 - Mobile Home",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43080003004000000000",
+    "property_type": "C-Commercial / 336 - Car Wash-Manual",
+    "prepare_result": "pass"
+  }
+]

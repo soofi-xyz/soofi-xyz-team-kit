@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "747310354979",
+    "property_type": "Government/exempt (owner RICHMOND COUNTY; layer has no use-code field; original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "747204844361",
+    "property_type": "Commercial (owner Wal-Mart Real Estate Business, 42.87 ac; inferred from owner)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "748201050797",
+    "property_type": "Multi-family (owner Fountain Pointe Apartments LP; inferred from owner)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "840100606932",
+    "property_type": "Agricultural - Voluntary Agricultural District parcel (layer 37 VAD_Parcels, PCOD 301, 'AC & HSE')",
+    "prepare_result": "pass"
+  }
+]

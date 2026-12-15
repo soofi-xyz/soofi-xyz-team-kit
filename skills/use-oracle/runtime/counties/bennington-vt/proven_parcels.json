@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "051-015-66798",
+    "property_type": "R1 residential (\"HSE W/APT OB\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "051-015-65299",
+    "property_type": "C commercial (\"SERV REPAIR\")",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "051-015-64439",
+    "property_type": "M miscellaneous/land (\"44.40A\")",
+    "prepare_result": "pass"
+  }
+]

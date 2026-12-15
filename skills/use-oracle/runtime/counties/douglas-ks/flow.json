@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "key": "ParcelRecord",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.dgcoks.gov/server/rest/services/Tax_Parcel/MapServer/0/query",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "where": [
+            "PID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

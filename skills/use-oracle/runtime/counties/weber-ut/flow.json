@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "key": "CurrentTaxes",
+      "request": {
+        "method": "GET",
+        "url": "https://webercountyutah.gov/parcelsearch/current-taxes.php",
+        "multiValueQueryString": {
+          "id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "OwnershipInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://webercountyutah.gov/parcelsearch/ownership-info.php",
+        "multiValueQueryString": {
+          "id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropertyCharacteristics",
+      "request": {
+        "method": "GET",
+        "url": "https://webercountyutah.gov/parcelsearch/property-characteristics.php",
+        "multiValueQueryString": {
+          "id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "TaxHistory",
+      "request": {
+        "method": "GET",
+        "url": "https://webercountyutah.gov/parcelsearch/tax-history.php",
+        "multiValueQueryString": {
+          "id": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "45070001018000000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45070001018400000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "45070001019300000000",
+    "property_type": "R-Residential / 109 - Auxiliary Improvement",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4505009B001400000000",
+    "property_type": "C-Commercial / 332 - Auto Service Garage",
+    "prepare_result": "pass"
+  }
+]

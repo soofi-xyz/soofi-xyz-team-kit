@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10-7-64",
+    "property_type": "Rural residential, improved (zoning RU, year built 1992)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12-23-1",
+    "property_type": "Commercial, improved (zoning C-3, year built 2007, Harrison Crossing North)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16-A-2",
+    "property_type": "Agricultural vacant land (zoning A-3, 403.6 ac, building assessment 0)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "43 09 04 20 4 001 035.00001001",
+    "property_type": "Condominium unit (inferred: 100 MAIN ST UNIT 1, LLC owner; site shows no use class)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43 09 08 27 1 000 009.010",
+    "property_type": "Residential (inferred: 264 CREEK NATION DR, individual owner; no use class on public build)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43 11 07 26 0 000 002.001",
+    "property_type": "Vacant acreage (inferred: 0 LEE RD 252, 21.3 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "43 08 01 01 0 000 001.000",
+    "property_type": "Exempt institutional land (inferred: Auburn University, 578 ac, no situs number)",
+    "prepare_result": "pass"
+  }
+]

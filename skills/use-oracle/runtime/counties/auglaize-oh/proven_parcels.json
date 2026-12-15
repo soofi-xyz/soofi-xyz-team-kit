@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "B0502201600",
+    "property_type": "R - RES (511 R - SINGLE,0-9.99AC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "E1500504700",
+    "property_type": "C - COMM (447 C - OFC BLDG.1-2 STRY.)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "D1202900101",
+    "property_type": "A - AG (110 A - AGRICULTURAL)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.clark.wa.gov/gishome/Property/",
+        "multiValueQueryString": {
+          "pid": [
+            "findSN"
+          ],
+          "account": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

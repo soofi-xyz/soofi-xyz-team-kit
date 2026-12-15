@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10080",
+    "property_type": "100R SFD - Urban Res",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9268",
+    "property_type": "300R Dwelling - Multi Fam",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7278",
+    "property_type": "200V SFD - Suburban - Vac (vacant land)",
+    "prepare_result": "pass"
+  }
+]

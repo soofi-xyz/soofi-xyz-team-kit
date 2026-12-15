@@ -1,0 +1,12 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://taxservices.waynecountypa.gov/Parcel/{{=it.request_identifier}}",
+        "multiValueQueryString": {}
+      }
+    }
+  ]
+}

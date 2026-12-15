@@ -1,0 +1,29 @@
+{
+  "requests": [
+    {
+      "key": "CptParcel",
+      "request": {
+        "method": "POST",
+        "url": "https://tax.cptmn.us/PTaxPortal/servlet/ControllerTaxWeb",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "multiValueQueryString": {
+          "message": [
+            "getParcel"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "txFlag": [
+            "T"
+          ],
+          "cntyId": [
+            "76"
+          ]
+        },
+        "json": {}
+      }
+    }
+  ]
+}

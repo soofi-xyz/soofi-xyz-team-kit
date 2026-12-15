@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "71-02-9.0-29-002-008-009.001",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "71-02-4.0-18-004-005-001.000",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "71-01-2.1-03-000-000-028.000",
+    "property_type": "Ag Land",
+    "prepare_result": "pass"
+  }
+]

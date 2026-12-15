@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "033900532769",
+    "property_type": "VACANT RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "038900144120",
+    "property_type": "COMMERCIAL IMPROVED",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "033900156094",
+    "property_type": "RESIDENTIAL IMPROVED",
+    "prepare_result": "pass"
+  }
+]

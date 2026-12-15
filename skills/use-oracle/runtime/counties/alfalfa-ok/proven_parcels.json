@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "020001005",
+    "property_type": "RA (rural agricultural) - single family residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "020006747",
+    "property_type": "UC (urban commercial) - office building/industrial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "020006357",
+    "property_type": "UR (urban residential) - mobile home",
+    "prepare_result": "pass"
+  }
+]

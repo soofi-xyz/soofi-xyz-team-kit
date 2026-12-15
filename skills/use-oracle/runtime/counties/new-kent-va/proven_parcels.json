@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "497",
+    "property_type": "residential (Area Class 2, ranch dwelling)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "187",
+    "property_type": "commercial (Area Class 4, use code 3020 inns)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "100500",
+    "property_type": "agricultural (Area Class 5, farmhouse)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2684",
+    "property_type": "vacant land (use code 1009, vacant)",
+    "prepare_result": "pass"
+  }
+]

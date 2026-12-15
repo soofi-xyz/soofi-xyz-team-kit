@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1098",
+    "property_type": "REAL PROPERTY - 101 RESIDENTIAL IMPROVED",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1174",
+    "property_type": "REAL PROPERTY - 201 COMMERCIAL/IMPROVED",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3503",
+    "property_type": "REAL PROPERTY - 801 RECREATION/IMPROVED",
+    "prepare_result": "pass"
+  }
+]

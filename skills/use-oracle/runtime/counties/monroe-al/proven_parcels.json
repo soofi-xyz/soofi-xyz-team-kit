@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "26 01 02 4 000 063.001",
+    "property_type": "residential (single family, land use 111)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "26 01 01 2 003 052.001",
+    "property_type": "commercial (office, land use 610)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "18 07 26 0 000 003.000",
+    "property_type": "agricultural/timber (201 acres, current use value, with residence)",
+    "prepare_result": "pass"
+  }
+]

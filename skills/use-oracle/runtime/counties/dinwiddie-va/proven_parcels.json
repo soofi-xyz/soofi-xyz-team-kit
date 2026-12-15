@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "12684",
+    "property_type": "200R SFD - Suburban - Res",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17447",
+    "property_type": "200C SFD - Suburban - Comm (Model: Commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7886",
+    "property_type": "400V Comm - Indl - Vac (Vacant Land)",
+    "prepare_result": "pass"
+  }
+]

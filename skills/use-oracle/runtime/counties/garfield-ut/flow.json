@@ -1,0 +1,97 @@
+{
+  "requests": [
+    {
+      "key": "ReportMaster",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportMaster.js",
+        "multiValueQueryString": {
+          "db": [
+            "GARF"
+          ],
+          "prepay": [
+            "true"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportValues",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportValues.js",
+        "multiValueQueryString": {
+          "db": [
+            "GARF"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportOwners",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportOwners.js",
+        "multiValueQueryString": {
+          "db": [
+            "GARF"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportLegals",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportLegals.js",
+        "multiValueQueryString": {
+          "db": [
+            "GARF"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ReportTrans",
+      "request": {
+        "method": "GET",
+        "url": "https://coins-ut.us/dbb/sql/parcel/reportTrans.js",
+        "multiValueQueryString": {
+          "db": [
+            "GARF"
+          ],
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "year": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "requests": [
+    {
+      "key": "CurrentOwner",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.acimap.us/acservices/rest/services/AC_AUD_Parcels/Parcel_Owner/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "UnformattedStateKey='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ParcelInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.acimap.us/acservices/rest/services/AC_ASR_COMPS/AC_ASR_ParcelInfo/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UnformattedStateKey='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ResidentialBuildings",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.acimap.us/acservices/rest/services/AC_ASR_COMPS/AC_ASR_ResidentialBuildings/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UnformattedStateKey='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Sales",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.acimap.us/acservices/rest/services/AC_ASR_COMPS/AC_ASR_Sales/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UnformattedStateKey='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

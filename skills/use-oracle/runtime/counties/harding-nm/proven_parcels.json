@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1177100264001",
+    "property_type": "GPTYP M, improved (land + improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1159110432419",
+    "property_type": "GPTYP S, land only",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1153117098011",
+    "property_type": "GPTYP S, with GTVALC value",
+    "prepare_result": "pass"
+  }
+]

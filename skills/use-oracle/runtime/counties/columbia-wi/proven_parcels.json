@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "2263858",
+    "property_type": "X2 exempt - state owned (WDNR land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2256777",
+    "property_type": "1 Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2256880",
+    "property_type": "2 Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2226713",
+    "property_type": "4 Agricultural",
+    "prepare_result": "pass"
+  }
+]

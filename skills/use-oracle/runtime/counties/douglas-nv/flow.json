@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://douglasnv-search.gsacorp.io/parcel/{{=it.request_identifier}}"
+      }
+    }
+  ]
+}

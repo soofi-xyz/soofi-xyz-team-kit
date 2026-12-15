@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "A0300173000010",
+    "property_type": "Class RESIDENTIAL, Land Use 510 R - Single Family Dwelling, Platted Lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "A0700248000013",
+    "property_type": "Class COMMERCIAL, Land Use 421 C - Supermarkets",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "H3510013000007",
+    "property_type": "Class EXEMPT, Land Use 670 E - Exempt Prop Owned Col-Acad-Pri School",
+    "prepare_result": "pass"
+  }
+]

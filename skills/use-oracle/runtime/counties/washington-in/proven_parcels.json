@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "88-14-18-000-001.010-013",
+    "property_type": "500 Residential - vacant land (original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "88-02-10-000-005.000-017",
+    "property_type": "101 Agricultural - cash grain/general farm",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "88-14-24-000-042.000-014",
+    "property_type": "428 Commercial - convenience market (Casey's)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "88-24-20-114-001.000-022",
+    "property_type": "510 Residential - one family dwelling",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "13 08 33 0 000 004.001",
+    "property_type": "residential (class 3, homestead H1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15 02 10 2 003 013.000",
+    "property_type": "commercial (class 2, retail)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02 07 35 4 000 009.000",
+    "property_type": "exempt institutional (church, exemption S)",
+    "prepare_result": "pass"
+  }
+]

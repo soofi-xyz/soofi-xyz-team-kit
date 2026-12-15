@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "7572-43-7478",
+    "property_type": "residential (neighborhood Cashiers, 0.77 ac, building value 487,408)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7624-07-0994",
+    "property_type": "commercial (neighborhood '441 Corridor Commercial', building value 907,198)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7651-86-5237",
+    "property_type": "vacant land (no building value, 21.65 ac, Cope Creek)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7662-33-6430",
+    "property_type": "institutional/exempt (church and cemetery)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/fVxu5uTGCZonSxhL/arcgis/rest/services/Attala_Service_new/FeatureServer/6/query",
+        "multiValueQueryString": {
+          "where": [
+            "parid='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

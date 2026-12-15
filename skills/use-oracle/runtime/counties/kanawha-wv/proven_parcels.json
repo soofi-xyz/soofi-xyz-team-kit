@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "20110025019400000000",
+    "property_type": "X-Exempt / 600 - Vacant Exempt Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20170011013800000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20110023020400000000",
+    "property_type": "C-Commercial / 373 - Retail-Single Occupancy",
+    "prepare_result": "pass"
+  }
+]

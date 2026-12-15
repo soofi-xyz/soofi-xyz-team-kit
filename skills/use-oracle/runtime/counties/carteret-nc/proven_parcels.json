@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "020110010100000",
+    "property_type": "WATERFRONT UNDEVELOPED (vacant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "535702588438000",
+    "property_type": "RESIDENTIAL PRIMARY (SFR)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "633405177698000",
+    "property_type": "COMMERCIAL PRIMARY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "535702686808000",
+    "property_type": "TILLABLE (agricultural)",
+    "prepare_result": "pass"
+  }
+]

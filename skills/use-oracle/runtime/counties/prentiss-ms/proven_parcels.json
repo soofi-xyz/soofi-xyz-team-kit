@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0001001",
+    "property_type": "vacant land (tax roll prints no class; inferred from owner LLC, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0011252",
+    "property_type": "industrial (tax roll prints no class; inferred from Prentiss County-Caterpillar, improvements 5.9M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0014286",
+    "property_type": "multi-family (tax roll prints no class; inferred from Prentiss County Elderly LP apartments, improvements 564,105)",
+    "prepare_result": "pass"
+  }
+]

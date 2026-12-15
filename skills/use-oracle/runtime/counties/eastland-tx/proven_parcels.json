@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "A1 - REAL-RESIDENTIAL SIN",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1966",
+    "property_type": "C1 - REAL VACANT PLATTED",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2519",
+    "property_type": "D1 - OPEN-SPACE LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "119",
+    "property_type": "A4 - GARAGES STGS MHH ON",
+    "prepare_result": "pass"
+  }
+]

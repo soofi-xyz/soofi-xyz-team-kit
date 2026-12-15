@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "891308798693",
+    "property_type": "C commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "798102594395",
+    "property_type": "R residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "798102795967",
+    "property_type": "E exempt",
+    "prepare_result": "pass"
+  }
+]

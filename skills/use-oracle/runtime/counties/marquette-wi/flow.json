@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://webportal.co.marquette.wi.us/publicags/rest/services/AssessmentInformation/TaxParcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCELID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

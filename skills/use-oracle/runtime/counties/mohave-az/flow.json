@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "ParcelSummary",
+      "request": {
+        "method": "GET",
+        "url": "https://appsweb.mohave.gov/data_apps/api/assessor_parcel_search/parcel_summary",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ],
+          "type": [
+            "real"
+          ]
+        }
+      }
+    }
+  ]
+}

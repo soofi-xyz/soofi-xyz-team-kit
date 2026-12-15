@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxLot",
+      "request": {
+        "method": "GET",
+        "url": "https://services2.arcgis.com/uBVNRnvxMutOfx4V/arcgis/rest/services/Real_Estate_2025/FeatureServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

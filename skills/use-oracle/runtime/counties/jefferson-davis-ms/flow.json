@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcels",
+      "request": {
+        "method": "GET",
+        "url": "https://services7.arcgis.com/Euxf7UkZe3D6QZAr/arcgis/rest/services/JEFFERSON_DAVIS_MAP_WFL1/FeatureServer/7/query",
+        "multiValueQueryString": {
+          "where": [
+            "PPIN={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

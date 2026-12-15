@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "05-062-765",
+    "property_type": "vacant land (land-only assessment, LLC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-099-502",
+    "property_type": "commercial/industrial (North Pacific Seafoods, improvements 8.8M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11-142-503",
+    "property_type": "improved, individual owner (inferred residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "05-062-767",
+    "property_type": "non-taxable land",
+    "prepare_result": "pass"
+  }
+]

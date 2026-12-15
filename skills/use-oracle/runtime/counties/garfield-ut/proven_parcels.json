@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "01-0001-0196",
+    "property_type": "residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02-0005-0071",
+    "property_type": "commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "25-0058-0031",
+    "property_type": "vacant land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10-0016-0006",
+    "property_type": "agricultural (greenbelt)",
+    "prepare_result": "pass"
+  }
+]

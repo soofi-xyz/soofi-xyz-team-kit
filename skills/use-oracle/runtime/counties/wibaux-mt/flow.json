@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "PropertySummary",
+      "request": {
+        "method": "GET",
+        "url": "https://svc.mt.gov/msl/cadastralapi/api/v1/Properties/Summary",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "geocode": [
+            "{{=it.request_identifier}}"
+          ],
+          "taxYear": [
+            "2026"
+          ]
+        }
+      }
+    }
+  ]
+}

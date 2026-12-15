@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "74-15-23-200-003.000-018",
+    "property_type": "Exempt government land (owner City of Rockport, all assessment rows 0; panel shows no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "74-05-02-204-039.000-005",
+    "property_type": "Residential (Residential Imp/Land assessed, homestead deduction; panel shows no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "74-16-05-401-005.000-010",
+    "property_type": "Non-residential/commercial (only Non-Residential Imp/Land assessed, 716 Main St Grandview; panel shows no class field)",
+    "prepare_result": "pass"
+  }
+]

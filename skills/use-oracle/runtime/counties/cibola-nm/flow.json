@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly_CibolaNM/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCELID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

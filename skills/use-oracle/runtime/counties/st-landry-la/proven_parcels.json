@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0100264200",
+    "property_type": "10 RESIDENTIAL IMP. / 36 CITY NON-SUBD LOT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0500003200C",
+    "property_type": "45 COMM ACRES / 44 IMPS COMM (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0501250000",
+    "property_type": "01 AGRI LAND 1 / 03 AGRI LAND 3 (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0500382000A",
+    "property_type": "38 RURAL NON-SUBD LOT (vacant land)",
+    "prepare_result": "pass"
+  }
+]

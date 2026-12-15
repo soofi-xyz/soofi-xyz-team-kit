@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "744200430023",
+    "property_type": "Vacant land, state-owned (zoning RA-5, no building value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "743700513980",
+    "property_type": "Residential single-family (zoning R-40, 1680 heated sq ft)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "741403314435",
+    "property_type": "Industrial/commercial improved (zoning L-I, building value 770600)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "743600388511",
+    "property_type": "Agricultural/forestry present-use deferred (zoning R-40, deferred value 55100, 51.98 ac)",
+    "prepare_result": "pass"
+  }
+]

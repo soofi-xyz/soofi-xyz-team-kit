@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01-0000100",
+    "property_type": "Agricultural land (128.8 ac, 800 tillable, land value only, TPASM1 120)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "06-0092900",
+    "property_type": "Residential homestead (house value, platted lot, TPASM1 101, TPHST1 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17-0043600",
+    "property_type": "Commercial/non-residential building in townsite (building value, no house value, non-homestead, TPASM1 315)",
+    "prepare_result": "pass"
+  }
+]

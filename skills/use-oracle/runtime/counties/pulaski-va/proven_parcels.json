@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "003-001-0000-0001",
+    "property_type": "Agri/Undeveloped over 99 acres",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "009-001-0000-016C",
+    "property_type": "Commercial/Industrial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "003-001-0000-0004",
+    "property_type": "SF Residential Suburban",
+    "prepare_result": "pass"
+  }
+]

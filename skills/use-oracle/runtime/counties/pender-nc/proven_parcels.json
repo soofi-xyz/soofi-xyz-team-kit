@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "2248-14-8492-0000",
+    "property_type": "R residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2229-96-6547-0000",
+    "property_type": "C commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2291-76-0289-0000",
+    "property_type": "I industrial",
+    "prepare_result": "pass"
+  }
+]

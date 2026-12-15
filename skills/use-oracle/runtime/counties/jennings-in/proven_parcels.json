@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "40-05-09-400-002.000-005",
+    "property_type": "Agricultural: 199 Other Agricultural Use",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40-08-30-400-020.001-003",
+    "property_type": "Commercial: 420 Small Detached Retail of Less Than 10,000 Square Feet",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40-13-04-300-042.001-001",
+    "property_type": "Residential: 511 1 Family Dwell - Unplatted (0 to 9.99 Acres)",
+    "prepare_result": "pass"
+  }
+]

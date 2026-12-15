@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "JacksonParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.jacksonnc.org/jcgis/rest/services/Tax_Admin/Parcels_Cached/MapServer/2/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

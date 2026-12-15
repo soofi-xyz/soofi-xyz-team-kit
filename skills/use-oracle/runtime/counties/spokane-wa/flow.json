@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ScoutSummary",
+      "request": {
+        "method": "GET",
+        "url": "https://cp.spokanecounty.org/scout/propertyinformation/Summary.aspx",
+        "multiValueQueryString": {
+          "PID": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

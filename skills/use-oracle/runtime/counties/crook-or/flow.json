@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "Taxlot",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.crookcountyor.gov/server/rest/services/taxlots_helion_view/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "ACCOUNT={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

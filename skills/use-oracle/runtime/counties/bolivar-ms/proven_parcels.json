@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1001001",
+    "property_type": "vacant land (tax roll prints no class; inferred from no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2022436",
+    "property_type": "commercial (tax roll prints no class; inferred from owner Wal-Mart Stores, improvements 13.9M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2014650",
+    "property_type": "exempt/religious (tax roll prints no class; inferred from owner Walk of Faith Church)",
+    "prepare_result": "pass"
+  }
+]

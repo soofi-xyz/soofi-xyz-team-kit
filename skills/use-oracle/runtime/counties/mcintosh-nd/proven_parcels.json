@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "07129000",
+    "property_type": "residential (Ashley, legal notes House)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07159000",
+    "property_type": "commercial (Ashley Inn Motel)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "02154000",
+    "property_type": "agricultural (160.00 agricultural acres)",
+    "prepare_result": "pass"
+  }
+]

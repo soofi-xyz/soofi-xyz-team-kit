@@ -1,0 +1,24 @@
+{
+  "requests": [
+    {
+      "key": "PropertySearchByPin",
+      "request": {
+        "method": "POST",
+        "url": "https://iredellcountync.mapgeo.io/api/datasets/properties/search",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "multiValueQueryString": {
+          "format": [
+            "json"
+          ]
+        },
+        "json": {
+          "quickSearch": "{{=it.request_identifier}}",
+          "page": 1,
+          "maxResults": 25
+        }
+      }
+    }
+  ]
+}

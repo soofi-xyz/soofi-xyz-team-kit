@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100480",
+    "property_type": "Vacant land: 9138 MISCELLANEOUS COUNTY LAND (exempt)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6503945",
+    "property_type": "Residential: 1114/1214 TOWNHOUSE LAND/STRUCTURE (Impstyle Townhome)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "302470",
+    "property_type": "Exempt non-residential: 9247 POLITICAL SUB NON-RESIDENTIAL IMP (Sawmill Station Square commercial unit)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6516671",
+    "property_type": "Commercial: 2245 COMMERCIAL CONDOMINIUM",
+    "prepare_result": "pass"
+  }
+]

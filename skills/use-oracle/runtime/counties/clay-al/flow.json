@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://clay.alabamagis.com/Clay/CamaTemplates/reports/Detail.cfm",
+        "multiValueQueryString": {
+          "Master__Master_key": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

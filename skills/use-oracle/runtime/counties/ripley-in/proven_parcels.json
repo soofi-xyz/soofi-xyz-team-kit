@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "69-11-08-300-006.000-018",
+    "property_type": "Vacant Land (class 100, agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "69-05-16-100-002.000-016",
+    "property_type": "1 Family Dwell - Platted Lot (class 510, residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "69-01-31-200-008.002-001",
+    "property_type": "Small Detached Retail of Less Than 10,000 Square Feet (class 420, commercial)",
+    "prepare_result": "pass"
+  }
+]

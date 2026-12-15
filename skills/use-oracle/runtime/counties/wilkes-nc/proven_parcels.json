@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "2879-47-4488",
+    "property_type": "CLASS R1 / STATECLASS 910, present-use land, no building",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2992-01-5349",
+    "property_type": "CLASS CO / STATECLASS 729 commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2899-46-3287",
+    "property_type": "CLASS R1 / STATECLASS 110 residential house (4 BR)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "9819",
+    "property_type": "LUC 0700 COMMERCIAL (vacant land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "31239",
+    "property_type": "LUC 0700 COMMERCIAL (vacant land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "37282",
+    "property_type": "LUC 0100 SFR (vacant lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "41718",
+    "property_type": "LUC 0120 RURAL AC (26.03 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "37613",
+    "property_type": "LUC 0100 SFR (SINGLE FAM building, built 1965)",
+    "prepare_result": "pass"
+  }
+]

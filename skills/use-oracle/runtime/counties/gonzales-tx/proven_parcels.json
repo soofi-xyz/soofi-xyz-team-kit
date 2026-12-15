@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1 - ACREAGE WITH AG",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12000",
+    "property_type": "F1 - COMMERCIAL REAL PROP",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15000",
+    "property_type": "A1 - SINGLE FAMILY RESIDE",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxlotAssessment",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Taxlots/FeatureServer/1/query",
+        "multiValueQueryString": {
+          "where": [
+            "PROP_ID={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

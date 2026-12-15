@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "170004876",
+    "property_type": "UR (urban residential) - no building listed",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "170003709",
+    "property_type": "RR (rural residential) - single family residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "170004066",
+    "property_type": "UC (urban commercial) - retail store/lumber storage",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "170000126",
+    "property_type": "RA (rural agricultural) - land, no building",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://gisweb.claycountymo.gov/pub/rest/parcel/{{=it.request_identifier}}",
+        "headers": {
+          "Referer": "https://gisweb.claycountymo.gov/ps/",
+          "Accept": "application/json"
+        }
+      }
+    },
+    {
+      "key": "Value",
+      "request": {
+        "method": "GET",
+        "url": "https://gisweb.claycountymo.gov/pub/rest/parcel/{{=it.request_identifier}}/value",
+        "headers": {
+          "Referer": "https://gisweb.claycountymo.gov/ps/",
+          "Accept": "application/json"
+        }
+      }
+    },
+    {
+      "key": "Deeds",
+      "request": {
+        "method": "GET",
+        "url": "https://gisweb.claycountymo.gov/pub/rest/parcel/{{=it.request_identifier}}/deeds",
+        "headers": {
+          "Referer": "https://gisweb.claycountymo.gov/ps/",
+          "Accept": "application/json"
+        }
+      }
+    }
+  ]
+}

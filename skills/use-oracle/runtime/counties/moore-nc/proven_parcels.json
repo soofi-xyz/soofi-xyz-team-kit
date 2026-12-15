@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "00013999",
+    "property_type": "R-Residential vacant lot (no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "20250782",
+    "property_type": "R-Residential improved single family (1 living unit)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00038494",
+    "property_type": "C-Commercial",
+    "prepare_result": "pass"
+  }
+]

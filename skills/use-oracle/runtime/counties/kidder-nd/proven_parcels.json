@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "3021011",
+    "property_type": "agricultural (agricultural land value only; PrimaryParcelUse blank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13812020",
+    "property_type": "commercial (commercial structure value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "50103010",
+    "property_type": "residential (residential structure value)",
+    "prepare_result": "pass"
+  }
+]

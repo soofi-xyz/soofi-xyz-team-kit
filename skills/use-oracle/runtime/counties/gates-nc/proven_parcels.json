@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "6061631350",
+    "property_type": "parcelclasscode W (vacant/woodland, no building value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6967136631000",
+    "property_type": "parcelclasscode R1 (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6999038103000",
+    "property_type": "parcelclasscode A (agricultural)",
+    "prepare_result": "pass"
+  }
+]

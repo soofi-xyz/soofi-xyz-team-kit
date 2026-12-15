@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "2845504",
+    "property_type": "Multi-family: 4040 MULTI-FAMILY (APARTMENTS)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "345202",
+    "property_type": "Commercial: 4500 COMMERCIAL BUILDING / 3620 COMMERCIAL NON-SUBD. LOT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6200559",
+    "property_type": "Residential: 4000 SINGLE FAMILY RESIDENCE / 3400 RESIDENTIAL SUBD. LOT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "462306",
+    "property_type": "Timberland: 1600 TMBR. CLASS II - Use Value",
+    "prepare_result": "pass"
+  }
+]

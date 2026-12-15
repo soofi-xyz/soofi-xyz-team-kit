@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetailJson",
+      "request": {
+        "method": "POST",
+        "url": "https://lrcpwa.ncptscloud.com/api/GetParcelDetailsByQueryParam",
+        "headers": {
+          "X-Tenant": "madison",
+          "content-type": "application/json"
+        },
+        "json": {
+          "searchKey": "reid",
+          "searchValue": "{{=it.request_identifier}}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R0006617",
+    "property_type": "Exempt (municipal improvement only, Out Building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0005958",
+    "property_type": "Residential (Single Family Residence, site built)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0000876",
+    "property_type": "Commercial (Food Service improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0006307",
+    "property_type": "Com Vacant Land (Vacant Land - Commercial Vacant)",
+    "prepare_result": "pass"
+  }
+]

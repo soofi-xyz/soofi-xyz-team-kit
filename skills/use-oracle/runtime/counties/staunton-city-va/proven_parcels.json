@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "5272",
+    "property_type": "101 Dwelling - 1 Fam",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8373",
+    "property_type": "201 Retail (Comm/Ind)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2763",
+    "property_type": "105 Condominium (Apartment)",
+    "prepare_result": "pass"
+  }
+]

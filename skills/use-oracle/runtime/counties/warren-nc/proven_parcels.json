@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "3010105805",
+    "property_type": "IMP_CODE D (dwelling / residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2946844557",
+    "property_type": "IMP_CODE C (commercial; restaurant building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2923791615",
+    "property_type": "IMP_CODE V (vacant lot, 6.72 ac)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1048",
+    "property_type": "residential (single-family, RFR3)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9028",
+    "property_type": "commercial (bank building, PBAF)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "222",
+    "property_type": "agricultural (improved pasture ranch, 377 ac)",
+    "prepare_result": "pass"
+  }
+]

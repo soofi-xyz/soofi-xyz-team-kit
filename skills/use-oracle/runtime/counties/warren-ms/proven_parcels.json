@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "1410 MOBILE HOMES (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "026448",
+    "property_type": "5300 GENERAL MERCHANDISE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "003313",
+    "property_type": "8100 AGRICULTURAL (vacant Y)",
+    "prepare_result": "pass"
+  }
+]

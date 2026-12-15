@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "71-02-26-405-016.000-029",
+    "property_type": "500 Vacant - Platted Lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "71-12-08-300-003.000-010",
+    "property_type": "100 Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "71-03-12-306-002.000-003",
+    "property_type": "400 Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "71-01-34-254-011.000-018",
+    "property_type": "441 Funeral Home",
+    "prepare_result": "pass"
+  }
+]

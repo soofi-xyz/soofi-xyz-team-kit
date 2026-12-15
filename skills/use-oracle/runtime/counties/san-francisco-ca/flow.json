@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "SecuredRollByParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://data.sf.gov/resource/wv5m-vpq2.json",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "parcel_number": [
+            "{{=it.request_identifier}}"
+          ],
+          "$order": [
+            "closed_roll_year DESC"
+          ],
+          "$limit": [
+            "100"
+          ]
+        }
+      }
+    }
+  ]
+}

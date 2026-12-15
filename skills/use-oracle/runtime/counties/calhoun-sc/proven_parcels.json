@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "051-00-00-023",
+    "property_type": "unknown (no assessor attributes in either county layer)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "001-00-00-001",
+    "property_type": "commercial/industrial (inferred: materials company, 207.6 ac; no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "104-00-04-055",
+    "property_type": "residential subdivision lot (inferred: Paradise Lake Estates, 0.5 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "005-00-00-001",
+    "property_type": "farm (inferred: farm LLC owner, 26.6 ac)",
+    "prepare_result": "pass"
+  }
+]

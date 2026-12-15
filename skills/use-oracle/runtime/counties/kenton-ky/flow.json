@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "PvaCard",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.kentoncountyky.gov/AIS/pvalookup.php",
+        "multiValueQueryString": {
+          "pnum": [
+            "{{=it.request_identifier}}"
+          ],
+          "stype": [
+            "card-page"
+          ]
+        }
+      }
+    }
+  ]
+}

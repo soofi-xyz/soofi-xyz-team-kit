@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "490093000",
+    "property_type": "Res 1 unit - Non-Homestead (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "350103000",
+    "property_type": "Agricultural - Non-Homestead",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "492523590",
+    "property_type": "Apt 4+ units - Non-Homestead (multi-family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "180002000",
+    "property_type": "Res 1 unit - Full Homestead (residential)",
+    "prepare_result": "pass"
+  }
+]

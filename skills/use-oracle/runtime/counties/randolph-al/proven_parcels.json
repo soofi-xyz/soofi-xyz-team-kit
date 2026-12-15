@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "56 08 08 34 0 001 006.000",
+    "property_type": "commercial (Bldg Use Type 600, 1967 building, N Main Street Wedowee)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "56 02 05 15 0 000 001.002",
+    "property_type": "residential (Bldg Use Type 111, single-family dwelling built 2023, plus Use Type 600 outbuilding)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "56 07 03 08 0 000 007.000",
+    "property_type": "rural residential with manufactured homes (20 acres; Use Types 111/112, manufactured-home improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "56 07 05 16 1 001 012.000",
+    "property_type": "commercial (Bldg Use Type 611, 1995 building with commercial paving)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "56 08 08 34 0 001 005.000",
+    "property_type": "vacant land (2.52 deeded acres; Building Total $0)",
+    "prepare_result": "pass"
+  }
+]

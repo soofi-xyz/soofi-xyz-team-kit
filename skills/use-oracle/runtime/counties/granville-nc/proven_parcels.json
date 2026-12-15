@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1908-27-9775",
+    "property_type": "improved residential with present-use deferral (no class field; from BuildingValue/DeferredValue)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1928-92-4000",
+    "property_type": "vacant land (BuildingValue 0, acreage)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1928-61-4991",
+    "property_type": "church / institutional (LOT & CHURCH)",
+    "prepare_result": "pass"
+  }
+]

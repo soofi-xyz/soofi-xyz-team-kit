@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "253198",
+    "property_type": "1010 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "208784",
+    "property_type": "3400 General Office Buildings",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "220515",
+    "property_type": "1110 Apartments with Four to Eight Units",
+    "prepare_result": "pass"
+  }
+]

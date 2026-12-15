@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "4-(9)-20",
+    "property_type": "RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5-(1)-75",
+    "property_type": "COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "12-(1)-28A",
+    "property_type": "INDUSTRIAL",
+    "prepare_result": "pass"
+  }
+]

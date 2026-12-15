@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1 Qualified Ag Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3887",
+    "property_type": "A1 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3540",
+    "property_type": "F1 Commercial Real",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3524",
+    "property_type": "C1 Vacant Lot",
+    "prepare_result": "pass"
+  }
+]

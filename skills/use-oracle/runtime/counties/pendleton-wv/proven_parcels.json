@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "36010001000100000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "36040001003900000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "36040001004100000000",
+    "property_type": "X-Exempt / 331 - Auto Dealer-Full Service",
+    "prepare_result": "pass"
+  }
+]

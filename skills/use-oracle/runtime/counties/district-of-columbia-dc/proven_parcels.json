@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "1044    0025",
+    "property_type": "Residential-Single Family (Row)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0140    0093",
+    "property_type": "Commercial-Office (Large)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "WFI004730007",
+    "property_type": "Vacant-True",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0081    2071",
+    "property_type": "Residential-Condominium (Vertical)",
+    "prepare_result": "pass"
+  }
+]

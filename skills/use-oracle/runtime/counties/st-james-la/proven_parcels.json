@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "400087900",
+    "property_type": "Residential (land: RESIDENTIAL NON-SUBDIVISION LOT + AGRICULTURAL LANDS CLASS II; improvement: SINGLE FAMILY RESIDENCE)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "100041700",
+    "property_type": "Commercial (land: COMMERCIAL SUBDIVISION LOT; improvement: OFFICES MEDICAL & PUBLIC BUILDINGS)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7400003400",
+    "property_type": "Institutional/exempt vacant land (land: INSTITUTIONAL ACREAGE; no improvements; status EX)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "00300000500",
+    "property_type": "VACANT RURAL LAND (LUCode 080)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00300000800",
+    "property_type": "SINGLE FAMILY (LUCode 081)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01812008200",
+    "property_type": "OFFICE BLDG (ONE OR TWO STORIES) (LUCode 032)",
+    "prepare_result": "pass"
+  }
+]

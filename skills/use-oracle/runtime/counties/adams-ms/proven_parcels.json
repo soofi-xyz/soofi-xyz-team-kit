@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0001000",
+    "property_type": "residential (tax roll prints no class; inferred from homestead REG, improvements 54,920)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0017323",
+    "property_type": "commercial (tax roll prints no class; inferred from owner Wal-Mart Real Estate Business, improvements 9.7M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0016634",
+    "property_type": "vacant land (tax roll prints no class; inferred from no improvements)",
+    "prepare_result": "pass"
+  }
+]

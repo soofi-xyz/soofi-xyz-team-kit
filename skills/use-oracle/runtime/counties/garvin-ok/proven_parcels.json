@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "250021948",
+    "property_type": "UR - Urban Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "250002967",
+    "property_type": "E - Exempt",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "250022421",
+    "property_type": "UC - Urban Commercial",
+    "prepare_result": "pass"
+  }
+]

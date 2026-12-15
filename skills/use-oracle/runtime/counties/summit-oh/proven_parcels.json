@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "6700017",
+    "property_type": "Class E - Exempt (Land Use 610, exempt property owned by State of Ohio)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5608465",
+    "property_type": "Class C - Commercial (Land Use 456, parking garage structure & lots)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5611139",
+    "property_type": "Class R - Residential (Land Use 500, residential vacant land/lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1100347",
+    "property_type": "Class A - Agricultural (Land Use 199, other agricultural use)",
+    "prepare_result": "pass"
+  }
+]

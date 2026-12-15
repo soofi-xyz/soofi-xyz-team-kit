@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "9110 VACANT LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "013220",
+    "property_type": "commercial (SUPER STORE building, Wal-Mart)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "029174",
+    "property_type": "vacant (no land use code, no buildings)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "026868",
+    "property_type": "9110 VACANT LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "004072",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  }
+]

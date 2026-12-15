@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "XSoftEngageParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://engage.xsoftinc.com/randolph/map/getparceldetail",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "parcelId": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

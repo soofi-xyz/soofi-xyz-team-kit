@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "110650    0008 02",
+    "property_type": "Industrial/commercial (zoning HI, GIS ParcelType Commercial, use code 41)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "021516    0027 01",
+    "property_type": "Commercial retail (zoning C3, Walmart Erwin)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "019594    0107",
+    "property_type": "Commercial retail (zoning COMM; parcel number with no 2-digit suffix)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "010504    0047",
+    "property_type": "Residential (GIS ParcelType Single Family, use code 01, zoning RA-20M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "039598    0075",
+    "property_type": "Agricultural/forest present-use value (PUV AGRI/FRST, Deferred 243,060, vacant 50.25 ac)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1024",
+    "property_type": "residential (A1 single family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "954",
+    "property_type": "commercial (F1 commercial real)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "166",
+    "property_type": "agricultural (D1 real prop ag qual)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "002-434-014",
+    "property_type": "Public/government (County office building, 1055 Monterey St; tax code 'Not Locally Assessed')",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "074-301-024",
+    "property_type": "Commercial Retail (county land use LUC CR, Los Osos URL)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "044-111-005",
+    "property_type": "Agriculture (county land use LUC AG, Rural San Luis Obispo)",
+    "prepare_result": "pass"
+  }
+]

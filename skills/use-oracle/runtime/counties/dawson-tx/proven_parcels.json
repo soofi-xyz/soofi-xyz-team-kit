@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1000",
+    "property_type": "residential (A1 single family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2642",
+    "property_type": "commercial (F1 real, commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5935",
+    "property_type": "agricultural (D1 qualified ag land, 398 ac)",
+    "prepare_result": "pass"
+  }
+]

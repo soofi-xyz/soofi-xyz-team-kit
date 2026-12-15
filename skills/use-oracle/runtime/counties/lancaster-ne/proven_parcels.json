@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R32266",
+    "property_type": "Commercial Improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R13806",
+    "property_type": "Residential Improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R13808",
+    "property_type": "Ag Improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R13822",
+    "property_type": "Commercial Unimproved",
+    "prepare_result": "pass"
+  }
+]

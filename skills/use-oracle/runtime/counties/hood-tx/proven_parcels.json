@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R000039107",
+    "property_type": "Vacant lot (no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000104789",
+    "property_type": "Residential single-family (Level 1 2017, attached garage)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000104913",
+    "property_type": "Vacant land (0.586 acres, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000105013",
+    "property_type": "Multi-family (repeated attached-garage units, 10.286 acres Legacy Park, $12.5M improvements)",
+    "prepare_result": "pass"
+  }
+]

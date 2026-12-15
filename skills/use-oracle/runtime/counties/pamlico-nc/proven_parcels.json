@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "6447871564",
+    "property_type": "Rural residential acreage (12 ac with building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6487531272000",
+    "property_type": "Commercial (marina)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6417572911000",
+    "property_type": "Vacant subdivision lot",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "112 AG With Bldgs (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "38424",
+    "property_type": "101 Res. 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "79804",
+    "property_type": "334 Station W/O Bay (Comm/Ind)",
+    "prepare_result": "pass"
+  }
+]

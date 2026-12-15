@@ -1,0 +1,49 @@
+{
+  "requests": [
+    {
+      "key": "ParcelWfs",
+      "request": {
+        "method": "GET",
+        "url": "https://gs.darecountync.gov/geoserver/Production/wfs",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "service": [
+            "WFS"
+          ],
+          "version": [
+            "1.0.0"
+          ],
+          "request": [
+            "GetFeature"
+          ],
+          "typeName": [
+            "Production:gis_polygons"
+          ],
+          "outputFormat": [
+            "application/json"
+          ],
+          "CQL_FILTER": [
+            "parcel='{{=it.request_identifier}}'"
+          ]
+        }
+      }
+    },
+    {
+      "key": "TaxBill",
+      "request": {
+        "method": "GET",
+        "url": "https://tax.darecountync.gov/taxbill_view.php",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

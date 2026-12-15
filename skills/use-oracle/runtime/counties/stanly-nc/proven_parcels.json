@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "657203018151",
+    "property_type": "VACANT (PUV)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "656202581066",
+    "property_type": "DWELLING",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "666004840222",
+    "property_type": "COMMERCIAL",
+    "prepare_result": "pass"
+  }
+]

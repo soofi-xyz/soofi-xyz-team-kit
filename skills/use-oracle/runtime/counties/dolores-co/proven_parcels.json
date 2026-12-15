@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "534507300017",
+    "property_type": "Agricultural (PCAUSE 40000, AUSECD 41270 farm/ranch residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "480705300092",
+    "property_type": "Residential (PCAUSE 10010, AUSECD 11120 single family residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "506301114001",
+    "property_type": "Commercial (PCAUSE 20000, AUSECD 21300)",
+    "prepare_result": "pass"
+  }
+]

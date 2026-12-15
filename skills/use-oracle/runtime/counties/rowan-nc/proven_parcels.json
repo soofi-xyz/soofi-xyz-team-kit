@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "825 040",
+    "property_type": "R-RESIDENTIAL / 02-IMPROVED RESIDENTIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "823 029",
+    "property_type": "R-RESIDENTIAL / 13-VACANT AGRI/HORTIC/FOREST",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "812 088",
+    "property_type": "F-FULLY EXEMPT / 07-IMPROVED EXEMPT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "450 037",
+    "property_type": "I-MANUFACTURING/INDUSTRIAL / 05-IMPROVED INDUSTRIAL",
+    "prepare_result": "pass"
+  }
+]

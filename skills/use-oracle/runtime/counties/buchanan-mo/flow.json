@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "IntegrityGisParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://buchanangis.integritygis.com/Geocortex/Essentials/REST/sites/Buchanan_Co_MO/map/mapservices/0/rest/services/x/MapServer/9/query",
+        "multiValueQueryString": {
+          "where": [
+            "PID2='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

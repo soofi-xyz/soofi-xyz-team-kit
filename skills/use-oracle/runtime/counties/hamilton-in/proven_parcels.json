@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "1312310008007000",
+    "property_type": "residential (homestead single family, Whelchel Springs lot 7)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1111060000014201",
+    "property_type": "commercial (425 neighborhood shopping center)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0809070000032101",
+    "property_type": "agricultural (101 cash grain/general farm)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0707020000013013",
+    "property_type": "vacant land (500 residential vacant platted lot)",
+    "prepare_result": "pass"
+  }
+]

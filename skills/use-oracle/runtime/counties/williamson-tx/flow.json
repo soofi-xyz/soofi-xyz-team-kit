@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://search.wcad.org/Property-Detail/PropertyQuickRefID/{{=it.request_identifier}}"
+      }
+    }
+  ]
+}

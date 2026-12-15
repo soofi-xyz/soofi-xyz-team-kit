@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "07247634",
+    "property_type": "exempt parcel (original sample; county source has no use label)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10435131",
+    "property_type": "commercial: SCAG 2024 land use 1220 Retail Stores and Commercial Services (Irvine)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10441201",
+    "property_type": "multi-family residential: SCAG 2024 land use 1120 (Irvine)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10443213",
+    "property_type": "vacant land: SCAG 2024 land use 3100 Vacant Undifferentiated (Irvine)",
+    "prepare_result": "pass"
+  }
+]

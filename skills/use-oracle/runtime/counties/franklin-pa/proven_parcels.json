@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "23-0Q19.-090.-000000",
+    "property_type": "RESIDENTIAL 1 FAMILY (LAND_USE_CODE 101)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23-0Q20Q-041.-000000",
+    "property_type": "COMMERCIAL - MIXED USE (LAND_USE_CODE 319)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23-0Q20P-010.-000000",
+    "property_type": "RESIDENTIAL VACANT LAND (LAND_USE_CODE 100)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "23-0Q20Q-045.-000000",
+    "property_type": "CONVERSION APTS (5+) (LAND_USE_CODE 202)",
+    "prepare_result": "pass"
+  }
+]

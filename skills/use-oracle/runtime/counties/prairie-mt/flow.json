@@ -1,0 +1,40 @@
+{
+  "requests": [
+    {
+      "key": "PropertySummary",
+      "request": {
+        "method": "GET",
+        "url": "https://svc.mt.gov/msl/cadastralapi/api/v1/Properties/Summary",
+        "multiValueQueryString": {
+          "geocode": [
+            "{{=it.request_identifier}}"
+          ],
+          "taxYear": [
+            "2026"
+          ]
+        }
+      }
+    },
+    {
+      "key": "OwnerParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/qnjIrwR8z5Izc0ij/arcgis/rest/services/Cadastral_Application_Support/FeatureServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCELID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10791",
+    "property_type": "land, no improvements (no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8613",
+    "property_type": "improved with homestead (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11655",
+    "property_type": "cultivated agricultural, no improvements",
+    "prepare_result": "pass"
+  }
+]

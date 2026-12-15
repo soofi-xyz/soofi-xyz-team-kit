@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "60-11-16-100-020.380-022",
+    "property_type": "Exempt: 620 Exempt, County",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "60-08-08-200-050.000-018",
+    "property_type": "Residential: 511 1 Family Dwell - Unplatted (0 to 9.99 Acres)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "60-10-19-400-450.025-028",
+    "property_type": "Commercial: 400 Vacant Land",
+    "prepare_result": "pass"
+  }
+]

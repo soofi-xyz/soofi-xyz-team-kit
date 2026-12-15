@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "PinSearch",
+      "request": {
+        "method": "POST",
+        "url": "https://colbertproperty.assurancegov.com/Property/Search",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded",
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        "body": "PropertySearchYear=2026&PropertySearchType=pin&UseContains=False&SearchCriteria.Criteria1={{=it.request_identifier}}"
+      }
+    }
+  ]
+}

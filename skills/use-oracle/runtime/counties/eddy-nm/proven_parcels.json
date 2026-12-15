@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "4-143-126-066-411",
+    "property_type": "AGRICULTURAL LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4-154-110-032-017",
+    "property_type": "RESIDENTIAL IMPROVEMENT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4-157-126-357-511",
+    "property_type": "NON-RESIDENTIAL IMPROVEMENT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4-157-124-068-228",
+    "property_type": "RESIDENTIAL LAND",
+    "prepare_result": "pass"
+  }
+]

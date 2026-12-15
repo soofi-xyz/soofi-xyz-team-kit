@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "M1 - MOBILE HOMES",
+    "prepare_result": "prepare_failed"
+  },
+  {
+    "parcel_id": "427",
+    "property_type": "A - SINGLE FAMILY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "670",
+    "property_type": "C1 - VACANT LOT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17065",
+    "property_type": "D1 - QUALIFIED AG LAND",
+    "prepare_result": "pass"
+  }
+]

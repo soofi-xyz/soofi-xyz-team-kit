@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "3071415285",
+    "property_type": "Exempt institutional land (Board of Education, EX-600; land use COM PRIMARY, no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4031447401",
+    "property_type": "Residential (PRC property type Residential, use R-RESIDENTIAL)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3091507518",
+    "property_type": "Vacant rural land (PRC land use OPEN LAND / FOREST LAND, no building)",
+    "prepare_result": "pass"
+  }
+]

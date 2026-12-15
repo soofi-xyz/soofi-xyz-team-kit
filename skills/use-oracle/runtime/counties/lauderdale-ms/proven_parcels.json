@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "013481",
+    "property_type": "commercial (STORE + SERVICE STATION buildings, Wal-Mart; class 1 code 1990)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "031320",
+    "property_type": "unclassified (no land use code; utility building only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "004288",
+    "property_type": "8200 AGRICULTURAL RELATED (City of Meridian)",
+    "prepare_result": "pass"
+  }
+]

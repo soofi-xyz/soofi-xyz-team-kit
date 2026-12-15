@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "268701154499",
+    "property_type": "government/exempt (owner Catawba County; zoning R-40, classx NA, 8.69 ac, building value 6.39M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "370214341990",
+    "property_type": "commercial (classx C343, zoning C-3; retail store, built 2014)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "370313043197",
+    "property_type": "residential single-family (classx 03, zoning R-3, built 1937)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "266902878641",
+    "property_type": "agricultural (ag_district DISTRICT, present-use deferral value 18,300, 41.76 ac farm land)",
+    "prepare_result": "pass"
+  }
+]

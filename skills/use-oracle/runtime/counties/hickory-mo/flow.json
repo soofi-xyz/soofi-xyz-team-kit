@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "ParcelFeature",
+      "request": {
+        "method": "GET",
+        "url": "https://hickorycountymo.giscloud.com/rest/1/layers/2619197/features.json",
+        "multiValueQueryString": {
+          "geometry": [
+            "none"
+          ],
+          "where": [
+            "parcel='{{=it.request_identifier}}'"
+          ]
+        }
+      }
+    }
+  ]
+}

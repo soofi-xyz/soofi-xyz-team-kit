@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "0163001301",
+    "property_type": "uncultivated land, no improvements (no class field)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0010200100",
+    "property_type": "cultivated agricultural with improvements",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0040301002",
+    "property_type": "small improved lot (under 1 acre)",
+    "prepare_result": "pass"
+  }
+]

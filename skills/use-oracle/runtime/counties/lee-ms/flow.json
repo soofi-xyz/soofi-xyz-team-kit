@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "key": "TaxRollDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://www.deltacomputersystems.com/cgi-lrm5/LRMCGI02",
+        "multiValueQueryString": {
+          "HTMCNTY": [
+            "MS41"
+          ],
+          "HTMBASE": [
+            "C"
+          ],
+          "HTMKEY": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

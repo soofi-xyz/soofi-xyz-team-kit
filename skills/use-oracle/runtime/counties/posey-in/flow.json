@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://poseyin.wthgis.com/tgis/search.aspx",
+        "multiValueQueryString": {
+          "S": [
+            "{{=it.request_identifier}}"
+          ],
+          "M": [
+            "21"
+          ],
+          "U": [
+            "0"
+          ],
+          "redir": [
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}

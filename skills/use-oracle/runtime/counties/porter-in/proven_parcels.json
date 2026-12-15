@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "64-01-25-476-007.000-011",
+    "property_type": "500 Vacant - Platted Lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "64-04-31-377-001.000-023",
+    "property_type": "100 Vacant Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "64-03-14-278-001.000-026",
+    "property_type": "500 Vacant - Platted Lot",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "64-05-12-479-007.000-016",
+    "property_type": "510 1 Family Dwell - Platted Lot",
+    "prepare_result": "pass"
+  }
+]

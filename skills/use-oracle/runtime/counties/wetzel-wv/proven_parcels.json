@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "52110001008200000000",
+    "property_type": "C-Commercial / 373 - Retail-Single Occupancy",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "52010007000300010000",
+    "property_type": "R - Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "52010004003600000000",
+    "property_type": "X-Exempt / 620 - Religious",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "52110001008500000000",
+    "property_type": "R - Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "52110001008300000000",
+    "property_type": "X-Exempt / 321 - Restaurant",
+    "prepare_result": "pass"
+  }
+]

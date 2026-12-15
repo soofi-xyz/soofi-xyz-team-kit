@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "AssessmentListing",
+      "request": {
+        "method": "GET",
+        "url": "https://pointecoupeeassessor.i3verticals.com/Details/{{=it.request_identifier}}/0"
+      }
+    }
+  ]
+}

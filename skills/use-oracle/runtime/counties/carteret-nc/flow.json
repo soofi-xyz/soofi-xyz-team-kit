@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Website/MainLayersMap/MapServer/16/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN15 = '{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

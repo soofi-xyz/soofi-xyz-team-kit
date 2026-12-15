@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "G1 - OIL, GAS & MINERAL R (mineral interest)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2000",
+    "property_type": "F1 - COMMERCIAL REAL PROP",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5000",
+    "property_type": "A2 - SINGLE FAMILY MOBILE (residential)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "210R Sub Resid - Sing Fam",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "48298",
+    "property_type": "420C Industrial (Commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14059",
+    "property_type": "230V Sub Resid - Agr (vacant agricultural)",
+    "prepare_result": "pass"
+  }
+]

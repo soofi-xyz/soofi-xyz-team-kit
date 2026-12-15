@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R043394",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R684349",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R008554",
+    "property_type": "Land",
+    "prepare_result": "pass"
+  }
+]

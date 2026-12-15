@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "07030_R03-012-F",
+    "property_type": "Parcel, improved (BLDG_VAL>0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07060_U03-016",
+    "property_type": "Parcel, industrial (Stratton Lumber mill)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07030_R03-013-07",
+    "property_type": "Parcel, vacant land (BLDG_VAL=0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07018_0117-0003",
+    "property_type": "Condo",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "24-760-0280",
+    "property_type": "RESIDENTIAL\\SINGLE UNIT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "21-042-0430",
+    "property_type": "COMM LAND/BLD",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "13-032-0100",
+    "property_type": "AGRICULTURE, RURAL VACANT LAND",
+    "prepare_result": "pass"
+  }
+]

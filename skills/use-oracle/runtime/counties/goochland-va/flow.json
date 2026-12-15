@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/ue5fMdTkPeHLCobS/arcgis/rest/services/CivQuest_Goochland/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "GPIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

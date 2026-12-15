@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "key": "GipsAccount",
+      "request": {
+        "method": "GET",
+        "url": "https://gi-ps.herokuapp.com/search/niobrara/{{=it.request_identifier}}"
+      }
+    }
+  ]
+}

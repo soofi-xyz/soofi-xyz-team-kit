@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "53460",
+    "property_type": "residential (WI class 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "51166",
+    "property_type": "commercial (WI class 2)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "14492",
+    "property_type": "agricultural (WI class 4)",
+    "prepare_result": "pass"
+  }
+]

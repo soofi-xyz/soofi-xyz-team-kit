@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "101505700032620901",
+    "property_type": "Residential / LOW RISE APARTMENTS (multi-family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "102206048325841115",
+    "property_type": "Non Residential / HEALTH SPA (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "102206440439310509",
+    "property_type": "VACANT RESIDENTIAL (vacant land)",
+    "prepare_result": "pass"
+  }
+]

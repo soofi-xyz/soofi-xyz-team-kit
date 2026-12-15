@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "PatriotSummary",
+      "request": {
+        "method": "GET",
+        "url": "https://louisava.patriotproperties.com/Landing.asp",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "AccountNumber": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

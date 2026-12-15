@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "261.0016.000",
+    "property_type": "residential (WI class 1)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "261.0008.000",
+    "property_type": "commercial (WI class 2, bank)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "066.0001.000",
+    "property_type": "agricultural (WI class 4,5)",
+    "prepare_result": "pass"
+  }
+]

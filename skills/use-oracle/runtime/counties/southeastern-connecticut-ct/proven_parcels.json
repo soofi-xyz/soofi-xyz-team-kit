@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "80280-1",
+    "property_type": "residential (Res Dwelling)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "80280-10251",
+    "property_type": "commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "80280-2095",
+    "property_type": "agricultural (490 Tillable D)",
+    "prepare_result": "pass"
+  }
+]

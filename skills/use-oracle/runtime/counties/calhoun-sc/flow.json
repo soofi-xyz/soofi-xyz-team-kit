@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "key": "WebParcelsAssessor",
+      "request": {
+        "method": "GET",
+        "url": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels_Will/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "TaxPIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "WebParcels",
+      "request": {
+        "method": "GET",
+        "url": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "TMS='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

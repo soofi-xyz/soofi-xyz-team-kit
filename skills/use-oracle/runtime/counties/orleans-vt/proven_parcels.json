@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "177-056-10577",
+    "property_type": "R1 residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "177-056-10001",
+    "property_type": "C commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "177-056-10620",
+    "property_type": "F farm",
+    "prepare_result": "pass"
+  }
+]

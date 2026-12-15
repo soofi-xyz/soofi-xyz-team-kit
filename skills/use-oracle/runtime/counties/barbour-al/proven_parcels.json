@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10 05 15 0 000 006.013",
+    "property_type": "residential (Class III, improved, not current-use)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "26 05 21 0 000 020.000",
+    "property_type": "commercial (Class II, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19 06 14 0 000 007.000",
+    "property_type": "agricultural/timber (Class III current-use, unimproved)",
+    "prepare_result": "pass"
+  }
+]

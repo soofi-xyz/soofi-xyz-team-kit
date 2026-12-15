@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcels",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.renvillecountymn.gov/arcgis/rest/services/LandRecords/Tax_Parcel_Viewer/MapServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_NUMBER='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

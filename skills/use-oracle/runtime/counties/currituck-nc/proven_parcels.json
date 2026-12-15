@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "000200000030000",
+    "property_type": "LUC 510 (improved, building value 114800)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0009000006B0000",
+    "property_type": "LUC 400 commercial (legal: COMMERCIAL TRACT, owner QHOC COMMERCIAL LLC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "000100000030000",
+    "property_type": "LUC 500 vacant land (no building, 21.8 ac, legal: STATE LINE FARM)",
+    "prepare_result": "pass"
+  }
+]

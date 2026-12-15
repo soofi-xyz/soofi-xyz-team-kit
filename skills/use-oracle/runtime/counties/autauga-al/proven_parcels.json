@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10 03 05 0 000 013.111",
+    "property_type": "residential single-family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19 01 02 1 000 001.010",
+    "property_type": "commercial retail store",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "19 04 17 1 002 001.001",
+    "property_type": "multi-family apartments (4+ units)",
+    "prepare_result": "pass"
+  }
+]

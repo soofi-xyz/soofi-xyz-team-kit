@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "49040001000100000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "49030001002600000000",
+    "property_type": "C-Commercial / 105 - Mixed Residential/Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "49040001001000000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  }
+]

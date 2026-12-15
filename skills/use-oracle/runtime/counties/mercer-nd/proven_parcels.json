@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "PP-147-85-01-03-008",
+    "property_type": "residential - mobile home (Pick City lot, 4.5%) (iTax labels every record Type RE only; type inferred from legal description, owner and ND taxable ratio 4.5% residential / 5% ag-commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "BB-144-88-69-08-02",
+    "property_type": "residential (Beulah Prairie Hills, 4.5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27-144-89-00-20-801",
+    "property_type": "rural residential tract (10.2 ac, 4.5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "HH-144-86-90-00-004",
+    "property_type": "mobile home (Hazen Mobile Home Court)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "BB-144-88-01-11-01",
+    "property_type": "commercial (Bank of Beulah, 5%)",
+    "prepare_result": "pass"
+  }
+]

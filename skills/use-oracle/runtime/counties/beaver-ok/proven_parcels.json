@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "040008482",
+    "property_type": "UR (urban residential) - single family residence",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "040013546",
+    "property_type": "RC (rural commercial) - maintenance storage building",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "040016847",
+    "property_type": "RA (rural agricultural) - land, no building",
+    "prepare_result": "pass"
+  }
+]

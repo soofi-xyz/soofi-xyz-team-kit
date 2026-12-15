@@ -1,0 +1,43 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAssessment",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Parcels_Organized_Towns/FeatureServer/9/query",
+        "multiValueQueryString": {
+          "where": [
+            "STATE_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "ParcelPolygonAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Parcels_Organized_Towns/FeatureServer/10/query",
+        "multiValueQueryString": {
+          "where": [
+            "STATE_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

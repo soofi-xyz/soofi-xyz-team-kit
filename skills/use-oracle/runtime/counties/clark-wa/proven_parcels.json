@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "55735000",
+    "property_type": "Government services (Land Use Code 67)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "104125002",
+    "property_type": "Residential single family (Land Use Code 11)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "160261000",
+    "property_type": "Commercial retail (Land Use Code 59, Vancouver Mall)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "G27 01604 0037",
+    "property_type": "C - COMMERCIAL WAREHOUSES",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "N64 00203 0182",
+    "property_type": "R - TWO FAMILY DWELLING, PLATTED LOT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "N64 00409 0001",
+    "property_type": "E - GRAVEYARDS MONUMENTS, CEMETERIES",
+    "prepare_result": "pass"
+  }
+]

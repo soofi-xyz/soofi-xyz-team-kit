@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "010001 06008",
+    "property_type": "Improved lot (BuildingVa>0, unit LT)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "010223 01078",
+    "property_type": "Present-use-value farm/forest acreage (DeferredVa>0, unit AC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "010001 01015",
+    "property_type": "Vacant lot (BuildingVa=0, unit LT)",
+    "prepare_result": "pass"
+  }
+]

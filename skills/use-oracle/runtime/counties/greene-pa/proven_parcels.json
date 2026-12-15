@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "26992",
+    "property_type": "AG6 AG VAC (agricultural vacant land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27595",
+    "property_type": "RE3 RES. LB (Residential, Conventional)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6586",
+    "property_type": "CM1 COMM BLD (Comm/Ind, Conv. Store)",
+    "prepare_result": "pass"
+  }
+]

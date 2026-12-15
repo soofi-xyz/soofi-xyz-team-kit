@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "33223",
+    "property_type": "residential (WI class 1, PE-1000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "451",
+    "property_type": "commercial (WI class 2, CA-144-2)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "34644",
+    "property_type": "agricultural (WI class 4,5, PE-276-2)",
+    "prepare_result": "pass"
+  }
+]

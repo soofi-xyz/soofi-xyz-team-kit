@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributesJson",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.ashecountygov.com/arcgis/rest/services/OpenData/TaxParcel/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "ParcelNumber='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

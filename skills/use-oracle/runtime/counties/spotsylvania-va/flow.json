@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelView",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.spotsylvania.va.us/arcgis/rest/services/WebLogistics/Public_LGIM/MapServer/13/query",
+        "multiValueQueryString": {
+          "where": [
+            "MAP_Pin='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

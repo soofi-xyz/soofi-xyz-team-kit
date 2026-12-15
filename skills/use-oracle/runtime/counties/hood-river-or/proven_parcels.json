@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "863",
+    "property_type": "residential improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11329",
+    "property_type": "commercial-industrial improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4473",
+    "property_type": "farm (EFU farm deferral) improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10696",
+    "property_type": "residential vacant land",
+    "prepare_result": "pass"
+  }
+]

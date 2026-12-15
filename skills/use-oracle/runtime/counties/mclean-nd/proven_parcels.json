@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "33-4023-00011-000",
+    "property_type": "residential (lake lot with address, 4.5%) (iTax labels every record Type RE only; type inferred from legal description, owner and ND taxable ratio 4.5% residential / 5% ag-commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "75-1804-00025-000",
+    "property_type": "commercial (Cenex Harvest States lot, Garrison, 5%)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "66-0019-09452-000",
+    "property_type": "agricultural (SE4 19-150-86, 5%)",
+    "prepare_result": "pass"
+  }
+]

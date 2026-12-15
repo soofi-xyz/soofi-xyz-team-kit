@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "TaxDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://itax.tylertech.com/MountrailND/detail.aspx",
+        "multiValueQueryString": {
+          "taxid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

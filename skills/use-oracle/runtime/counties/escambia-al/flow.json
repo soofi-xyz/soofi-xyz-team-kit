@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://escambia.alabamagis.com/Escambia/CamaTemplates/reports/Detail.cfm",
+        "multiValueQueryString": {
+          "Master__Master_key": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "2566",
+    "property_type": "Land Use Code 11 (single-family residential), Clarkston",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "16960",
+    "property_type": "Land Use Code 58 (commercial; legal 'COMM.BLDG', non-homesite improvements only)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2888",
+    "property_type": "Land Use Code 83 (agriculture, current-use open space; vacant land, no improvements)",
+    "prepare_result": "pass"
+  }
+]

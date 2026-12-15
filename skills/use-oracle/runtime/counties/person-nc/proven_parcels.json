@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "42 15",
+    "property_type": "Commercial manufactured-home park (land class 71DCOMM1, MH hookups)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "A97 9D",
+    "property_type": "Residential dwelling",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "134 7",
+    "property_type": "Residential dwelling (grade A+, 14.46 AC)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "A71 44",
+    "property_type": "Vacant county-owned land (land classes BLDGSIT/CLEARED/WOODED, no improvement)",
+    "prepare_result": "pass"
+  }
+]

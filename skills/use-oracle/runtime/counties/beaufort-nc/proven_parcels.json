@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "5569-09-4840",
+    "property_type": "vacant land (USE_DESC blank, no building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5641-24-9551",
+    "property_type": "SINGLE FAMILY RESIDENCE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5641-99-4788",
+    "property_type": "RETAIL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5664-67-4639",
+    "property_type": "APARTMENT",
+    "prepare_result": "pass"
+  }
+]

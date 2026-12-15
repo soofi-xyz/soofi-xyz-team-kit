@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://randolph.alabamagis.com/Randolph/CamaTemplates/reports/Detail.cfm",
+        "multiValueQueryString": {
+          "Master__Master_key": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

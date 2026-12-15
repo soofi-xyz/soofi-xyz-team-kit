@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "62547",
+    "property_type": "Exempt, county-owned (owner Racine, County of; parcel 276-000000439000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1177",
+    "property_type": "Agricultural (WI PROPCLASS 4; parcel 002-021919021020)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1205",
+    "property_type": "Commercial (WI PROPCLASS 2; parcel 002-021919038000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1210",
+    "property_type": "Residential (WI PROPCLASS 1; parcel 002-021919042000)",
+    "prepare_result": "pass"
+  }
+]

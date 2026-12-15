@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "022182595000",
+    "property_type": "State Use Class: Urban Single Family (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "211103735000",
+    "property_type": "State Use Class: Commercial/Indust (Medium/Heavy Industry)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "235297431000",
+    "property_type": "State Use Class: Data Center",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "143365724000",
+    "property_type": "State Use Class: 100+ Acres Undev/Agr (agricultural, Ag District)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R20193",
+    "property_type": "Residential Mobile Home (state code)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R25393",
+    "property_type": "Real, Commercial (state code; bank building)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R13132",
+    "property_type": "Acreage Ranch Land, agricultural use, no improvements",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "requests": [
+    {
+      "key": "MipsParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://boxbutte.mipsgis.com/api/mips/boxbutte/parcel/{{=it.request_identifier}}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "Property",
+      "request": {
+        "method": "GET",
+        "url": "https://oh-columbiana-auditor.publicaccessnow.com/Property.aspx",
+        "multiValueQueryString": {
+          "mpropertynumber": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

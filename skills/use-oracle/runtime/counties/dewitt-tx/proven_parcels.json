@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1 - LAND ONLY - AG USE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2671",
+    "property_type": "F1 - REAL COMMERCIAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3739",
+    "property_type": "C1 - REAL: VACANT LOT",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "08-00911-00",
+    "property_type": "101 - AGRICULTURE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-02040-00",
+    "property_type": "233 - COMMERCIAL LAND AND BUILDING (1ST $150,000)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "07-01961-00",
+    "property_type": "201 - RESIDENTIAL, SINGLE UNIT DWELLING",
+    "prepare_result": "pass"
+  }
+]

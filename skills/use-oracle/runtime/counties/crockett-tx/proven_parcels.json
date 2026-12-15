@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "D1 - REAL ACREAGE RANCH L (ranch/ag land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "115",
+    "property_type": "A1 - REAL RES SINGLE FAMI (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "792",
+    "property_type": "F1 - REAL COMMERCIAL (commercial)",
+    "prepare_result": "pass"
+  }
+]

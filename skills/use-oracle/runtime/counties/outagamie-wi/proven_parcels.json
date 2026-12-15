@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "3296",
+    "property_type": "Residential (inferred: individual owners, house address N223 MAIN ST, 0.52 ac CSM lot; Ascent public API exposes no class)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "79255",
+    "property_type": "Commercial (inferred: owner WAL-MART STORES, 3701 E CALUMET ST)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "79257",
+    "property_type": "Vacant land (inferred: CSM OUTLOT 1, site address 0 E CALUMET ST, 0.45 ac)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "042010000000009000",
+    "property_type": "Ag Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "145022000000082000",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "157025002003025000",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  }
+]

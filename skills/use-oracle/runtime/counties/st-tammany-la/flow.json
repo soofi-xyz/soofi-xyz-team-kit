@@ -1,0 +1,18 @@
+{
+  "requests": [
+    {
+      "key": "TaxRollData",
+      "request": {
+        "method": "GET",
+        "url": "https://arist.stassessor.org/AristPWA/datawarehouse/taxrolldata/2026/{{=it.request_identifier}}"
+      }
+    },
+    {
+      "key": "TaxYears",
+      "request": {
+        "method": "GET",
+        "url": "https://arist.stassessor.org/AristPWA/datawarehouse/taxyears/{{=it.request_identifier}}"
+      }
+    }
+  ]
+}

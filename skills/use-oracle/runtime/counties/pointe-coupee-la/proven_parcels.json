@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "00305050",
+    "property_type": "Real Estate - SUBD LOT (vacant subdivision lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00538700",
+    "property_type": "Real Estate - RESIDENCE (homestead)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01017400",
+    "property_type": "Personal Property - INVENTORY / MACH. & EQUIP. / FURN. & FIX. (commercial business)",
+    "prepare_result": "pass"
+  }
+]

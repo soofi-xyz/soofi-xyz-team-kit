@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1000010010",
+    "property_type": "Tax Class 4, Building Class Y4 - MILITARY AND NAVAL INSTALLATION",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1009200023",
+    "property_type": "Tax Class 2B, Building Class C1 - OVER SIX FAMILIES WITHOUT STORES (multi-family)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1019860030",
+    "property_type": "Tax Class 4, Building Class O1 - OFFICE ONLY, 1 STORY (commercial)",
+    "prepare_result": "pass"
+  }
+]

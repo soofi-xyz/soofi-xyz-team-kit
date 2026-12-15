@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001000",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "025533",
+    "property_type": "5390 OTHER GENERAL MERCHANDISE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "009259",
+    "property_type": "vacant Y; 1110 + 9220 NONRESERVED FORESTS, no buildings",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1798870491",
+    "property_type": "Vacant land (no building value; county RA-20 zoning; state-owned, 25.7 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2727817357",
+    "property_type": "Residential (Gamewell R-15 zoning; dwelling value 158,000 on 0.59 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "2739424289",
+    "property_type": "Commercial (Lenoir B-2 general business zoning; LLC owner, building value 595,300)",
+    "prepare_result": "pass"
+  }
+]

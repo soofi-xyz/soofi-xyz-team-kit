@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "A2 - REAL RESIDENCE MOBIL (residential mobile home)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "107",
+    "property_type": "F1 - COMMERCIAL REAL PROP",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "101",
+    "property_type": "D1 - agricultural (Improved pasture, ag productivity value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "116",
+    "property_type": "C1 - vacant lot",
+    "prepare_result": "pass"
+  }
+]

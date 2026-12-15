@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "85163",
+    "property_type": "NEW CONST COMM",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "85162",
+    "property_type": "SINGLE FAMILY RES",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "85165",
+    "property_type": "FARM DEFERRED (agricultural)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "AssessmentDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://gisviewer.stjamesla.com/assessment/Assessments/Details/{{=it.request_identifier}}",
+        "multiValueQueryString": {
+          "year": [
+            "2025"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R000077026",
+    "property_type": "Commercial/exempt (post office + office buildings; land code CBA-SQ FT)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000090669",
+    "property_type": "Commercial/industrial (office, truck scales, grain elevator)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000090680",
+    "property_type": "Residential (main area 1930, garage, porch)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000089898",
+    "property_type": "Agricultural (13.768 acres with Agricultural Loss / productivity value)",
+    "prepare_result": "pass"
+  }
+]

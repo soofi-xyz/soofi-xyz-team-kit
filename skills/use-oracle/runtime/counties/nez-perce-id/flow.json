@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "NezPerceParcelCama",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.co.nezperce.id.us/arcgis/rest/services/npc_data/npc_cadastral/MapServer/11/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCID14='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

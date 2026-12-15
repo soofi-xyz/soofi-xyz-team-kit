@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "010608",
+    "property_type": "9110 VACANT LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "014090",
+    "property_type": "9110 VACANT LAND (Wal-Mart owned)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "011699",
+    "property_type": "9110 VACANT LAND",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "014092",
+    "property_type": "5390 OTHER GENERAL MERCHANDISE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "011663",
+    "property_type": "1110 ONE FAMILY UNIT (residential)",
+    "prepare_result": "pass"
+  }
+]

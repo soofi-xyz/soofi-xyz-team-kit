@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "309464",
+    "property_type": "101 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "226471",
+    "property_type": "324 Supermarkets",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "224885",
+    "property_type": "102 Residential Condominium",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "226208",
+    "property_type": "111 Apartments with Four to Eight Units",
+    "prepare_result": "pass"
+  }
+]

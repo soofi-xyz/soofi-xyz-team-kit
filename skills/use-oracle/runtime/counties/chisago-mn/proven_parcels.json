@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "09.00235.00",
+    "property_type": "2B/1B RURAL VACANT LAND + 1A/1B/4BB RESIDENTIAL SINGLE UNIT",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01.00196.15",
+    "property_type": "3A COMMERCIAL LAND AND BUILDING",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01.00020.00",
+    "property_type": "2A/1B/4BB AGRICULTURAL",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11.00399.01",
+    "property_type": "4A APARTMENT 4 OR MORE UNITS",
+    "prepare_result": "pass"
+  }
+]

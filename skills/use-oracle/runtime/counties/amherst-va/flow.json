@@ -1,0 +1,79 @@
+{
+  "requests": [
+    {
+      "key": "Parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/30/query",
+        "multiValueQueryString": {
+          "where": [
+            "MRECNO={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Improvements",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/78/query",
+        "multiValueQueryString": {
+          "where": [
+            "MRECNO={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PriorOwners",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/79/query",
+        "multiValueQueryString": {
+          "where": [
+            "MRECNO={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    },
+    {
+      "key": "LandDesc",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/81/query",
+        "multiValueQueryString": {
+          "where": [
+            "MRECNO={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

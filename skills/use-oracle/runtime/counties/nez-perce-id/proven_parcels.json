@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "RP30N04W170000",
+    "property_type": "Agricultural (category 5, 80 ac, no improvements; original sample)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RP03055006001A",
+    "property_type": "Commercial (categories 16|38: rural commercial land + commercial improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPL30480000060",
+    "property_type": "Residential (categories 20|41: city residential lot + improvements, Lewiston)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "RPL01040070050",
+    "property_type": "Vacant land (category 20 only, no improvements)",
+    "prepare_result": "pass"
+  }
+]

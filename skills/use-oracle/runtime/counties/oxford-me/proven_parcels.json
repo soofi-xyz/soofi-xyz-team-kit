@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "17100_001048",
+    "property_type": "Parcel (no use code)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17200_R-19003",
+    "property_type": "Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17110_R05-004-003",
+    "property_type": "Improved parcel (building value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17230_CHURCH",
+    "property_type": "Church polygon (no assessment row)",
+    "prepare_result": "pass"
+  }
+]

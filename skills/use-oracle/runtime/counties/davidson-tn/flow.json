@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "MetroParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://maps.nashville.gov/arcgis/rest/services/Cadastral/Parcels/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "APN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

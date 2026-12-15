@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "R000000350",
+    "property_type": "Vacant rural land (141 acres, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000007803",
+    "property_type": "Vacant land (2.239 acres, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000016967",
+    "property_type": "Residential (RES 2008)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R000017116",
+    "property_type": "Commercial (COMM building, First National Bank)",
+    "prepare_result": "pass"
+  }
+]

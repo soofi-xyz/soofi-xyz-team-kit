@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "11010001000100000000",
+    "property_type": "F - Farm (112 Active Farm)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11010014003400000000",
+    "property_type": "C-Commercial (700 Utility Vacant Land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "11010001000100010000",
+    "property_type": "R - Residential (101 Residential 1 Family)",
+    "prepare_result": "pass"
+  }
+]

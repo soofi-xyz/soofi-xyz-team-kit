@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "112532",
+    "property_type": "1010 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "96351",
+    "property_type": "3430 Commercial Office Condo",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "96365",
+    "property_type": "1300 Developable Residential Land",
+    "prepare_result": "pass"
+  }
+]

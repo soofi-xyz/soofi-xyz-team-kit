@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "CodingtonParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://www.1stdistrict.org/arcgis/rest/services/Codington/codingtonmapnetpro/FeatureServer/9/query",
+        "multiValueQueryString": {
+          "where": [
+            "RECORD={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

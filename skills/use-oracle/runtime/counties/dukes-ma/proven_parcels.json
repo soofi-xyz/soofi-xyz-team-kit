@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "2578",
+    "property_type": "1010 Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "241876",
+    "property_type": "3250 Small Retail and Services stores",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "238359",
+    "property_type": "1020 Residential Condominium",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "3279",
+    "property_type": "1320 Undevelopable Residential Land",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "12402",
+    "property_type": "residential improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "99918796",
+    "property_type": "commercial land with improvements",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5901",
+    "property_type": "farm land (highest and best use)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "4072064224326000000",
+    "property_type": "residential (subdivision lot with improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4059017525102000000",
+    "property_type": "vacant land (no improvement value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "4057012253279000000",
+    "property_type": "agricultural/ranch (cattle company, metes-and-bounds acreage with improvements)",
+    "prepare_result": "pass"
+  }
+]

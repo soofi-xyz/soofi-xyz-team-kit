@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetailByAin",
+      "request": {
+        "method": "GET",
+        "url": "https://parcelsearch.arapahoegov.com/PPINum.aspx",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "PPINum": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

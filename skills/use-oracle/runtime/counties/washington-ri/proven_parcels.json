@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "1010 Single Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "6130",
+    "property_type": "3333 Large Business (Commercial, Restaurant)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "314",
+    "property_type": "1310 Vacant Potentially Developable (Vacant Land)",
+    "prepare_result": "pass"
+  }
+]

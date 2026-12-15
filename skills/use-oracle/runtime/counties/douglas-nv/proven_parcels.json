@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "102210001049",
+    "property_type": "120: Vacant - Single Family Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "102215001125",
+    "property_type": "400: General Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "122016311027",
+    "property_type": "300: Duplex",
+    "prepare_result": "pass"
+  }
+]

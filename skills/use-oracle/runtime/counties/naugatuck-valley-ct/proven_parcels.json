@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01220-10",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01220-10090",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01220-18000",
+    "property_type": "Vacant Land",
+    "prepare_result": "pass"
+  }
+]

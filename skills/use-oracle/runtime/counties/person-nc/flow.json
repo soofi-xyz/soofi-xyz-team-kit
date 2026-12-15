@@ -1,0 +1,18 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "POST",
+        "url": "https://www.bttaxpayerportal.com/ITSPublicPR/BasicSearch/ViewParcel",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": {
+          "parcelNumber": "{{=it.request_identifier}}",
+          "taxYear": "2026"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "1113237",
+    "property_type": "SINGLE FAMILY RES",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1201693",
+    "property_type": "FARM DEFERRED (agricultural)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "1203438",
+    "property_type": "COMMERCIAL",
+    "prepare_result": "pass"
+  }
+]

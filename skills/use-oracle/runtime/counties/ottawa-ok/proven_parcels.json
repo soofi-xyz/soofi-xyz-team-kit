@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "580017692",
+    "property_type": "Property Class UR (urban residential, Single Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "580012503",
+    "property_type": "Property Class UC (urban commercial, improved lot)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "580007091",
+    "property_type": "Property Class RR (rural residential, Single Family Residence)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "580000012",
+    "property_type": "Property Class RR (rural residential vacant land, 8.24 acres, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "580000071",
+    "property_type": "Property Class RA (agricultural land, Agland Inventory, 40 acres)",
+    "prepare_result": "pass"
+  }
+]

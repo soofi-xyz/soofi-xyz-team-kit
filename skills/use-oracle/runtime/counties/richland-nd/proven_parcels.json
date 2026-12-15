@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "42-0001-01087.000",
+    "property_type": "iTax list type RE; residential village lot (Barney village, W90' lots 1-2 blk 2)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "41-0001-00824.000",
+    "property_type": "iTax list type RE; commercial (Cenex Harvest States Coop, Mooreton OT lots)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "17-0000-03359.001",
+    "property_type": "iTax list type RE; agricultural (S1/2 NE1/4 + gov't lots, 3-132-48)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "50-3801-15687.060",
+    "property_type": "iTax list type RE; residential (Wahpeton North Meadows, homestead credit)",
+    "prepare_result": "pass"
+  }
+]

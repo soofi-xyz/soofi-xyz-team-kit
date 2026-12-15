@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "MS410001000202600",
+    "property_type": "land, no improvements (tax roll prints no class; inferred from no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS410018891202600",
+    "property_type": "commercial (tax roll prints no class; inferred from owner Wal-Mart, improvements 8.5M)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS410000752202600",
+    "property_type": "farm/vacant land (tax roll prints no class; inferred from owner Waldrip Farms LLC, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "MS410035415202600",
+    "property_type": "improved residential (tax roll prints no class; inferred from individual owner, street address, improvements 295,890)",
+    "prepare_result": "pass"
+  }
+]

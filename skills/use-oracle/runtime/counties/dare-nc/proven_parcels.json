@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "025694000",
+    "property_type": "VACANT LAND (PRIVATE)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "015772001",
+    "property_type": "RESIDENTIAL (TRADITIONAL)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "025709040",
+    "property_type": "COMMERCIAL CONDOMINIUM (OFFICE CONDOMINIUM)",
+    "prepare_result": "pass"
+  }
+]

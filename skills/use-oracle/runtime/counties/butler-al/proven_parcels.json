@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "10 23 07 25 3 003 020.000",
+    "property_type": "residential - 111 single family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10 08 01 11 0 002 079.000",
+    "property_type": "commercial - 611 bank (Greenville Commercial nbhd)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "10 08 06 14 4 001 023.000",
+    "property_type": "multi-family - 112 duplex",
+    "prepare_result": "pass"
+  }
+]

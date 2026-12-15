@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "80131000",
+    "property_type": "residential (Harvey city lot, 815 Adams Ave)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "80949000",
+    "property_type": "commercial (924 Business 52, LLC owner, taxable 5% of true value)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24003001",
+    "property_type": "agricultural (80.00 agricultural acres)",
+    "prepare_result": "pass"
+  }
+]

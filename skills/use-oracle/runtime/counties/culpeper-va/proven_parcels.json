@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "100",
+    "property_type": "200V SFD - Suburban - Vac (Vacant Land)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "9753",
+    "property_type": "400C Comm - Indl (Convenience Store)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "5703",
+    "property_type": "100R SFD - Urban Res (Ranch)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "35010RB1000200000000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "35100W91002900000000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "35100W53009300010000",
+    "property_type": "C-Commercial / 332 - Auto Service Garage",
+    "prepare_result": "pass"
+  }
+]

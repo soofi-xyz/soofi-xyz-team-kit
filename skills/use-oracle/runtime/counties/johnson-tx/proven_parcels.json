@@ -1,0 +1,27 @@
+[
+  {
+    "parcel_id": "126.3490.01840",
+    "property_type": "F1 Real, Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "126.2902.00100",
+    "property_type": "F1 Real, Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "126.0124.20760",
+    "property_type": "B1 Multi-family/Apts",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "126.1024.00900",
+    "property_type": "D1 Real, Acreage, Ranch Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "126.2603.02120",
+    "property_type": "A1 Real, Residential, Single Family",
+    "prepare_result": "pass"
+  }
+]

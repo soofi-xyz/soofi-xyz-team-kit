@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://owenin.wthgis.com/tgis/search.aspx",
+        "multiValueQueryString": {
+          "S": [
+            "{{=it.request_identifier}}"
+          ],
+          "M": [
+            "39"
+          ],
+          "U": [
+            "0"
+          ],
+          "redir": [
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "001001",
+    "property_type": "1410 MOBILE HOMES (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "018321",
+    "property_type": "5360 DISCOUNT DEPARTMENT STORE (commercial)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "021306",
+    "property_type": "9110 VACANT LAND",
+    "prepare_result": "pass"
+  }
+]

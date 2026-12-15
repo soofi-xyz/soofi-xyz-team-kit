@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0-011 -01-001.00",
+    "property_type": "Class II vacant timber/land (no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0-011 -02-007.00",
+    "property_type": "Class I homestead residential (improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0-029 -32-001.00",
+    "property_type": "Class II improved non-homestead (commercial farm, Prestage Farms)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0-011 -01-002.00",
+    "property_type": "Class II cultivated agricultural land",
+    "prepare_result": "pass"
+  }
+]

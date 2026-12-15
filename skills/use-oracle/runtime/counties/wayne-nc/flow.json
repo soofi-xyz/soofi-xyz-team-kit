@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelView",
+      "request": {
+        "method": "GET",
+        "url": "https://realestate.waynegov.com/ITSNet/View.aspx",
+        "multiValueQueryString": {
+          "prid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01430-CT-003-04-A-1",
+    "property_type": "Vacant Land (State_Use 500)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01430-CT-003-56-L-152",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01430-CT-003-35-E-10",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  }
+]

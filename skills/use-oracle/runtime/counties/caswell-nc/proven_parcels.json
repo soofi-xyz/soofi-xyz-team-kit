@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "990600733632",
+    "property_type": "vacant land (no improvement value, 410 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "994800865377",
+    "property_type": "use 01 residential (improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "808100259523",
+    "property_type": "use 20 church/exempt (improved)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "24-17-01-300-001.000-021",
+    "property_type": "Property Class 600 - Exempt",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24-08-14-100-001.000-003",
+    "property_type": "Property Class 511 - Res",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "24-02-36-274-008.001-012",
+    "property_type": "Property Class 499 - Other Commercial Structures (Commercial)",
+    "prepare_result": "pass"
+  }
+]

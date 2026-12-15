@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "27-01.0-01.0-00-000-064.000",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "25-05.0-22.0-00-000-007.000",
+    "property_type": "Commercial",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27-06.0-14.0-00-000-001.000",
+    "property_type": "Ag Land",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "27-01.0-11.0-00-000-024.000",
+    "property_type": "Exempt",
+    "prepare_result": "pass"
+  }
+]

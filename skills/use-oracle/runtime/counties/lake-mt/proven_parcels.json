@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "15286818101240000",
+    "property_type": "Vacant Land (MT cadastral PropType)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15253401101020000",
+    "property_type": "Improved Property",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "15264335101020000",
+    "property_type": "Industrial Property",
+    "prepare_result": "pass"
+  }
+]

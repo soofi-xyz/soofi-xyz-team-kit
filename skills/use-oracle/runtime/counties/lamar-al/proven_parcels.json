@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "40 20 08 34 0 000 012.000",
+    "property_type": "Vacant land (original sample; Building Total $0)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40 05 09 29 4 001 060.000",
+    "property_type": "Commercial - Bldg 0530 RETAIL STORE",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40 01 04 19 0 000 005.000",
+    "property_type": "Residential - Bldg 0111 SINGLE FAMILY",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "40 04 05 21 0 000 009.000",
+    "property_type": "Agricultural current use - 40.5 AC, land schedules A2 (crop)/C2 (timber), CU value, no building",
+    "prepare_result": "pass"
+  }
+]

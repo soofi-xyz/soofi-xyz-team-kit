@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "100000102",
+    "property_type": "General Retail (C1 zoning; commercial condo neighborhood)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "196000230",
+    "property_type": "Hotel/Motel",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "300020201",
+    "property_type": "Multi Family 11+ Units/Acre",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "315000121",
+    "property_type": "Commercial Parking",
+    "prepare_result": "pass"
+  }
+]

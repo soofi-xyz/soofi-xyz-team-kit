@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "455100827778000",
+    "property_type": "V (vacant flag) residential parcel",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "459217120087000",
+    "property_type": "I improved residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "459217118388000",
+    "property_type": "I improved commercial (petroleum company)",
+    "prepare_result": "pass"
+  }
+]

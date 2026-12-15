@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R0026860",
+    "property_type": "residential (Altura Subdivision lot, 0.21 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0062667",
+    "property_type": "commercial (bank, 605 E Broadway Blvd)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0053597",
+    "property_type": "agricultural (6,545 ac ranch)",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "0001001",
+    "property_type": "vacant land (tax roll prints no class; inferred from no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0019891",
+    "property_type": "commercial (tax roll prints no class; inferred from owner Dolgencorp, improvements 894,730)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0021656",
+    "property_type": "vacant land (tax roll prints no class; inferred from no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "0002541",
+    "property_type": "improved residential (tax roll prints no class; inferred from individual owner, street address, improvements 118,240)",
+    "prepare_result": "pass"
+  }
+]

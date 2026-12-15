@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "parcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/vc7xOt4XSFR9wSzw/arcgis/rest/services/Wilkinson_Service/FeatureServer/12/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

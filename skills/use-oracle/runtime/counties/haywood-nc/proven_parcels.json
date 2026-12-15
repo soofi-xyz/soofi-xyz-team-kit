@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "8665-87-2458",
+    "property_type": "Vacant land (no Bldg_Use/Occupancy, Bldg_Value 0, 0.675 ac)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "7694-55-4280",
+    "property_type": "Commercial Use / WAREHOUSE (Occupancy_Desc / Bldg_Use_Desc)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8731-07-3024",
+    "property_type": "Single-Family / DWELLING (Occupancy_Desc / Bldg_Use_Desc)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "8711-21-7854",
+    "property_type": "Present-use deferred land (Defer_Value 26580, 8.55 ac, no building; agricultural/forestry deferral)",
+    "prepare_result": "pass"
+  }
+]

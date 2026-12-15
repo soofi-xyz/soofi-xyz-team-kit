@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://maps.co.lincoln.wi.us/arcgis/rest/services/WebMerc_ParBase_Js/MapServer/7/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

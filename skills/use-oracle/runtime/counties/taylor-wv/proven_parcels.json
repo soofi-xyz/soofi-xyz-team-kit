@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "46040001000700270000",
+    "property_type": "R-Residential / 101 - Residential 1 Family",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "46040001000700290000",
+    "property_type": "R-Residential / 100 - Residential Vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "46010002004700000000",
+    "property_type": "C-Commercial / 323 - Food Stand",
+    "prepare_result": "pass"
+  }
+]

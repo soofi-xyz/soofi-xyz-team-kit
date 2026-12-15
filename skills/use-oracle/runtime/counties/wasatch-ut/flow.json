@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "WebMapParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://maps.wasatch.utah.gov/arcgis/rest/services/MapLayers/Web_Map_Parcels/MapServer/20/query",
+        "multiValueQueryString": {
+          "where": [
+            "TaxSerial='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}
