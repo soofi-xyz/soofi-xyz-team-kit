@@ -50,6 +50,7 @@ import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
 import { browserViewFetcher } from "../src/mortgage/browserview.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
+import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
 import { hillsboroughFetcher } from "../src/mortgage/hillsborough.mjs";
@@ -1041,6 +1042,17 @@ async function runMortgageWindowHarvestCommand(argv) {
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    i2: () =>
+      i2Fetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        // I2 needs the "Mozilla/5.0 (compatible; ...)" crawler form; a plain name is ignored here.
+        userAgent:
+          typeof flags["user-agent"] === "string" && flags["user-agent"].startsWith("Mozilla/5.0 (compatible;")
+            ? flags["user-agent"]
+            : undefined,
       }),
     browserview: () =>
       browserViewFetcher({

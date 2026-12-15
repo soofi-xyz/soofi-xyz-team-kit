@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -402,7 +402,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     extraMortgageDocTypeCodes: Object.freeze([]),
     // Cloudflare answers 403 to programs: read the ids from the doc-type form in the
     // operator's Chrome, then run with --cdp. Empty ids make the fetcher refuse to run.
-    acclaimDocTypeIds: Object.freeze([]),
+    // Read 2026-12-15 from the operator Chrome: DOT - DEED OF TRUST 55, DOT S - SECURE DEED OF TRUST 306,
+    // MTG - MORTGAGE 82. Assignments, modifications, releases, riders and trustee notices are not harvested.
+    acclaimDocTypeIds: Object.freeze(["55", "306", "82"]),
     defaultWindow: "day",
     notes:
       "Pinal County Recorder on Acclaim behind Cloudflare. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Disclaimer approved in Richard's handoff.",
@@ -419,7 +421,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     extraMortgageDocTypeCodes: Object.freeze([]),
     // Akamai answers 403 to programs: read the ids (and confirm the base path) in the
     // operator's Chrome, then run with --cdp. Empty ids make the fetcher refuse to run.
-    acclaimDocTypeIds: Object.freeze([]),
+    // Read 2026-12-15 from the operator Chrome: DEED OF TRUST (007) 519, DEED OF TRUST WITH ASSIGNMENT OF
+    // RENTS (002) 989, MORTGAGE (014) 526. Assignments, modifications, trust agreements and trustee notices are not harvested.
+    acclaimDocTypeIds: Object.freeze(["519", "989", "526"]),
     defaultWindow: "day",
     notes:
       "San Diego Assessor/Recorder/County Clerk on Acclaim behind Akamai. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Disclaimer approved in Richard's handoff.",
@@ -780,6 +784,193 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Tyler EagleWeb. Site's own Public Login button (no account); plain no-warranty disclaimer (no indemnity); robots.txt allows; no CAPTCHA.",
+  }),
+  "kent-de": Object.freeze({
+    county: "kent-de",
+    state: "DE",
+    vendor: "i2",
+    baseUrl: "https://i2g.uslandrecords.com/DE/Kent2/D/Default.aspx",
+    host: "i2g.uslandrecords.com",
+    requestIdentifierPrefix: "kent-de-rec",
+    timeZone: "America/New_York",
+    // Values from the page's own Document Type list (2026-12-15): MORTGAGE 17757. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["17757"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "wyoming-ny": Object.freeze({
+    county: "wyoming-ny",
+    state: "NY",
+    vendor: "i2",
+    baseUrl: "https://i2n.uslandrecords.com/NY/Wyoming/D/Default.aspx",
+    host: "i2n.uslandrecords.com",
+    requestIdentifierPrefix: "wyoming-ny-rec",
+    timeZone: "America/New_York",
+    // Values from the page's own Document Type list (2026-12-15): MORTGAGE 200. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["200"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "seneca-ny": Object.freeze({
+    county: "seneca-ny",
+    state: "NY",
+    vendor: "i2",
+    baseUrl: "https://i2o.uslandrecords.com/NY/Seneca/D/Default.aspx",
+    host: "i2o.uslandrecords.com",
+    requestIdentifierPrefix: "seneca-ny-rec",
+    timeZone: "America/New_York",
+    // Values from the page's own Document Type list (2026-12-15): MORTGAGE 12. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["12"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "angelina-tx": Object.freeze({
+    county: "angelina-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Angelina/D/Default.aspx",
+    host: "i2i.uslandrecords.com",
+    requestIdentifierPrefix: "angelina-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 474, MORTGAGE 641, TRUST DEED 919. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["474", "919"]),
+    extraMortgageDocTypeCodes: Object.freeze(["641"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "gloucester-nj": Object.freeze({
+    county: "gloucester-nj",
+    state: "NJ",
+    vendor: "i2",
+    baseUrl: "https://i2e.uslandrecords.com/NJ/Gloucester/D/Default.aspx",
+    host: "i2e.uslandrecords.com",
+    requestIdentifierPrefix: "gloucester-nj-rec",
+    timeZone: "America/New_York",
+    // Values from the page's own Document Type list (2026-12-15): MORTGAGE 39. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["39"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "bandera-tx": Object.freeze({
+    county: "bandera-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Bandera/D/Default.aspx",
+    host: "i2i.uslandrecords.com",
+    requestIdentifierPrefix: "bandera-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 443, MORTGAGE 662. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["443"]),
+    extraMortgageDocTypeCodes: Object.freeze(["662"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "san-jacinto-tx": Object.freeze({
+    county: "san-jacinto-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2j.uslandrecords.com/TX/SanJacinto/D/Default.aspx",
+    host: "i2j.uslandrecords.com",
+    requestIdentifierPrefix: "san-jacinto-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 18, MORTGAGE 155. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["18"]),
+    extraMortgageDocTypeCodes: Object.freeze(["155"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "cherokee-tx": Object.freeze({
+    county: "cherokee-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Cherokee/D/Default.aspx",
+    host: "i2i.uslandrecords.com",
+    requestIdentifierPrefix: "cherokee-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 434, MORTGAGE 601, TRUST DEED 869. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["434", "869"]),
+    extraMortgageDocTypeCodes: Object.freeze(["601"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "cooke-tx": Object.freeze({
+    county: "cooke-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Cooke/D/Default.aspx",
+    host: "i2i.uslandrecords.com",
+    requestIdentifierPrefix: "cooke-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 10, MORTGAGE 221, TRUST DEED 252. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["10", "252"]),
+    extraMortgageDocTypeCodes: Object.freeze(["221"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "wilbarger-tx": Object.freeze({
+    county: "wilbarger-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2j.uslandrecords.com/TX/Wilbarger/D/default.aspx",
+    host: "i2j.uslandrecords.com",
+    requestIdentifierPrefix: "wilbarger-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 514, MORTGAGE 273, TRUST DEED 43. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["514", "43"]),
+    extraMortgageDocTypeCodes: Object.freeze(["273"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
+  }),
+  "hutchinson-tx": Object.freeze({
+    county: "hutchinson-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Hutchinson/D/Default.aspx",
+    host: "i2i.uslandrecords.com",
+    requestIdentifierPrefix: "hutchinson-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 547, MORTGAGE 819, TRUST DEED 1203. Assignments, releases,
+    // amendments, corrections, certified copies, chattel, collateral and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["547", "1203"]),
+    extraMortgageDocTypeCodes: Object.freeze(["819"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
   }),
 });
 

@@ -396,7 +396,8 @@ export function acclaimDocTypeFetcher(options) {
   if (!options.docTypeIds?.length) throw new Error(`${options.profile.county}: acclaimDocTypeIds not read yet`);
   return async (from, to) => {
     if (!accepted) {
-      await call("/search/Disclaimer?st=/search/SearchTypeDocType", "disclaimer=true");
+      // Return to the search page under the app's own path (Pinal serves Acclaim at /AcclaimWeb, Duval at /).
+      await call(`/search/Disclaimer?st=${new URL(baseUrl).pathname.replace(/\/+$/, "")}/search/SearchTypeDocType`, "disclaimer=true");
       accepted = true;
     }
     const search = await call(
