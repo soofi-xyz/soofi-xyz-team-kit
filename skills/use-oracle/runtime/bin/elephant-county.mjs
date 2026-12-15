@@ -56,6 +56,7 @@ import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { duProcessFetcher } from "../src/mortgage/duprocess.mjs";
 import { helionFetcher } from "../src/mortgage/helion.mjs";
 import { bisLookupFetcher } from "../src/mortgage/bis-lookup.mjs";
+import { computerArtsFetcher } from "../src/mortgage/computer-arts.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1067,6 +1068,14 @@ async function runMortgageWindowHarvestCommand(argv) {
       bisLookupFetcher({
         baseUrl: profile.baseUrl,
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    "computer-arts": () =>
+      computerArtsFetcher({
+        baseUrl: profile.baseUrl,
+        group: profile.computerArtsGroup ?? "MORTGAGES",
+        keepDocTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),

@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -30,6 +30,7 @@
  *   humanCheck?: boolean,
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
  *   helionSubtypes?: ReadonlyArray<readonly [string, string]>,
+ *   computerArtsGroup?: string,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -126,6 +127,30 @@ function bisLookup(county, baseUrl, codes) {
     verifiedAt: "2026-12-15",
     notes:
       "BIS The Lookup register of deeds, no login. Plain as-is disclaimer (Accept, approved). robots.txt has no rules, no CAPTCHA. Instrument Types search by recording date; one row per document and party, rows match the site's own Record Count (cap 2000). Assignments, releases, modifications, re-recordings and trustee papers are not harvested.",
+  });
+}
+
+/**
+ * @param {string} county - County key (state suffix).
+ * @param {string} baseUrl - Computer Arts "Recorded Documents" app root.
+ * @param {string[]} types - The list's own document-type names of new loans.
+ * @returns {MortgageProfile} Computer Arts profile.
+ */
+function computerArts(county, baseUrl, types) {
+  return Object.freeze({
+    county,
+    state: county.slice(-2).toUpperCase(),
+    vendor: "computer-arts",
+    baseUrl,
+    host: new URL(baseUrl).host,
+    requestIdentifierPrefix: `${county}-rec`,
+    mortgageDocTypeCodes: Object.freeze(types),
+    computerArtsGroup: "MORTGAGES",
+    defaultWindow: "day",
+    timeZone: "America/Boise",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Computer Arts Recorded Documents, no login, no disclaimer, robots.txt 404, no CAPTCHA. One search of the MORTGAGES group by recording date lists every match (no total shown; silent cap 1000, so windows at 1000 split). Parties from each instrument's detail page. Reconveyances, substitutions, assignments, modifications, fixture filings and notices are not harvested.",
   });
 }
 
@@ -2178,6 +2203,11 @@ export const MORTGAGE_PROFILES = Object.freeze({
   "mcdowell-nc": bisLookup("mcdowell-nc", "https://search.mcdowelldeeds.com", ["D/T", "D/T & ASGMT", "MORTG", "MTG", "MTG/D", "S/D/T"]),
   "transylvania-nc": bisLookup("transylvania-nc", "https://search.transylvaniadeeds.com", ["D/T", "MORTG", "MG", "MORTGAGE", "MTG", "MTG/D", "S/D/T"]),
   "yancey-nc": bisLookup("yancey-nc", "https://search.yanceydeeds.com", ["DT", "MG"]),
+  "payette-id": computerArts("payette-id", "https://documentsearch.payettecounty.org:444/Recording_New", [
+    "DEED OF TRUST - MTGS",
+    "MORTGAGE - MTGS",
+  ]),
+  "washington-id": computerArts("washington-id", "https://recording.washingtoncountyid.gov", ["MORTGAGE"]),
 });
 
 /**
