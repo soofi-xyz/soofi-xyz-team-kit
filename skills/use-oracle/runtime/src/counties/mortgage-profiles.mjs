@@ -236,6 +236,139 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Pend Oreille County Auditor on AcclaimWeb under /AcclaimWeb. Disclaimer per session (operator-approved). Answers plain HTTP; no reCAPTCHA on the doc-type search page (2026-12-15).",
   }),
+  "eagle-co": Object.freeze({
+    county: "eagle-co",
+    state: "CO",
+    vendor: "acclaim",
+    baseUrl: "https://acclaim.eaglecounty.us/AcclaimWeb",
+    host: "acclaim.eaglecounty.us",
+    requestIdentifierPrefix: "eagle-co-or",
+    timeZone: "America/Denver",
+    mortgageDocTypeCodes: Object.freeze(["159"]),
+    extraMortgageDocTypeCodes: Object.freeze(["236"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): DEED OF TRUST 68 (code 159), MORTGAGE 88 (code 236). Left out until decided: DEED OF TRUST/INTERVAL (150, timeshare).
+    acclaimDocTypeIds: Object.freeze([68, 88]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "17740101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Eagle County Clerk and Recorder on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "grand-co": Object.freeze({
+    county: "grand-co",
+    state: "CO",
+    vendor: "acclaim",
+    baseUrl: "https://recording.co.grand.co.us/acclaimweb",
+    host: "recording.co.grand.co.us",
+    requestIdentifierPrefix: "grand-co-or",
+    timeZone: "America/Denver",
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["T", "MOR", "REM"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): DT 327, T 588 (both DEED OF TRUST), MOR 422, REM 521. Left out: chattel mortgages (CHATMTG 210, CM 215), RATDT 505.
+    acclaimDocTypeIds: Object.freeze([327, 588, 422, 521]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "19600101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Grand County Clerk and Recorder on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "santa-rosa-fl": Object.freeze({
+    county: "santa-rosa-fl",
+    state: "FL",
+    vendor: "acclaim",
+    baseUrl: "https://acclaim.srccol.com/AcclaimWeb",
+    host: "acclaim.srccol.com",
+    requestIdentifierPrefix: "santa-rosa-fl-or",
+    timeZone: "America/Chicago",
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG2", "MTG3", "MTG4"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): MTG 101, MTG2 102 (no intangible), MTG3 103 (no doc and no intangible), MTG4 135 (no doc).
+    acclaimDocTypeIds: Object.freeze([101, 102, 103, 135]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "19820101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Santa Rosa County Clerk on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "horry-sc": Object.freeze({
+    county: "horry-sc",
+    state: "SC",
+    vendor: "acclaim",
+    baseUrl: "https://acclaimweb.horrycounty.org/acclaimweb",
+    host: "acclaimweb.horrycounty.org",
+    requestIdentifierPrefix: "horry-sc-or",
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze(["002"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): MORTGAGE 199 (code 002). Left out until decided: mortgage book, bond and misc types (005, 025, 089, 091, 118, 502).
+    acclaimDocTypeIds: Object.freeze([199]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "19840101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Horry County Register of Deeds on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "pickens-sc": Object.freeze({
+    county: "pickens-sc",
+    state: "SC",
+    vendor: "acclaim",
+    baseUrl: "https://www.pickensscrod.us/AcclaimWeb",
+    host: "www.pickensscrod.us",
+    requestIdentifierPrefix: "pickens-sc-or",
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG NO FEE"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): MTG 241, MTG NO FEE 242. Affidavits, agreements and other M/ types are not new loans.
+    acclaimDocTypeIds: Object.freeze([241, 242]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "18280101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Pickens County Register of Deeds on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "chelan-wa": Object.freeze({
+    county: "chelan-wa",
+    state: "WA",
+    vendor: "acclaim",
+    baseUrl: "https://acclaim.co.chelan.wa.us/acclaimweb",
+    host: "acclaim.co.chelan.wa.us",
+    requestIdentifierPrefix: "chelan-wa-or",
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): DT 101, MTG 119.
+    acclaimDocTypeIds: Object.freeze([101, 119]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "18800101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Chelan County Auditor on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "douglas-wa": Object.freeze({
+    county: "douglas-wa",
+    state: "WA",
+    vendor: "acclaim",
+    baseUrl: "https://edocs.douglascountywa.gov/AcclaimWeb",
+    host: "edocs.douglascountywa.gov",
+    requestIdentifierPrefix: "douglas-wa-or",
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): DT 112, MTG 159. REDT (reinstatement) not harvested.
+    acclaimDocTypeIds: Object.freeze([112, 159]),
+    defaultWindow: "day",
+    // Form default From Record Date; not a written coverage statement.
+    earliest: "19690117",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Douglas County Auditor on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
 });
 
 /**
