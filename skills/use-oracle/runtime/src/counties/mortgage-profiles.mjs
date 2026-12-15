@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -2066,6 +2066,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     codes: ["126"],
     extra: ["678", "679", "716"],
     note: "MTG 126, MTGNOI 678, MTGTEX 679, MTGA 716 (mortgage with affidavit).",
+  }),
+  // eDocTec Document Type ids read from the site's own list on 2026-12-15. The whole day is read and
+  // the deed-of-trust types are kept by name; assignments, releases, corrections and modifications are not.
+  "comanche-tx": Object.freeze({
+    county: "comanche-tx",
+    state: "TX",
+    vendor: "edoctec",
+    baseUrl: "https://www.edoctecinc.com/ComanchePublicRecords",
+    host: "www.edoctecinc.com",
+    requestIdentifierPrefix: "comanche-tx-rec",
+    timeZone: "America/Chicago",
+    mortgageDocTypeCodes: Object.freeze(["155"]),
+    extraMortgageDocTypeCodes: Object.freeze(["62", "82", "132", "134", "136", "213", "175", "310", "323", "181", "177", "314", "283", "105"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "eDocTec Public Records for the Comanche County Clerk. Index search is free with no account (login only buys copies); disclaimer only; robots.txt 404; no CAPTCHA. DEED OF TRUST 155, HOME EQUITY DEED/TRUST 62, CONSTRUCTION DEED TRUST 82, CONSUMER (HOME EQUITY) DEED OF TRUST 132/134, D/T with security agreement or UCC 136/213/175, MASTER FORM D/T 310/323, HOMESTEAD LIEN CONTRACT & D/T 181, CONTRACT FOR IMPROVEMENTS WITH D/T 177, MECHANICS LIEN WITH D/T 314, D/T & ASSIGNMENT OF MECH LIEN 283, ASSUMPTION D/T 105.",
   }),
   "muskegon-mi": Object.freeze({
     county: "muskegon-mi",

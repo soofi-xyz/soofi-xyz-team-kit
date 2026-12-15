@@ -54,6 +54,7 @@ import { pascoFetcher } from "../src/mortgage/pasco.mjs";
 import { clearviewFetcher, clearviewPageGet } from "../src/mortgage/clearview.mjs";
 import { acrisFetcher } from "../src/mortgage/acris.mjs";
 import { landmarkWebFetcher } from "../src/mortgage/landmarkweb.mjs";
+import { edoctecFetcher } from "../src/mortgage/edoctec.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
@@ -1068,6 +1069,12 @@ async function runMortgageWindowHarvestCommand(argv) {
       }),
     landmarkweb: () =>
       landmarkWebFetcher({
+        baseUrl: profile.baseUrl,
+        docTypeIds: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+      }),
+    edoctec: () =>
+      edoctecFetcher({
         baseUrl: profile.baseUrl,
         docTypeIds: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
