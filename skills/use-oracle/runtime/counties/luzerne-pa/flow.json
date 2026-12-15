@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "key": "TaxParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer/1/query",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "where": [
+            "PIN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

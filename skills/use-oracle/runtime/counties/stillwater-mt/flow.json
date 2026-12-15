@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "OwnerParcel",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/qnjIrwR8z5Izc0ij/arcgis/rest/services/Cadastral_Application_Support/FeatureServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCELID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}
