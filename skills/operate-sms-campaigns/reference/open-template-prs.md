@@ -1,10 +1,10 @@
-# Open template PRs (blocking gate)
+# Open template PRs (body gate)
 
 Repository: `Spring-Oaks-Capital-LLC/templates-inventory`.
 
 Only the template **body** file counts: `sms/<name>.json` (or the MMS
 equivalent body path). Ignore `.query.json` and every other path. An open PR
-that only touches companion queries does **not** block the campaign.
+that only touches companion queries does **not** affect this gate.
 
 ## Resolve the body path
 
@@ -16,7 +16,7 @@ From the operator's template ID or name, resolve the Git-backed body path on
 
 ```bash
 gh pr list --repo Spring-Oaks-Capital-LLC/templates-inventory --state open \
-  --json number,title,url,body,files
+  --json number,title,url,body,files,isDraft
 ```
 
 Keep a PR only when `files` includes the exact body path. Drop PRs that only
@@ -24,25 +24,42 @@ change `.query.json` or other files.
 
 Parse each kept PR body for `Asana task: <id>` (digits only).
 
-## With Asana access
+Split kept PRs by `isDraft`:
 
-1. Read the campaign story and its subtasks.
-2. Match open PRs whose `Asana task: <id>` equals the story GID or a subtask
-   GID → **campaign PRs**.
-3. Any other open PR that still changes the same body path → **foreign PRs**
-   for the same template.
-4. If either set is nonempty, **stop**. Name every PR number and URL, label
-   each as campaign or foreign, and require merge or close before continuing.
-   The operator cannot override this stop.
+- **Blocking:** `isDraft` is false → non-draft open PRs that change the body.
+- **Warning:** `isDraft` is true → draft open PRs that change the body.
 
-## Without Asana access
+## Label campaign vs foreign (Asana optional)
 
-1. Keep every open PR that changes the body path.
-2. If any remain, **stop**. Show each PR number, URL, and its `Asana task`
-   id (or say the body had none). Ask the operator to merge or close them
-   before continuing. No override.
+The draft vs non-draft rule is the same with or without Asana. Asana is used
+only to label a PR as **campaign** or **foreign**:
+
+1. With Asana access: read the campaign story and its subtasks. Match PRs
+   whose `Asana task: <id>` equals the story GID or a subtask GID →
+   **campaign**. Any other kept PR for the same body path → **foreign**.
+2. Without Asana access: do not invent campaign/foreign labels; show each
+   PR's `Asana task` id from the body (or say the body had none).
+
+## Non-draft open PRs block
+
+If any **blocking** (non-draft) PR remains:
+
+1. **Stop.** Do not continue to source membership / Filter.
+2. Show every blocking PR: number, URL, and Asana task id (or none).
+3. With Asana, also label each as campaign or foreign.
+4. Require merge, close, or convert to draft before continuing.
+5. The operator cannot override this stop.
+
+## Draft open PRs warn only
+
+If any **warning** (draft) PR remains and there are no blocking PRs:
+
+1. **Do not stop.** Continue the campaign.
+2. Show every draft PR to the operator: number, URL, and Asana task id (or
+   none). With Asana, also label campaign or foreign.
+3. Include the same draft PR list in the final report.
 
 ## Passing case
 
-When no open PR changes the body path, say the open-PR check passed and
-continue to source membership / Filter.
+When no open PR (draft or not) changes the body path, say the open-PR check
+passed and continue to source membership / Filter.

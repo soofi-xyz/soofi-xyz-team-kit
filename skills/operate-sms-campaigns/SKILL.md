@@ -23,14 +23,16 @@ Use the AWS profile selected by the operator. Set it explicitly on every
 command, use `us-east-2`, and stop unless STS returns account
 `014948052063`. Never hardcode a developer profile name.
 
-## Block on open template PRs first
+## Open template PRs first
 
-Before source membership and Filter, stop on any open PR in
-`Spring-Oaks-Capital-LLC/templates-inventory` that changes this campaign's
+Before source membership and Filter, check open PRs in
+`Spring-Oaks-Capital-LLC/templates-inventory` that change this campaign's
 template **body** (`sms/<name>.json`); ignore `.query.json` and other paths.
-With Asana, match `Asana task: <id>` to story/subtasks and label campaign vs
-foreign same-template PRs; without Asana, list those PRs and Asana task ids.
-No override — merge or close first. See [reference/open-template-prs.md](reference/open-template-prs.md).
+Non-draft open body PRs **stop** the campaign (no override — merge, close, or
+convert to draft first). Draft open body PRs **warn** only: show number, URL,
+and Asana task id, continue, and list them in the final report. Asana is used
+only to label campaign vs foreign; the draft/non-draft rule is the same either
+way. See [reference/open-template-prs.md](reference/open-template-prs.md).
 
 ## Choose exactly one Filter contract
 
@@ -496,5 +498,6 @@ exclusions including person-bankruptcy (same debt, same bundle, same SSN
 hash), SLDBCK and worklist 1151 counts, safe phones, ZIP
 exclusions, suppression-list and Quiq removals, operator removals, provider
 debt/phone overlaps, account DNT recount, final debt/phone counts, rule
-contract name/count, execution links, final/audit/reservation URIs, payload,
-and whether SMS was started.
+contract name/count, any draft open template-body PRs (number, URL, Asana
+task id, campaign/foreign when labeled), execution links,
+final/audit/reservation URIs, payload, and whether SMS was started.
