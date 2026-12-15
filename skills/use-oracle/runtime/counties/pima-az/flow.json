@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelAttributes",
+      "request": {
+        "method": "GET",
+        "url": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer/12/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

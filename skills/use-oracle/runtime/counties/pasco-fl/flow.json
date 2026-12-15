@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "ParcelPage",
+      "request": {
+        "method": "GET",
+        "url": "https://search.pascopa.com/parcel.aspx",
+        "headers": {
+          "Accept": "text/html"
+        },
+        "multiValueQueryString": {
+          "parcel": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

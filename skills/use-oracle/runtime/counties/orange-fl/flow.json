@@ -1,0 +1,169 @@
+{
+  "requests": [
+    {
+      "key": "SearchInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/QuickSearch/GetSearchInfoByParcel",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "GeneralInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCGeneralInfo",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropertyValues",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCPropertyValues",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropFeatBldg",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCPropFeatBldg",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropFeatLand",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCPropFeatLand",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropFeatLegal",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCPropFeatLegal",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PropFeatXfob",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCPropFeatXfob",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "Sales",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCSales",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "CertifiedTaxes",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCCertifiedTaxes",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "NonAdValorem",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCNonAdValorem",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "TotalTaxes",
+      "request": {
+        "method": "GET",
+        "url": "https://ocpa-mainsite-afd-standard.azurefd.net/api/PRC/GetPRCTotalTaxes",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multiValueQueryString": {
+          "pid": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}
