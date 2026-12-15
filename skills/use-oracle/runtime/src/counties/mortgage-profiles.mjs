@@ -1948,6 +1948,40 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Tyler EagleWeb (county-hosted). Site's own Enter / public login (no account); plain disclaimer; no robots.txt; no CAPTCHA.",
   }),
+  "lewis-wa": Object.freeze({
+    county: "lewis-wa",
+    state: "WA",
+    vendor: "eagleweb",
+    baseUrl: "https://quickdocs.lewiscountywa.gov/recorder",
+    host: "quickdocs.lewiscountywa.gov",
+    requestIdentifierPrefix: "lewis-wa-rec",
+    timeZone: "America/Los_Angeles",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): DEED OF TRUST DT, MORTGAGE MTG. Assignments, modifications,
+    // trustee notices and substitutions are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Lewis County Auditor on Tyler EagleWeb. Site's own Public Login (no account); no-warranty/indemnity disclaimer (approved); robots.txt 404; no CAPTCHA.",
+  }),
+  "mendocino-ca": Object.freeze({
+    county: "mendocino-ca",
+    state: "CA",
+    vendor: "eagleweb",
+    baseUrl: "https://recorder.mendocinocounty.gov/recorder",
+    host: "recorder.mendocinocounty.gov",
+    requestIdentifierPrefix: "mendocino-ca-rec",
+    timeZone: "America/Los_Angeles",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): Deed Of Trust DT, Construct Deed Of Trust CONDT, Mortgage MTG.
+    // Fictitious (master-form) deeds of trust, assignments, satisfactions and trustee documents are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["CONDT", "MTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Mendocino County Clerk-Recorder on Tyler EagleWeb. Site's own Public Login (no account); no-warranty/indemnity disclaimer (approved); robots.txt 404; no CAPTCHA.",
+  }),
   "copiah-ms": duProcess(
     "copiah-ms",
     "https://chancery.copiahcountyms.gov/DuProcessWebInquiry",
