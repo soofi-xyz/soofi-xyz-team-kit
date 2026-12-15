@@ -208,7 +208,8 @@ export async function tylerHttpSession(options) {
   const page = await (await call(`${base}/user/disclaimer`)).text();
   // Every Tyler page carries an aria helper that names ".g-recaptcha"; only a real widget or the
   // reCAPTCHA/hCaptcha script counts as a human check.
-  if (/class="[^"]*\bg-recaptcha\b|class="[^"]*\bh-captcha\b|src="[^"]*(recaptcha\/api|hcaptcha\.com)/i.test(page)) throw new Error("Tyler: this site has a human check; use --cdp with the operator's Chrome");
+  // AWS WAF answers programs with its own "Human Verification" CAPTCHA page (awswaf.com scripts).
+  if (/class="[^"]*\bg-recaptcha\b|class="[^"]*\bh-captcha\b|src="[^"]*(recaptcha\/api|hcaptcha\.com|awswaf\.com)|<title>\s*Human Verification/i.test(page)) throw new Error("Tyler: this site has a human check; use --cdp with the operator's Chrome");
   const action = /<form[^>]*id="[^"]*disclaimerForm"[^>]*action="([^"]+)"/i.exec(page)?.[1]
     ?? /<form[^>]*action="([^"]+)"[^>]*id="[^"]*disclaimerForm"/i.exec(page)?.[1];
   // With no form tag, the button's $.ajax has no url and posts to the disclaimer page itself.

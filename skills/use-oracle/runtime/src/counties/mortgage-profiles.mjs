@@ -1255,6 +1255,7 @@ export const MORTGAGE_PROFILES = Object.freeze({
     county: "mariposa-ca",
     state: "CA",
     vendor: "tyler-selfservice",
+    humanCheck: true,
     baseUrl: "https://mariposacountyca-web.tylerhost.net/web",
     host: "mariposacountyca-web.tylerhost.net",
     requestIdentifierPrefix: "mariposa-ca-rec",
@@ -1269,7 +1270,7 @@ export const MORTGAGE_PROFILES = Object.freeze({
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
-      "Tyler Self-Service, no human check: plain HTTP accepts the plain disclaimer; robots.txt allows; no terms against automated access.",
+      "Tyler Self-Service. Since 2026-12-15 tylerhost.net answers programs with an AWS WAF Human Verification page, so operator's Chrome only (--cdp); accepts the plain disclaimer; robots.txt allows; no terms against automated access.",
   }),
   "broomfield-co": Object.freeze({
     county: "broomfield-co",

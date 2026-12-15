@@ -102,5 +102,7 @@ describe("Tyler Self-Service", () => {
     expect(seen[2]).toContain("JSESSIONID=abc; disclaimerAccepted=true");
     const captcha = async () => new Response('<div class="g-recaptcha" data-sitekey="k"></div>');
     await expect(tylerHttpSession({ baseUrl: "https://x.test/web", userAgent: "ua", fetchImpl: captcha })).rejects.toThrow(/human check/);
+    const waf = async () => new Response('<title>Human Verification</title><script src="https://a.captcha.awswaf.com/x/captcha.js"></script>');
+    await expect(tylerHttpSession({ baseUrl: "https://x.test/web", userAgent: "ua", fetchImpl: waf })).rejects.toThrow(/human check/);
   });
 });
