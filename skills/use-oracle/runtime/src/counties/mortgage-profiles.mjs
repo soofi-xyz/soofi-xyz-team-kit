@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -989,6 +989,50 @@ export const MORTGAGE_PROFILES = Object.freeze({
     defaultWindow: "day",
     notes:
       "Pinellas Clerk Official Records on Acclaim behind a Cloudflare challenge. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Plain no-warranty disclaimer.",
+  }),
+  "pima-az": Object.freeze({
+    county: "pima-az",
+    state: "AZ",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://pimacountyaz-web.tylerhost.net/web",
+    host: "pimacountyaz-web.tylerhost.net",
+    requestIdentifierPrefix: "pima-az-rec",
+    timeZone: "America/Phoenix",
+    mortgageDocTypeCodes: Object.freeze(["MTG", "TRDD", "DOT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    tylerSearchId: "DOCSEARCH55S8",
+    // Read 2026-12-15 from the site's own document-type list. Assignments, modifications,
+    // releases, trustee notices and trusts are not harvested.
+    tylerDocTypes: Object.freeze([
+      Object.freeze(["MTG", "MORTGAGE"]),
+      Object.freeze(["TRDD", "TRUST DEED"]),
+      Object.freeze(["DOT", "DEED OF TRUST"]),
+    ]),
+    defaultWindow: "day",
+    notes:
+      "Pima County Recorder on Tyler Self-Service. reCAPTCHA before the disclaimer (indemnity wording; Richard approved accepting 2026-12-15): runs only through real-browser-session (--cdp), the operator ticks the box.",
+  }),
+  "san-bernardino-ca": Object.freeze({
+    county: "san-bernardino-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    baseUrl: "https://arcselfservice.sbcounty.gov/web",
+    host: "arcselfservice.sbcounty.gov",
+    requestIdentifierPrefix: "san-bernardino-ca-rec",
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze(["0232", "0005", "0919"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    tylerSearchId: "DOCSEARCH516S3",
+    // Read 2026-12-15 from the site's own document-type list. Assignments, modifications,
+    // releases, trustee notices and trusts are not harvested.
+    tylerDocTypes: Object.freeze([
+      Object.freeze(["0232", "MORTGAGE"]),
+      Object.freeze(["0005", "DEED OF TRUST"]),
+      Object.freeze(["0919", "SUBORDINATED DEED OF TRUST"]),
+    ]),
+    defaultWindow: "day",
+    notes:
+      "San Bernardino County Recorder on Tyler Self-Service. reCAPTCHA before the disclaimer (indemnity wording; Richard approved accepting 2026-12-15): runs only through real-browser-session (--cdp), the operator ticks the box.",
   }),
 });
 

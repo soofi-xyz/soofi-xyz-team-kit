@@ -49,6 +49,7 @@ import {
 import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
 import { browserViewFetcher } from "../src/mortgage/browserview.mjs";
+import { tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
@@ -1070,6 +1071,21 @@ async function runMortgageWindowHarvestCommand(argv) {
     const fetchImpl = pageFetchImpl(chrome.page);
     fetchers.acclaim = () =>
       acclaimDocTypeFetcher({ baseUrl: profile.baseUrl, docTypeIds: profile.acclaimDocTypeIds ?? [], profile, fetchImpl });
+    closeSession = chrome.close;
+  }
+  if (profile.vendor === "tyler-selfservice") {
+    // Pima AZ, San Bernardino CA: reCAPTCHA before the disclaimer. Every request goes from the
+    // operator's own Chrome tab, after the operator ticked the box and accepted (real-browser-session).
+    if (typeof flags.cdp !== "string") throw new Error(`${profile.county} runs only through the operator's Chrome: pass --cdp`);
+    const chrome = await attachOperatorChrome({ cdpUrl: flags.cdp, host: profile.host });
+    fetchers["tyler-selfservice"] = () =>
+      tylerSelfServiceFetcher({
+        baseUrl: profile.baseUrl,
+        searchId: profile.tylerSearchId,
+        docTypes: profile.tylerDocTypes,
+        profile,
+        fetchImpl: pageFetchImpl(chrome.page),
+      });
     closeSession = chrome.close;
   }
   if (profile.vendor === "aumentum-recorder") {
