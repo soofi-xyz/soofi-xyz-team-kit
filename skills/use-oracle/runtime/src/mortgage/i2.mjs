@@ -98,9 +98,9 @@ export function parseI2Results(html) {
   const total = m ? Number(m[1].replace(/,/g, "")) : none ? 0 : null;
   const rows = [];
   const grid = /id="DocList1_GridView_Document"[\s\S]*?<\/table>/i.exec(html)?.[0] ?? "";
-  // Offices label columns differently ("Doc #" / "Doc. #", "Book/Vol/Page" / "Book/Page"); match by meaning.
+  // Offices label columns differently ("Doc #" / "Doc. #" / "Instrument #", "Book/Vol/Page" / "Book/Page"); match by meaning.
   const kind = (label) =>
-    /doc/i.test(label) && /#|num/i.test(label)
+    /doc|instrument|instr\b/i.test(label) && /#|num/i.test(label)
       ? "doc"
       : /date/i.test(label)
         ? "date"
@@ -142,11 +142,11 @@ export function parseI2Detail(html) {
   const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => decode(c[1]));
   const find = (re) => head.findIndex((h) => re.test(h));
   const col = {
-    "Doc #": find(/^doc\.?\s*#/i),
+    "Doc #": find(/^(?:doc\.?|instrument|instr\.?)\s*(?:#|num)/i),
     "# of Pgs.": find(/pgs|pages/i),
     "Book/Page": find(/book/i),
     "Doc. Status": find(/status/i),
-    "Instr. Date": find(/instr/i),
+    "Instr. Date": find(/instr[^#]*date/i),
   };
   const get = (name) => cells[col[name]] ?? "";
   const grantors = [];

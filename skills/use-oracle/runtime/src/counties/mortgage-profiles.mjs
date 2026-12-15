@@ -2034,8 +2034,8 @@ export const MORTGAGE_PROFILES = Object.freeze({
     county: "upton-tx", state: "TX", timeZone: "America/Chicago",
     baseUrl: "https://i2j.uslandrecords.com/TX/Upton/D/Default.aspx",
     codes: ["101728"],
-    extra: ["79", "101523", "101522", "75", "101735"],
-    note: "DEED OF TRUST 101728, DEED TRUST 79, DEED TRUST MORTG 101523, DEED TRUST SEC AGR 101522, DEED TRUST FINANCIAL STATE 75, D/T TO SEC ASMPT 101735.",
+    extra: ["79", "101523", "101522", "75", "101735", "1208"],
+    note: "DEED OF TRUST 101728, DEED TRUST 79, DEED TRUST MORTG 101523, DEED TRUST SEC AGR 101522, DEED TRUST FINANCIAL STATE 75, D/T TO SEC ASMPT 101735, HOME EQUITY 1208 (Texas home-equity security instrument).",
   }),
   // LandmarkWeb Document Type ids read from each site's own list on 2026-12-15. Assignments, releases,
   // satisfactions, modifications and re-recordings are not harvested.
@@ -2084,6 +2084,27 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Muskegon County Register of Deeds on Tyler EagleWeb. Site's own Public Login (guest, no account); indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15; robots.txt 404; no CAPTCHA.",
+  }),
+  "robertson-tx": avenuI2({
+    county: "robertson-tx", state: "TX", timeZone: "America/Chicago",
+    baseUrl: "https://i2j.uslandrecords.com/TX/Robertson/D/Default.aspx",
+    codes: ["69"],
+    extra: ["101918", "64", "101767", "101911", "102171", "101919", "102084", "102578", "200", "102032", "1553"],
+    note: "DEED OF TRUST 69, DEED TRUST 101918, deed-of-trust-to-secure-assumption variants 64/101767/101911/102171/101919/102084, MORTGAGE 102578, TRUST DEED 200, UCC FRM DT 102032, HOME SECURITY INSTRUMENT 1553 (Texas home-equity deed of trust). Master forms, extensions, transfers and releases are not harvested.",
+  }),
+  "marion-tx": avenuI2({
+    county: "marion-tx", state: "TX", timeZone: "America/Chicago",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Marion/D/Default.aspx",
+    codes: ["258"],
+    extra: ["5", "196", "382", "73", "887"],
+    note: "DEED OF TRUST 258, DEED TRUST 5, D/T - F/S 196, D/T TO SEC ASMPT 382, MORTGAGE 73, TRUST DEED 887. Master and supplemental D/Ts are not harvested.",
+  }),
+  "mcmullen-tx": avenuI2({
+    county: "mcmullen-tx", state: "TX", timeZone: "America/Chicago",
+    baseUrl: "https://i2j.uslandrecords.com/TX/McMullen/D/Default.aspx",
+    codes: ["8"],
+    extra: ["247", "294", "263"],
+    note: "Deed of Trust 8, MORTGAGE 247, D/T TO SEC ASMPT 294, TRUST DEED 263.",
   }),
 });
 

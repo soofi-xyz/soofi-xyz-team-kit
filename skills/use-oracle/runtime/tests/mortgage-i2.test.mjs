@@ -87,3 +87,13 @@ describe("I2 (Avenu 20/20 Perfect Vision)", () => {
     expect(i2CertifiedThrough("<span>no range</span>")).toBeNull();
   });
 });
+
+describe("I2 offices that label the number column Instrument #", () => {
+  it("reads rows and details keyed by Instrument #", () => {
+    const page = resultsPage.replaceAll("ButtonRow_Doc #_", "ButtonRow_Instrument #_");
+    expect(parseI2Results(page).rows.map((r) => r.docNumber)).toEqual(["548462", "548477"]);
+    const detail = detailPanel.replace("<th scope=\"col\">Doc #</th>", "<th scope=\"col\">Instrument #</th>");
+    expect(parseI2Detail(detail)?.docNumber).toBe("548462");
+    expect(parseI2Detail(detail)?.instrumentDate).toBe("2026-09-11");
+  });
+});
