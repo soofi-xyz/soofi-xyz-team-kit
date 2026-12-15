@@ -89,6 +89,13 @@ extra codes, earliest date, default window). Code is in `src/mortgage/`.
 | Maricopa AZ | Public API | `documentCode=DT` | ~1975 | Names need `--with-names` (one call per record); no APN |
 | Harris TX | WebForms RP.aspx | `D/T` | 1960s | Day windows only; slow (~60k requests full history) |
 | Mecklenburg NC | Aumentum via Chrome | DEED OF TRUST, MORTGAGE, corrected/supplemental, PRE D/T family | Mar 1990 | Disclaimer; pre-1990 is image-only |
+| Lake FL, Brevard FL, Santa Rosa FL, Hudson NJ, Eagle CO, Grand CO, Horry SC, Pickens SC, Franklin WA, Pend Oreille WA, Chelan WA, Douglas WA | Acclaim / `mortgage-window-harvest` | Per profile (read from each form's doc-type list, 2026-12-15) | Form default only | Keys carry the state (`lake-fl`). Lake is classic Acclaim (`{data,total}`, `/Date(ms)/`). Day windows; one day proven per county |
+
+New county keys carry the state suffix (`lake-fl`, `horry-sc`) so same-name counties in
+different states never collide; the older bare keys above are unchanged. Pass an honest
+`--user-agent` to `mortgage-window-harvest` for Acclaim counties. Pinal AZ and San Diego CA
+run Acclaim behind Cloudflare/Akamai bot checks (HTTP 403 to programs): use
+`real-browser-session` with the operator, or record them as blocked.
 
 Texas extra codes (from each portal's own doc-type counts): Dallas `CORR DT`,
 `D/T & ASGMT`, `MTG`, `MDT`, `MORTGAGE`; Tarrant `MDT`; Bexar `MORTG`, `M MORTG`;
