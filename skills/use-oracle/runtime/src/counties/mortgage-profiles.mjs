@@ -177,6 +177,65 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Brevard County Clerk on AcclaimWeb under /AcclaimWeb. Disclaimer per session (operator-approved). Answers plain HTTP (200); robots.txt is a 404 (no file). No CAPTCHA seen.",
   }),
+  "hudson-nj": Object.freeze({
+    county: "hudson-nj",
+    state: "NJ",
+    vendor: "acclaim",
+    baseUrl: "https://acclaim.hcnj.us/AcclaimWeb",
+    host: "acclaim.hcnj.us",
+    requestIdentifierPrefix: "hudson-nj-or",
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze(["MORTGAGES"]),
+    // Acclaim doc-type id from the form's own list (2026-12-15): MORTGAGES 134. Left out
+    // until a person decides: MORTGAGES BY MUNICIPALITY (MORTGAGESMUN 135).
+    acclaimDocTypeIds: Object.freeze([134]),
+    defaultWindow: "day",
+    // No earliest: the form shows no start date; confirm the index start with the Register.
+    verifiedAt: "2026-12-15",
+    notes:
+      "Hudson County Register on AcclaimWeb under /AcclaimWeb. Disclaimer per session (operator-approved). Answers plain HTTP (200). No CAPTCHA seen.",
+  }),
+  "franklin-wa": Object.freeze({
+    county: "franklin-wa",
+    state: "WA",
+    vendor: "acclaim",
+    baseUrl: "https://recording.franklin.co.franklin.wa.us:4444",
+    host: "recording.franklin.co.franklin.wa.us:4444",
+    requestIdentifierPrefix: "franklin-wa-or",
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): DT 88, MTG 111. Left out
+    // until a person decides: DEED OF TRUST SECURE (DTS 193), MORTGAGE SECURE (MTGS 194).
+    // Not harvested: assignments, trustee notices and trustee deeds.
+    acclaimDocTypeIds: Object.freeze([88, 111]),
+    defaultWindow: "day",
+    // Form default From Record Date (1/1/1880); not a written coverage statement.
+    earliest: "18800101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Franklin County (WA) Auditor on Acclaim at the host root on port 4444. Disclaimer per session (operator-approved). Answers plain HTTP. No CAPTCHA seen.",
+  }),
+  "pend-oreille-wa": Object.freeze({
+    county: "pend-oreille-wa",
+    state: "WA",
+    vendor: "acclaim",
+    baseUrl: "https://aptitudeweb.pendoreille.org/AcclaimWeb",
+    host: "aptitudeweb.pendoreille.org",
+    requestIdentifierPrefix: "pend-oreille-wa-or",
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze(["DOT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MT"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): DOT 159, MT 215.
+    // Corrected, amended and assigned instruments are not harvested.
+    acclaimDocTypeIds: Object.freeze([159, 215]),
+    defaultWindow: "day",
+    // Form default From Record Date (1/1/1880); not a written coverage statement.
+    earliest: "18800101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Pend Oreille County Auditor on AcclaimWeb under /AcclaimWeb. Disclaimer per session (operator-approved). Answers plain HTTP; no reCAPTCHA on the doc-type search page (2026-12-15).",
+  }),
 });
 
 /**
