@@ -1,0 +1,22 @@
+[
+  {
+    "parcel_id": "027336215",
+    "property_type": "TYPEUSE 510 (single family residential, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "027325126",
+    "property_type": "TYPEUSE 600 (multi-family residential series, improved)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "043735264",
+    "property_type": "TYPEUSE 000 (vacant land, no improvements)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "045029225",
+    "property_type": "TYPEUSE 300 (commercial series, improved)",
+    "prepare_result": "pass"
+  }
+]

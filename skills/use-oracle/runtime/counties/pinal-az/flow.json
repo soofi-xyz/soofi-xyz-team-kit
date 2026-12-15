@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "key": "ParcelDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://app1.pinal.gov/Search/Parcel-Details.aspx",
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        "multiValueQueryString": {
+          "parcel_ID": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

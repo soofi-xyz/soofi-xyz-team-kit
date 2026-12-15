@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "102132920",
+    "property_type": "Residential (Use Code 0131; Land Legal Class 0401L-Non-Primary Residence; Single Family Residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "510120500",
+    "property_type": "Commercial (Use Code 1410; Land Legal Class 0108L-Shopping Centers; Mega Warehouse)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "305410410",
+    "property_type": "Vacant land (Use Code 9500; Land Legal Class 02RL-Vacant Land / Non-Profit Imp; State of Arizona, 256.75 ac)",
+    "prepare_result": "pass"
+  }
+]
