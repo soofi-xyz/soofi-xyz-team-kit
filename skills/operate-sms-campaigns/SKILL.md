@@ -10,12 +10,11 @@ Prepare every SMS campaign as:
 ```text
 warn on open templates-inventory body PRs (never stop prep)
   -> source membership -> mandatory SMS Filter contract
-  -> live Interprose SMS scrub (incl. person bankruptcy, SLDBCK, worklist 1151, opt-out/STOP)
-  -> live PRIMARY ZIP gate
-  -> opt-out suppression list + Quiq after list cut-off (when a list is supplied)
-  -> operator-requested debt removals -> same-day provider/admission dedupe
-  -> final build: Quiq refresh + read-only account DNT recount
-  -> template/campaign collision checks -> encrypted final audience + reservation + payload
+  -> live Interprose SMS scrub (person bankruptcy, SLDBCK, 1151, opt-out/STOP)
+  -> live PRIMARY ZIP gate -> opt-out suppression + Quiq (when supplied)
+  -> operator removals -> same-day provider/admission dedupe
+  -> final build (Quiq refresh + DNT recount) -> collision checks
+  -> encrypted final audience + reservation + payload
   -> re-check open body PRs; non-draft blocks send (drafts warn only)
   -> SMS workflow only with explicit approval
 ```
@@ -497,11 +496,9 @@ changes, unless the operator explicitly waives it.
 ## Report
 
 Return source, Filter pass/reject/not-loaded (and any part retry), Interprose
-exclusions including person-bankruptcy (same debt, same bundle, same SSN
-hash), SLDBCK and worklist 1151 counts, safe phones, ZIP exclusions,
-suppression-list and Quiq removals, operator removals, provider debt/phone
-overlaps, account DNT recount, final debt/phone counts, rule contract
-name/count, open body PRs at start and send gate (number, URL, Asana task id,
-draft/non-draft, campaign/foreign when labeled), send blocked by non-draft PR
-with audience/payload still ready, execution links, final/audit/reservation
-URIs, payload, and whether SMS was started.
+exclusions (person-bankruptcy same debt/bundle/SSN hash, SLDBCK, 1151), safe
+phones, ZIP/suppression/Quiq/operator/provider removals, DNT recount, final
+debt/phone counts, rule contract, open body PRs at start and send gate
+(number, URL, Asana task id, draft/non-draft, campaign/foreign when labeled),
+send blocked by non-draft PR with audience/payload still ready, execution
+links, final/audit/reservation URIs, payload, and whether SMS was started.
