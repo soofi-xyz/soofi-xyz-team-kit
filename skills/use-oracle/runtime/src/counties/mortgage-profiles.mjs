@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -32,6 +32,7 @@
  *   helionSubtypes?: ReadonlyArray<readonly [string, string]>,
  *   computerArtsGroup?: string,
  *   recorderWorksTypes?: ReadonlyArray<readonly [string, string]>,
+ *   dsmClientId?: string,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -2227,6 +2228,51 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "RecorderWorks (crsecurepayment.com/RW), no login, no disclaimer, robots.txt 404, no CAPTCHA. Document Type search by recording date; distinct documents match the site's own 'N Result(s)'. Copies sold through the site cart. Assignments, reconveyances, modifications, amended and fictitious deeds of trust are not harvested.",
+  }),
+  "hancock-ms": Object.freeze({
+    county: "hancock-ms",
+    state: "MS",
+    vendor: "dsm-pronto",
+    baseUrl: "https://rec.dsmgov.com/?client=13650",
+    host: "rec.dsmgov.com",
+    dsmClientId: "13650",
+    requestIdentifierPrefix: "hancock-ms-chancery",
+    mortgageDocTypeCodes: Object.freeze([
+      "Deed of Trust",
+      "Construction Deed of Trust",
+      "Purchase Money Deed of Trust",
+      "Deed of Trust - Fixture Filing",
+    ]),
+    defaultWindow: "day",
+    timeZone: "America/Chicago",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Hancock County MS Chancery Clerk, DSM ProntoRecInq (rec.dsmgov.com), no login for the index, as-is/hold-harmless disclaimer, robots.txt 404, no CAPTCHA. One search per instrument type on the index's instrument date (the only date offered besides last updated); rows equal each type's totalCount. Assignments, releases, cancellations, modifications, renewals, corrections, re-recordings and substitutions of trustee are not harvested.",
+  }),
+  "winston-ms": Object.freeze({
+    county: "winston-ms",
+    state: "MS",
+    vendor: "dsm-pronto",
+    baseUrl: "https://rec.dsmgov.com/?client=19470",
+    host: "rec.dsmgov.com",
+    dsmClientId: "19470",
+    requestIdentifierPrefix: "winston-ms-chancery",
+    mortgageDocTypeCodes: Object.freeze([
+      "Deed of Trust",
+      "Construction Deed of Trust",
+      "Purchase Money Deed of Trust",
+      "Deed of Trust - Fixture Filing",
+      "Land Deed of Trust",
+      "DEED OF TRUST SECURES A LINE OF CREDIT",
+      "Secures a Line of Credit",
+      "Deed of Trust, Security Agreement ETC",
+      "Partial Claims Mortgage",
+    ]),
+    defaultWindow: "day",
+    timeZone: "America/Chicago",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Winston County MS Chancery Clerk, DSM ProntoRecInq (rec.dsmgov.com), no login for the index, as-is/hold-harmless disclaimer, robots.txt 404, no CAPTCHA. One search per instrument type on the index's instrument date (the only date offered besides last updated); rows equal each type's totalCount. Assignments, releases, cancellations, modifications, renewals, corrections, re-recordings and substitutions of trustee are not harvested.",
   }),
   "monmouth-nj": Object.freeze({
     county: "monmouth-nj",

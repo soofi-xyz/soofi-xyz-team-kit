@@ -59,6 +59,7 @@ import { bisLookupFetcher } from "../src/mortgage/bis-lookup.mjs";
 import { computerArtsFetcher } from "../src/mortgage/computer-arts.mjs";
 import { recorderWorksFetcher } from "../src/mortgage/recorderworks.mjs";
 import { monmouthOprsFetcher } from "../src/mortgage/monmouth-oprs.mjs";
+import { dsmProntoFetcher } from "../src/mortgage/dsm-pronto.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1081,6 +1082,8 @@ async function runMortgageWindowHarvestCommand(argv) {
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
+    "dsm-pronto": () =>
+      dsmProntoFetcher({ clientId: profile.dsmClientId, docTypes: profile.mortgageDocTypeCodes, profile }),
     "monmouth-oprs": () =>
       monmouthOprsFetcher({ baseUrl: profile.baseUrl, docTypes: profile.mortgageDocTypeCodes, profile }),
     recorderworks: () =>
