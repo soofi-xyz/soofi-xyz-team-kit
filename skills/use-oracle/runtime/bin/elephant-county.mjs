@@ -47,7 +47,7 @@ import {
   parseInstrumentList,
 } from "../src/mortgage/harvest.mjs";
 import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
-import { acclaimDocTypeFetcher } from "../src/mortgage/acclaim.mjs";
+import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
 import { browserViewFetcher } from "../src/mortgage/browserview.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1043,6 +1043,15 @@ async function runMortgageWindowHarvestCommand(argv) {
       }),
   };
   let closeSession = async () => {};
+  if (profile.vendor === "acclaim" && typeof flags.cdp === "string") {
+    // Sites that answer 403 to programs (Pinal AZ, San Diego CA): send every request from the
+    // operator's own Chrome tab (real-browser-session). The operator opens the site first.
+    const chrome = await attachOperatorChrome({ cdpUrl: flags.cdp, host: profile.host });
+    const fetchImpl = pageFetchImpl(chrome.page);
+    fetchers.acclaim = () =>
+      acclaimDocTypeFetcher({ baseUrl: profile.baseUrl, docTypeIds: profile.acclaimDocTypeIds ?? [], profile, fetchImpl });
+    closeSession = chrome.close;
+  }
   if (profile.vendor === "aumentum-recorder") {
     const chromePath =
       typeof flags.chrome === "string" ? flags.chrome : process.env.CHROME_EXECUTABLE_PATH?.trim();
@@ -1213,7 +1222,7 @@ async function main() {
       "  permit-bulk-export --county <profile-key> --job-id <id> --input-parquet <parquet> --input-coverage <json> --output <dir> [--max-pages N]\n" +
       "  mortgage-harvest --county <mortgage-profile-key> --job-id <id> --instruments <csv> --limit N --output <dir> [--delay-ms N] [--pin]\n" +
       "  mortgage-index-harvest --county <bexar|collin|dallas|denton|tarrant> --job-id <id> --from <YYYYMMDD> --to <YYYYMMDD> --output <dir> [--chrome <path>] [--headless] [--page-size N] [--delay-ms N] [--doc-types A,B | --extra-doc-types]\n" +
-      "  mortgage-window-harvest --county <duval|hillsborough|maricopa|harris|mecklenburg> --job-id <id> --to <YYYYMMDD> --output <dir> [--from <YYYYMMDD>] [--window day|month|year] [--delay-ms N] [--with-names] [--chrome <path>]\n" +
+      "  mortgage-window-harvest --county <duval|hillsborough|maricopa|harris|mecklenburg> --job-id <id> --to <YYYYMMDD> --output <dir> [--from <YYYYMMDD>] [--window day|month|year] [--delay-ms N] [--with-names] [--chrome <path>] [--user-agent <ua>] [--cdp <http://127.0.0.1:9222> (acclaim, operator Chrome)]\n" +
       "  mortgage-documents --county <key> --index-dir <harvest windows dir> --bucket <s3 bucket> --limit N [--year YYYY | --from YYYY-MM-DD --to YYYY-MM-DD] [--shard i/N] [--delay-ms N] [--concurrency N] [--page-concurrency N] [--chrome <path>] [--region us-east-2]",
   );
   process.exitCode = 1;

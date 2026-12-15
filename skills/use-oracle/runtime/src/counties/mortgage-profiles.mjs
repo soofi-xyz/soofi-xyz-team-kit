@@ -387,6 +387,40 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Osceola County Clerk on BrowserView (NewVision). Anonymous JSON search, encryptData 0, no CAPTCHA, robots.txt 404. One row per party; grouped by doc_id.",
   }),
+  "pinal-az": Object.freeze({
+    county: "pinal-az",
+    state: "AZ",
+    vendor: "acclaim",
+    baseUrl: "https://acclaim.pinalcountyaz.gov/AcclaimWeb",
+    host: "acclaim.pinalcountyaz.gov",
+    requestIdentifierPrefix: "pinal-az-or",
+    timeZone: "America/Phoenix",
+    mortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    // Cloudflare answers 403 to programs: read the ids from the doc-type form in the
+    // operator's Chrome, then run with --cdp. Empty ids make the fetcher refuse to run.
+    acclaimDocTypeIds: Object.freeze([]),
+    defaultWindow: "day",
+    notes:
+      "Pinal County Recorder on Acclaim behind Cloudflare. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Disclaimer approved in Richard's handoff.",
+  }),
+  "san-diego-ca": Object.freeze({
+    county: "san-diego-ca",
+    state: "CA",
+    vendor: "acclaim",
+    baseUrl: "https://arcc-acclaim.sdcounty.ca.gov",
+    host: "arcc-acclaim.sdcounty.ca.gov",
+    requestIdentifierPrefix: "san-diego-ca-or",
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    // Akamai answers 403 to programs: read the ids (and confirm the base path) in the
+    // operator's Chrome, then run with --cdp. Empty ids make the fetcher refuse to run.
+    acclaimDocTypeIds: Object.freeze([]),
+    defaultWindow: "day",
+    notes:
+      "San Diego Assessor/Recorder/County Clerk on Acclaim behind Akamai. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Disclaimer approved in Richard's handoff.",
+  }),
 });
 
 /**

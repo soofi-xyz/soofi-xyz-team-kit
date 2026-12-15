@@ -392,6 +392,8 @@ export function acclaimDocTypeFetcher(options) {
     return response;
   };
   const us = (d) => `${d.slice(4, 6)}/${d.slice(6, 8)}/${d.slice(0, 4)}`;
+  // No ids would search every document type: refuse instead of saving deeds as mortgages.
+  if (!options.docTypeIds?.length) throw new Error(`${options.profile.county}: acclaimDocTypeIds not read yet`);
   return async (from, to) => {
     if (!accepted) {
       await call("/search/Disclaimer?st=/search/SearchTypeDocType", "disclaimer=true");
@@ -440,4 +442,62 @@ export function acclaimDocTypeFetcher(options) {
       expected: total,
     };
   };
+}
+
+/**
+ * A fetch-like function that sends every request from inside the operator's own Chrome tab
+ * (real-browser-session), so the site's cookies and bot checks stay in the browser. Cookies
+ * and tokens are never copied out. The browser drops the cookie and user-agent headers the
+ * HTTP path sets; redirects are followed in the page, and a redirect's final URL is exposed
+ * as the `location` header so disclaimer checks keep working.
+ *
+ * @param {{evaluate: Function}} page - A puppeteer page already open on the Acclaim site.
+ * @returns {typeof fetch}
+ */
+export function pageFetchImpl(page) {
+  return /** @type {any} */ (async (url, init = {}) => {
+    const headers = Object.fromEntries(
+      Object.entries(init.headers ?? {}).filter(([k]) => !["cookie", "user-agent"].includes(k.toLowerCase())),
+    );
+    const result = await page.evaluate(
+      async ({ url, method, headers, body }) => {
+        const r = await fetch(url, { method, headers, body, credentials: "include" });
+        return { status: r.status, redirected: r.redirected, url: r.url, text: await r.text() };
+      },
+      { url: String(url), method: init.method ?? "GET", headers, body: init.body ?? undefined },
+    );
+    const location = result.redirected ? result.url : null;
+    return {
+      status: result.status,
+      headers: { get: (name) => (name.toLowerCase() === "location" ? location : null), getSetCookie: () => [] },
+      text: async () => result.text,
+      json: async () => JSON.parse(result.text),
+    };
+  });
+}
+
+/**
+ * Attach to the operator's running Chrome (started with --remote-debugging-port) and pick
+ * the tab already open on `host`. The operator opens the site, accepts the disclaimer and
+ * clicks any human check; this code never does either.
+ *
+ * @param {{cdpUrl: string, host: string}} options
+ * @returns {Promise<{page: any, close: () => Promise<void>}>}
+ */
+export async function attachOperatorChrome(options) {
+  const { default: puppeteer } = await import("puppeteer-core");
+  const browser = await puppeteer.connect({ browserURL: options.cdpUrl, defaultViewport: null });
+  const pages = await browser.pages();
+  const page = pages.find((p) => {
+    try {
+      return new URL(p.url()).host === options.host;
+    } catch {
+      return false;
+    }
+  });
+  if (!page) {
+    await browser.disconnect();
+    throw new Error(`Open ${options.host} in your Chrome first (accept its disclaimer and any check), then rerun`);
+  }
+  return { page, close: async () => browser.disconnect() };
 }

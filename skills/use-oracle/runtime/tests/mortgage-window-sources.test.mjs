@@ -348,3 +348,19 @@ describe("acclaim doc-type listing", () => {
     expect(acclaimGridDate("garbage")).toBeNull();
   });
 });
+
+describe("Acclaim through the operator's Chrome", async () => {
+  const { pageFetchImpl, acclaimDocTypeFetcher } = await import("../src/mortgage/acclaim.mjs");
+  it("sends requests from the page and drops cookie and user-agent headers", async () => {
+    const seen = [];
+    const page = { evaluate: async (_fn, args) => { seen.push(args); return { status: 200, redirected: false, url: args.url, text: '{"Total":0,"Data":[]}' }; } };
+    const f = pageFetchImpl(page);
+    const r = await f("https://x.test/a", { method: "POST", headers: { cookie: "a=b", "user-agent": "x", "content-type": "t" }, body: "q" });
+    expect(seen[0].headers).toEqual({ "content-type": "t" });
+    expect(await r.json()).toEqual({ Total: 0, Data: [] });
+    expect(r.headers.get("location")).toBeNull();
+  });
+  it("refuses a profile with no doc-type ids", () => {
+    expect(() => acclaimDocTypeFetcher({ baseUrl: "https://x.test", docTypeIds: [], profile: { county: "pinal-az" } })).toThrow(/not read yet/);
+  });
+});
