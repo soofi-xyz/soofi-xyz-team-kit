@@ -187,9 +187,12 @@ export const MORTGAGE_PROFILES = Object.freeze({
     requestIdentifierPrefix: "hudson-nj-or",
     timeZone: "America/New_York",
     mortgageDocTypeCodes: Object.freeze(["MORTGAGES"]),
-    // Acclaim doc-type id from the form's own list (2026-12-15): MORTGAGES 134. Left out
-    // until a person decides: MORTGAGES BY MUNICIPALITY (MORTGAGESMUN 135).
-    acclaimDocTypeIds: Object.freeze([134]),
+    // MORTGAGES BY MUNICIPALITY: the city is the lender on a lot/block (read 2026-12-15:
+    // Jersey City loans on owners' parcels). Included per Richard, 2026-12-15.
+    extraMortgageDocTypeCodes: Object.freeze(["MORTGAGES BY MUNICIPALITY"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): MORTGAGES 134,
+    // MORTGAGESMUN 135.
+    acclaimDocTypeIds: Object.freeze([134, 135]),
     defaultWindow: "day",
     // No earliest: the form shows no start date; confirm the index start with the Register.
     verifiedAt: "2026-12-15",
