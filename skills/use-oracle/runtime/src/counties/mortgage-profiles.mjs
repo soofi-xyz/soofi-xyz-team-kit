@@ -1908,6 +1908,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
   }),
+  "washington-ut": Object.freeze({
+    county: "washington-ut",
+    state: "UT",
+    vendor: "eagleweb",
+    baseUrl: "https://eweb.washco.utah.gov:8443/recorder",
+    host: "eweb.washco.utah.gov:8443",
+    requestIdentifierPrefix: "washington-ut-rec",
+    timeZone: "America/Denver",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): Trust Deed 102, Mortgage 100, Trust Deed Note 103.
+    // Master Deed of Trust 016, assignments and reconveyances are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["102"]),
+    extraMortgageDocTypeCodes: Object.freeze(["100", "103"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler EagleWeb (county-hosted). Site's own Enter / public login (no account); plain disclaimer; no robots.txt; no CAPTCHA.",
+  }),
 });
 
 /**
