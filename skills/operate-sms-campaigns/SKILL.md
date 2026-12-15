@@ -480,18 +480,15 @@ Campaign identifiers beginning with `payfail` automatically enter the SMS
 
 ## Start only with approval
 
-Preparing or returning a payload does not authorize starting SMS. Before
-starting, pass the send-time open body-PR check (non-drafts block; drafts
-warn). Start `SmsOrchestrationWorkflowStateMachine` only after the user
-explicitly says to start/send and that gate passes. Verify `RUNNING` and
-return the execution link. Do not separately start assignment, rendering,
-dispatch, or provider sending.
-
-When the operator requires the SMS Do-Not-Text compliance page, submit the
-send record as the last scrub step, following hoothoot-agent
-`docs/sms-dnt-compliance-source-contract.md`, and wait for the send to show
-`PASS` before asking for approval. Submit a new revision when the audience
-changes, unless the operator explicitly waives it.
+Preparing a payload does not authorize starting SMS. Before start, pass the
+send-time open body-PR check (non-drafts block; drafts warn). Start
+`SmsOrchestrationWorkflowStateMachine` only after explicit start/send approval
+and that gate passes; verify `RUNNING` and return the execution link. Do not
+separately start assignment, rendering, dispatch, or provider sending. When
+the operator requires the SMS DNT compliance page, submit the send record as
+the last scrub step per hoothoot-agent
+`docs/sms-dnt-compliance-source-contract.md`, wait for `PASS`, and submit a
+new revision when the audience changes unless waived.
 
 ## Report
 
