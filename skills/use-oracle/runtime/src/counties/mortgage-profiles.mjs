@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -1055,6 +1055,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Polk Clerk BrowserView. The server resets non-browser connections and the page encrypts search fields, so it runs only through real-browser-session (--cdp, operator's own Chrome), with the page's own encryption. Richard approved the real-browser route.",
+  }),
+  "pasco-fl": Object.freeze({
+    county: "pasco-fl",
+    state: "FL",
+    vendor: "pasco-clerk",
+    baseUrl: "https://app.pascoclerk.com",
+    host: "app.pascoclerk.com",
+    requestIdentifierPrefix: "pasco-fl-or",
+    timeZone: "America/New_York",
+    // The list's document-type column (2026-12-15). Satisfactions, assignments, modifications
+    // and releases have their own types and are not kept.
+    mortgageDocTypeCodes: Object.freeze(["MORTGAGE"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Pasco Clerk in-house OR search. No date-only search: walks the Instrument list (100 per request) across the day; complete only when the day's instrument numbers run without a gap and both neighbouring days were seen. No robots.txt, no CAPTCHA, no account. Only the first party pair per document.",
   }),
 });
 

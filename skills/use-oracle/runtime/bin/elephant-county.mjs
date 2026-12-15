@@ -50,6 +50,7 @@ import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
 import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browserview.mjs";
 import { tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
+import { pascoFetcher } from "../src/mortgage/pasco.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
@@ -1054,6 +1055,13 @@ async function runMortgageWindowHarvestCommand(argv) {
           typeof flags["user-agent"] === "string" && flags["user-agent"].startsWith("Mozilla/5.0 (compatible;")
             ? flags["user-agent"]
             : undefined,
+      }),
+    "pasco-clerk": () =>
+      pascoFetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
     browserview: () =>
       browserViewFetcher({
