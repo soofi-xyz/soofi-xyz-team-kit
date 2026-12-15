@@ -86,6 +86,27 @@ function nycAcris(county, borough, name) {
   });
 }
 
+/**
+ * @param {{county: string, state: string, baseUrl: string, timeZone: string, codes: string[], extra?: string[], note: string}} o
+ * @returns {MortgageProfile} Avenu 20/20 Perfect Vision I2 office profile (searching free, no account).
+ */
+function avenuI2(o) {
+  return Object.freeze({
+    county: o.county,
+    state: o.state,
+    vendor: "i2",
+    baseUrl: o.baseUrl,
+    host: new URL(o.baseUrl).host,
+    requestIdentifierPrefix: `${o.county}-rec`,
+    timeZone: o.timeZone,
+    mortgageDocTypeCodes: Object.freeze(o.codes),
+    extraMortgageDocTypeCodes: Object.freeze(o.extra ?? []),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes: `Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-warranty/no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA. ${o.note}`,
+  });
+}
+
 /** @type {Readonly<Record<string, MortgageProfile>>} */
 export const MORTGAGE_PROFILES = Object.freeze({
   duval: Object.freeze({
@@ -1958,6 +1979,43 @@ export const MORTGAGE_PROFILES = Object.freeze({
   "bronx-ny": nycAcris("bronx-ny", "2", "Bronx County"),
   "kings-ny": nycAcris("kings-ny", "3", "Brooklyn (Kings County)"),
   "queens-ny": nycAcris("queens-ny", "4", "Queens County"),
+  // Document Type values read from each office's own Advanced list on 2026-12-15. Assignments, releases,
+  // discharges, amendments, modifications, subordinations, re-recordings, riders and trusts are not harvested.
+  "schuylkill-pa": avenuI2({
+    county: "schuylkill-pa", state: "PA", timeZone: "America/New_York",
+    baseUrl: "https://i2m.uslandrecords.com/PA/Schuylkill/D/Default.aspx",
+    codes: ["41"],
+    extra: ["632", "715"],
+    note: "MTGE 41 (the type in use; 12 on 2026-12-01), MORTGAGE 632, MTG 715. Linked from the Avenu PALR2 county list.",
+  }),
+  "bristol-ri": avenuI2({
+    county: "bristol-ri", state: "RI", timeZone: "America/New_York",
+    baseUrl: "https://i2l.uslandrecords.com/RI/Barrington/D/Default.aspx",
+    codes: ["141"],
+    extra: ["53"],
+    note: "Town of Barrington only (Rhode Island land records are kept by each town; Bristol and Warren are not covered). MORTGAGE 141, C/MTG 53.",
+  }),
+  "kent-ri": avenuI2({
+    county: "kent-ri", state: "RI", timeZone: "America/New_York",
+    baseUrl: "https://i2l.uslandrecords.com/RI/Warwick/D/Default.aspx",
+    codes: ["149"],
+    extra: ["254", "81", "240", "322"],
+    note: "City of Warwick only (Coventry, East Greenwich, West Greenwich and West Warwick are not covered). MORTGAGE 149, MTG 254, CONDO MORTGAGE 81, MORTGAGE AGREEMENT 240, MTGAGR 322.",
+  }),
+  "newport-ri": avenuI2({
+    county: "newport-ri", state: "RI", timeZone: "America/New_York",
+    baseUrl: "https://i2l.uslandrecords.com/RI/Newport/D/Default.aspx",
+    codes: ["89"],
+    extra: ["184", "90", "93", "152"],
+    note: "City of Newport only (the other Newport County towns are not covered). MTG 89, MORTGAGE 184, MTG D 90, MTG&SECR 93, REV MTG 152.",
+  }),
+  "upton-tx": avenuI2({
+    county: "upton-tx", state: "TX", timeZone: "America/Chicago",
+    baseUrl: "https://i2j.uslandrecords.com/TX/Upton/D/Default.aspx",
+    codes: ["101728"],
+    extra: ["79", "101523", "101522", "75", "101735"],
+    note: "DEED OF TRUST 101728, DEED TRUST 79, DEED TRUST MORTG 101523, DEED TRUST SEC AGR 101522, DEED TRUST FINANCIAL STATE 75, D/T TO SEC ASMPT 101735.",
+  }),
 });
 
 /**
