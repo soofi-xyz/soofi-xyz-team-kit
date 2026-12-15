@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -368,6 +368,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Douglas County Auditor on Acclaim. Standard no-warranty disclaimer per session (operator-approved 2026-12-15). Answers plain HTTP; no robots.txt rules; no CAPTCHA on the doc-type search page.",
+  }),
+  "osceola-fl": Object.freeze({
+    county: "osceola-fl",
+    state: "FL",
+    vendor: "browserview",
+    baseUrl: "https://officialrecords.osceolaclerk.org/BrowserView",
+    host: "officialrecords.osceolaclerk.org",
+    requestIdentifierPrefix: "osceola-fl-or",
+    timeZone: "America/New_York",
+    // Codes from api/document/doctypes, search group MORTGAGE (2026-12-15). Left out until
+    // decided: NOTE and the TIMESHARE MORTGAGE group (TSMTG, TSMTG1, TSMOD).
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG1", "MTG2", "MTG3"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Osceola County Clerk on BrowserView (NewVision). Anonymous JSON search, encryptData 0, no CAPTCHA, robots.txt 404. One row per party; grouped by doc_id.",
   }),
 });
 

@@ -48,6 +48,7 @@ import {
 } from "../src/mortgage/harvest.mjs";
 import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher } from "../src/mortgage/acclaim.mjs";
+import { browserViewFetcher } from "../src/mortgage/browserview.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
 import { hillsboroughFetcher } from "../src/mortgage/hillsborough.mjs";
@@ -1030,6 +1031,13 @@ async function runMortgageWindowHarvestCommand(argv) {
       acclaimDocTypeFetcher({
         baseUrl: profile.baseUrl,
         docTypeIds: profile.acclaimDocTypeIds ?? [],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    browserview: () =>
+      browserViewFetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
