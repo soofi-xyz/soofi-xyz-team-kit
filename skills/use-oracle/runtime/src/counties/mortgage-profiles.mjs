@@ -2067,6 +2067,24 @@ export const MORTGAGE_PROFILES = Object.freeze({
     extra: ["678", "679", "716"],
     note: "MTG 126, MTGNOI 678, MTGTEX 679, MTGA 716 (mortgage with affidavit).",
   }),
+  "muskegon-mi": Object.freeze({
+    county: "muskegon-mi",
+    state: "MI",
+    vendor: "eagleweb",
+    baseUrl: "https://www.muskegonrecords.com/recorder",
+    host: "www.muskegonrecords.com",
+    requestIdentifierPrefix: "muskegon-mi-rec",
+    timeZone: "America/Detroit",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): MORTGAGE M01, USDA/MORTGAGE Z01, OTHER MORTGAGE M22.
+    // Assignments, discharges, partial releases, amendments, assumptions, modifications, subordinations,
+    // converted (legacy) records and trust deeds (conveyances into a trust) are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["M01"]),
+    extraMortgageDocTypeCodes: Object.freeze(["Z01", "M22"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Muskegon County Register of Deeds on Tyler EagleWeb. Site's own Public Login (guest, no account); indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15; robots.txt 404; no CAPTCHA.",
+  }),
 });
 
 /**
