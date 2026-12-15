@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "JohnsonParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Land_Records/MapServer/18/query",
+        "multiValueQueryString": {
+          "f": [
+            "json"
+          ],
+          "where": [
+            "PPN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "ParcelCama",
+      "request": {
+        "method": "GET",
+        "url": "https://gis.districtiii.org/server/rest/services/LYMAN_COUNTY_WEB_LAYERS/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "PIDLINK='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}
