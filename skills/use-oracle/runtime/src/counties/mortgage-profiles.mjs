@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -29,6 +29,7 @@
  *   tylerDateField?: string,
  *   humanCheck?: boolean,
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
+ *   acrisBorough?: string,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -54,6 +55,34 @@ function texasPublicsearch(county, name, extra = []) {
     extraMortgageDocTypeCodes: Object.freeze(extra),
     verifiedAt: "2026-11-26",
     notes: `${name} County Clerk on Neumo publicsearch.us. Cloudflare non-interactive check; data over the same-origin WebSocket. Index has no loan amount ($0.00 consideration); the amount is in the document image.`,
+  });
+}
+
+/**
+ * @param {string} county - County key.
+ * @param {string} borough - ACRIS borough code (1 Manhattan, 2 Bronx, 3 Brooklyn, 4 Queens); a document belongs
+ *   to the county when one of its Legals rows is in this borough.
+ * @param {string} name - Borough name.
+ * @returns {MortgageProfile} New York City ACRIS open-data profile.
+ */
+function nycAcris(county, borough, name) {
+  return Object.freeze({
+    county,
+    state: "NY",
+    vendor: "nyc-acris",
+    baseUrl: "https://data.cityofnewyork.us",
+    host: "data.cityofnewyork.us",
+    requestIdentifierPrefix: `${county}-acris`,
+    timeZone: "America/New_York",
+    acrisBorough: borough,
+    // ACRIS Document Control Codes (open data 7isb-wh4c, 2026-12-15): MTGE MORTGAGE, M&CON MORTGAGE AND
+    // CONSOLIDATION, CMTG COLLATERAL MORTGAGE, SMTG SUNDRY MORTGAGE. Master mortgages, agreements,
+    // modifications, spreaders, assignments, satisfactions, releases and corrections are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["MTGE"]),
+    extraMortgageDocTypeCodes: Object.freeze(["M&CON", "CMTG", "SMTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes: `${name}: NYC Department of Finance ACRIS through NYC Open Data (Real Property Master, Parties, Legals). The ACRIS website's document search is closed to robots (robots.txt Disallow /DS/), so only the open-data API is read; its robots.txt allows it. No login, no CAPTCHA. Open data is published through its good_through_date (about two weeks behind).`,
   });
 }
 
@@ -1925,6 +1954,10 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Tyler EagleWeb (county-hosted). Site's own Enter / public login (no account); plain disclaimer; no robots.txt; no CAPTCHA.",
   }),
+  "new-york-ny": nycAcris("new-york-ny", "1", "Manhattan (New York County)"),
+  "bronx-ny": nycAcris("bronx-ny", "2", "Bronx County"),
+  "kings-ny": nycAcris("kings-ny", "3", "Brooklyn (Kings County)"),
+  "queens-ny": nycAcris("queens-ny", "4", "Queens County"),
 });
 
 /**

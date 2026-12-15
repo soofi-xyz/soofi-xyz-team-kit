@@ -52,6 +52,7 @@ import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browse
 import { tylerSelfServiceFetcher, tylerHttpSession } from "../src/mortgage/tyler-selfservice.mjs";
 import { pascoFetcher } from "../src/mortgage/pasco.mjs";
 import { clearviewFetcher, clearviewPageGet } from "../src/mortgage/clearview.mjs";
+import { acrisFetcher } from "../src/mortgage/acris.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
@@ -1063,6 +1064,11 @@ async function runMortgageWindowHarvestCommand(argv) {
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    "nyc-acris": () =>
+      acrisFetcher({
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
       }),
     browserview: () =>
       browserViewFetcher({
