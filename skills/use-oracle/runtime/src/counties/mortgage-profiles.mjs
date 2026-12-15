@@ -1243,9 +1243,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     tylerDateField: "field_RecordingDateID_DOT",
     // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
     // and other mortgage-related documents are not harvested.
-    tylerDocTypes: Object.freeze([["MG", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    tylerDocTypes: Object.freeze([["MG", "MORTGAGE"], ["DT", "DEED OF TRUST"], ["DTSA", "DEED OF TRUST & SECURITY"]]),
     mortgageDocTypeCodes: Object.freeze(["MG", "DT"]),
-    extraMortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze(["DTSA"]),
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
@@ -1303,9 +1303,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     tylerDateField: "field_RecDateID_DOT",
     // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
     // and other mortgage-related documents are not harvested.
-    tylerDocTypes: Object.freeze([["MTGE", "Mortgage"], ["MTGED", "Mortgage Deed"], ["REMTGE", "Real Estate Mortgage"], ["TRUSTD", "Trust Deed"], ["DT", "Deed Of Trust"]]),
+    tylerDocTypes: Object.freeze([["MTGE", "Mortgage"], ["MTGED", "Mortgage Deed"], ["REMTGE", "Real Estate Mortgage"], ["TRUSTD", "Trust Deed"], ["DT", "Deed Of Trust"], ["INSTMTG", "Installment Mortgage"]]),
     mortgageDocTypeCodes: Object.freeze(["MTGE", "MTGED", "REMTGE", "TRUSTD", "DT"]),
-    extraMortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze(["INSTMTG"]),
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
@@ -1343,9 +1343,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     tylerDateField: "field_RecDateID_DOT",
     // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
     // and other mortgage-related documents are not harvested.
-    tylerDocTypes: Object.freeze([["MTG", "Mortgage"], ["REM", "Real Estate Mortgage"], ["DTRST", "Deed Of Trust"]]),
+    tylerDocTypes: Object.freeze([["MTG", "Mortgage"], ["REM", "Real Estate Mortgage"], ["DTRST", "Deed Of Trust"], ["CONSTRMTG", "Construction Mortgage"], ["LCM", "Line of Credit Mortgage"]]),
     mortgageDocTypeCodes: Object.freeze(["MTG", "REM", "DTRST"]),
-    extraMortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze(["CONSTRMTG", "LCM"]),
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
@@ -1423,9 +1423,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     tylerDateField: "field_RecordingDateID_DOT",
     // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
     // and other mortgage-related documents are not harvested.
-    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DTR", "DEED OF TRUST"], ["CDT", "CONSTRUCTION DEED OF TRUST"]]),
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DTR", "DEED OF TRUST"], ["CDT", "CONSTRUCTION DEED OF TRUST"], ["NMOR", "NOTE & MORTGAGE"], ["DTFF", "DEED OF TRUST & FIXTURE FILING"], ["ADDT", "ADVANCE DEED OF TRUST"]]),
     mortgageDocTypeCodes: Object.freeze(["MTG", "DTR", "CDT"]),
-    extraMortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze(["NMOR", "DTFF", "ADDT"]),
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
@@ -1443,9 +1443,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     tylerDateField: "field_RecordingDateID_DOT",
     // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
     // and other mortgage-related documents are not harvested.
-    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["TRD", "TRUST DEED"]]),
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["TRD", "TRUST DEED"], ["MTGC", "CONSTRUCTION MORTGAGE"], ["TRDC", "TRUST DEED CONST"]]),
     mortgageDocTypeCodes: Object.freeze(["MTG", "TRD"]),
-    extraMortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTGC", "TRDC"]),
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
@@ -1523,9 +1523,9 @@ export const MORTGAGE_PROFILES = Object.freeze({
     tylerDateField: "field_RecDateID_DOT",
     // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
     // and other mortgage-related documents are not harvested.
-    tylerDocTypes: Object.freeze([["M", "Mortgage"]]),
+    tylerDocTypes: Object.freeze([["M", "Mortgage"], ["MCEM", "Mortgage/cema"]]),
     mortgageDocTypeCodes: Object.freeze(["M"]),
-    extraMortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze(["MCEM"]),
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes:
@@ -1570,6 +1570,342 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Tyler Self-Service, no human check: plain HTTP accepts the disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; robots.txt allows; no terms against automated access.",
+  }),
+  "alpine-ca": Object.freeze({
+    county: "alpine-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://erss.alpinecountyca.gov/web",
+    host: "erss.alpinecountyca.gov",
+    requestIdentifierPrefix: "alpine-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH4S3",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["TRDC", "TRUST DEED CONSTRUCTION"], ["TRD", "TRUST DEEDS"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["TRDC", "TRD"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "kittitas-wa": Object.freeze({
+    county: "kittitas-wa",
+    state: "WA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://aur.co.kittitas.wa.us/web",
+    host: "aur.co.kittitas.wa.us",
+    requestIdentifierPrefix: "kittitas-wa-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH213S5",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "Mortgage"], ["DT", "Deed Of Trust"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "lamar-tx": Object.freeze({
+    county: "lamar-tx",
+    state: "TX",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://lamarcountytx-web.tylerhost.net/web",
+    host: "lamarcountytx-web.tylerhost.net",
+    requestIdentifierPrefix: "lamar-tx-rec",
+    timeZone: "America/Chicago",
+    tylerSearchId: "DOCSEARCH1307S1",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "butte-ca": Object.freeze({
+    county: "butte-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://recorder.buttecounty.ca.gov/web",
+    host: "recorder.buttecounty.ca.gov",
+    requestIdentifierPrefix: "butte-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH481S3",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MORT", "MORTGAGE"], ["CDTR", "CONSTRUCTION DEED OF TRUST"], ["DTRU", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MORT", "CDTR", "DTRU"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "mineral-nv": Object.freeze({
+    county: "mineral-nv",
+    state: "NV",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://records.mineralcountynv.us/web",
+    host: "records.mineralcountynv.us",
+    requestIdentifierPrefix: "mineral-nv-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH202S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["REM", "REAL ESTATE MORTGAGE"], ["DOT", "DEED OF TRUST"], ["DAR", "DEED OF TRUST/ASM RENTS"]]),
+    mortgageDocTypeCodes: Object.freeze(["REM", "DOT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["DAR"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "los-alamos-nm": Object.freeze({
+    county: "los-alamos-nm",
+    state: "NM",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://eaglerecorderselfservice.losalamosnm.us/web",
+    host: "eaglerecorderselfservice.losalamosnm.us",
+    requestIdentifierPrefix: "los-alamos-nm-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH138S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MORT", "MORTGAGE"], ["LACFMORTGAGE", "LACF MORTGAGE"]]),
+    mortgageDocTypeCodes: Object.freeze(["MORT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["LACFMORTGAGE"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the plain disclaimer. robots.txt allows; no terms against automated access.",
+  }),
+  "el-dorado-ca": Object.freeze({
+    county: "el-dorado-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://recorderclerkservice.edcgov.us/elweb",
+    host: "recorderclerkservice.edcgov.us",
+    requestIdentifierPrefix: "el-dorado-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH458S7",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["366", "MORTGAGE"], ["52", "CONSTRUCTION DEED OF TRUST"], ["7", "DEED OF TRUST"], ["372", "MORTGAGE REAL PROP"]]),
+    mortgageDocTypeCodes: Object.freeze(["366", "52", "7"]),
+    extraMortgageDocTypeCodes: Object.freeze(["372"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "roosevelt-nm": Object.freeze({
+    county: "roosevelt-nm",
+    state: "NM",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://rooseveltcountynm-selfservice.tylerhost.net/web",
+    host: "rooseveltcountynm-selfservice.tylerhost.net",
+    requestIdentifierPrefix: "roosevelt-nm-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH424S2",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "Mortgage"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "sandoval-nm": Object.freeze({
+    county: "sandoval-nm",
+    state: "NM",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://scclerk.sandovalcountynm.gov/web",
+    host: "scclerk.sandovalcountynm.gov",
+    requestIdentifierPrefix: "sandoval-nm-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH331S2",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["MTGD", "MORTGAGE DEED"], ["DOT", "DEED OF TRUST"], ["FM", "FIRST MORTGAGE"], ["PMM", "PURCHASE MONEY MORTGAGE"], ["RESCONSMORTGAGE", "RES CONS MORTGAGE"], ["RESSONSMORTGAGE", "RES SONS MORTGAGE"], ["DT", "DEED TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "MTGD", "DOT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["FM", "PMM", "RESCONSMORTGAGE", "RESSONSMORTGAGE", "DT"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "tooele-ut": Object.freeze({
+    county: "tooele-ut",
+    state: "UT",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://tylerpublicrecords.tooeleco.gov/web",
+    host: "tylerpublicrecords.tooeleco.gov",
+    requestIdentifierPrefix: "tooele-ut-rec",
+    timeZone: "America/Denver",
+    tylerSearchId: "DOCSEARCH994S1",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["100", "MORTGAGE"], ["120", "TRUST DEED"], ["123", "TRUST DEED W/A/R"], ["133", "TRUST DEED, A/R, SA, FF"], ["131", "TRUST DEED/SUB AGREE"]]),
+    mortgageDocTypeCodes: Object.freeze(["100", "120"]),
+    extraMortgageDocTypeCodes: Object.freeze(["123", "133", "131"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "wagoner-ok": Object.freeze({
+    county: "wagoner-ok",
+    state: "OK",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://wcerecording.com:8443/web",
+    host: "wcerecording.com:8443",
+    requestIdentifierPrefix: "wagoner-ok-rec",
+    timeZone: "America/Chicago",
+    tylerSearchId: "DOCSEARCH26S3",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["SM", "SECOND MORTGAGE"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["SM"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "sutter-ca": Object.freeze({
+    county: "sutter-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://crrecords.suttercounty.org/web",
+    host: "crrecords.suttercounty.org",
+    requestIdentifierPrefix: "sutter-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH481S3",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MORT", "MORTGAGE"], ["DTRU", "DEED OF TRUST"], ["DTCO", "DEED OF TRUST CONSTRUCTION"]]),
+    mortgageDocTypeCodes: Object.freeze(["MORT", "DTRU"]),
+    extraMortgageDocTypeCodes: Object.freeze(["DTCO"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "yuba-ca": Object.freeze({
+    county: "yuba-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://recorder.co.yuba.ca.us:8443/web",
+    host: "recorder.co.yuba.ca.us:8443",
+    requestIdentifierPrefix: "yuba-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH145S2",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTGE", "MORTGAGE"], ["CDTR", "CONSTRUCTION DEED OF TRUST"], ["DTRU", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTGE", "CDTR", "DTRU"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "santa-barbara-ca": Object.freeze({
+    county: "santa-barbara-ca",
+    state: "CA",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://records.sbcrecorder.com/web",
+    host: "records.sbcrecorder.com",
+    requestIdentifierPrefix: "santa-barbara-ca-rec",
+    timeZone: "America/Los_Angeles",
+    tylerSearchId: "DOCSEARCH439S3",
+    tylerDateField: "field_RecordingDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MORT", "MORTGAGE"], ["CTDE", "CONSTRUCTION DEED OF TRUST"], ["DTRU", "DEED OF TRUST"], ["DTRUC", "DEED OF TRUST-CONSTRUCTION"], ["DTNF", "DEED OF TRUST-NO FEE"]]),
+    mortgageDocTypeCodes: Object.freeze(["MORT", "CTDE", "DTRU"]),
+    extraMortgageDocTypeCodes: Object.freeze(["DTRUC", "DTNF"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
+  }),
+  "coconino-az": Object.freeze({
+    county: "coconino-az",
+    state: "AZ",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://eagleassessor.coconino.az.gov:8444/web",
+    host: "eagleassessor.coconino.az.gov:8444",
+    requestIdentifierPrefix: "coconino-az-rec",
+    timeZone: "America/Phoenix",
+    tylerSearchId: "DOCSEARCH1982S3",
+    tylerDateField: "field_rdate_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["M", "MORTGAGE/DEED OF TRUST"], ["DOT", "DEED OF TRUST"], ["DTSA", "DEED OF TRUST SECURITY AGREEMENT"]]),
+    mortgageDocTypeCodes: Object.freeze(["M", "DOT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["DTSA"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the plain disclaimer. robots.txt allows; no terms against automated access.",
+  }),
+  "franklin-tx": Object.freeze({
+    county: "franklin-tx",
+    state: "TX",
+    vendor: "tyler-selfservice",
+    humanCheck: true,
+    baseUrl: "https://countyclerkrecords.co.franklin.tx.us/web",
+    host: "countyclerkrecords.co.franklin.tx.us",
+    requestIdentifierPrefix: "franklin-tx-rec",
+    timeZone: "America/Chicago",
+    tylerSearchId: "DOCSEARCH508S1",
+    tylerDateField: "field_RecDateID_DOT",
+    // Document types from the site's own list (2026-12-15). Assignments, releases, modifications
+    // and other mortgage-related documents are not harvested.
+    tylerDocTypes: Object.freeze([["MTG", "MORTGAGE"], ["DT", "DEED OF TRUST"]]),
+    mortgageDocTypeCodes: Object.freeze(["MTG", "DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler Self-Service behind reCAPTCHA: operator's Chrome only (--cdp); the operator ticks the box and accepts the indemnify/hold-harmless disclaimer accepted per Richard 2026-12-15. robots.txt allows; no terms against automated access.",
   }),
 });
 
