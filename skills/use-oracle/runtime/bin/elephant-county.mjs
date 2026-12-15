@@ -51,6 +51,7 @@ import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../s
 import { openIdxSession } from "../src/mortgage/compiled-idx.mjs";
 import { nebraskaDeedsFetcher } from "../src/mortgage/nebraska-deeds.mjs";
 import { theCountyRecorderFetcher } from "../src/mortgage/thecountyrecorder.mjs";
+import { recorderWorksFetcher } from "../src/mortgage/recorderworks.mjs";
 import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browserview.mjs";
 import { tylerSelfServiceFetcher, tylerHttpSession } from "../src/mortgage/tyler-selfservice.mjs";
 import { pascoFetcher } from "../src/mortgage/pasco.mjs";
@@ -1064,6 +1065,13 @@ async function runMortgageWindowHarvestCommand(argv) {
       pascoFetcher({
         baseUrl: profile.baseUrl,
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    recorderworks: () =>
+      recorderWorksFetcher({
+        baseUrl: profile.baseUrl,
+        typeNames: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),

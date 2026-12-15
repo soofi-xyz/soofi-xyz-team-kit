@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "compiled-idx" | "nebraska-deeds-online" | "thecountyrecorder",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "compiled-idx" | "nebraska-deeds-online" | "thecountyrecorder" | "recorderworks",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -86,6 +86,27 @@ function compiledIdx(county, baseUrl, typeNames, notes = "") {
     notes:
       "Compiled Technologies IDX Search. Public index, no login, no disclaimer; robots.txt 404; no CAPTCHA. The site's Date Range key covers its last 365 days only. " +
       "Assignments, releases, modifications, memoranda and trustee papers are not harvested." +
+      (notes ? ` ${notes}` : ""),
+  });
+}
+
+function recorderWorks(county, baseUrl, typeNames, notes = "") {
+  return Object.freeze({
+    county,
+    state: "CA",
+    vendor: "recorderworks",
+    baseUrl,
+    host: new URL(baseUrl).host,
+    requestIdentifierPrefix: `${county}-rec`,
+    timeZone: "America/Los_Angeles",
+    mortgageDocTypeCodes: Object.freeze([...typeNames]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-16",
+    notes:
+      "RecorderWorks Internet (public Grantor/Grantee index). No login, no CAPTCHA, robots.txt 404, no terms on automated use. " +
+      "Searches by document type name (ids read from the home page each run); one row per document. Assignments, reconveyances, " +
+      "modifications and substitutions are not harvested." +
       (notes ? ` ${notes}` : ""),
   });
 }
@@ -2031,6 +2052,11 @@ export const MORTGAGE_PROFILES = Object.freeze({
   "tyler-wv": compiledIdx("tyler-wv", "https://tylerwv.compiled-technologies.com/IDXSearch/", ["DEED OF TRUST"]),
   "wayne-wv": compiledIdx("wayne-wv", "http://www.waynecountywv.us/IDXSearch/Default.aspx", ["TRUST DEED"]),
   "wood-wv": compiledIdx("wood-wv", "https://inquiries.woodcountywv.com/legacywebinquiry/default.aspx", ["TRUST"], "Wood lists two types named TRUST; both are read. Check a few documents before relying on it."),
+  "merced-ca": recorderWorks("merced-ca", "https://web2.co.merced.ca.us/RWInternet/", ["TRUST DEED", "MORTGAGE", "TD & FIX FILING", "TD/SEC AGM", "TD/A/UCC1", "TD/A&SE AG"], "Merced lists two types named MORTGAGE (MTG and MRT); both are read."),
+  "modoc-ca": recorderWorks("modoc-ca", "https://rwindex.co.modoc.ca.us/RecorderWorksInternet/", ["DEED OF TRUST", "MORTGAGE"]),
+  "orange-ca": recorderWorks("orange-ca", "https://cr.occlerkrecorder.gov/RecorderWorksInternet/", ["TRUST DEED", "CONSTR TRUST DD", "MORTGAGE"]),
+  "san-mateo-ca": recorderWorks("san-mateo-ca", "https://apps.smcacre.org/recorderworks/", ["DEED OF TRUST", "MORTGAGE"]),
+  "stanislaus-ca": recorderWorks("stanislaus-ca", "https://crweb.stancounty.com/RecorderWorksInternet/", ["TRUST DEED", "MORTGAGE", "MORTGAGE REAL ESTATE"]),
   "cochise-az": theCountyRecorder("cochise-az", 18, "COCHISE", "America/Phoenix"),
   "graham-az": theCountyRecorder("graham-az", 1, "GRAHAM", "America/Phoenix"),
   "greenlee-az": theCountyRecorder("greenlee-az", 2, "GREENLEE", "America/Phoenix"),
