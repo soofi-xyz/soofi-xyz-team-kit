@@ -1091,6 +1091,142 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Sacramento Clerk/Recorder on Avenu Clearview. F5 bot script and session key headers: runs only through real-browser-session (--cdp), through the page's own $http. Plain no-liability disclaimer. Rows carry the first grantor and grantee only.",
   }),
+  "chester-pa": Object.freeze({
+    county: "chester-pa",
+    state: "PA",
+    vendor: "eagleweb",
+    baseUrl: "https://chesterpa.countygovernmentrecords.com/ChesterRecorder",
+    host: "chesterpa.countygovernmentrecords.com",
+    requestIdentifierPrefix: "chester-pa-rec",
+    timeZone: "America/New_York",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): Mortgage MTG, Re-Recorded Mortgage RRM. Assignments, releases and corrections
+    // are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["RRM"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler EagleWeb. Site's own Public Login button (no account); disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; no CAPTCHA.",
+  }),
+  "crane-tx": Object.freeze({
+    county: "crane-tx",
+    state: "TX",
+    vendor: "eagleweb",
+    baseUrl: "https://cranetx.countygovernmentrecords.com/CraneTX",
+    host: "cranetx.countygovernmentrecords.com",
+    requestIdentifierPrefix: "crane-tx-rec",
+    timeZone: "America/Chicago",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): DEED OF TRUST DT, DEED OF TRUST AND MORTGAGE DTMTG, HOME EQUITY DEED OF TRUST HEDT, MORTGAGE MTG. Assignments, releases and corrections
+    // are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["DTMTG", "HEDT", "MTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler EagleWeb. Site's own Public Login button (no account); disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; no CAPTCHA.",
+  }),
+  "tom-green-tx": Object.freeze({
+    county: "tom-green-tx",
+    state: "TX",
+    vendor: "eagleweb",
+    baseUrl: "https://tomgreentx.countygovernmentrecords.com/TomGreenTXRecorder",
+    host: "tomgreentx.countygovernmentrecords.com",
+    requestIdentifierPrefix: "tom-green-tx-rec",
+    timeZone: "America/Chicago",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): DEED OF TRUST DT. Assignments, releases and corrections
+    // are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler EagleWeb. Site's own Public Login button (no account); disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; no CAPTCHA.",
+  }),
+  "pacific-wa": Object.freeze({
+    county: "pacific-wa",
+    state: "WA",
+    vendor: "eagleweb",
+    baseUrl: "https://pacificwa.countygovernmentrecords.com/pacificwa",
+    host: "pacificwa.countygovernmentrecords.com",
+    requestIdentifierPrefix: "pacific-wa-rec",
+    timeZone: "America/Los_Angeles",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): Deed Of Trust DT, Mortgage MTG. Assignments, releases and corrections
+    // are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler EagleWeb. Site's own Public Login button (no account); disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; no CAPTCHA.",
+  }),
+  "whitman-wa": Object.freeze({
+    county: "whitman-wa",
+    state: "WA",
+    vendor: "eagleweb",
+    baseUrl: "https://whitmanwa.countygovernmentrecords.com/whitmanrecorder",
+    host: "whitmanwa.countygovernmentrecords.com",
+    requestIdentifierPrefix: "whitman-wa-rec",
+    timeZone: "America/Los_Angeles",
+    // Codes from eagleweb/docSearch.jsp (2026-12-15): Deed Of Trust 202, Mortgage 200. Assignments, releases and corrections
+    // are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["202"]),
+    extraMortgageDocTypeCodes: Object.freeze(["200"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Tyler EagleWeb. Site's own Public Login button (no account); disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15; no CAPTCHA.",
+  }),
+  "castro-tx": Object.freeze({
+    county: "castro-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2i.uslandrecords.com/TX/Castro/D/Default.aspx",
+    host: "i2i.uslandrecords.com",
+    requestIdentifierPrefix: "castro-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): Deed of Trust 17, Mortgage 124, TRUST DEED 184. Assignments, releases,
+    // modifications, satisfactions, agreements and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["17", "184"]),
+    extraMortgageDocTypeCodes: Object.freeze(["124"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; robots.txt 404; no CAPTCHA. Plain no-liability disclaimer.",
+  }),
+  "san-augustine-tx": Object.freeze({
+    county: "san-augustine-tx",
+    state: "TX",
+    vendor: "i2",
+    baseUrl: "https://i2j.uslandrecords.com/TX/SanAugustine/D/Default.aspx",
+    host: "i2j.uslandrecords.com",
+    requestIdentifierPrefix: "san-augustine-tx-rec",
+    timeZone: "America/Chicago",
+    // Values from the page's own Document Type list (2026-12-15): DEED OF TRUST 10, MORTGAGE 9901445, MORTGAGE 1160, TRUST DEED 1013. Assignments, releases,
+    // modifications, satisfactions, agreements and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["10", "1013"]),
+    extraMortgageDocTypeCodes: Object.freeze(["9901445", "1160"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; robots.txt 404; no CAPTCHA. Plain no-liability disclaimer.",
+  }),
+  "nassau-ny": Object.freeze({
+    county: "nassau-ny",
+    state: "NY",
+    vendor: "i2",
+    baseUrl: "https://i2p.uslandrecords.com/NY/Nassau/D/Default.aspx",
+    host: "i2p.uslandrecords.com",
+    requestIdentifierPrefix: "nassau-ny-rec",
+    timeZone: "America/New_York",
+    // Values from the page's own Document Type list (2026-12-15): MTG-Mortgage 31, M90-MORTGAGE - GENERAL 100707, GN1-MORTGAGE-NATURAL-1 100767, IN1-MORTGAGE NATURAL 1 100779, MN1-MORTGAGE NATURAL -1 100691, MN3-MORTGAGE NATURAL -3 100711, I03-MORTGAGE 3 FAMILY 100788, M33-MORTGAGE 3-6 FAMILY 100805, M07-MORTGAGE-COMMERCIAL 100634, I07-MORTGAGE - COMMERCIAL 100778, M91-MORTGAGE - TORRENS 100730, ME1-MORTGAGE WITH AFFIDAVIT 100799, ME7-MORTGAGE COMMERCIAL W/AFFIDAVI 100794, MF1-MORTGAGE FED CREDIT UNION MF1 100690, MF2-MORTGAGE FED CREDIT UNION2 MF2 100700, MS1-MORTGAGE -SBA 100698, MSS-MORTGAGE NO FEES 100719, MU1-MORTGAGE UNDER $10 100695, MT7-BRC - MORTGAGE 100679. Assignments, releases,
+    // modifications, satisfactions, agreements and master forms are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["31"]),
+    extraMortgageDocTypeCodes: Object.freeze(["100707", "100767", "100779", "100691", "100711", "100788", "100805", "100634", "100778", "100730", "100799", "100794", "100690", "100700", "100698", "100719", "100695", "100679"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Avenu 20/20 Perfect Vision I2. Searching is free with no account; robots.txt 404; no CAPTCHA. Disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15.",
+  }),
 });
 
 /**

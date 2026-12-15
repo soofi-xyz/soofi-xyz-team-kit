@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDelta, parseI2Detail, parseI2Results, readI2Form } from "../src/mortgage/i2.mjs";
+import { i2CertifiedThrough, parseDelta, parseI2Detail, parseI2Results, readI2Form } from "../src/mortgage/i2.mjs";
 
 const resultsPage = `
 <span>Real Property Date Search DateRange: From: 12/1/2026 Thru:12/1/2026 Document Type: MORTGAGE ( Total: 0.03 seconds, 29 rows)</span>
@@ -79,5 +79,11 @@ describe("I2 (Avenu 20/20 Perfect Vision)", () => {
       ["Opt$On", "on"],
       ["Pick", "b"],
     ]);
+  });
+
+  it("reads an explicit zero-hit answer as 0, and the certified-through date", () => {
+    expect(parseI2Results('<span id="MessageBoxCtrl1_ErrorLabel1">Search criteria resulted in 0 hits. Please verify</span>').total).toBe(0);
+    expect(i2CertifiedThrough("<span>, Certified Date Range: 01/01/1984 thru 11/15/2026, Last Recorded</span>")).toBe("2026-11-15");
+    expect(i2CertifiedThrough("<span>no range</span>")).toBeNull();
   });
 });

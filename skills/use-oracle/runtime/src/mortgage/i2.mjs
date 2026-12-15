@@ -81,10 +81,20 @@ export function parseDelta(text) {
  * @param {string} html - One results page.
  * @returns {{total: number|null, rows: Array<{index: number, target: string, docNumber: string, recordDate: string|null, bookPage: string, docType: string}>}}
  */
+/**
+ * The last day an office's index is certified through, from "Certified Date Range: … thru MM/DD/YYYY".
+ * @param {string} html
+ * @returns {string | null} YYYY-MM-DD
+ */
+export function i2CertifiedThrough(html) {
+  const m = /Certified Date Range:[^<]*?thru\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i.exec(html);
+  return m ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : null;
+}
+
 export function parseI2Results(html) {
   const text = decode(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ""));
   const m = /Total:\s*[\d.]+\s*seconds,\s*([\d,]+)\s*rows?\b/i.exec(text);
-  const none = /No (records|documents|results) (were )?found|\b0 rows\b/i.test(text);
+  const none = /No (records|documents|results) (were )?found|\b0 rows\b|resulted in 0 hits/i.test(text);
   const total = m ? Number(m[1].replace(/,/g, "")) : none ? 0 : null;
   const rows = [];
   const grid = /id="DocList1_GridView_Document"[\s\S]*?<\/table>/i.exec(html)?.[0] ?? "";
@@ -274,6 +284,12 @@ export function i2Fetcher(options) {
     );
     const parsed = parseI2Results(page);
     if (parsed.total === null) return { records: [], complete: false, expected: null };
+    // Offices show how far their index is certified ("Certified Date Range: … thru MM/DD/YYYY").
+    // A day after that may not be fully indexed yet, so it is never called complete.
+    const certified = i2CertifiedThrough(page);
+    if (certified && `${to.slice(0, 4)}-${to.slice(4, 6)}-${to.slice(6, 8)}` > certified) {
+      return { records: [], complete: false, expected: null };
+    }
     /** @type {Map<string, object>} */
     const byDoc = new Map();
     const lo = `${from.slice(0, 4)}-${from.slice(4, 6)}-${from.slice(6, 8)}`;
