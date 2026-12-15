@@ -56,7 +56,7 @@ import { acrisFetcher } from "../src/mortgage/acris.mjs";
 import { landmarkWebFetcher } from "../src/mortgage/landmarkweb.mjs";
 import { edoctecFetcher } from "../src/mortgage/edoctec.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
-import { i2Fetcher } from "../src/mortgage/i2.mjs";
+import { i2Fetcher, i2OfficesFetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
 import { hillsboroughFetcher } from "../src/mortgage/hillsborough.mjs";
@@ -1050,7 +1050,14 @@ async function runMortgageWindowHarvestCommand(argv) {
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
     i2: () =>
-      i2Fetcher({
+      profile.offices
+        ? i2OfficesFetcher({
+            offices: profile.offices,
+            include: new RegExp(profile.docTypeNameInclude ?? "MORTG", "i"),
+            exclude: new RegExp(profile.docTypeNameExclude ?? "$^", "i"),
+            profile,
+          })
+        : i2Fetcher({
         baseUrl: profile.baseUrl,
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,

@@ -30,6 +30,9 @@
  *   humanCheck?: boolean,
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
  *   acrisBorough?: string,
+ *   offices?: readonly {name: string, baseUrl: string}[],
+ *   docTypeNameInclude?: string,
+ *   docTypeNameExclude?: string,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -125,6 +128,34 @@ function landmarkWeb(o) {
     defaultWindow: "day",
     verifiedAt: "2026-12-15",
     notes: `LandmarkWeb. Anonymous index search after the site's own as-is disclaimer (no indemnity); robots.txt 404; no CAPTCHA key on the search panel. One search returns at most 2000 rows. ${o.note}`,
+  });
+}
+
+/** Vermont mortgage type names kept from an all-types I2 search (each town keeps its own type list). */
+const VT_MORTGAGE_INCLUDE = String.raw`\b(?:MORTG\w*|MTGE?\.?|HOME EQUITY|DEED OF TRUST)\b|^M?S?D\b`;
+const VT_MORTGAGE_EXCLUDE = String.raw`DISCHARG|RELEASE|\bREL\b|ASSIGN|ASSING|SUBORD|SUBDN|MODIF|MODID|\bMOD\b|WAIVER|\bPOA\b|NOTE\b|AFFIDAVIT|CONSENT|ADDENDUM|EXHIBIT|SCHEDULE|LICENSE|NOTICE|RE-?RECORD|CLARIF|EXTENSION|INSURANCE|SIGNATURE|PAGE|TRANSFER|ASSUMPTION|ATTACHMENT|SUPPL|RIDER|INDENTUR|MORTGAGEE|SATISF|PARTIAL|AMEND|CORRECT|PRIORITY`;
+
+/**
+ * @param {{county: string, towns: [string, string][], note: string}} o - towns as [name, I2 office URL]
+ * @returns {MortgageProfile} Vermont county read from the I2 offices of the towns that put their land records online.
+ */
+function vermontTowns(o) {
+  return Object.freeze({
+    county: o.county,
+    state: "VT",
+    vendor: "i2",
+    baseUrl: o.towns[0][1],
+    host: new URL(o.towns[0][1]).host,
+    offices: Object.freeze(o.towns.map(([name, baseUrl]) => Object.freeze({ name, baseUrl }))),
+    docTypeNameInclude: VT_MORTGAGE_INCLUDE,
+    docTypeNameExclude: VT_MORTGAGE_EXCLUDE,
+    requestIdentifierPrefix: `${o.county}-rec`,
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze(["-2"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes: `Vermont land records are kept by each town clerk. Only these towns' indexes are on Avenu I2 (free search, no account, plain disclaimer, no CAPTCHA): ${o.towns.map(([n]) => n).join(", ")}. Each town is searched for all types and the mortgage types are kept by name (MORTGAGE, MORTGAGE DEED, COMMERCIAL/HOME EQUITY/LINE OF CREDIT mortgages); discharges, assignments, riders, modifications and waivers are left out. Other towns in the county are not covered. ${o.note}`,
   });
 }
 
@@ -2083,6 +2114,70 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "eDocTec Public Records for the Comanche County Clerk. Index search is free with no account (login only buys copies); disclaimer only; robots.txt 404; no CAPTCHA. DEED OF TRUST 155, HOME EQUITY DEED/TRUST 62, CONSTRUCTION DEED TRUST 82, CONSUMER (HOME EQUITY) DEED OF TRUST 132/134, D/T with security agreement or UCC 136/213/175, MASTER FORM D/T 310/323, HOMESTEAD LIEN CONTRACT & D/T 181, CONTRACT FOR IMPROVEMENTS WITH D/T 177, MECHANICS LIEN WITH D/T 314, D/T & ASSIGNMENT OF MECH LIEN 283, ASSUMPTION D/T 105.",
+  }),
+  // Vermont: the towns of each county whose land records are on Avenu I2 (read 2026-12-15).
+  "addison-vt": vermontTowns({
+    county: "addison-vt",
+    towns: [["Lincoln", "https://i2j.uslandrecords.com/VT/Lincoln/D/Default.aspx"]],
+    note: "",
+  }),
+  "caledonia-vt": vermontTowns({
+    county: "caledonia-vt",
+    towns: [["StJohnsbury", "https://i2k.uslandrecords.com/VT/StJohnsbury/D/Default.aspx"]],
+    note: "",
+  }),
+  "chittenden-vt": vermontTowns({
+    county: "chittenden-vt",
+    towns: [["Burlington", "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"], ["Jericho", "https://i2j.uslandrecords.com/VT/Jericho/D/Default.aspx"], ["Shelburne", "https://i2k.uslandrecords.com/VT/Shelburne/D/Default.aspx"], ["Westford", "https://i2k.uslandrecords.com/VT/Westford/D/Default.aspx"], ["Williston", "https://i2k.uslandrecords.com/VT/Williston/D/Default.aspx"], ["Winooski", "https://i2o.uslandrecords.com/VT/Winooski/D/Default.aspx"]],
+    note: "",
+  }),
+  "franklin-vt": vermontTowns({
+    county: "franklin-vt",
+    towns: [["Highgate", "https://i2j.uslandrecords.com/VT/Highgate/D/Default.aspx"], ["FairField", "https://i2j.uslandrecords.com/VT/FairField/D/Default.aspx"], ["Fairfax", "https://i2j.uslandrecords.com/VT/Fairfax/D/Default.aspx"], ["Sheldon", "https://i2k.uslandrecords.com/VT/Sheldon/D/Default.aspx"]],
+    note: "",
+  }),
+  "grand-isle-vt": vermontTowns({
+    county: "grand-isle-vt",
+    towns: [["NorthHero", "https://i2k.uslandrecords.com/VT/NorthHero/D/Default.aspx"]],
+    note: "",
+  }),
+  "lamoille-vt": vermontTowns({
+    county: "lamoille-vt",
+    towns: [["Johnson", "https://i2j.uslandrecords.com/VT/Johnson/D/Default.aspx"]],
+    note: "",
+  }),
+  "orange-vt": vermontTowns({
+    county: "orange-vt",
+    towns: [["Newbury", "https://i2k.uslandrecords.com/VT/Newbury/D/Default.aspx"]],
+    note: "",
+  }),
+  "washington-vt": vermontTowns({
+    county: "washington-vt",
+    towns: [["BarreCity", "https://i2j.uslandrecords.com/VT/BarreCity/D/Default.aspx"], ["Moretown", "https://i2j.uslandrecords.com/VT/Moretown/D/Default.aspx"], ["Waterbury", "https://i2n.uslandrecords.com/VT/Waterbury/D/Default.aspx"]],
+    note: "Middlesex is also on I2 (i2m) but its index was certified only through 11/03/2026 on 2026-12-15, so it is not read.",
+  }),
+  "windham-vt": vermontTowns({
+    county: "windham-vt",
+    towns: [["Brattleboro", "https://i2j.uslandrecords.com/VT/Brattleboro/D/default.aspx"]],
+    note: "",
+  }),
+  "windsor-vt": vermontTowns({
+    county: "windsor-vt",
+    towns: [["Springfield", "https://i2k.uslandrecords.com/VT/Springfield/D/Default.aspx"]],
+    note: "Barnard is on I2 behind a paid Day Pass and is not read.",
+  }),
+  // Duval TX keeps a free-text type list (thousands of entries), so the whole day is read and deeds of
+  // trust are kept by name: names that start as a deed of trust, mortgage or Texas home-equity
+  // instrument (including ones combined with an assignment of rents or a financing statement), but not
+  // amendments, corrections, modifications, releases, extensions, assumptions or supplements.
+  "duval-tx": Object.freeze({
+    ...vermontTowns({ county: "duval-tx", towns: [["Duval", "https://i2i.uslandrecords.com/TX/Duval/D/Default.aspx"]], note: "" }),
+    state: "TX",
+    timeZone: "America/Chicago",
+    docTypeNameInclude: String.raw`^(?:1ST |2ND )?(?:D\/?TR?\b|DT\b|DEED OF TRUST|MORTG(?:AGE)?\b|MASTER MORTGAGE|(?:TEXAS |TX )?HOME EQUITY|HE DT|TEXAS DEED OF TRUST|DT HOME EQUITY)`,
+    docTypeNameExclude: String.raw`AMND|AMEND|\bMOD|\bCOR|CORR|\bREL\b|RELEASE|SUBORD|\bEXT\b|EXTENSION|ASMP|ASSUM|\bSAT\b|NOTICE|SUPL|SUPP|ADDENDUM|AFFT|\bPART\b`,
+    notes:
+      "Avenu 20/20 Perfect Vision I2, free search, no account, plain disclaimer, no CAPTCHA. The County Clerk's index was certified only through 10/02/2026 on 2026-12-15, so later days stay incomplete until it catches up. Each day is read for all types and deeds of trust are kept by name (D/T, DT, DEED OF TRUST, MORTGAGE, Texas home equity security instruments, incl. ones combined with assignment of rents or a financing statement); amendments, corrections, modifications, releases, extensions, assumptions and supplements are left out.",
   }),
   "muskegon-mi": Object.freeze({
     county: "muskegon-mi",

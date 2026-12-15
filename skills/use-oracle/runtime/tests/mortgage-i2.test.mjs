@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { i2CertifiedThrough, parseDelta, parseI2Detail, parseI2Results, readI2Form } from "../src/mortgage/i2.mjs";
+import { i2CertifiedThrough, i2OfficesFetcher, parseDelta, parseI2Detail, parseI2Results, readI2Form } from "../src/mortgage/i2.mjs";
+import { MORTGAGE_PROFILES } from "../src/counties/mortgage-profiles.mjs";
 
 const resultsPage = `
 <span>Real Property Date Search DateRange: From: 12/1/2026 Thru:12/1/2026 Document Type: MORTGAGE ( Total: 0.03 seconds, 29 rows)</span>
@@ -95,5 +96,48 @@ describe("I2 offices that label the number column Instrument #", () => {
     const detail = detailPanel.replace("<th scope=\"col\">Doc #</th>", "<th scope=\"col\">Instrument #</th>");
     expect(parseI2Detail(detail)?.docNumber).toBe("548462");
     expect(parseI2Detail(detail)?.instrumentDate).toBe("2026-09-11");
+  });
+});
+
+describe("i2OfficesFetcher (Vermont towns)", () => {
+  const profile = MORTGAGE_PROFILES["washington-vt"];
+  const rec = (docType, n) => ({ requestIdentifier: `x:${n}`, docType, source: { vendor: "i2" } });
+  const opts = (results) => {
+    const made = [];
+    return {
+      made,
+      options: {
+        offices: profile.offices,
+        include: new RegExp(profile.docTypeNameInclude, "i"),
+        exclude: new RegExp(profile.docTypeNameExclude, "i"),
+        profile,
+        makeFetcher: (o) => {
+          made.push(o);
+          return async () => results.shift();
+        },
+      },
+    };
+  };
+
+  it("searches every town for all types and keeps the mortgage types by name", async () => {
+    const t = opts([
+      { complete: true, expected: 3, records: [rec("MORTGAGE", 1), rec("DISCHARGE", 2), rec("MORTGAGE RIDER", 3)] },
+      { complete: true, expected: 1, records: [rec("MORTGAGE DEED", 4)] },
+      { complete: true, expected: 1, records: [rec("LINE OF CREDIT MORTGAGE", 5)] },
+    ]);
+    const out = await i2OfficesFetcher(t.options)("20261201", "20261201");
+    expect(out.complete).toBe(true);
+    expect(out.records.map((r) => r.docType)).toEqual(["MORTGAGE", "MORTGAGE DEED", "LINE OF CREDIT MORTGAGE"]);
+    expect(out.records[0].source.town).toBe("BarreCity");
+    expect(t.made.map((o) => o.docTypes)).toEqual([["-2"], ["-2"], ["-2"]]);
+    expect(t.made[1].profile.requestIdentifierPrefix).toBe("washington-vt-moretown-rec");
+  });
+
+  it("is incomplete when any town is incomplete", async () => {
+    const t = opts([
+      { complete: true, expected: 1, records: [rec("MORTGAGE", 1)] },
+      { complete: false, expected: null, records: [] },
+    ]);
+    expect((await i2OfficesFetcher(t.options)("20261201", "20261201")).complete).toBe(false);
   });
 });

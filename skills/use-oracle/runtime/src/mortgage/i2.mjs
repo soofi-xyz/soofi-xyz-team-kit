@@ -332,3 +332,41 @@ export function i2Fetcher(options) {
     return { records: [...byDoc.values()], complete: true, expected: parsed.total };
   };
 }
+
+/**
+ * Several I2 offices that together make up one county (Vermont keeps land records by town, and only
+ * some towns put their index on I2). Each office is searched for all document types ("-2") and the
+ * mortgage types are kept by name, because every town keeps its own type list. A window is complete
+ * only when every office's search is complete (its own "N rows" total read in full and inside its
+ * certified range).
+ *
+ * @param {{offices: readonly {name: string, baseUrl: string}[], include: RegExp, exclude: RegExp,
+ *   profile: {county: string, state: string, requestIdentifierPrefix: string}, makeFetcher?: typeof i2Fetcher,
+ *   userAgent?: string, fetchImpl?: typeof fetch, pageDelayMs?: number}} options
+ * @returns {(from: string, to: string) => Promise<{records: object[], complete: boolean, expected: number|null}>}
+ */
+export function i2OfficesFetcher(options) {
+  const make = options.makeFetcher ?? i2Fetcher;
+  const keep = (name) => options.include.test(name ?? "") && !options.exclude.test(name ?? "");
+  const offices = options.offices.map((o) => ({
+    name: o.name,
+    fetch: make({
+      baseUrl: o.baseUrl,
+      docTypes: ["-2"],
+      // Instrument numbers repeat across towns, so each town gets its own identifier prefix.
+      profile: { ...options.profile, requestIdentifierPrefix: `${options.profile.county}-${o.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-rec` },
+      userAgent: options.userAgent,
+      fetchImpl: options.fetchImpl,
+      pageDelayMs: options.pageDelayMs,
+    }),
+  }));
+  return async (from, to) => {
+    const records = [];
+    for (const office of offices) {
+      const out = await office.fetch(from, to);
+      if (!out.complete) return { records: [], complete: false, expected: null };
+      records.push(...out.records.filter((r) => keep(r.docType)).map((r) => ({ ...r, source: { ...r.source, town: office.name } })));
+    }
+    return { records, complete: true, expected: records.length };
+  };
+}
