@@ -972,6 +972,24 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Avenu 20/20 Perfect Vision I2. Searching is free with no account; plain no-liability disclaimer (no indemnity); robots.txt 404; no CAPTCHA.",
   }),
+  "pinellas-fl": Object.freeze({
+    county: "pinellas-fl",
+    state: "FL",
+    vendor: "acclaim",
+    baseUrl: "https://officialrecords.mypinellasclerk.gov",
+    host: "officialrecords.mypinellasclerk.gov",
+    requestIdentifierPrefix: "pinellas-fl-or",
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze([]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    // Read 2026-12-15 from the operator Chrome, MORTGAGE group: MORTGAGE (MTG) 875, Mortgage Exempt Tax
+    // (MTGET) 876, Mortgage No Intangible Tax (MTGNIT) 877. The group's other ids are retired "Unknown" codes;
+    // assignments, modifications, releases and satisfactions are not harvested.
+    acclaimDocTypeIds: Object.freeze(["875", "876", "877"]),
+    defaultWindow: "day",
+    notes:
+      "Pinellas Clerk Official Records on Acclaim behind a Cloudflare challenge. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Plain no-warranty disclaimer.",
+  }),
 });
 
 /**
