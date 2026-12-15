@@ -475,8 +475,7 @@ object to Campaign Assignment. Omit the
 Do not use `steps_to_skip:["filter"]` until Filter and every downstream
 certification gate above have passed.
 
-Campaign identifiers beginning with `payfail` automatically enter the SMS
-`PRIORITY` dispatch lane. There is no supported priority input field.
+Campaign ids beginning with `payfail` enter the SMS `PRIORITY` dispatch lane.
 
 ## Start only with approval
 
