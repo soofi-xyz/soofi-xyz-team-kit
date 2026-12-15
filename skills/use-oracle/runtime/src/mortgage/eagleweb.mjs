@@ -31,25 +31,65 @@ const decode = (s) =>
 export function parseEagleWebResults(html) {
   const found = /([\d,]+) items? found/i.exec(html);
   const none = /No results found|0 items found/i.test(html);
-  const total = found ? Number(found[1].replace(/,/g, "")) : none ? 0 : null;
+  const one = /\bOne item found/i.test(html);
+  const total = found ? Number(found[1].replace(/,/g, "")) : one ? 1 : none ? 0 : null;
   const rows = [];
-  const rowRe = /<tr[^>]*>\s*<td>\s*<strong>\s*<a href=['"][^'"]*viewDoc\.jsp\?node=([^'"&]+)['"]>([\s\S]*?)<\/a>\s*<\/strong>\s*<\/td>\s*<td>\s*<a [^>]*>([\s\S]*?)<\/a>/gi;
-  for (const m of html.matchAll(rowRe)) {
-    const [docType, docNumber] = m[2].split(/<br\s*\/?>/i).map(decode);
-    const detail = m[3];
-    const date = /(\d{2})\/(\d{2})\/(\d{4})/.exec(detail);
-    const grantor = /Grantor:\s*<b>([\s\S]*?)<\/b>/i.exec(detail);
-    const grantee = /Grantee:\s*<b>([\s\S]*?)<\/b>/i.exec(detail);
+  const body = /<table[^>]*id="searchResultsTable"[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/i.exec(html)?.[1] ?? html;
+  // Result rows are the top-level odd/even rows; some sites nest a small table inside the summary cell.
+  const chunks = body.split(/<tr class="(?:odd|even)"[^>]*>/i).slice(1);
+  for (const chunk of chunks) {
+    const node = /viewDoc\.jsp\?node=([^'"&]+)/.exec(chunk)?.[1];
+    if (!node) continue;
+    const firstCell = /<td[^>]*>([\s\S]*?)<\/td>/i.exec(chunk)?.[1] ?? "";
+    const [docType, docNumber] = firstCell.split(/<br\s*\/?>/i).map(decode);
+    const date = /(\d{2})\/(\d{2})\/(\d{4})/.exec(chunk) ?? javaDate(chunk);
+    const side = (label) => {
+      const m = new RegExp(`${label}:\\s*(?:</b>)?\\s*(?:<b>)?([\\s\\S]*?)(?:</b>|<br|</td>|</a>)`, "i").exec(chunk);
+      return m ? decode(m[1]) : "";
+    };
+    const legal = /<td[^>]*valign="top">((?:(?!Grantor)[\s\S])*?)<\/td>\s*<\/tr>\s*<\/table>/i.exec(chunk)?.[1];
     rows.push({
-      node: m[1],
+      node,
       docType: docType ?? "",
       docNumber: docNumber ?? "",
       recordDate: date ? `${date[3]}-${date[1]}-${date[2]}` : null,
-      grantor: grantor ? decode(grantor[1]) : "",
-      grantee: grantee ? decode(grantee[1]) : "",
+      grantor: side("Grantor"),
+      grantee: side("Grantee"),
+      legal: legal ? decode(legal) : "",
     });
   }
   return { total, rows };
+}
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/**
+ * Some sites print the date as Java does: "Tue Dec 01 07:43:48 CST 2026".
+ *
+ * @param {string} text
+ * @returns {string[] | null} Same shape as the MM/DD/YYYY match: [whole, MM, DD, YYYY].
+ */
+function javaDate(text) {
+  const m = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{2}) \d{2}:\d{2}:\d{2} [A-Z]{2,4} (\d{4})\b/.exec(text);
+  if (!m) return null;
+  return [m[0], String(MONTHS.indexOf(m[1].toLowerCase()) + 1).padStart(2, "0"), m[2], m[3]];
+}
+
+/**
+ * Sites name the record-date fields differently (RecDateID, RecordingDateID, recordingDateID).
+ *
+ * @param {string} html - The eagleweb/docSearch.jsp page.
+ * @returns {{start: string, end: string, hidden: Array<[string, string]>}}
+ */
+export function readSearchForm(html) {
+  const names = [...html.matchAll(/name="([^"]+)"/g)].map((m) => m[1]);
+  const start =
+    names.find((n) => /^rec\w*IDStart$/i.test(n)) ?? names.find((n) => /^FilingDate(ID)?Start$/i.test(n)) ?? "RecDateIDStart";
+  const end = start.replace(/Start$/, "End");
+  const hidden = [...html.matchAll(/<input[^>]*type="hidden"[^>]*>/gi)]
+    .map((m) => [/name="([^"]+)"/.exec(m[0])?.[1], /value="([^"]*)"/.exec(m[0])?.[1] ?? ""])
+    .filter(([n]) => n && !/^__search_select$/.test(n));
+  return { start, end, hidden: /** @type {Array<[string, string]>} */ (hidden) };
 }
 
 /**
@@ -67,6 +107,8 @@ export function eagleWebFetcher(options) {
   if (!options.docTypes?.length) throw new Error(`${options.profile.county}: EagleWeb doc types not set`);
   const jar = new CookieJar();
   let loggedIn = false;
+  /** Field names and hidden defaults read from this site's own search form. */
+  let form = { start: "RecDateIDStart", end: "RecDateIDEnd", hidden: [] };
   const call = async (url, body) => {
     let target = url;
     for (let hop = 0; hop < 5; hop += 1) {
@@ -96,15 +138,17 @@ export function eagleWebFetcher(options) {
     await call(`${base}/web/loginPOST.jsp`, "guest=true&submit=Public+Login");
     const page = await call(`${base}/eagleweb/docSearch.jsp`);
     if (!/name="docSearch"/.test(page.html)) throw new Error("EagleWeb: public session did not open the document search");
+    form = readSearchForm(page.html);
     loggedIn = true;
   };
   const us = (d) => `${d.slice(4, 6)}/${d.slice(6, 8)}/${d.slice(0, 4)}`;
   return async (from, to) => {
     if (!loggedIn) await login();
     const body = new URLSearchParams();
+    for (const [name, value] of form.hidden) body.append(name, value);
     for (const code of options.docTypes) body.append("__search_select", code);
-    body.append("RecDateIDStart", us(from));
-    body.append("RecDateIDEnd", us(to));
+    body.append(form.start, us(from));
+    body.append(form.end, us(to));
     const first = await call(`${base}/eagleweb/docSearchPOST.jsp`, body.toString());
     if (/loginPOST|login\.jsp/i.test(first.url)) {
       loggedIn = false;
@@ -149,7 +193,7 @@ export function eagleWebFetcher(options) {
         grantors: r.grantor ? [r.grantor] : [],
         grantees: r.grantee ? [r.grantee] : [],
         consideration: null,
-        legalDescriptions: [],
+        legalDescriptions: r.legal ? [r.legal] : [],
         source: { vendor: "eagleweb", node: r.node, detailUrl: `${base}/eagleweb/viewDoc.jsp?node=${r.node}`, capturedAt },
       });
     }
