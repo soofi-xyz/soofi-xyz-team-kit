@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "11-200-260",
+    "property_type": "RMU-F2",
+    "prepare_result": "pass",
+    "source": "City and Borough of Wrangell, AK public GIS parcel layer"
+  },
+  {
+    "parcel_id": "11-600-045",
+    "property_type": "RMU-F1",
+    "prepare_result": "pass",
+    "source": "City and Borough of Wrangell, AK public GIS parcel layer"
+  },
+  {
+    "parcel_id": "02-038-500",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City and Borough of Wrangell, AK public GIS parcel layer"
+  }
+]

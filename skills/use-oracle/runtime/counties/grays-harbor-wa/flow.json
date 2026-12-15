@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "FIPS_NR='027' AND ORIG_PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

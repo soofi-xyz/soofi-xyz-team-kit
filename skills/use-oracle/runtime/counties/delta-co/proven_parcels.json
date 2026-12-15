@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "323902100018",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Delta County Colorado GIS (ArcGIS Online, accessInformation 'Delta County Colorado GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "319329308008",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Delta County Colorado GIS (ArcGIS Online, accessInformation 'Delta County Colorado GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "324303400010",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Delta County Colorado GIS (ArcGIS Online, accessInformation 'Delta County Colorado GIS') public GIS parcel layer"
+  }
+]

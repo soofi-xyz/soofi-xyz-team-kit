@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "RP34N05E240600",
+    "property_type": "107 - Bare Forest Land",
+    "prepare_result": "pass",
+    "source": "Clearwater County, Idaho GIS (account gis_ClearwaterCounty) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "RP34N05E179001",
+    "property_type": "681 -Exempt Prop State Statute",
+    "prepare_result": "pass",
+    "source": "Clearwater County, Idaho GIS (account gis_ClearwaterCounty) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "RP34N05E127200",
+    "property_type": "106 - Productivity Forest Land",
+    "prepare_result": "pass",
+    "source": "Clearwater County, Idaho GIS (account gis_ClearwaterCounty) public GIS parcel layer"
+  }
+]

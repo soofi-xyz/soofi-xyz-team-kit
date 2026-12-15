@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "103300000700",
+    "property_type": "208",
+    "prepare_result": "pass",
+    "source": "City of Corvallis GIS (government) - layer 'Benton County Tax Lots' (full county taxlots joined to Benton County assessor accounts) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "148260000401",
+    "property_type": "009",
+    "prepare_result": "pass",
+    "source": "City of Corvallis GIS (government) - layer 'Benton County Tax Lots' (full county taxlots joined to Benton County assessor accounts) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "103310000305",
+    "property_type": "559",
+    "prepare_result": "pass",
+    "source": "City of Corvallis GIS (government) - layer 'Benton County Tax Lots' (full county taxlots joined to Benton County assessor accounts) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "2052021462462",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Catron County, NM Assessor's Office (ArcGIS account catroncounty.nm) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "2053020198330",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Catron County, NM Assessor's Office (ArcGIS account catroncounty.nm) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "2052018330330",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Catron County, NM Assessor's Office (ArcGIS account catroncounty.nm) public GIS parcel layer"
+  }
+]

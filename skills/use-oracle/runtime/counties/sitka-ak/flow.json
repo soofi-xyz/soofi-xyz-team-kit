@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services7.arcgis.com/EozEvrS4g3SEhtG3/ArcGIS/rest/services/Sitka_Parcels_2022/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "MSPID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

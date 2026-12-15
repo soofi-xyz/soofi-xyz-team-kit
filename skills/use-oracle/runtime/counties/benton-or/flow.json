@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services6.arcgis.com/NNPaUnXVoJt8FVVE/arcgis/rest/services/Active_Land_Use_Application_PRO/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "ROLE_NAME='Taxpayer' AND MAP_TAXLOT='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

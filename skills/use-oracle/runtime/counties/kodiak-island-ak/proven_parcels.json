@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "R5332402603",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kodiak Island Borough (account KIB_USER) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "R5322801902",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kodiak Island Borough (account KIB_USER) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "R5312902501",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kodiak Island Borough (account KIB_USER) public GIS parcel layer"
+  }
+]

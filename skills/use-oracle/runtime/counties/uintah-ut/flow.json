@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://apps.uintah.utah.gov/arcgis/rest/services/ParcelUintah_Feature/MapServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "SERIALNUM='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/fneA3L2J0387Pb3S/arcgis/rest/services/Tax_Parcel_Polygon20241007/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "UPC='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

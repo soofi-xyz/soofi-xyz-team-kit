@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "569302307002",
+    "property_type": "1112, 1212",
+    "prepare_result": "pass",
+    "source": "State of Colorado, Governor's Office of Information Technology (OIT) GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "569302304047",
+    "property_type": "1135, 1235",
+    "prepare_result": "pass",
+    "source": "State of Colorado, Governor's Office of Information Technology (OIT) GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "569302304037",
+    "property_type": "0100, 0700",
+    "prepare_result": "pass",
+    "source": "State of Colorado, Governor's Office of Information Technology (OIT) GIS public GIS parcel layer"
+  }
+]

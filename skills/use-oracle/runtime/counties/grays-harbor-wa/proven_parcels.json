@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "010100600001",
+    "property_type": "48",
+    "prepare_result": "pass",
+    "source": "Washington Department of Fish and Wildlife (WDFW) - 'Parcel Owner' layer, appended yearly from county assessor data (same schema as WaTech/OCIO statewide parcels, plus owner columns) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010101500900",
+    "property_type": "53",
+    "prepare_result": "pass",
+    "source": "Washington Department of Fish and Wildlife (WDFW) - 'Parcel Owner' layer, appended yearly from county assessor data (same schema as WaTech/OCIO statewide parcels, plus owner columns) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010102101200",
+    "property_type": "91",
+    "prepare_result": "pass",
+    "source": "Washington Department of Fish and Wildlife (WDFW) - 'Parcel Owner' layer, appended yearly from county assessor data (same schema as WaTech/OCIO statewide parcels, plus owner columns) public GIS parcel layer"
+  }
+]

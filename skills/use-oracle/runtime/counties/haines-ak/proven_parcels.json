@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "3-HHY-33-0300",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Haines Borough ('Haines Borough Parcels' ParcelsOnline service; listed as the Haines Borough parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "3-FWD-00-0300",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Haines Borough ('Haines Borough Parcels' ParcelsOnline service; listed as the Haines Borough parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "3-MQL-02-1200",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Haines Borough ('Haines Borough Parcels' ParcelsOnline service; listed as the Haines Borough parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  }
+]

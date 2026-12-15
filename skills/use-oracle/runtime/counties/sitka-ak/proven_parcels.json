@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "15905002",
+    "property_type": "R1",
+    "prepare_result": "pass",
+    "source": "City and Borough of Sitka (account joshua.houston.cityofsitka), 'Sitka Parcels 2022' public GIS parcel layer"
+  },
+  {
+    "parcel_id": "14338000",
+    "property_type": "C1",
+    "prepare_result": "pass",
+    "source": "City and Borough of Sitka (account joshua.houston.cityofsitka), 'Sitka Parcels 2022' public GIS parcel layer"
+  },
+  {
+    "parcel_id": "14452000",
+    "property_type": "P",
+    "prepare_result": "pass",
+    "source": "City and Borough of Sitka (account joshua.houston.cityofsitka), 'Sitka Parcels 2022' public GIS parcel layer"
+  }
+]

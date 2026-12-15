@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "14250000-00100",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Oregon Department of Fish and Wildlife (ODFW, state agency) - full-county assessor taxlot copy (base_gdb.GIS.taxlots_<County>_2022) published inside ODFW's 'South Heppner Elk Home Ranges' web layer public GIS parcel layer"
+  },
+  {
+    "parcel_id": "12253600-01100",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Oregon Department of Fish and Wildlife (ODFW, state agency) - full-county assessor taxlot copy (base_gdb.GIS.taxlots_<County>_2022) published inside ODFW's 'South Heppner Elk Home Ranges' web layer public GIS parcel layer"
+  },
+  {
+    "parcel_id": "11240000-01700",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Oregon Department of Fish and Wildlife (ODFW, state agency) - full-county assessor taxlot copy (base_gdb.GIS.taxlots_<County>_2022) published inside ODFW's 'South Heppner Elk Home Ranges' web layer public GIS parcel layer"
+  }
+]

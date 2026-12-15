@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "14817004",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kenai Peninsula Borough parcels ('Redacted_Parcels_view'; plat links to kpb.us; ArcGIS account 'MOAGIS', listed as the KPB parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "14813015",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kenai Peninsula Borough parcels ('Redacted_Parcels_view'; plat links to kpb.us; ArcGIS account 'MOAGIS', listed as the KPB parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "14716007",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kenai Peninsula Borough parcels ('Redacted_Parcels_view'; plat links to kpb.us; ArcGIS account 'MOAGIS', listed as the KPB parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  }
+]

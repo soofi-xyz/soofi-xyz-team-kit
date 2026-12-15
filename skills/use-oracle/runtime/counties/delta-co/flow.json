@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/DeltaCountyTaxParcels_Jan2025/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "TaxPIN_GIS='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

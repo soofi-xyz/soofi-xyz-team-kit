@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01822102000",
+    "property_type": "VACANT LAND",
+    "prepare_result": "pass",
+    "source": "Municipality of Anchorage (account MOA_HostedServices) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00309464000",
+    "property_type": "OTHER",
+    "prepare_result": "pass",
+    "source": "Municipality of Anchorage (account MOA_HostedServices) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "06731130000",
+    "property_type": "RESIDENTIAL",
+    "prepare_result": "pass",
+    "source": "Municipality of Anchorage (account MOA_HostedServices) public GIS parcel layer"
+  }
+]

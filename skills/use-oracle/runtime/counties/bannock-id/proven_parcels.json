@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "R3803049305",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Bannock County, Idaho GIS (maps.bannockcounty.us) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "R3803050806",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Bannock County, Idaho GIS (maps.bannockcounty.us) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "R3803054100",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Bannock County, Idaho GIS (maps.bannockcounty.us) public GIS parcel layer"
+  }
+]

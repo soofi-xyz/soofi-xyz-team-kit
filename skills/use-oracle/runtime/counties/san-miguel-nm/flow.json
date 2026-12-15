@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services5.arcgis.com/kpHNTxyC2khk5uUM/arcgis/rest/services/San_Miguel_Assessor_parcel_Map_June_06_09_2023_WFL1/FeatureServer/217/query",
+        "multiValueQueryString": {
+          "where": [
+            "UPC_APN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

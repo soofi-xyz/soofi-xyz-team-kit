@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01007946",
+    "property_type": "COMMERCIAL 2",
+    "prepare_result": "pass",
+    "source": "Petersburg Borough ('Lots' service; listed as Petersburg Borough parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01007704",
+    "property_type": "MULTIPLE-FAMILY RESIDENTIAL",
+    "prepare_result": "pass",
+    "source": "Petersburg Borough ('Lots' service; listed as Petersburg Borough parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01008260",
+    "property_type": "MARINE INDUSTRIAL OVERLAY",
+    "prepare_result": "pass",
+    "source": "Petersburg Borough ('Lots' service; listed as Petersburg Borough parcel service in Pew's Alaska parcel index) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "06S38E01000",
+    "property_type": "F",
+    "prepare_result": "pass",
+    "source": "Baker County Assessor (ArcGIS Online account 'Assessor_BakerCo'), 'Baker County Ownership Mar_2025' public GIS parcel layer"
+  },
+  {
+    "parcel_id": "06S38E3600300",
+    "property_type": "R",
+    "prepare_result": "pass",
+    "source": "Baker County Assessor (ArcGIS Online account 'Assessor_BakerCo'), 'Baker County Ownership Mar_2025' public GIS parcel layer"
+  },
+  {
+    "parcel_id": "06S39E3400100",
+    "property_type": "R",
+    "prepare_result": "pass",
+    "source": "Baker County Assessor (ArcGIS Online account 'Assessor_BakerCo'), 'Baker County Ownership Mar_2025' public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "050290006",
+    "property_type": "111",
+    "prepare_result": "pass",
+    "source": "Uintah County, Utah (county ArcGIS Server apps.uintah.utah.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "140130027",
+    "property_type": "820",
+    "prepare_result": "pass",
+    "source": "Uintah County, Utah (county ArcGIS Server apps.uintah.utah.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "061080033",
+    "property_type": "905",
+    "prepare_result": "pass",
+    "source": "Uintah County, Utah (county ArcGIS Server apps.uintah.utah.gov) public GIS parcel layer"
+  }
+]

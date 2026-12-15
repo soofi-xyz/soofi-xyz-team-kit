@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "032W320000700",
+    "property_type": "550",
+    "prepare_result": "pass",
+    "source": "City of Stayton (government) republishing Marion County Assessor / Marion County IT-GIS parcels (accessInformation credits Marion County Assessors Office) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "031W32A000700",
+    "property_type": "401",
+    "prepare_result": "pass",
+    "source": "City of Stayton (government) republishing Marion County Assessor / Marion County IT-GIS parcels (accessInformation credits Marion County Assessors Office) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "031W340000301",
+    "property_type": "551",
+    "prepare_result": "pass",
+    "source": "City of Stayton (government) republishing Marion County Assessor / Marion County IT-GIS parcels (accessInformation credits Marion County Assessors Office) public GIS parcel layer"
+  }
+]

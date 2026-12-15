@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "33S26E000000700",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Klamath County GIS (government) hosting Lake County, Oregon taxlots ('LakeCoTaxlots', ORMAP schema + assessor owner join) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "34S24E000000400",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Klamath County GIS (government) hosting Lake County, Oregon taxlots ('LakeCoTaxlots', ORMAP schema + assessor owner join) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "33S18E23D001401",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Klamath County GIS (government) hosting Lake County, Oregon taxlots ('LakeCoTaxlots', ORMAP schema + assessor owner join) public GIS parcel layer"
+  }
+]

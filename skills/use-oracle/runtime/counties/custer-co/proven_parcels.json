@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "102-23-450",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "State of Colorado, Governor's Office of Information Technology (OIT) GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "101-57-300",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "State of Colorado, Governor's Office of Information Technology (OIT) GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "101-15-080",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "State of Colorado, Governor's Office of Information Technology (OIT) GIS public GIS parcel layer"
+  }
+]

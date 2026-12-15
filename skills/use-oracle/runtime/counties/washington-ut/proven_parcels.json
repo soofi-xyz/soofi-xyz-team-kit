@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "SG-RLT-1-117",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Washington County, Utah (county ArcGIS Server agisprodvm.washco.utah.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "W-HHLV-1-2204",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Washington County, Utah (county ArcGIS Server agisprodvm.washco.utah.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "PR-2-11-NC",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Washington County, Utah (county ArcGIS Server agisprodvm.washco.utah.gov) public GIS parcel layer"
+  }
+]

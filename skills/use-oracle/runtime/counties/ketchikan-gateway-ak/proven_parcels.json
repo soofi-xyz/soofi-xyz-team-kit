@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "011341003700",
+    "property_type": "RESUBDIVSION OF LOTS 6",
+    "prepare_result": "pass",
+    "source": "Ketchikan Gateway Borough (account kgbgisadmin; Sidwell Portico hosting) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "011223008400",
+    "property_type": "426200",
+    "prepare_result": "pass",
+    "source": "Ketchikan Gateway Borough (account kgbgisadmin; Sidwell Portico hosting) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "011432004300",
+    "property_type": "0",
+    "prepare_result": "pass",
+    "source": "Ketchikan Gateway Borough (account kgbgisadmin; Sidwell Portico hosting) public GIS parcel layer"
+  }
+]

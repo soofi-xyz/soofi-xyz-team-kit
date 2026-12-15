@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "10550000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Las Animas County (ArcGIS Online account 'LasAnimas', layer of the county's 'Las Animas County Web Map' / Parcel Viewer) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "12199510",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Las Animas County (ArcGIS Online account 'LasAnimas', layer of the county's 'Las Animas County Web Map' / Parcel Viewer) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "12969700",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Las Animas County (ArcGIS Online account 'LasAnimas', layer of the county's 'Las Animas County Web Map' / Parcel Viewer) public GIS parcel layer"
+  }
+]

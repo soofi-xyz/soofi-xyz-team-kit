@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "RP004390000070",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "State of Idaho, Governor's Office of Information Technology Services (ITS) - Public Idaho Parcels (participating counties) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "RP002140000040",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "State of Idaho, Governor's Office of Information Technology Services (ITS) - Public Idaho Parcels (participating counties) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "RP00251004038B",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "State of Idaho, Governor's Office of Information Technology Services (ITS) - Public Idaho Parcels (participating counties) public GIS parcel layer"
+  }
+]
