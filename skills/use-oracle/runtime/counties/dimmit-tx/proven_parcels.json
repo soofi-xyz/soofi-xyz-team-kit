@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "52157",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Dimmit County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "115186",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Dimmit County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "17179",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Dimmit County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/g3gXc91BCpz3M4tF/arcgis/rest/services/TerrellCADWebService/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "prop_id={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

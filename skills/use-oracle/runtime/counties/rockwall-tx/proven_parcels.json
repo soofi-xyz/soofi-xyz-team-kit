@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "20420",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Rockwall County GIS (CAD data) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "54398",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Rockwall County GIS (CAD data) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "54122",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Rockwall County GIS (CAD data) public GIS parcel layer"
+  }
+]

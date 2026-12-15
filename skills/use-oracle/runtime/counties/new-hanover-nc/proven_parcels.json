@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "3232-12-5188.000",
+    "property_type": "RES",
+    "prepare_result": "pass",
+    "source": "NC OneMap / NC Department of Information Technology (Integrated Cadastral Data Exchange of county parcels) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "3117-99-7795.000",
+    "property_type": "REL",
+    "prepare_result": "pass",
+    "source": "NC OneMap / NC Department of Information Technology (Integrated Cadastral Data Exchange of county parcels) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "3240-80-7668.000",
+    "property_type": "RDW",
+    "prepare_result": "pass",
+    "source": "NC OneMap / NC Department of Information Technology (Integrated Cadastral Data Exchange of county parcels) public GIS parcel layer"
+  }
+]

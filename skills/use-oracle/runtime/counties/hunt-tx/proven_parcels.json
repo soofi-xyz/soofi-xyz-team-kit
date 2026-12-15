@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "109925",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Hunt County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "249830",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Hunt County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "249741",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Hunt County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

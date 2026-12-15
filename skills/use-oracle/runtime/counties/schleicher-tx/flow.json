@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services.arcgis.com/ygP2nTN7mgjm8uRV/arcgis/rest/services/SchleicherCADWebService/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "prop_id={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

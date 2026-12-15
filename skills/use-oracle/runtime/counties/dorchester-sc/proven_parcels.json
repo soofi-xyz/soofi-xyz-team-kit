@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "145-03-06-051.000",
+    "property_type": "PUD_SV",
+    "prepare_result": "pass",
+    "source": "Dorchester County, SC GIS (AGOL org 'Dorchester County GIS OnLine') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "132-00-00-162.000",
+    "property_type": "AR_DC",
+    "prepare_result": "pass",
+    "source": "Dorchester County, SC GIS (AGOL org 'Dorchester County GIS OnLine') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "134-07-03-006.000",
+    "property_type": "R-1(M)(A)_DC",
+    "prepare_result": "pass",
+    "source": "Dorchester County, SC GIS (AGOL org 'Dorchester County GIS OnLine') public GIS parcel layer"
+  }
+]

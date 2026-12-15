@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "GOV-014",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "NC OneMap / NC Department of Information Technology (Integrated Cadastral Data Exchange of county parcels) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "0001 01004",
+    "property_type": "04",
+    "prepare_result": "pass",
+    "source": "NC OneMap / NC Department of Information Technology (Integrated Cadastral Data Exchange of county parcels) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "0003 01002A",
+    "property_type": "26",
+    "prepare_result": "pass",
+    "source": "NC OneMap / NC Department of Information Technology (Integrated Cadastral Data Exchange of county parcels) public GIS parcel layer"
+  }
+]

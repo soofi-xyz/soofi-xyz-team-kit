@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "10620",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City of El Campo GIS (account lblanchard_ec_city) - Wharton CAD parcel ownership public GIS parcel layer"
+  },
+  {
+    "parcel_id": "10658",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City of El Campo GIS (account lblanchard_ec_city) - Wharton CAD parcel ownership public GIS parcel layer"
+  },
+  {
+    "parcel_id": "10743",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City of El Campo GIS (account lblanchard_ec_city) - Wharton CAD parcel ownership public GIS parcel layer"
+  }
+]

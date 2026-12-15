@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services5.arcgis.com/uTQe835Qm04W5Cjr/arcgis/rest/services/UpshurCADWebService/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "prop_id={{=it.request_identifier}}"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

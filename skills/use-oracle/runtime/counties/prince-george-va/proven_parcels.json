@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "040(03)00-004-0",
+    "property_type": "Residential",
+    "prepare_result": "pass",
+    "source": "Prince George County, VA GIS / Real Estate Assessor public GIS parcel layer"
+  },
+  {
+    "parcel_id": "040(0A)00-008-A",
+    "property_type": "Commercial",
+    "prepare_result": "pass",
+    "source": "Prince George County, VA GIS / Real Estate Assessor public GIS parcel layer"
+  },
+  {
+    "parcel_id": "130(06)00-002-G",
+    "property_type": "Public / Semi-Public",
+    "prepare_result": "pass",
+    "source": "Prince George County, VA GIS / Real Estate Assessor public GIS parcel layer"
+  }
+]

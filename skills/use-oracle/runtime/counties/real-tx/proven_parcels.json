@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "8302",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Real County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "7956",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Real County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "21326",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Real County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

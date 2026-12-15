@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "157857",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cameron County GIS (CAMERONCOUNTY_GIS3; data from Cameron Appraisal District) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "78415",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cameron County GIS (CAMERONCOUNTY_GIS3; data from Cameron Appraisal District) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "82365",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cameron County GIS (CAMERONCOUNTY_GIS3; data from Cameron Appraisal District) public GIS parcel layer"
+  }
+]

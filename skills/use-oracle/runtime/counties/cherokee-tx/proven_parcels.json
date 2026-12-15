@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "985825507",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cherokee County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "104011110",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cherokee County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "119397000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Cherokee County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

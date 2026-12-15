@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services6.arcgis.com/Vdk8uHgdgYx8ZqS6/arcgis/rest/services/TaxAccountParcelsArcGISOnline/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "COUNTY='RANDALL' AND PROP_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

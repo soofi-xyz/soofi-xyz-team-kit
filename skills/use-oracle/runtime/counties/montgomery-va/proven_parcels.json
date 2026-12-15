@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "140135",
+    "property_type": "A1",
+    "prepare_result": "pass",
+    "source": "Montgomery County, VA GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "150199",
+    "property_type": "RR",
+    "prepare_result": "pass",
+    "source": "Montgomery County, VA GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "019195",
+    "property_type": "GB",
+    "prepare_result": "pass",
+    "source": "Montgomery County, VA GIS public GIS parcel layer"
+  }
+]

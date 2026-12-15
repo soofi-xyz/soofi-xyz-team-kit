@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "181",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Midland County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "233432",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Midland County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "233381",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Midland County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

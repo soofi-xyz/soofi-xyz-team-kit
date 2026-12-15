@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "24247",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Mitchell County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "23502",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Mitchell County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "13211",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Mitchell County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

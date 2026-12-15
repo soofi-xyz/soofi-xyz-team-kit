@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "127690",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Burnet County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "102985",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Burnet County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "129682",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Burnet County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

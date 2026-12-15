@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "63758",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Hamilton County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "63747",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Hamilton County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "63714",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Hamilton County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

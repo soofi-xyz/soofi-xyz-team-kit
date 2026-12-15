@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "334852",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Montgomery County, Texas IT-GIS (MCAD tax parcel view) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "334900",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Montgomery County, Texas IT-GIS (MCAD tax parcel view) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "334905",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Montgomery County, Texas IT-GIS (MCAD tax parcel view) public GIS parcel layer"
+  }
+]

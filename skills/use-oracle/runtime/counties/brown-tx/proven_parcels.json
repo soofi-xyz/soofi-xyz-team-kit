@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "20059284",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Brown County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "27573",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Brown County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "20059139",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Brown County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "46793",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "San Jacinto County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "141406",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "San Jacinto County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "141399",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "San Jacinto County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "R000006851",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Runnels County Appraisal District (AGOL account RunnelsCAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "R000000952",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Runnels County Appraisal District (AGOL account RunnelsCAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "R000000391",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Runnels County Appraisal District (AGOL account RunnelsCAD) public GIS parcel layer"
+  }
+]

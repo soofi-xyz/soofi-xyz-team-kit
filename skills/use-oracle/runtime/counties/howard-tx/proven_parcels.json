@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "667815",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Howard County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "290510",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Howard County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "301364",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Howard County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]

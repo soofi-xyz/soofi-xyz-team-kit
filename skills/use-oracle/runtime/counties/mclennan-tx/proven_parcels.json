@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "143696",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City of Waco GIS (McLennan CAD property data) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "147338",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City of Waco GIS (McLennan CAD property data) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "127969",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "City of Waco GIS (McLennan CAD property data) public GIS parcel layer"
+  }
+]

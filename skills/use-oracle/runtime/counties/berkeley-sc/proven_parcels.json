@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "010-00-00-002",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Berkeley County, SC GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "012-00-00-062",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Berkeley County, SC GIS public GIS parcel layer"
+  },
+  {
+    "parcel_id": "013-00-02-019",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Berkeley County, SC GIS public GIS parcel layer"
+  }
+]

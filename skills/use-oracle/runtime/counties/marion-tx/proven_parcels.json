@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "40406",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Marion County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "6720",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Marion County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "9944",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Marion County Appraisal District (ArcGIS Online org of the CAD) public GIS parcel layer"
+  }
+]
