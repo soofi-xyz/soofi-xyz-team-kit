@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -423,6 +423,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     defaultWindow: "day",
     notes:
       "San Diego Assessor/Recorder/County Clerk on Acclaim behind Akamai. Runs only through real-browser-session (--cdp, operator's own Chrome, operator clicks any check). Disclaimer approved in Richard's handoff.",
+  }),
+  "spokane-wa": Object.freeze({
+    county: "spokane-wa",
+    state: "WA",
+    vendor: "eagleweb",
+    baseUrl: "https://recording.spokanecounty.org/recorder",
+    host: "recording.spokanecounty.org",
+    requestIdentifierPrefix: "spokane-wa-rec",
+    timeZone: "America/Los_Angeles",
+    // Codes from the doc-type list on eagleweb/docSearch.jsp (2026-12-15). Not harvested:
+    // assignments (ADT, AM) and releases (PRM).
+    mortgageDocTypeCodes: Object.freeze(["DT"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Spokane County Auditor on Tyler EagleWeb. Site's own Public Login button (no account); plain no-warranty disclaimer; robots.txt 404; no CAPTCHA.",
   }),
 });
 
