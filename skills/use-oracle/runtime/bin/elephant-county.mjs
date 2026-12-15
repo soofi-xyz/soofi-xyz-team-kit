@@ -48,7 +48,7 @@ import {
 } from "../src/mortgage/harvest.mjs";
 import { pinConfigFromEnv } from "../src/mortgage/ipfs-pin.mjs";
 import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../src/mortgage/acclaim.mjs";
-import { browserViewFetcher } from "../src/mortgage/browserview.mjs";
+import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browserview.mjs";
 import { tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
@@ -1071,6 +1071,21 @@ async function runMortgageWindowHarvestCommand(argv) {
     const fetchImpl = pageFetchImpl(chrome.page);
     fetchers.acclaim = () =>
       acclaimDocTypeFetcher({ baseUrl: profile.baseUrl, docTypeIds: profile.acclaimDocTypeIds ?? [], profile, fetchImpl });
+    closeSession = chrome.close;
+  }
+  if (profile.vendor === "browserview" && profile.encryptsInBrowser) {
+    // Polk FL: the server resets non-browser connections and the page encrypts its search fields.
+    // Run every request from the operator's own Chrome tab, encrypted by the page's own code.
+    if (typeof flags.cdp !== "string") throw new Error(`${profile.county} runs only through the operator's Chrome: pass --cdp`);
+    const chrome = await attachOperatorChrome({ cdpUrl: flags.cdp, host: profile.host });
+    fetchers.browserview = () =>
+      browserViewFetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        encryptsInBrowser: true,
+        fetchImpl: browserViewPageFetch(chrome.page),
+      });
     closeSession = chrome.close;
   }
   if (profile.vendor === "tyler-selfservice") {

@@ -66,7 +66,7 @@ export function browserViewFetcher(options) {
       const info = await fetchImpl(`${baseUrl}/api/search/clientinfo`, { headers, signal: AbortSignal.timeout(60_000) });
       if (info.status >= 400) throw new Error(`BrowserView clientinfo returned HTTP ${info.status}`);
       const body = await info.json();
-      if (Number(body.encryptData) === 1 || body.encryptData === true) {
+      if ((Number(body.encryptData) === 1 || body.encryptData === true) && !options.encryptsInBrowser) {
         throw new Error("BrowserView site encrypts search fields in the browser; not supported");
       }
       checked = true;
@@ -100,3 +100,51 @@ export function browserViewFetcher(options) {
     return { records, complete: true, expected: byDoc.size };
   };
 }
+
+/**
+ * A fetch for BrowserView sites that encrypt search fields (Polk FL): every request runs in the
+ * operator's own Chrome tab (real-browser-session). For `api/search` the page's own
+ * `documentService.Encrypt` (its JSEncrypt with the site's key) encrypts DocTypes, FromDate and
+ * ToDate exactly as the site's search button does; the answer is the same plain JSON row list.
+ *
+ * @param {any} page - puppeteer Page already open on the site.
+ * @returns {typeof fetch}
+ */
+export function browserViewPageFetch(page) {
+  return /** @type {any} */ (async (url, init = {}) => {
+    const result = await page.evaluate(
+      async ({ url, method, body }) => {
+        let payload = body;
+        if (method === "POST" && /\/api\/search$/.test(url)) {
+          // @ts-ignore angular is the page's own global
+          const ds = angular.element(document.body).injector().get("documentService");
+          const plain = JSON.parse(body);
+          payload = JSON.stringify({
+            Party: "",
+            DocTypes: ds.Encrypt(plain.DocTypes),
+            FromDate: ds.Encrypt(plain.FromDate),
+            ToDate: ds.Encrypt(plain.ToDate),
+            MaxRows: 0,
+            RowsPerPage: 0,
+            StartRow: 0,
+          });
+        }
+        const r = await fetch(url, {
+          method,
+          credentials: "include",
+          headers: { accept: "application/json", ...(payload ? { "content-type": "application/json;charset=UTF-8" } : {}) },
+          body: payload,
+        });
+        return { status: r.status, text: await r.text() };
+      },
+      { url: String(url), method: init.method ?? "GET", body: init.body ?? undefined },
+    );
+    return {
+      status: result.status,
+      headers: { get: () => null },
+      text: async () => result.text,
+      json: async () => JSON.parse(result.text),
+    };
+  });
+}
+

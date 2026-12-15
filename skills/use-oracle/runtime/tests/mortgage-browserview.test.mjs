@@ -27,3 +27,18 @@ describe("browserViewFetcher", () => {
     await expect(fetcher("20261201", "20261201")).rejects.toThrow(/encrypts/);
   });
 });
+
+describe("BrowserView sites that encrypt in the browser", () => {
+  it("refuses encrypting sites unless the page itself encrypts (operator's Chrome)", async () => {
+    const { browserViewFetcher } = await import("../src/mortgage/browserview.mjs");
+    const profile = { county: "polk-fl", state: "FL", requestIdentifierPrefix: "polk-fl-or", baseUrl: "https://x.test" };
+    const fetchImpl = async (url) => ({
+      status: 200,
+      json: async () => (String(url).endsWith("clientinfo") ? { encryptData: "1" } : []),
+    });
+    const plain = browserViewFetcher({ baseUrl: "https://x.test", docTypes: ["MTG"], profile, fetchImpl });
+    await expect(plain("20261201", "20261201")).rejects.toThrow(/encrypts/);
+    const inPage = browserViewFetcher({ baseUrl: "https://x.test", docTypes: ["MTG"], profile, fetchImpl, encryptsInBrowser: true });
+    expect(await inPage("20261201", "20261201")).toEqual({ records: [], complete: true, expected: 0 });
+  });
+});

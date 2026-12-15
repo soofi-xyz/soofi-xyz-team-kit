@@ -24,6 +24,9 @@
  *   extraMortgageDocTypeCodes?: readonly string[],
  *   acclaimDocTypeIds?: readonly number[],
  *   timeZone?: string,
+ *   encryptsInBrowser?: boolean,
+ *   tylerSearchId?: string,
+ *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -1033,6 +1036,25 @@ export const MORTGAGE_PROFILES = Object.freeze({
     defaultWindow: "day",
     notes:
       "San Bernardino County Recorder on Tyler Self-Service. reCAPTCHA before the disclaimer (indemnity wording; Richard approved accepting 2026-12-15): runs only through real-browser-session (--cdp), the operator ticks the box.",
+  }),
+  "polk-fl": Object.freeze({
+    county: "polk-fl",
+    state: "FL",
+    vendor: "browserview",
+    baseUrl: "https://apps.polkcountyclerk.net/browserviewor",
+    host: "apps.polkcountyclerk.net",
+    requestIdentifierPrefix: "polk-fl-or",
+    timeZone: "America/New_York",
+    // Read 2026-12-15 from api/document/doctypes in the operator's Chrome: MTG (MORTGAGE (OF ANY KIND)),
+    // MTG ETC (MORTGAGE), MTGNT (MORTGAGE (NO TAXES)), MTGCU (MORTGAGE CREDIT UNION). Modifications,
+    // extensions, satisfactions, chattel and summary mortgages are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["MTG", "MTG ETC", "MTGNT", "MTGCU"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    encryptsInBrowser: true,
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Polk Clerk BrowserView. The server resets non-browser connections and the page encrypts search fields, so it runs only through real-browser-session (--cdp, operator's own Chrome), with the page's own encryption. Richard approved the real-browser route.",
   }),
 });
 
