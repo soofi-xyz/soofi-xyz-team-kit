@@ -47,7 +47,7 @@
     },
     {
       "name": "mortgage-index-harvest",
-      "version": "1.0.0-sha256-0e3ed76e094443dc"
+      "version": "1.0.0-sha256-97519c9427dc81a1"
     },
     {
       "name": "operate-marketplace",
@@ -75,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.235.0"
+  "version": "1.236.0"
 }

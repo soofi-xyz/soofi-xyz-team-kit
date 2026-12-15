@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.235.0",
+  "kit_version": "0.236.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -997,18 +997,18 @@
       "version": "1.0.0-sha256-a9a335b1d015415b"
     },
     "mortgage-index-harvest": {
-      "bytes": 57579,
-      "digest": "sha256:ceed731086c21c2d76664040c749f7171cfebe512d8fc5ec5d40fd89e479ba1a",
-      "encoded_bytes": 60811,
+      "bytes": 58391,
+      "digest": "sha256:5b12181cd73dcad3f89e318e9639c2c6b3d9198a690c4f09f00867d28a9b97c9",
+      "encoded_bytes": 61637,
       "files": 5,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 59558,
+      "stored_bytes": 60377,
       "used_by": [
         "celebi",
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-0e3ed76e094443dc"
+      "version": "1.0.0-sha256-97519c9427dc81a1"
     },
     "operate-marketplace": {
       "bytes": 43669,
