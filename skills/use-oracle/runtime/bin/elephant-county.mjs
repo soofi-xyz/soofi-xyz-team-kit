@@ -51,6 +51,7 @@ import { acclaimDocTypeFetcher, attachOperatorChrome, pageFetchImpl } from "../s
 import { browserViewFetcher, browserViewPageFetch } from "../src/mortgage/browserview.mjs";
 import { tylerSelfServiceFetcher } from "../src/mortgage/tyler-selfservice.mjs";
 import { pascoFetcher } from "../src/mortgage/pasco.mjs";
+import { clearviewFetcher, clearviewPageGet } from "../src/mortgage/clearview.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
@@ -1093,6 +1094,20 @@ async function runMortgageWindowHarvestCommand(argv) {
         profile,
         encryptsInBrowser: true,
         fetchImpl: browserViewPageFetch(chrome.page),
+      });
+    closeSession = chrome.close;
+  }
+  if (profile.vendor === "avenu-clearview") {
+    // Sacramento CA: F5 bot script and per-session key headers; every request goes through the
+    // page's own Angular $http in the operator's Chrome tab (real-browser-session).
+    if (typeof flags.cdp !== "string") throw new Error(`${profile.county} runs only through the operator's Chrome: pass --cdp`);
+    const chrome = await attachOperatorChrome({ cdpUrl: flags.cdp, host: profile.host });
+    fetchers["avenu-clearview"] = () =>
+      clearviewFetcher({
+        baseUrl: profile.baseUrl,
+        filingCodes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        getJson: clearviewPageGet(chrome.page),
       });
     closeSession = chrome.close;
   }

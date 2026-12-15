@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -1072,6 +1072,24 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Pasco Clerk in-house OR search. No date-only search: walks the Instrument list (100 per request) across the day; complete only when the day's instrument numbers run without a gap and both neighbouring days were seen. No robots.txt, no CAPTCHA, no account. Only the first party pair per document.",
+  }),
+  "sacramento-ca": Object.freeze({
+    county: "sacramento-ca",
+    state: "CA",
+    vendor: "avenu-clearview",
+    baseUrl: "https://recordersdocumentindex.saccounty.gov",
+    host: "recordersdocumentindex.saccounty.gov",
+    requestIdentifierPrefix: "sacramento-ca-rec",
+    timeZone: "America/Los_Angeles",
+    // Filing codes read 2026-12-15 from the site's Advanced Search list: 230 DEED OF TRUST,
+    // 229 CONSTRUCTION DEED OF TRUST, 236 MORTGAGE. Amended, assignment, assumption, subordination,
+    // fictitious and release codes are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["230", "229", "236"]),
+    extraMortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Sacramento Clerk/Recorder on Avenu Clearview. F5 bot script and session key headers: runs only through real-browser-session (--cdp), through the page's own $http. Plain no-liability disclaimer. Rows carry the first grantor and grantee only.",
   }),
 });
 
