@@ -53,6 +53,7 @@ import { tylerSelfServiceFetcher, tylerHttpSession } from "../src/mortgage/tyler
 import { pascoFetcher } from "../src/mortgage/pasco.mjs";
 import { clearviewFetcher, clearviewPageGet } from "../src/mortgage/clearview.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
+import { duProcessFetcher } from "../src/mortgage/duprocess.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1041,6 +1042,13 @@ async function runMortgageWindowHarvestCommand(argv) {
       }),
     eagleweb: () =>
       eagleWebFetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+        userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
+      }),
+    duprocess: () =>
+      duProcessFetcher({
         baseUrl: profile.baseUrl,
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,

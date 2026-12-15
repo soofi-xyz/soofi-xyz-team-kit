@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -54,6 +54,29 @@ function texasPublicsearch(county, name, extra = []) {
     extraMortgageDocTypeCodes: Object.freeze(extra),
     verifiedAt: "2026-11-26",
     notes: `${name} County Clerk on Neumo publicsearch.us. Cloudflare non-interactive check; data over the same-origin WebSocket. Index has no loan amount ($0.00 consideration); the amount is in the document image.`,
+  });
+}
+
+/**
+ * @param {string} county - County key (state suffix).
+ * @param {string} baseUrl - DuProcess Web Inquiry root.
+ * @param {readonly string[]} codes - New-loan instrument-type codes from the site's own list.
+ * @param {string} notes - What the codes are and what is left out.
+ * @returns {MortgageProfile} DuProcess profile.
+ */
+function duProcess(county, baseUrl, codes, notes) {
+  return Object.freeze({
+    county,
+    state: county.slice(-2).toUpperCase(),
+    vendor: "duprocess",
+    baseUrl,
+    host: new URL(baseUrl).host,
+    requestIdentifierPrefix: `${county}-rec`,
+    mortgageDocTypeCodes: Object.freeze(codes),
+    defaultWindow: "day",
+    timeZone: "America/Chicago",
+    verifiedAt: "2026-12-15",
+    notes: `DuProcess Web Inquiry, no login. Plain as-is/indemnity disclaimer (approved). robots.txt 404, no CAPTCHA. Count from Home/CriteriaSearchCount. ${notes}`,
   });
 }
 
@@ -1925,6 +1948,78 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Tyler EagleWeb (county-hosted). Site's own Enter / public login (no account); plain disclaimer; no robots.txt; no CAPTCHA.",
   }),
+  "copiah-ms": duProcess(
+    "copiah-ms",
+    "https://chancery.copiahcountyms.gov/DuProcessWebInquiry",
+    ["DT"],
+    "Deed Of Trust DT. Scrivener affidavits and security agreements (UCC) left out.",
+  ),
+  "covington-ms": duProcess(
+    "covington-ms",
+    "https://chancery.covingtoncountyms.gov/DuProcessWebInquiry",
+    ["DT"],
+    "Deed Of Trust DT. Refiled DTR, amendments and assignments left out.",
+  ),
+  "itawamba-ms": duProcess(
+    "itawamba-ms",
+    "https://duprocess.itawambacoms.com/DuProcessWebInquiry",
+    ["DOT"],
+    "Deed Of Trust DOT.",
+  ),
+  "lamar-ms": duProcess(
+    "lamar-ms",
+    "https://chancery.lamarcountyms.gov/DuProcessWebInquiry",
+    ["DT", "LHM", "MSA", "WDM"],
+    "Deed Of Trust DT, Leasehold Mortgage LHM, Mtg./Security Agree MSA, Warranty Deed/Mtg WDM. Assignments, amendments, modifications, satisfactions and UCC security agreements left out.",
+  ),
+  "lauderdale-ms": duProcess(
+    "lauderdale-ms",
+    "https://lauderdalechancery.com/DuProcessWebInquiry",
+    ["01"],
+    "Deed Of Trust 01.",
+  ),
+  "lowndes-ms": duProcess(
+    "lowndes-ms",
+    "https://chancery.lowndescountyms.com/DuProcessWebInquiry",
+    ["DT"],
+    "Deed Of Trust DT. Misc. Mortgage Book, amendments, modifications and assignments left out.",
+  ),
+  "madison-ms": duProcess(
+    "madison-ms",
+    "https://records.madison-co.com/DuProcessWebInquiry",
+    ["02T"],
+    "Deed Of Trust 02T. The other T-book types (assignments, releases, UCC and so on) left out.",
+  ),
+  "marion-ms": duProcess(
+    "marion-ms",
+    "https://records.marioncountyms.gov/DuProcessWebInquiry",
+    ["DT"],
+    "Deed Of Trust DT. Refiled DTR and assignments left out.",
+  ),
+  "pontotoc-ms": duProcess(
+    "pontotoc-ms",
+    "https://crms.pontotoccountyms.gov/DuProcessWebInquiry",
+    ["DOT"],
+    "Deed Of Trust DOT.",
+  ),
+  "rankin-ms": duProcess(
+    "rankin-ms",
+    "https://www2.rankincounty.org/DuProcessWebInquiry",
+    ["81", "82"],
+    "Deed Of Trust 81, Deed Of Trust/Assignment & Security Agreement 82. Miscellaneous DOT 6157 and UCC security agreements left out.",
+  ),
+  "sunflower-ms": duProcess(
+    "sunflower-ms",
+    "https://duprocess.sunflowerms.net/DuProcessWebInquiry",
+    ["DOT"],
+    "Deed Of Trust DOT.",
+  ),
+  "union-ms": duProcess(
+    "union-ms",
+    "https://duprocess.unioncoms.com/DuProcessWebInquiry",
+    ["DOT"],
+    "Deed Of Trust DOT.",
+  ),
 });
 
 /**
