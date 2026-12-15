@@ -8,7 +8,7 @@ description: Prepares, certifies, and starts SOCAPITAL SMS campaigns through the
 Prepare every SMS campaign as:
 
 ```text
-open templates-inventory PRs for this template body
+warn on open templates-inventory body PRs (never stop prep)
   -> source membership -> mandatory SMS Filter contract
   -> live Interprose SMS scrub (incl. person bankruptcy, SLDBCK, worklist 1151, opt-out/STOP)
   -> live PRIMARY ZIP gate
@@ -16,6 +16,7 @@ open templates-inventory PRs for this template body
   -> operator-requested debt removals -> same-day provider/admission dedupe
   -> final build: Quiq refresh + read-only account DNT recount
   -> template/campaign collision checks -> encrypted final audience + reservation + payload
+  -> re-check open body PRs; non-draft blocks send (drafts warn only)
   -> SMS workflow only with explicit approval
 ```
 
@@ -23,16 +24,16 @@ Use the AWS profile selected by the operator. Set it explicitly on every
 command, use `us-east-2`, and stop unless STS returns account
 `014948052063`. Never hardcode a developer profile name.
 
-## Open template PRs first
+## Open template PRs (warn at start; block send)
 
-Before source membership and Filter, check open PRs in
-`Spring-Oaks-Capital-LLC/templates-inventory` that change this campaign's
-template **body** (`sms/<name>.json`); ignore `.query.json` and other paths.
-Non-draft open body PRs **stop** the campaign (no override — merge, close, or
-convert to draft first). Draft open body PRs **warn** only: show number, URL,
-and Asana task id, continue, and list them in the final report. Asana is used
-only to label campaign vs foreign; the draft/non-draft rule is the same either
-way. See [reference/open-template-prs.md](reference/open-template-prs.md).
+At the start and again right before the SMS workflow: check open
+`templates-inventory` PRs that change this campaign's template **body**
+(`sms/<name>.json`); ignore `.query.json`. Start check **warns only** (show
+number, URL, Asana task id; campaign/foreign when Asana can label) and never
+stops Filter/scrubs/build/payload. Send check: non-draft open body PRs
+**block the send** (no override — merge, close, or convert to draft; audience
+and payload stay ready). Drafts never block; list them in the final report.
+See [reference/open-template-prs.md](reference/open-template-prs.md).
 
 ## Choose exactly one Filter contract
 
@@ -480,10 +481,12 @@ Campaign identifiers beginning with `payfail` automatically enter the SMS
 
 ## Start only with approval
 
-Preparing or returning a payload does not authorize starting SMS. Start
-`SmsOrchestrationWorkflowStateMachine` only after the user explicitly says to
-start/send. Verify `RUNNING` and return the execution link. Do not separately
-start assignment, rendering, dispatch, or provider sending.
+Preparing or returning a payload does not authorize starting SMS. Before
+starting, pass the send-time open body-PR check (non-drafts block; drafts
+warn). Start `SmsOrchestrationWorkflowStateMachine` only after the user
+explicitly says to start/send and that gate passes. Verify `RUNNING` and
+return the execution link. Do not separately start assignment, rendering,
+dispatch, or provider sending.
 
 When the operator requires the SMS Do-Not-Text compliance page, submit the
 send record as the last scrub step, following hoothoot-agent
@@ -495,9 +498,10 @@ changes, unless the operator explicitly waives it.
 
 Return source, Filter pass/reject/not-loaded (and any part retry), Interprose
 exclusions including person-bankruptcy (same debt, same bundle, same SSN
-hash), SLDBCK and worklist 1151 counts, safe phones, ZIP
-exclusions, suppression-list and Quiq removals, operator removals, provider
-debt/phone overlaps, account DNT recount, final debt/phone counts, rule
-contract name/count, any draft open template-body PRs (number, URL, Asana
-task id, campaign/foreign when labeled), execution links,
-final/audit/reservation URIs, payload, and whether SMS was started.
+hash), SLDBCK and worklist 1151 counts, safe phones, ZIP exclusions,
+suppression-list and Quiq removals, operator removals, provider debt/phone
+overlaps, account DNT recount, final debt/phone counts, rule contract
+name/count, open body PRs at start and send gate (number, URL, Asana task id,
+draft/non-draft, campaign/foreign when labeled), send blocked by non-draft PR
+with audience/payload still ready, execution links, final/audit/reservation
+URIs, payload, and whether SMS was started.
