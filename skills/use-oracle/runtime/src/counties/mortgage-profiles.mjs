@@ -154,6 +154,29 @@ export const MORTGAGE_PROFILES = Object.freeze({
     notes:
       "Lake County Clerk on classic Acclaim (Telerik 2012) at the host root. Disclaimer per session (operator-approved). Grid JSON is lowercase {data,total}, RecordDate is /Date(ms)/, DocType is the code; rows carry TransactionId (closing id) and an empty ParcelNumber. 2026-12-01 one-day window: 69 rows = portal total 69. robots.txt returns HTTP 500 (no file). No CAPTCHA seen.",
   }),
+  "brevard-fl": Object.freeze({
+    county: "brevard-fl",
+    state: "FL",
+    vendor: "acclaim",
+    baseUrl: "https://vaclmweb1.brevardclerk.us/AcclaimWeb",
+    host: "vaclmweb1.brevardclerk.us",
+    requestIdentifierPrefix: "brevard-fl-or",
+    timeZone: "America/New_York",
+    mortgageDocTypeCodes: Object.freeze(["M"]),
+    // MTGEX "exempt doc & intangible taxes", MTGDOCEX "exempt doc stamp tax",
+    // MTGINTEX "exempt intangible tax".
+    extraMortgageDocTypeCodes: Object.freeze(["MTGEX", "MTGDOCEX", "MTGINTEX"]),
+    // Acclaim doc-type ids from the form's own list (2026-12-15): M 106, MTGEX 158,
+    // MTGDOCEX 161, MTGINTEX 159. Left out until a person decides: DEED/MORTGAGE COMBO
+    // (DMTG 170). Not harvested: MODIFIED MORTGAGE (MM 118). Closing deeds: D 80, DEX 160.
+    acclaimDocTypeIds: Object.freeze([106, 158, 161, 159]),
+    defaultWindow: "day",
+    // Form default From Record Date (1/1/1981); not a written coverage statement.
+    earliest: "19810101",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Brevard County Clerk on AcclaimWeb under /AcclaimWeb. Disclaimer per session (operator-approved). Answers plain HTTP (200); robots.txt is a 404 (no file). No CAPTCHA seen.",
+  }),
 });
 
 /**
