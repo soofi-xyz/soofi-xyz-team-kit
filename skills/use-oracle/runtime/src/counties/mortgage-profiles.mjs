@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -29,6 +29,7 @@
  *   tylerDateField?: string,
  *   humanCheck?: boolean,
  *   tylerDocTypes?: ReadonlyArray<readonly [string, string]>,
+ *   helionSubtypes?: ReadonlyArray<readonly [string, string]>,
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -77,6 +78,31 @@ function duProcess(county, baseUrl, codes, notes) {
     timeZone: "America/Chicago",
     verifiedAt: "2026-12-15",
     notes: `DuProcess Web Inquiry, no login. Plain as-is/indemnity disclaimer (approved). robots.txt 404, no CAPTCHA. Count from Home/CriteriaSearchCount. ${notes}`,
+  });
+}
+
+/**
+ * @param {string} county - County key (state suffix).
+ * @param {string} baseUrl - Digital Research Room root.
+ * @param {ReadonlyArray<readonly [string, string]>} subtypes - [subtype key, name] of new-loan types from the site's own list.
+ * @param {string} timeZone - IANA zone.
+ * @returns {MortgageProfile} Helion profile.
+ */
+function helion(county, baseUrl, subtypes, timeZone) {
+  return Object.freeze({
+    county,
+    state: county.slice(-2).toUpperCase(),
+    vendor: "helion",
+    baseUrl,
+    host: new URL(baseUrl).host,
+    requestIdentifierPrefix: `${county}-rec`,
+    mortgageDocTypeCodes: Object.freeze(subtypes.map(([key]) => key)),
+    helionSubtypes: Object.freeze(subtypes.map((pair) => Object.freeze([...pair]))),
+    defaultWindow: "day",
+    timeZone,
+    verifiedAt: "2026-12-15",
+    notes:
+      "Helion Digital Research Room, no account. Plain as-is disclaimer (I Agree, approved). robots.txt 404, no CAPTCHA. One search per document subtype; each matches the site's own 'N Results Found'. Assignments, reconveyances, releases, modifications, corrections and trustee notices are not harvested.",
   });
 }
 
@@ -2053,6 +2079,78 @@ export const MORTGAGE_PROFILES = Object.freeze({
     "https://duprocess.unioncoms.com/DuProcessWebInquiry",
     ["DOT"],
     "Deed Of Trust DOT.",
+  ),
+  "benton-or": helion(
+    "benton-or",
+    "https://apps.benton-or.helioncloud.com/DigitalResearchRoomPublic",
+    [["63", "MORTGAGE"], ["53", "MORTGAGE - DEED OF TRUST"], ["189", "MORTGAGE - TRUST DEED"], ["25", "MORTGAGE-SECURITY AGREEMENT"]],
+    "America/Los_Angeles",
+  ),
+  "harney-or": helion(
+    "harney-or",
+    "https://records.harneycountyor.gov/DigitalResearchRoomPublic",
+    [["259", "DEED OF TRUST"], ["159", "DEED OF TRUST"], ["18", "DEED OF TRUST"], ["360", "DEED OF TRUST AND ASSIGNMENT OF RENTS"], ["168", "LINE OF CREDIT"], ["31", "LINE OF CREDIT"], ["171", "MORTGAGE"], ["58", "TRUST DEED"], ["186", "TRUST DEED"]],
+    "America/Los_Angeles",
+  ),
+  "klamath-or": helion(
+    "klamath-or",
+    "https://clerk.klamathcounty.org/DigitalResearchRoomPublic",
+    [["133", "TD: Trust Deed"], ["109", "M: Mortgage"], ["108", "LC: Line Of Credit"]],
+    "America/Los_Angeles",
+  ),
+  "lincoln-or": helion(
+    "lincoln-or",
+    "https://helion.co.lincoln.or.us/DigitalResearchRoomPublic",
+    [["324", "Trust Deed"], ["93", "Construction Trust Deed"], ["553", "Trust Deed Assignment of Rents"], ["549", "Trust Deed/Request for Notice of Default"], ["203", "Mortgage"], ["321", "Timber Mortgage"]],
+    "America/Los_Angeles",
+  ),
+  "morrow-or": helion(
+    "morrow-or",
+    "https://records.morrowcountyor.gov/DigitalResearchRoomPublic",
+    [["241", "TRUST DEED"], ["262", "SECOND TRUST DEED"], ["268", "LINE OF CREDIT INSTRUMENT"], ["415", "MORTGAGE"], ["275", "SECURITY INSTRUMENT"]],
+    "America/Los_Angeles",
+  ),
+  "polk-or": helion(
+    "polk-or",
+    "https://apps2.co.polk.or.us/DigitalResearchRoom",
+    [["32", "DOT: DEED OF TRUST"], ["596", "M: MORTGAGE"]],
+    "America/Los_Angeles",
+  ),
+  "tillamook-or": helion(
+    "tillamook-or",
+    "https://query.co.tillamook.or.us/DigitalResearchRoomPublic",
+    [["30", "TRUST DEED"], ["105", "SECOND TRUST DEED"], ["164", "THIRD TRUST DEED"], ["171", "MORTGAGE"], ["19", "MORTGAGE"], ["80", "SECOND MORTGAGE"]],
+    "America/Los_Angeles",
+  ),
+  "wasco-or": helion(
+    "wasco-or",
+    "https://public.co.wasco.or.us/DigitalResearchRoomPublic",
+    [["18", "DEED OF TRUST"], ["159", "DEED OF TRUST"], ["168", "LINE OF CREDIT"], ["31", "LINE OF CREDIT"], ["171", "MORTGAGE"], ["58", "TRUST DEED"], ["186", "TRUST DEED"]],
+    "America/Los_Angeles",
+  ),
+  "esmeralda-nv": helion(
+    "esmeralda-nv",
+    "http://recorder.accessesmeralda.com/DigitalResearchRoom",
+    [["57", "DEED OF TRUST"], ["230", "DEED OF TRUST - 2ND"], ["231", "DEED OF TRUST - 3RD"], ["232", "DEED OF TRUST - 4TH"], ["89", "MORTGAGE"], ["152", "TRUST DEED"]],
+    "America/Los_Angeles",
+  ),
+  "humboldt-nv": helion(
+    "humboldt-nv",
+    "https://recorder.humboldtcountynv.gov:8443",
+    [["737", "DEED OF TRUST"], ["741", "DEED TRUST/RFN"], ["725", "DT/FIXTURE"], ["742", "DT/SECURITY AGR"], ["789", "MORTGAGE"]],
+    "America/Los_Angeles",
+  ),
+  "lincoln-nv": helion(
+    "lincoln-nv",
+    "https://recording.lincolncountynv.org:8443/DigitalResearchRoom",
+    [["4", "DEED OF TRUST"], ["48", "MORTGAGE"]],
+    "America/Los_Angeles",
+  ),
+  "white-pine-nv": helion(
+    "white-pine-nv",
+    "https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom",
+    [["15", "DEED OF TRUST"], ["29", "MORTGAGE"]],
+    "America/Los_Angeles",
   ),
 });
 
