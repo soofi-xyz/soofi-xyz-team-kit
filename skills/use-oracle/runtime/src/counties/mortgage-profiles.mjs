@@ -165,11 +165,12 @@ export const MORTGAGE_PROFILES = Object.freeze({
     mortgageDocTypeCodes: Object.freeze(["M"]),
     // MTGEX "exempt doc & intangible taxes", MTGDOCEX "exempt doc stamp tax",
     // MTGINTEX "exempt intangible tax".
-    extraMortgageDocTypeCodes: Object.freeze(["MTGEX", "MTGDOCEX", "MTGINTEX"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTGEX", "MTGDOCEX", "MTGINTEX", "DMTG"]),
     // Acclaim doc-type ids from the form's own list (2026-12-15): M 106, MTGEX 158,
-    // MTGDOCEX 161, MTGINTEX 159. Left out until a person decides: DEED/MORTGAGE COMBO
-    // (DMTG 170). Not harvested: MODIFIED MORTGAGE (MM 118). Closing deeds: D 80, DEX 160.
-    acclaimDocTypeIds: Object.freeze([106, 158, 161, 159]),
+    // MTGDOCEX 161, MTGINTEX 159. DEED/MORTGAGE COMBO DMTG 170 included
+    // (Richard, 2026-12-15: purchase mortgages are undercounted without it).
+    // Not harvested: MODIFIED MORTGAGE (MM 118). Closing deeds: D 80, DEX 160.
+    acclaimDocTypeIds: Object.freeze([106, 158, 161, 159, 170]),
     defaultWindow: "day",
     // Form default From Record Date (1/1/1981); not a written coverage statement.
     earliest: "19810101",
