@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services8.arcgis.com/CJpiu5T88EYxY793/arcgis/rest/services/Fayette_County_Ohio_GIS_Tax_Parcels/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "Parcel_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

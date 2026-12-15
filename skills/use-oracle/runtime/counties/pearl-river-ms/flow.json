@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services6.arcgis.com/9h5t9CkNYcgSXrCh/arcgis/rest/services/PARCELS_JAN21/FeatureServer/331/query",
+        "multiValueQueryString": {
+          "where": [
+            "APN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

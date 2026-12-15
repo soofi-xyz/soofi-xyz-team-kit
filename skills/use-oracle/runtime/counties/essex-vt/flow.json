@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0/query",
+        "multiValueQueryString": {
+          "where": [
+            "TOWN IN ('AVERILL','AVERYS GORE','BLOOMFIELD','BRIGHTON','BRUNSWICK','CANAAN','CONCORD','EAST HAVEN','FERDINAND','GRANBY','GUILDHALL','LEMINGTON','LEWIS','LUNENBURG','MAIDSTONE','NORTON','VICTORY','WARNERS GRANT','WARREN GORE') AND SPAN='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

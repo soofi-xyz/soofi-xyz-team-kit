@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "ParcelInfo",
+      "request": {
+        "method": "GET",
+        "url": "https://ascendweb.clackamas.us/ParcelInfo.aspx",
+        "multiValueQueryString": {
+          "parcel_number": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

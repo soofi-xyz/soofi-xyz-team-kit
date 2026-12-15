@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "key": "PublicParcelLayer",
+      "request": {
+        "method": "GET",
+        "url": "https://services3.arcgis.com/DSeZO4zhaw3BGjZq/arcgis/rest/services/Humphreys_Service/FeatureServer/5/query",
+        "multiValueQueryString": {
+          "where": [
+            "PARCEL_ID='{{=it.request_identifier}}'"
+          ],
+          "outFields": [
+            "*"
+          ],
+          "returnGeometry": [
+            "false"
+          ],
+          "f": [
+            "json"
+          ]
+        }
+      }
+    }
+  ]
+}

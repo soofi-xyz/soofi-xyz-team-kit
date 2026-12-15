@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "151533300004",
+    "property_type": "0040",
+    "prepare_result": "pass",
+    "source": "Mercer County IL (AGOL org 'Mercer County') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "151536400002",
+    "property_type": "0021",
+    "prepare_result": "pass",
+    "source": "Mercer County IL (AGOL org 'Mercer County') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "161631300002",
+    "property_type": "0011",
+    "prepare_result": "pass",
+    "source": "Mercer County IL (AGOL org 'Mercer County') public GIS parcel layer"
+  }
+]

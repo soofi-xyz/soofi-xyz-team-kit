@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "012004        00400",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Covington County MS (AGOL owner 'covingtonms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "012004        01500",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Covington County MS (AGOL owner 'covingtonms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "012009        01400",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Covington County MS (AGOL owner 'covingtonms') public GIS parcel layer"
+  }
+]

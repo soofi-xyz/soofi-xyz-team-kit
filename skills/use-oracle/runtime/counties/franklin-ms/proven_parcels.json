@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "001  01 006 02",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Franklin County MS (AGOL owner 'Franklinms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "002  06 003 00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Franklin County MS (AGOL owner 'Franklinms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "007  05 001 06",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Franklin County MS (AGOL owner 'Franklinms') public GIS parcel layer"
+  }
+]

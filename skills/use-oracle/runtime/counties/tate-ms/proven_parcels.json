@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "012 04        0000200",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Tate County MS (AGOL owner 'TateMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "012 09        0001100",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Tate County MS (AGOL owner 'TateMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "013 01        0005000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Tate County MS (AGOL owner 'TateMS') public GIS parcel layer"
+  }
+]

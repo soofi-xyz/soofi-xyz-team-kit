@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "21-17-023-000-024",
+    "property_type": "511",
+    "prepare_result": "pass",
+    "source": "Lorain County Auditor (maps.lcauditor.com) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "21-17-024-000-011",
+    "property_type": "110",
+    "prepare_result": "pass",
+    "source": "Lorain County Auditor (maps.lcauditor.com) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "20-03-004-000-004",
+    "property_type": "111",
+    "prepare_result": "pass",
+    "source": "Lorain County Auditor (maps.lcauditor.com) public GIS parcel layer"
+  }
+]

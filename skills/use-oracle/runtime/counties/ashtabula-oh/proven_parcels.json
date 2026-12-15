@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-031-00-097-00",
+    "property_type": "599",
+    "prepare_result": "pass",
+    "source": "Ashtabula County (parcelmap.ashtabulacounty.us, Open_Data folder) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-031-00-088-00",
+    "property_type": "500",
+    "prepare_result": "pass",
+    "source": "Ashtabula County (parcelmap.ashtabulacounty.us, Open_Data folder) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-031-00-074-00",
+    "property_type": "570",
+    "prepare_result": "pass",
+    "source": "Ashtabula County (parcelmap.ashtabulacounty.us, Open_Data folder) public GIS parcel layer"
+  }
+]

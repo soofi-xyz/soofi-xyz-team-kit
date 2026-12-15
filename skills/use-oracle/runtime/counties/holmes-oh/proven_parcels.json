@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-00002-002",
+    "property_type": "Commercial",
+    "prepare_result": "pass",
+    "source": "Holmes County GIS (AGOL owner 'HCAdmin1', credit 'Holmes County GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-00027-000",
+    "property_type": "Residential",
+    "prepare_result": "pass",
+    "source": "Holmes County GIS (AGOL owner 'HCAdmin1', credit 'Holmes County GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-00010-017",
+    "property_type": "Agriculture",
+    "prepare_result": "pass",
+    "source": "Holmes County GIS (AGOL owner 'HCAdmin1', credit 'Holmes County GIS') public GIS parcel layer"
+  }
+]

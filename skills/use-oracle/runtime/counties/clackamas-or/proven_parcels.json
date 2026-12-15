@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "01491451",
+    "property_type": "101 residential improved",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "01827857",
+    "property_type": "100 residential vacant",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "00048996",
+    "property_type": "201 commercial",
+    "prepare_result": "pass"
+  }
+]

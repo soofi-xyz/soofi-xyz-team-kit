@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "021 -01-006.000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Perry County MS (AGOL owner 'perrycoms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "021 -02-003.001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Perry County MS (AGOL owner 'perrycoms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "022 -03-011.000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Perry County MS (AGOL owner 'perrycoms') public GIS parcel layer"
+  }
+]

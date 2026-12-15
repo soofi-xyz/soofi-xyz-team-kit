@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-22-300-048",
+    "property_type": "R1A",
+    "prepare_result": "pass",
+    "source": "Macomb County, Michigan (AGOL org 'Macomb County, Michigan', MCMAP) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-24-100-014",
+    "property_type": "R-S",
+    "prepare_result": "pass",
+    "source": "Macomb County, Michigan (AGOL org 'Macomb County, Michigan', MCMAP) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-23-200-011",
+    "property_type": "R1",
+    "prepare_result": "pass",
+    "source": "Macomb County, Michigan (AGOL org 'Macomb County, Michigan', MCMAP) public GIS parcel layer"
+  }
+]

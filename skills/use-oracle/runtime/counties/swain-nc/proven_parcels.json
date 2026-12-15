@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "667307599858",
+    "property_type": "sample",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "665201296673",
+    "property_type": "use code 01 (residential)",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "665202558607",
+    "property_type": "use code 01R",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "119.04-01-18-",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Pike County PA GIS (gis.pikepa.org) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "120.03-01-72-",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Pike County PA GIS (gis.pikepa.org) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "120.03-05-44-",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Pike County PA GIS (gis.pikepa.org) public GIS parcel layer"
+  }
+]

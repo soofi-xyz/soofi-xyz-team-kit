@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "255-081-10900",
+    "property_type": "PARCEL",
+    "prepare_result": "pass",
+    "source": "Vermont Center for Geographic Information (VCGI), State of Vermont public GIS parcel layer"
+  },
+  {
+    "parcel_id": "255-081-10454",
+    "property_type": "PARCEL",
+    "prepare_result": "pass",
+    "source": "Vermont Center for Geographic Information (VCGI), State of Vermont public GIS parcel layer"
+  },
+  {
+    "parcel_id": "255-081-10015",
+    "property_type": "PARCEL",
+    "prepare_result": "pass",
+    "source": "Vermont Center for Geographic Information (VCGI), State of Vermont public GIS parcel layer"
+  }
+]

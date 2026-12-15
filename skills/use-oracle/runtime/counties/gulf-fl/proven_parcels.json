@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "00007000R",
+    "property_type": "080",
+    "prepare_result": "pass",
+    "source": "Florida Geographic Information Office / Florida Department of Revenue (statewide cadastral, already accepted) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00014025R",
+    "property_type": "001",
+    "prepare_result": "pass",
+    "source": "Florida Geographic Information Office / Florida Department of Revenue (statewide cadastral, already accepted) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00015030R",
+    "property_type": "000",
+    "prepare_result": "pass",
+    "source": "Florida Geographic Information Office / Florida Department of Revenue (statewide cadastral, already accepted) public GIS parcel layer"
+  }
+]

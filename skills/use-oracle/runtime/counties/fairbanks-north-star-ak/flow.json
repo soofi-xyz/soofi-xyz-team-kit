@@ -1,0 +1,14 @@
+{
+  "requests": [
+    {
+      "key": "PropertyDetails",
+      "request": {
+        "method": "GET",
+        "url": "https://api.propertysearch.fnsb.gov/PropertyDetails/Single/{{=it.request_identifier}}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      }
+    }
+  ]
+}

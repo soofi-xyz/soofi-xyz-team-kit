@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "6.120-103-1.4",
+    "property_type": "311",
+    "prepare_result": "pass",
+    "source": "NYS ITS GIS Program Office (ShareGIS NY org, owner NYSGIS_GPO) - NYS Tax Parcels Public (counties that opted into public sharing) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "6.90-89-30",
+    "property_type": "210",
+    "prepare_result": "pass",
+    "source": "NYS ITS GIS Program Office (ShareGIS NY org, owner NYSGIS_GPO) - NYS Tax Parcels Public (counties that opted into public sharing) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "6.90-85-1",
+    "property_type": "962",
+    "prepare_result": "pass",
+    "source": "NYS ITS GIS Program Office (ShareGIS NY org, owner NYSGIS_GPO) - NYS Tax Parcels Public (counties that opted into public sharing) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "001 -00-002.00-06",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Greene County MS (AGOL owner 'greenems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001 -00-006.00-07",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Greene County MS (AGOL owner 'greenems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001 -00-019.03-08",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Greene County MS (AGOL owner 'greenems') public GIS parcel layer"
+  }
+]

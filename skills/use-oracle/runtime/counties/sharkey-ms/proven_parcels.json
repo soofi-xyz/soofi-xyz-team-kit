@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "013- 007-004.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Sharkey County MS (AGOL owner 'sharkeyms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "014- 017-002.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Sharkey County MS (AGOL owner 'sharkeyms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "019- 031-002.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Sharkey County MS (AGOL owner 'sharkeyms') public GIS parcel layer"
+  }
+]

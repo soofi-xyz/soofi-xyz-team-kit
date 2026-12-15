@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "42A-49-G2",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Carbon County PA GIS (gis.carboncounty.com) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "92-26-C11.01",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Carbon County PA GIS (gis.carboncounty.com) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "112-45-A32",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Carbon County PA GIS (gis.carboncounty.com) public GIS parcel layer"
+  }
+]

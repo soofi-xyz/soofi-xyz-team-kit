@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "22-00230.002",
+    "property_type": "113",
+    "prepare_result": "pass",
+    "source": "Wayne County OH Auditor (AGOL owner 'Wayne.County.Auditor.1') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "22-00144.000",
+    "property_type": "511",
+    "prepare_result": "pass",
+    "source": "Wayne County OH Auditor (AGOL owner 'Wayne.County.Auditor.1') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "22-01313.001",
+    "property_type": "510",
+    "prepare_result": "pass",
+    "source": "Wayne County OH Auditor (AGOL owner 'Wayne.County.Auditor.1') public GIS parcel layer"
+  }
+]

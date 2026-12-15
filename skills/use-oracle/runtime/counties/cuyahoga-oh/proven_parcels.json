@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "00101014",
+    "property_type": "L1F",
+    "prepare_result": "pass",
+    "source": "Cuyahoga County (gis.cuyahogacounty.gov, CCFO parcel fabric) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00107004",
+    "property_type": "2F",
+    "prepare_result": "pass",
+    "source": "Cuyahoga County (gis.cuyahogacounty.gov, CCFO parcel fabric) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00117025",
+    "property_type": "1F",
+    "prepare_result": "pass",
+    "source": "Cuyahoga County (gis.cuyahogacounty.gov, CCFO parcel fabric) public GIS parcel layer"
+  }
+]

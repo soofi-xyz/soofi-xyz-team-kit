@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01002100019001",
+    "property_type": "101",
+    "prepare_result": "pass",
+    "source": "Fayette County Ohio GIS (AGOL org 'Fayette County Ohio GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "02000100002101",
+    "property_type": "511",
+    "prepare_result": "pass",
+    "source": "Fayette County Ohio GIS (AGOL org 'Fayette County Ohio GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "02000200000403",
+    "property_type": "199",
+    "prepare_result": "pass",
+    "source": "Fayette County Ohio GIS (AGOL org 'Fayette County Ohio GIS') public GIS parcel layer"
+  }
+]

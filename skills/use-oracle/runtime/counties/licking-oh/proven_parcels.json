@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "001-000024-00.001",
+    "property_type": "511",
+    "prepare_result": "pass",
+    "source": "Licking County (AGOL owner pivotpoint@lickingcounty.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001-000026-00.000",
+    "property_type": "499",
+    "prepare_result": "pass",
+    "source": "Licking County (AGOL owner pivotpoint@lickingcounty.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001-000048-00.003",
+    "property_type": "110",
+    "prepare_result": "pass",
+    "source": "Licking County (AGOL owner pivotpoint@lickingcounty.gov) public GIS parcel layer"
+  }
+]

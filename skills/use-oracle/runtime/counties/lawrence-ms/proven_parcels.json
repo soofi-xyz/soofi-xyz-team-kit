@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "001 -0001-00008.03",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Lawrence County MS (AGOL owner 'lawrencems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001 -0002-00013.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Lawrence County MS (AGOL owner 'lawrencems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001 -0012-00025.04",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Lawrence County MS (AGOL owner 'lawrencems') public GIS parcel layer"
+  }
+]

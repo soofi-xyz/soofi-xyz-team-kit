@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "31613001015000",
+    "property_type": "101",
+    "prepare_result": "pass",
+    "source": "Delaware County Auditor (AGOL org of 'delcoa') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "31612001027001",
+    "property_type": "501",
+    "prepare_result": "pass",
+    "source": "Delaware County Auditor (AGOL org of 'delcoa') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "31614001016005",
+    "property_type": "511",
+    "prepare_result": "pass",
+    "source": "Delaware County Auditor (AGOL org of 'delcoa') public GIS parcel layer"
+  }
+]

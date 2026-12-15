@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "001 -31-002.04",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Noxubee County MS (AGOL owner 'noxubeems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "002 -27-007.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Noxubee County MS (AGOL owner 'noxubeems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "002 -34-007.01",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Noxubee County MS (AGOL owner 'noxubeems') public GIS parcel layer"
+  }
+]

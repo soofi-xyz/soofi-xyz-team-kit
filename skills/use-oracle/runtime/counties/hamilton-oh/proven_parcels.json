@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "050003200066",
+    "property_type": "510",
+    "prepare_result": "pass",
+    "source": "CAGIS (Cincinnati Area GIS - Hamilton County / City of Cincinnati consortium) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "050000210005",
+    "property_type": "508",
+    "prepare_result": "pass",
+    "source": "CAGIS (Cincinnati Area GIS - Hamilton County / City of Cincinnati consortium) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "050001840015",
+    "property_type": "610",
+    "prepare_result": "pass",
+    "source": "CAGIS (Cincinnati Area GIS - Hamilton County / City of Cincinnati consortium) public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "04-10-4-06-1002-002",
+    "property_type": "102",
+    "prepare_result": "pass",
+    "source": "Saginaw County (AGOL org 'Saginaw County') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "04-10-4-02-2001-000",
+    "property_type": "101",
+    "prepare_result": "pass",
+    "source": "Saginaw County (AGOL org 'Saginaw County') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "04-10-4-02-1005-001",
+    "property_type": "401",
+    "prepare_result": "pass",
+    "source": "Saginaw County (AGOL org 'Saginaw County') public GIS parcel layer"
+  }
+]

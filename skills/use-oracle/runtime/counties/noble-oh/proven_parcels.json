@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "010050040000",
+    "property_type": "660",
+    "prepare_result": "pass",
+    "source": "Noble County OH GIS/Drafting (item 'Tax Parcels', license names Noble County) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010050097000",
+    "property_type": "110",
+    "prepare_result": "pass",
+    "source": "Noble County OH GIS/Drafting (item 'Tax Parcels', license names Noble County) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "010021260000",
+    "property_type": "100",
+    "prepare_result": "pass",
+    "source": "Noble County OH GIS/Drafting (item 'Tax Parcels', license names Noble County) public GIS parcel layer"
+  }
+]

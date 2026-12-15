@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "2906230001045000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "St. Clair County AL GIS (map.stclairco.com) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "3105210001011000",
+    "property_type": "D",
+    "prepare_result": "pass",
+    "source": "St. Clair County AL GIS (map.stclairco.com) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "3105160002024000",
+    "property_type": "E",
+    "prepare_result": "pass",
+    "source": "St. Clair County AL GIS (map.stclairco.com) public GIS parcel layer"
+  }
+]

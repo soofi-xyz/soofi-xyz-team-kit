@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "R0011341",
+    "property_type": "sample",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0032739",
+    "property_type": "Residential",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "R0032740",
+    "property_type": "Res Vacant Land",
+    "prepare_result": "pass"
+  }
+]

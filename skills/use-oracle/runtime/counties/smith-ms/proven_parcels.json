@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "011 -01-000-002.11",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Smith County MS (AGOL owner 'smithms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "011 -11-000-004.",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Smith County MS (AGOL owner 'smithms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "016 -13-000-003.",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Smith County MS (AGOL owner 'smithms') public GIS parcel layer"
+  }
+]

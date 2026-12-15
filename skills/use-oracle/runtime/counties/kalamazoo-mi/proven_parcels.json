@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-01-151-018",
+    "property_type": "401",
+    "prepare_result": "pass",
+    "source": "Kalamazoo County (AGOL owner 'tjjenn_kalcounty') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-01-251-050",
+    "property_type": "402",
+    "prepare_result": "pass",
+    "source": "Kalamazoo County (AGOL owner 'tjjenn_kalcounty') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-01-476-011",
+    "property_type": "302",
+    "prepare_result": "pass",
+    "source": "Kalamazoo County (AGOL owner 'tjjenn_kalcounty') public GIS parcel layer"
+  }
+]

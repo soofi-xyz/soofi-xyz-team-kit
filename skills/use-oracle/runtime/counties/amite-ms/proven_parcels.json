@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "12 10015 0000200",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Amite County MS (AGOL owner 'amitems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "12 20013 0000210",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Amite County MS (AGOL owner 'amitems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "12 30007 0000710",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Amite County MS (AGOL owner 'amitems') public GIS parcel layer"
+  }
+]

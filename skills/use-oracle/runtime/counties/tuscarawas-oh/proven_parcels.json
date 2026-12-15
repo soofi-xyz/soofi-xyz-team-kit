@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "01-00029-000",
+    "property_type": "110",
+    "prepare_result": "pass",
+    "source": "Tuscarawas County GIS (AGOL owner 'TuscGIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-00053-000",
+    "property_type": "510",
+    "prepare_result": "pass",
+    "source": "Tuscarawas County GIS (AGOL owner 'TuscGIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "01-00089-000",
+    "property_type": "122",
+    "prepare_result": "pass",
+    "source": "Tuscarawas County GIS (AGOL owner 'TuscGIS') public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "56-0131200.007",
+    "property_type": "111",
+    "prepare_result": "pass",
+    "source": "Shelby County Engineer's Office (AGOL owner 'BHA_sceo') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "56-0131300.006",
+    "property_type": "499",
+    "prepare_result": "pass",
+    "source": "Shelby County Engineer's Office (AGOL owner 'BHA_sceo') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "56-0131400.002",
+    "property_type": "110",
+    "prepare_result": "pass",
+    "source": "Shelby County Engineer's Office (AGOL owner 'BHA_sceo') public GIS parcel layer"
+  }
+]

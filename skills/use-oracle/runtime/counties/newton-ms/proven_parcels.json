@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "001R-05-00-009.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Newton County MS (AGOL owner 'newtonms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001R-06-00-018.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Newton County MS (AGOL owner 'newtonms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "001R-08-00-016.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Newton County MS (AGOL owner 'newtonms') public GIS parcel layer"
+  }
+]

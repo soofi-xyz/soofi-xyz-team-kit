@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "key": "PublicAccessDetail",
+      "request": {
+        "method": "GET",
+        "url": "https://propertydetails.lincolncountywy.gov/Home/Detail/{{=it.request_identifier}}",
+        "multiValueQueryString": {
+          "taxYear": [
+            "2027"
+          ]
+        }
+      }
+    }
+  ]
+}

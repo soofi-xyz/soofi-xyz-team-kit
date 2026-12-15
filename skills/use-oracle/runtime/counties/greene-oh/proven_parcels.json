@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "E13000100120005900",
+    "property_type": "AGRICULTURE",
+    "prepare_result": "pass",
+    "source": "Greene County OH GIS (gis.greenecountyohio.gov, OpenData) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "E14000100060002300",
+    "property_type": "RESIDENTIAL",
+    "prepare_result": "pass",
+    "source": "Greene County OH GIS (gis.greenecountyohio.gov, OpenData) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "K28000100250004400",
+    "property_type": "EXEMPTION",
+    "prepare_result": "pass",
+    "source": "Greene County OH GIS (gis.greenecountyohio.gov, OpenData) public GIS parcel layer"
+  }
+]

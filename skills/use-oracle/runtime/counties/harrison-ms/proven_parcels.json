@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "0710H-02-093.000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Harrison County MS GIS (AGOL owner 'nlawalin_harcogis') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "0511J-03-026.000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Harrison County MS GIS (AGOL owner 'nlawalin_harcogis') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "0711N-01-046.001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Harrison County MS GIS (AGOL owner 'nlawalin_harcogis') public GIS parcel layer"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "requests": [
+    {
+      "key": "ResidentialDetail",
+      "request": {
+        "method": "GET",
+        "url": "http://data.portsmouthva.gov/assessor/data/realestateresults.aspx",
+        "multiValueQueryString": {
+          "MAP_PARCEL": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    },
+    {
+      "key": "CommercialDetail",
+      "request": {
+        "method": "GET",
+        "url": "http://data.portsmouthva.gov/assessor/data/realestateresultscomm.aspx",
+        "multiValueQueryString": {
+          "MAP_PARCEL": [
+            "{{=it.request_identifier}}"
+          ]
+        }
+      }
+    }
+  ]
+}

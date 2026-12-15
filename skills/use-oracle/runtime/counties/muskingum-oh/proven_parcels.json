@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "42-50-03-14-000",
+    "property_type": "111",
+    "prepare_result": "pass",
+    "source": "Muskingum County GIS (AGOL org 'Muskingum County GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "62-58-00-00-900",
+    "property_type": "400",
+    "prepare_result": "pass",
+    "source": "Muskingum County GIS (AGOL org 'Muskingum County GIS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "08-80-03-15-001",
+    "property_type": "501",
+    "prepare_result": "pass",
+    "source": "Muskingum County GIS (AGOL org 'Muskingum County GIS') public GIS parcel layer"
+  }
+]

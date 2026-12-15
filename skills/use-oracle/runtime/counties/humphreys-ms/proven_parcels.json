@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "B030010001.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Humphreys County MS (AGOL owner 'HumphreyMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "B050027001.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Humphreys County MS (AGOL owner 'HumphreyMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "C040014005.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Humphreys County MS (AGOL owner 'HumphreyMS') public GIS parcel layer"
+  }
+]

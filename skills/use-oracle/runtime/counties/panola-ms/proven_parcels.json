@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "1014 2000000   0000101",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Panola County MS (AGOL owner 'PanolaMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "1015 2100000   0001103",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Panola County MS (AGOL owner 'PanolaMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "1018 3300000   0000200",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Panola County MS (AGOL owner 'PanolaMS') public GIS parcel layer"
+  }
+]

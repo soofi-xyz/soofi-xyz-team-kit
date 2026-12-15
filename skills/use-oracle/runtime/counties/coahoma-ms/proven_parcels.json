@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "062E090320001  0001400",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Coahoma County MS (AGOL owner 'coahomams') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "062E090320001  0010000",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Coahoma County MS (AGOL owner 'coahomams') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "062E090320001  0003800",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Coahoma County MS (AGOL owner 'coahomams') public GIS parcel layer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "002 -04-00-003.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Clarke County MS (AGOL owner 'clarkems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "002 -05-00-007.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Clarke County MS (AGOL owner 'clarkems') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "003 -01-00-005.00",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Clarke County MS (AGOL owner 'clarkems') public GIS parcel layer"
+  }
+]

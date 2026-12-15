@@ -1,0 +1,17 @@
+[
+  {
+    "parcel_id": "00020200",
+    "property_type": "sample",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "08851050",
+    "property_type": "Residential - townhouse",
+    "prepare_result": "pass"
+  },
+  {
+    "parcel_id": "08810700",
+    "property_type": "Residential - ranch",
+    "prepare_result": "pass"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "6-09-18000-02-1406-00001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kent County DE (gis.kentcountyde.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "6-09-18000-02-1432-00001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kent County DE (gis.kentcountyde.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "5-00-15000-01-4800-00001",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Kent County DE (gis.kentcountyde.gov) public GIS parcel layer"
+  }
+]

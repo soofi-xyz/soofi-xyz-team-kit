@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "10000019",
+    "property_type": "111",
+    "prepare_result": "pass",
+    "source": "Stark County Auditor (scgisa.starkcountyohio.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "10000031",
+    "property_type": "680",
+    "prepare_result": "pass",
+    "source": "Stark County Auditor (scgisa.starkcountyohio.gov) public GIS parcel layer"
+  },
+  {
+    "parcel_id": "10000054",
+    "property_type": "441",
+    "prepare_result": "pass",
+    "source": "Stark County Auditor (scgisa.starkcountyohio.gov) public GIS parcel layer"
+  }
+]

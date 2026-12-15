@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "0001-02- -   -008.02",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Jefferson County MS E911 (AGOL owner 'jeffersonms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "0013-13- -   -009.",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Jefferson County MS E911 (AGOL owner 'jeffersonms') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "0014-30- -   -006.",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Jefferson County MS E911 (AGOL owner 'jeffersonms') public GIS parcel layer"
+  }
+]

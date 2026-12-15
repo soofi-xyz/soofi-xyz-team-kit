@@ -1,0 +1,20 @@
+[
+  {
+    "parcel_id": "00105000001020",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Leflore County MS (AGOL owner 'LefloreMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00108000000520",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Leflore County MS (AGOL owner 'LefloreMS') public GIS parcel layer"
+  },
+  {
+    "parcel_id": "00210000001200",
+    "property_type": "unknown (layer has no class field)",
+    "prepare_result": "pass",
+    "source": "Leflore County MS (AGOL owner 'LefloreMS') public GIS parcel layer"
+  }
+]
