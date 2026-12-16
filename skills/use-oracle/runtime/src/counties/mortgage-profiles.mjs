@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -1332,6 +1332,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Avenu 20/20 Perfect Vision I2. Searching is free with no account; robots.txt 404; no CAPTCHA. Disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15.",
+  }),
+  "missoula-mt": Object.freeze({
+    county: "missoula-mt",
+    state: "MT",
+    vendor: "missoula-research",
+    baseUrl: "https://gis.missoulacounty.us/ResearchAPI/api/ResearchAPI",
+    host: "gis.missoulacounty.us",
+    requestIdentifierPrefix: "missoula-mt-rec",
+    timeZone: "America/Denver",
+    // From the site's own Document Type lookup (2026-12-15). Modifications, satisfactions, partial
+    // reconveyances, substitutions of trustee and trustee's sale notices are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DT", "MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["TI", "MUC"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Missoula County Land Research. The page's own public JSON search (no account, no key); plain warranty disclaimer; robots.txt 404; no CAPTCHA. DT Deed Of Trust, TI Trust Indenture, MTG Mortgage, MUC Mortgage & Financing Statement. One call per type, at most 500 rows, so a type at 500 is never called complete.",
   }),
   "ouray-co": Object.freeze({
     county: "ouray-co",
