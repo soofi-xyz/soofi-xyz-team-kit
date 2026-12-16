@@ -70,6 +70,6 @@ Keep a phone-level removal file locally only; it contains phone numbers.
   `txt_msg_status = 'OPTED_OUT'` or a `txt_msg_opt_out_date` on any SPRING
   debt. Both must be 0, and every final debt must have one SPRING account.
 - Write the final-build audit with `final_counts`, every removal stage
-  (operator removals, same-day dedupe, Quiq final refresh), and the controls:
+  (operator removals, daily SMS cap in rank order, Quiq final refresh), and the controls:
   unique debts and phones, 0 list overlap, 0 Quiq overlap, 0 same-day inventory
   overlap.
