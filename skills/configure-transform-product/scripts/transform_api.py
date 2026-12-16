@@ -4,7 +4,7 @@
 Subcommands:
   validate <bundle-root>          POST /transform/mappings/validate per mapping version (stores nothing)
   register <bundle-root>          PUT  /transform/mappings/{id}/versions/{version} per mapping version
-                                  (--activate activates javascript/elephant versions for transactions)
+                                  (--activate activates javascript/elephant/nunjucks versions for transactions)
   get <mapping-id> <version>      GET  /transform/mappings/{id}/versions/{version}
                                   (--root <bundle-root> compares the local version folder)
   list <mapping-id>               GET  /transform/mappings/{id}/versions
@@ -15,7 +15,7 @@ Subcommands:
 
 A bundle root holds mappings/<id>/<version>/mapping.json plus either the queries
 each output declares (`spark-sql`) or the module file (`mapping.js` for
-`javascript`, `handler.js` for `elephant`). The base URL is the environment's shared domain,
+`javascript`, `handler.js` for `elephant`, `template.njk` for `nunjucks`). The base URL is the environment's shared domain,
 https://<shared domain>, from --api-url or TRANSFORM_API_URL; routes are called
 under /transform there. The shared key comes from PRISM_API_KEY, is sent as
 x-api-key and is never printed. Every result is printed as JSON on stdout;
@@ -52,7 +52,7 @@ def sha256(text: str) -> str:
 def load_version(version_dir: Path) -> dict[str, Any]:
     """Reads one version folder's mapping.json and declared queries or module, filling in file sha256 digests."""
     rule = json.loads((version_dir / MAPPING_FILE).read_text(encoding="utf-8"))
-    if isinstance(rule.get("module"), dict) or rule.get("engine") in ("javascript", "elephant"):
+    if isinstance(rule.get("module"), dict) or rule.get("engine") in ("javascript", "elephant", "nunjucks"):
         module_meta = rule.get("module")
         if not isinstance(module_meta, dict) or not isinstance(module_meta.get("path"), str):
             raise SystemExit(f"{version_dir / MAPPING_FILE} must declare module.path for engine {rule.get('engine')!r}")
@@ -201,7 +201,7 @@ def build_parser() -> argparse.ArgumentParser:
     register.add_argument(
         "--activate",
         action="store_true",
-        help="set activate: true on registered javascript/elephant versions so POST /transform/transactions serves them",
+        help="set activate: true on registered javascript/elephant/nunjucks versions so POST /transform/transactions serves them",
     )
     get = sub.add_parser("get")
     get.add_argument("mapping_id")
@@ -220,7 +220,7 @@ def build_parser() -> argparse.ArgumentParser:
     approve.add_argument("--reviewed-by", required=True)
     approve.add_argument("--comment")
     tx = sub.add_parser("transaction")
-    tx.add_argument("request_file", type=Path, help="JSON v3 synchronous transaction request (javascript or elephant)")
+    tx.add_argument("request_file", type=Path, help="JSON v3 synchronous transaction request (javascript, elephant or nunjucks)")
     tx.add_argument("--transaction-id", help="idempotency key (^[A-Za-z0-9_-]{1,80}$)")
     return parser
 

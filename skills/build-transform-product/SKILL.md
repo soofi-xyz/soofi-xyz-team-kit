@@ -27,6 +27,10 @@ Persist, or a plain JSON document (`json` output) for a caller that delivers to
 another system. Read [transactional JavaScript mappings](reference/transactional-javascript.md).
 Keep the Spark batch path unchanged.
 
+To render an approved message template per transaction, use the `nunjucks`
+engine: registered Nunjucks template → HTML and an optional plain-text subject.
+Read [transactional template mappings](reference/transactional-templates.md).
+
 To keep incomplete or unusable records out of the output without failing the run,
 implement declarative per-record checks registered with the mapping. Read
 [record quality checks](reference/record-quality-checks.md).
@@ -125,6 +129,17 @@ limits and no host functions, and serialize the mapping's own ids as GraphSON
 mapping that declares `output: { shape: "json", format: "json" }`, return its
 object or array unchanged as `result` instead. Do not translate SQL, change
 `spark-sql` validation or add Lexicon validation to this path.
+
+## Transactional template phase
+
+Implement `engine: "nunjucks"` using [its contract](reference/transactional-templates.md).
+Accept exactly one `json` input and `output: { shape: "html", format: "html" }`.
+Reject unsafe expressions and template loading at registration and before each
+render. Render the way Jigglypuff does (HTML autoescape, `throwOnUndefined`,
+the `date`, `default` and `usd` filters), so an approved template renders the
+same bytes. Render in a worker thread with time, memory and output limits, and
+name missing data in `MappingFailed`. It shares transactional activation with
+`javascript` and `elephant` for a pair.
 
 ## Installation options
 

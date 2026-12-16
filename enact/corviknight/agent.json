@@ -27,7 +27,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-7a786e091ed11259"
+      "version": "1.0.0-sha256-5f468eaa03fb157e"
     },
     {
       "name": "operate-marketplace",
@@ -48,5 +48,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.236.0"
+  "version": "1.237.0"
 }
