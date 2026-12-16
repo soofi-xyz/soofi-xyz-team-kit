@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -2273,6 +2273,20 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Winston County MS Chancery Clerk, DSM ProntoRecInq (rec.dsmgov.com), no login for the index, as-is/hold-harmless disclaimer, robots.txt 404, no CAPTCHA. One search per instrument type on the index's instrument date (the only date offered besides last updated); rows equal each type's totalCount. Assignments, releases, cancellations, modifications, renewals, corrections, re-recordings and substitutions of trustee are not harvested.",
+  }),
+  "dutchess-ny": Object.freeze({
+    county: "dutchess-ny",
+    state: "NY",
+    vendor: "dutchess-clerk",
+    baseUrl: "https://apps.dutchessny.gov/County-Clerk-Document-Search",
+    host: "apps.dutchessny.gov",
+    requestIdentifierPrefix: "dutchess-ny-clerk",
+    mortgageDocTypeCodes: Object.freeze(["Mortgage"]),
+    defaultWindow: "day",
+    timeZone: "America/New_York",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Dutchess County Clerk Document Search, no login, no disclaimer, no robots.txt on apps.dutchessny.gov, no CAPTCHA. GET Search.aspx?q= with category Mortgages and type Mortgage by recorded date; 100 party rows a page and a page count, no row total. Ajax.ashx is never called (www.dutchessny.gov robots.txt disallows it on the older copy). Assignments, discharges, building loan agreements and notices of lending are not harvested.",
   }),
   "monmouth-nj": Object.freeze({
     county: "monmouth-nj",
