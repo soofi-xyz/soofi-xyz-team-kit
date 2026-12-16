@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk" | "dci-cogov" | "public-inquiry",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk" | "dci-cogov" | "public-inquiry" | "black-mountain" | "edoc-public-records" | "greenwood-docsearch",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -33,6 +33,7 @@
  *   computerArtsGroup?: string,
  *   recorderWorksTypes?: ReadonlyArray<readonly [string, string]>,
  *   dsmClientId?: string,
+ *   blackMountainCustomerId?: number, blackMountainDocTypes?: readonly {code: string, label: string}[],
  *   verifiedAt: string,
  *   notes: string,
  * }} MortgageProfile
@@ -2287,6 +2288,57 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Dutchess County Clerk Document Search, no login, no disclaimer, no robots.txt on apps.dutchessny.gov, no CAPTCHA. GET Search.aspx?q= with category Mortgages and type Mortgage by recorded date; 100 party rows a page and a page count, no row total. Ajax.ashx is never called (www.dutchessny.gov robots.txt disallows it on the older copy). Assignments, discharges, building loan agreements and notices of lending are not harvested.",
+  }),
+  "greenwood-sc": Object.freeze({
+    county: "greenwood-sc",
+    state: "SC",
+    vendor: "greenwood-docsearch",
+    baseUrl: "https://www.greenwoodsc.gov/docsearchrod",
+    host: "www.greenwoodsc.gov",
+    requestIdentifierPrefix: "greenwood-sc-rod",
+    // Document types kept from the Mortgages category. Corrected mortgages, satisfactions, assignments,
+    // modifications, releases, subordinations and UCC papers are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["Mortgage"]),
+    defaultWindow: "day",
+    timeZone: "America/New_York",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Greenwood County Register of Deeds Document Search (JSON asp/webAPI), plain accuracy disclaimer, no login, no CAPTCHA, robots.txt does not disallow it. Date-only Name search of the Mortgages category gives totRec, checked against the distinct documents read.",
+  }),
+  "coryell-tx": Object.freeze({
+    county: "coryell-tx",
+    state: "TX",
+    vendor: "edoc-public-records",
+    baseUrl: "http://24.173.220.132/CoryellPublicRecords",
+    host: "24.173.220.132",
+    requestIdentifierPrefix: "coryell-tx-clerk",
+    // The index holds ~1,900 historical type spellings, so the reader reads every document of a window and
+    // keeps new security instruments by name (isEdocMortgageType): deeds of trust of every kind, mortgages,
+    // home equity security instruments and lien contracts with power of sale.
+    mortgageDocTypeCodes: Object.freeze([]),
+    defaultWindow: "day",
+    timeZone: "America/Chicago",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Coryell County Clerk on eDocTechnologies Public Records (plain http on a bare IP, as the county links it). No login for the search, no terms, no CAPTCHA, robots.txt 404. Advanced Search by filed date (end date exclusive) gives N Documents and M Total Records, both checked.",
+  }),
+  "lincoln-mt": Object.freeze({
+    county: "lincoln-mt",
+    state: "MT",
+    vendor: "black-mountain",
+    baseUrl: "https://webx.mtcounty.com",
+    host: "webx.mtcounty.com",
+    requestIdentifierPrefix: "lincoln-mt-recorder",
+    blackMountainCustomerId: 188,
+    // Trust indentures to lenders are indexed as MORTGAGE (30). Satisfactions, assignments,
+    // modifications, releases and UCC fixture filings are not harvested.
+    blackMountainDocTypes: Object.freeze([Object.freeze({ code: "30", label: "MORTGAGE" })]),
+    mortgageDocTypeCodes: Object.freeze(["30"]),
+    defaultWindow: "day",
+    timeZone: "America/Denver",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Lincoln County MT Clerk and Recorder on Black Mountain Software (webx.mtcounty.com), no login, no disclaimer, no terms page, no CAPTCHA, robots.txt 404. Document search by type and recording date answers on one page with no total; a month search is checked against the sum of its days.",
   }),
   "gadsden-fl": Object.freeze({
     county: "gadsden-fl",

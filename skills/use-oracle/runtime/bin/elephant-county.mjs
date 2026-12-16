@@ -63,6 +63,9 @@ import { dsmProntoFetcher } from "../src/mortgage/dsm-pronto.mjs";
 import { dutchessClerkFetcher } from "../src/mortgage/dutchess-clerk.mjs";
 import { cogovFetcher } from "../src/mortgage/dci-cogov.mjs";
 import { publicInquiryFetcher } from "../src/mortgage/public-inquiry.mjs";
+import { blackMountainFetcher } from "../src/mortgage/black-mountain.mjs";
+import { edocPublicRecordsFetcher } from "../src/mortgage/edoc-public-records.mjs";
+import { greenwoodDocSearchFetcher } from "../src/mortgage/greenwood-docsearch.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1085,6 +1088,10 @@ async function runMortgageWindowHarvestCommand(argv) {
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
+    "greenwood-docsearch": () => greenwoodDocSearchFetcher({ baseUrl: profile.baseUrl, keepTypes: profile.mortgageDocTypeCodes, profile }),
+    "edoc-public-records": () => edocPublicRecordsFetcher({ baseUrl: profile.baseUrl, profile }),
+    "black-mountain": () =>
+      blackMountainFetcher({ customerId: profile.blackMountainCustomerId, docTypes: profile.blackMountainDocTypes, profile }),
     "public-inquiry": () => publicInquiryFetcher({ baseUrl: profile.baseUrl, docTypes: profile.mortgageDocTypeCodes, profile }),
     "dci-cogov": () => cogovFetcher({ baseUrl: profile.baseUrl, docTypes: profile.mortgageDocTypeCodes, profile }),
     "dutchess-clerk": () => dutchessClerkFetcher({ baseUrl: profile.baseUrl, profile }),
