@@ -105,6 +105,8 @@ Inspect partial artifacts and failed phases before retrying; use fresh paths for
 
 Before adding a county option, changing the elephant-cli pin or switching a county on, read [per-county options](../skills/build-transform-product/reference/county-options.md). Keep options in `/<stack>/elephant/county-options`, keyed by the mapping's exact `from`, off by default and failing loudly when invalid. Turning `sourceDocuments` on means one full county republish ([System county publish](../skills/use-oracle/reference/system-county-publish.md)). Keep elephant-cli at `build-e54ada1` or newer and the same build in Transform and the `county-package` image.
 
+Before changing the elephant package step or anything that reads `propertyCid`, read [Seedless Mortgage groups](../skills/build-transform-product/reference/seedless-mortgage.md). Only Mortgage may be Seedless (no `parcel.json`, `address.json` or `--property-seed`); it is keyed by `group_cid`, its `propertyCid` and `property_cid` are null, and Seeded archives' CIDs must not change.
+
 ## Glue concurrency and Step Functions tasks
 
 Production hits the Glue concurrency limit: over 30 days, 178 runs failed with `Glue.ConcurrentRunsExceededException` against `maxConcurrentRuns` 25 on `Transform-transform-pipeline` (prismteam-ai/transform#89).

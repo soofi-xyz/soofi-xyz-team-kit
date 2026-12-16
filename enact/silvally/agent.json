@@ -37,7 +37,7 @@
     },
     {
       "name": "build-transform-product",
-      "version": "1.0.0-sha256-033c378f75f92a60"
+      "version": "1.0.0-sha256-59fb72ae4a733b43"
     },
     {
       "name": "configure-deploy-product",
@@ -86,5 +86,5 @@
       "*"
     ]
   },
-  "version": "1.236.0"
+  "version": "1.237.0"
 }

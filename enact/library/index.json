@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.236.0",
+  "kit_version": "0.237.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -593,17 +593,17 @@
       "version": "1.0.0-sha256-03328ff6d4195200"
     },
     "build-transform-product": {
-      "bytes": 226794,
-      "digest": "sha256:07fd87d846b4dee8b2b7f0a133d22a3c498946ef84bc83b4e1a6ac0f90ba1dd2",
-      "encoded_bytes": 250935,
+      "bytes": 227112,
+      "digest": "sha256:ceaf41f6cb3b217a7be05226f2dbc44dbecd6a445b6cb2752e8399e5e697d255",
+      "encoded_bytes": 251263,
       "files": 26,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 237517,
+      "stored_bytes": 237840,
       "used_by": [
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-033c378f75f92a60"
+      "version": "1.0.0-sha256-59fb72ae4a733b43"
     },
     "configure-access-product": {
       "bytes": 13895,

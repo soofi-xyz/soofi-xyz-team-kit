@@ -1527,7 +1527,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 27481,
+      "bytes": 27866,
       "files": 1,
       "flag_counts": {
         "aws-profile": 11,
@@ -1538,7 +1538,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1786086,
+      "library_pinned_bytes": 1786409,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2738,7 +2738,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2257975,
+      "library_pinned_bytes": 2258298,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -3793,8 +3793,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.236.0",
-  "kit_version": "0.236.0",
+  "enact_version": "1.237.0",
+  "kit_version": "0.237.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4216,7 +4216,7 @@
       ]
     },
     "build-transform-product": {
-      "bytes": 226794,
+      "bytes": 227112,
       "files": 26,
       "flags": {
         "aws-profile": [
