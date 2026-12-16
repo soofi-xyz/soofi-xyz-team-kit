@@ -61,6 +61,7 @@ import { recorderWorksFetcher } from "../src/mortgage/recorderworks.mjs";
 import { monmouthOprsFetcher } from "../src/mortgage/monmouth-oprs.mjs";
 import { dsmProntoFetcher } from "../src/mortgage/dsm-pronto.mjs";
 import { dutchessClerkFetcher } from "../src/mortgage/dutchess-clerk.mjs";
+import { cogovFetcher } from "../src/mortgage/dci-cogov.mjs";
 import { i2Fetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
 import { calendarWindows, harvestWindows } from "../src/mortgage/windowed-harvest.mjs";
@@ -1083,6 +1084,7 @@ async function runMortgageWindowHarvestCommand(argv) {
         profile,
         userAgent: typeof flags["user-agent"] === "string" ? flags["user-agent"] : undefined,
       }),
+    "dci-cogov": () => cogovFetcher({ baseUrl: profile.baseUrl, docTypes: profile.mortgageDocTypeCodes, profile }),
     "dutchess-clerk": () => dutchessClerkFetcher({ baseUrl: profile.baseUrl, profile }),
     "dsm-pronto": () =>
       dsmProntoFetcher({ clientId: profile.dsmClientId, docTypes: profile.mortgageDocTypeCodes, profile }),

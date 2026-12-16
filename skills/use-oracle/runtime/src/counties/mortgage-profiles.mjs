@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk" | "dci-cogov",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -2287,6 +2287,22 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Dutchess County Clerk Document Search, no login, no disclaimer, no robots.txt on apps.dutchessny.gov, no CAPTCHA. GET Search.aspx?q= with category Mortgages and type Mortgage by recorded date; 100 party rows a page and a page count, no row total. Ajax.ashx is never called (www.dutchessny.gov robots.txt disallows it on the older copy). Assignments, discharges, building loan agreements and notices of lending are not harvested.",
+  }),
+  "canadian-ok": Object.freeze({
+    county: "canadian-ok",
+    state: "OK",
+    vendor: "dci-cogov",
+    baseUrl: "https://search.cogov.net/Okcana",
+    host: "search.cogov.net",
+    requestIdentifierPrefix: "canadian-ok-clerk",
+    // Instrument type M (Mortgage). Amended, modified, assigned, released and oil & gas mortgages,
+    // mortgage agreements/extensions and trust indentures are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["M"]),
+    defaultWindow: "day",
+    timeZone: "America/Chicago",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Canadian County Clerk on Dimensional Concepts (search.cogov.net/Okcana), as-is/indemnity disclaimer, no login, no CAPTCHA, robots.txt 404. Document Information search by instrument type M and file date; one page, no total, so a month search is checked against the sum of its days.",
   }),
   "monmouth-nj": Object.freeze({
     county: "monmouth-nj",
