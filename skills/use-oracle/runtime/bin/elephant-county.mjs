@@ -58,6 +58,7 @@ import { edoctecFetcher } from "../src/mortgage/edoctec.mjs";
 import { missoulaFetcher } from "../src/mortgage/missoula.mjs";
 import { skagitFetcher } from "../src/mortgage/skagit.mjs";
 import { laserficheFetcher } from "../src/mortgage/laserfiche.mjs";
+import { pressFetcher } from "../src/mortgage/press.mjs";
 import { bisCarolinaFetcher, bisKentuckyFetcher } from "../src/mortgage/bis.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher, i2OfficesFetcher } from "../src/mortgage/i2.mjs";
@@ -1096,6 +1097,12 @@ async function runMortgageWindowHarvestCommand(argv) {
         mode: profile.bisMode ?? "it",
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         docTypeNames: profile.bisDocTypeNames ?? [],
+        profile,
+      }),
+    press: () =>
+      pressFetcher({
+        baseUrl: profile.baseUrl,
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
         profile,
       }),
     "laserfiche-weblink": () =>

@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky" | "bis-carolina" | "skagit-recording" | "laserfiche-weblink",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky" | "bis-carolina" | "skagit-recording" | "laserfiche-weblink" | "press",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -1439,6 +1439,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Cowlitz County Auditor Laserfiche WebLink public records. Free, no account, no CAPTCHA; robots.txt 404. Every document of the window is listed and checked against the site's hitCount, then documents whose type codes include DTRUST are kept (one document can carry several codes).",
+  }),
+  "burlington-nj": Object.freeze({
+    county: "burlington-nj",
+    state: "NJ",
+    vendor: "press",
+    baseUrl: "https://press.co.burlington.nj.us/press/clerk/ClerkHome.aspx?op=basic",
+    host: "press.co.burlington.nj.us",
+    requestIdentifierPrefix: "burlington-nj-rec",
+    timeZone: "America/New_York",
+    // Types from the site's own list (2026-12-15). Amendments, assignments, cancellations, consolidations,
+    // corrections, discharges, extensions, modifications, postponements and subordinations are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["MTG"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTGNC", "MSA"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Burlington County Clerk PRESS search, By Document Type, county-wide. Free, no account, no CAPTCHA; robots.txt 404; terms are an as-is disclaimer. MTG MORTGAGE, MTGNC MORTGAGE-NO CHARGE, MSA MORTGAGE SECURITY AGREEMENT. The site prints no total: every pager page is read and a type reaching the 2,000-record limit is never called complete. Rows are one per party pair, grouped by instrument.",
   }),
   "missoula-mt": Object.freeze({
     county: "missoula-mt",
