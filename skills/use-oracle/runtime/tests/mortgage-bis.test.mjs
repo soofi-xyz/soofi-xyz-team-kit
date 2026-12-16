@@ -59,3 +59,53 @@ describe("BIS Kentucky land records", () => {
     }
   });
 });
+
+import { bisCarolinaFetcher, bisPartyRows } from "../src/mortgage/bis.mjs";
+
+const nc = MORTGAGE_PROFILES["columbus-nc"];
+const prow = (id, type, side, names, reverse, date = "20261201") => `<tr><td> <font class="invisibleText">${date}</font><br/>
+<a href="#"> 12/01/2026&nbsp; </a> </td><td class="summary" id="${id}">RB 1426 301 &nbsp; </td><td class="summary" id="${id}">${type}&nbsp;</td>
+<td class="summary" id="${id}"> LOT 11 &nbsp; </td><td class="summary" id="${id}"> ${side} &nbsp;</td>
+<td class="summary" id="${id}">${names}&nbsp; </td><td class="summary" id="${id}">${reverse}&nbsp; </td><td></td></tr>`;
+const ncResult = (n, rows) => `<table>${rows.join("")}</table><span>Record Count: ${n}</span>`;
+const ncSite = (html) => {
+  const calls = [];
+  return {
+    calls,
+    fetchImpl: async (url, init) => {
+      calls.push([url, init]);
+      const isSearch = url.includes("content.php");
+      return {
+        status: 200,
+        headers: { getSetCookie: () => ["PHPSESSID=x; path=/"], get: () => null },
+        text: async () => (isSearch ? html : "<html>ok</html>"),
+      };
+    },
+  };
+};
+
+describe("BIS Carolina layout", () => {
+  it("reads party rows with dashed or plain hidden dates", () => {
+    const rows = bisPartyRows(ncResult(2, [prow("1", "D/T", "GRANTOR", "SMITH JOHN", "BANK"), prow("2", "SAT", "Party 1", "A", "B", "2026-12-01")]));
+    expect(rows.map((r) => [r.id, r.recordDate, r.docType, r.side])).toEqual([
+      ["1", "2026-12-01", "D/T", "GRANTOR"],
+      ["2", "2026-12-01", "SAT", "Party 1"],
+    ]);
+  });
+
+  it("accepts the disclaimer once, checks the Record Count and keeps only the wanted types, one record per document", async () => {
+    const s = ncSite(ncResult(3, [prow("1", "D/T", "GRANTOR", "SMITH JOHN", "BANK"), prow("1", "D/T", "GRANTEE", "BANK", "SMITH JOHN"), prow("2", "SAT", "GRANTOR", "A", "B")]));
+    const out = await bisCarolinaFetcher({ baseUrl: nc.baseUrl, mode: "name", docTypeNames: ["D/T"], profile: nc, fetchImpl: s.fetchImpl, pageDelayMs: 0 })("20261201", "20261201");
+    expect(out.complete).toBe(true);
+    expect(out.records).toHaveLength(1);
+    expect(out.records[0]).toMatchObject({ grantors: ["SMITH JOHN"], grantees: ["BANK"], book: "1426", page: "301", bookType: "RB" });
+    expect(new URLSearchParams(s.calls[1][1].body).get("Accept")).toBe("Accept");
+    expect(new URLSearchParams(s.calls[2][1].body).get("searchType")).toBe("name");
+  });
+
+  it("is incomplete when the rows read differ from the Record Count", async () => {
+    const s = ncSite(ncResult(4, [prow("1", "D/T", "GRANTOR", "A", "B")]));
+    const out = await bisCarolinaFetcher({ baseUrl: nc.baseUrl, mode: "name", docTypeNames: ["D/T"], profile: nc, fetchImpl: s.fetchImpl, pageDelayMs: 0 })("20261201", "20261201");
+    expect(out.complete).toBe(false);
+  });
+});

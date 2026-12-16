@@ -56,7 +56,7 @@ import { acrisFetcher } from "../src/mortgage/acris.mjs";
 import { landmarkWebFetcher } from "../src/mortgage/landmarkweb.mjs";
 import { edoctecFetcher } from "../src/mortgage/edoctec.mjs";
 import { missoulaFetcher } from "../src/mortgage/missoula.mjs";
-import { bisKentuckyFetcher } from "../src/mortgage/bis.mjs";
+import { bisCarolinaFetcher, bisKentuckyFetcher } from "../src/mortgage/bis.mjs";
 import { eagleWebFetcher } from "../src/mortgage/eagleweb.mjs";
 import { i2Fetcher, i2OfficesFetcher } from "../src/mortgage/i2.mjs";
 import { browserDocumentFetcher, documentFetcher, readIndexRecords, storeDocuments } from "../src/mortgage/documents.mjs";
@@ -1086,6 +1086,14 @@ async function runMortgageWindowHarvestCommand(argv) {
       bisKentuckyFetcher({
         baseUrl: profile.baseUrl,
         docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        profile,
+      }),
+    "bis-carolina": () =>
+      bisCarolinaFetcher({
+        baseUrl: profile.baseUrl,
+        mode: profile.bisMode ?? "it",
+        docTypes: [...profile.mortgageDocTypeCodes, ...(profile.extraMortgageDocTypeCodes ?? [])],
+        docTypeNames: profile.bisDocTypeNames ?? [],
         profile,
       }),
     "missoula-research": () =>
