@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk" | "dci-cogov",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "duprocess" | "helion" | "bis-lookup" | "computer-arts" | "recorderworks" | "monmouth-oprs" | "dsm-pronto" | "dutchess-clerk" | "dci-cogov" | "public-inquiry",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -2287,6 +2287,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Dutchess County Clerk Document Search, no login, no disclaimer, no robots.txt on apps.dutchessny.gov, no CAPTCHA. GET Search.aspx?q= with category Mortgages and type Mortgage by recorded date; 100 party rows a page and a page count, no row total. Ajax.ashx is never called (www.dutchessny.gov robots.txt disallows it on the older copy). Assignments, discharges, building loan agreements and notices of lending are not harvested.",
+  }),
+  "gadsden-fl": Object.freeze({
+    county: "gadsden-fl",
+    state: "FL",
+    vendor: "public-inquiry",
+    baseUrl: "https://www.gadsdenclerk.com/PublicInquiry",
+    host: "www.gadsdenclerk.com",
+    requestIdentifierPrefix: "gadsden-fl-clerk",
+    // Document-type select values: 68 MORTGAGE, 217 MORTGAGE (DOC STAMP AND INTANGIBLE EXEMPT),
+    // 216 MORTGAGE (INTANGIBLE EXEMPT), 222 MORTGAGE (DOC STAMP EXEMPT), 69 MORTGAGE & ASSIGNMENT.
+    // Corrective and re-recorded mortgages, assignments, modifications and satisfactions are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["68", "217", "216", "222", "69"]),
+    defaultWindow: "day",
+    timeZone: "America/New_York",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Gadsden County Clerk Public Inquiry, as-is/no-liability disclaimer, no login, no CAPTCHA, robots.txt 404. Document search by type and filing date (end date exclusive); the site's result count must equal the grid rows.",
   }),
   "canadian-ok": Object.freeze({
     county: "canadian-ok",
