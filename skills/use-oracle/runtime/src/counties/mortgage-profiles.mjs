@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky" | "bis-carolina" | "skagit-recording",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky" | "bis-carolina" | "skagit-recording" | "laserfiche-weblink",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -34,6 +34,8 @@
  *   docTypeNameInclude?: string,
  *   docTypeNameExclude?: string,
  *   bisMode?: "it" | "name",
+ *   laserficheRepo?: string,
+ *   laserficheSearchPath?: string,
  *   bisDocTypeNames?: readonly string[],
  *   verifiedAt: string,
  *   notes: string,
@@ -1418,6 +1420,25 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Skagit County Auditor recording search. Free, no account, no CAPTCHA; robots.txt 404. One search per type; the site prints the record total and page count, and every page is read.",
+  }),
+  "cowlitz-wa": Object.freeze({
+    county: "cowlitz-wa",
+    state: "WA",
+    vendor: "laserfiche-weblink",
+    baseUrl: "https://www.cowlitzinfo.net/WLAudPublic/",
+    host: "www.cowlitzinfo.net",
+    requestIdentifierPrefix: "cowlitz-wa-rec",
+    timeZone: "America/Los_Angeles",
+    laserficheRepo: "CCIMAGES",
+    laserficheSearchPath: "CustomSearch.aspx?SearchName=SearchAuditorsPublicRecords&dbid=0&repo=CCIMAGES",
+    // Codes from the documents themselves (two weeks of November 2026 tallied, 2026-12-15). Reconveyances,
+    // substitutions of trustee, assignments, modifications (MODDT) and satisfactions (SMTG) are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["DTRUST"]),
+    extraMortgageDocTypeCodes: Object.freeze(["MTG", "MORTG"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Cowlitz County Auditor Laserfiche WebLink public records. Free, no account, no CAPTCHA; robots.txt 404. Every document of the window is listed and checked against the site's hitCount, then documents whose type codes include DTRUST are kept (one document can carry several codes).",
   }),
   "missoula-mt": Object.freeze({
     county: "missoula-mt",
