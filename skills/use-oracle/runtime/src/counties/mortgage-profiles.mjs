@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky" | "bis-carolina",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky" | "bis-carolina" | "skagit-recording",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -1402,6 +1402,22 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "BIS land records (Register of Deeds). Free search, no account, disclaimer accepted; robots.txt 404; no CAPTCHA. The site has no server-side type filter, so every party row of the day is read (blank-name search) and checked against the Record Count, then D/T (deed of trust) rows are kept. Satisfactions, releases and assignments are not harvested.",
+  }),
+  "skagit-wa": Object.freeze({
+    county: "skagit-wa",
+    state: "WA",
+    vendor: "skagit-recording",
+    baseUrl: "https://classic.skagitcountywa.gov/search/Recording/",
+    host: "classic.skagitcountywa.gov",
+    requestIdentifierPrefix: "skagit-wa-rec",
+    timeZone: "America/Los_Angeles",
+    // Type names from the site's own list (2026-12-15). Amendments, modifications, assignments,
+    // satisfactions and trustee's sale notices are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["Deed Of Trust", "Mortgage"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "Skagit County Auditor recording search. Free, no account, no CAPTCHA; robots.txt 404. One search per type; the site prints the record total and page count, and every page is read.",
   }),
   "missoula-mt": Object.freeze({
     county: "missoula-mt",
