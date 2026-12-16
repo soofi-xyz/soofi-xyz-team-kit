@@ -13,7 +13,7 @@
  * @typedef {{
  *   county: string,
  *   state: string,
- *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research",
+ *   vendor: "acclaim" | "publicsearch" | "hillsclerk-ori" | "maricopa-recorder-api" | "harris-cclerk-rp" | "aumentum-recorder" | "browserview" | "eagleweb" | "i2" | "tyler-selfservice" | "pasco-clerk" | "avenu-clearview" | "nyc-acris" | "landmarkweb" | "edoctec" | "missoula-research" | "bis-ky",
  *   defaultWindow?: "day" | "month" | "year",
  *   earliest?: string,
  *   baseUrl: string,
@@ -1332,6 +1332,23 @@ export const MORTGAGE_PROFILES = Object.freeze({
     verifiedAt: "2026-12-15",
     notes:
       "Avenu 20/20 Perfect Vision I2. Searching is free with no account; robots.txt 404; no CAPTCHA. Disclaimer has indemnify/hold-harmless wording, accepted per Richard 2026-12-15.",
+  }),
+  "fayette-ky": Object.freeze({
+    county: "fayette-ky",
+    state: "KY",
+    vendor: "bis-ky",
+    baseUrl: "https://fayettedeeds.com/landrecords/index.php",
+    host: "fayettedeeds.com",
+    requestIdentifierPrefix: "fayette-ky-rec",
+    timeZone: "America/New_York",
+    // Instrument types from the site's own list (2026-12-15). Mortgage assignments and releases,
+    // and the MISC MTG BK / MISC CONDO MTG book entries, are not harvested.
+    mortgageDocTypeCodes: Object.freeze(["020"]),
+    extraMortgageDocTypeCodes: Object.freeze(["024", "023", "027"]),
+    defaultWindow: "day",
+    verifiedAt: "2026-12-15",
+    notes:
+      "BIS land records (Fayette County Clerk). Free search, no account, no disclaimer; robots.txt 404; no CAPTCHA. 020 MORTGAGE, 024 COND MORTGAGE, 023 MORT W/ASSIGNMT, 027 COND MTG W/ASSN. One search returns at most 1,000 records.",
   }),
   "missoula-mt": Object.freeze({
     county: "missoula-mt",
