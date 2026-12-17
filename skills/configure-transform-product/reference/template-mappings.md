@@ -52,6 +52,10 @@ sha256 of the `template.njk` bytes, at most 1 MiB.
   "to": "reminder",
   "inputs": [{ "table": "account", "format": "json" }],
   "output": { "shape": "html", "format": "html" },
+  "filters": {
+    "usd": { "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" },
+    "date": { "type": "date", "locale": "en-US", "pattern": "MM/DD/YYYY" }
+  },
   "module": { "path": "template.njk", "sha256": "<sha256 of template.njk>" }
 }
 ```
@@ -65,7 +69,47 @@ sha256 of the `template.njk` bytes, at most 1 MiB.
   - `{ "shape": "text", "format": "text" }` for plain text, such as a subject
     line or SMS text. Values are printed as they are; the response holds
     `text`.
+- Declare every format the template uses in `filters` (below). Formats are
+  configuration: Transform has no built-in currency, locale or date format.
 - Do not declare `subject` or `checks`; the rule rejects them.
+
+## Declare filters
+
+Name each filter the template uses (`{{ balance | usd }}` needs `usd`) and
+say what it does. Registration rejects a template that uses an undeclared
+filter. Two types exist; Transform builds them with the standard formatters,
+so the locale decides separators, currency symbols and month names:
+
+- **`number`**: `locale`, optional `style` (`decimal` or `currency`),
+  `currency` (with `currency` style only), `currencyDisplay`,
+  `minimumFractionDigits`, `maximumFractionDigits`, `useGrouping`, `prefix`,
+  `suffix`. Send numbers or plain numeric strings (`"1234.5"`).
+- **`date`**: `locale` and a default `pattern` built from `YYYY`, `MMMM`
+  (month name in the locale), `MMM`, `MM`, `M`, `DD`, `D`, with literal text
+  in `[...]`. The template may pass its own pattern:
+  `{{ due | date('D [de] MMMM [de] YYYY') }}`. Dates are read in UTC.
+
+Examples:
+
+```json
+"filters": {
+  "usd": { "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" },
+  "eur": { "type": "number", "locale": "de-DE", "style": "currency", "currency": "EUR" },
+  "percent": { "type": "number", "locale": "en-US", "maximumFractionDigits": 0, "suffix": "%" },
+  "amount": { "type": "number", "locale": "en-US", "minimumFractionDigits": 2, "maximumFractionDigits": 2, "useGrouping": false },
+  "date": { "type": "date", "locale": "es-ES", "pattern": "DD/MM/YYYY" }
+}
+```
+
+`1234.5 | usd` → `$1,234.50`; `1234.5 | eur` → `1.234,50 €`; `42.4 | percent`
+→ `42%`; `102.5 | amount` → `102.50`; `"2026-12-31" | date` → `31/12/2026`.
+
+For a template taken from Jigglypuff, declare `usd` as above and `date` with
+the template's locale (`en-US` for English, `es-ES` for Spanish); its
+templates then render byte-for-byte the same. Do not rely on the caller's
+field names in Transform: when a value must look a certain way (two decimals,
+for example), format it with a declared filter or have the caller send it
+formatted.
 
 ## Write or adapt the template
 
@@ -73,12 +117,11 @@ The template is ordinary Nunjucks:
 
 - Print values with `{{ name }}`. With `html` output values are HTML-escaped
   (`A&B` prints as `A&amp;B`); with `text` output they print as they are.
-- Format with the filters Transform provides:
-  - `{{ balance | usd }}`: `1234.5`, `"1234.5"` or `"$1,234.50"` → `$1,234.50`.
-  - `{{ due_date | date('MM/DD/YYYY') }}`, `date('DD/MM/YYYY')` or
-    `date('D [de] MMMM [de] YYYY')` → `12/31/2026`, `31/12/2026`,
-    `31 de diciembre de 2026`. Dates are read in UTC.
-  - `{{ contact_name | default('our team') }}` for a value that may be missing.
+- Format values with the filters the mapping declares
+  (`{{ balance | usd }}`, `{{ due_date | date }}`), and Nunjucks' own generic
+  ones (`upper`, `trim`, …).
+- Use `{{ contact_name | default('our team') }}` for a value that may be
+  missing; it also fills `null` and `""`.
 - Wrap optional sections in `{% if field %}…{% endif %}`.
 - Do not call functions (`{{ x() }}`), use computed lookups (`{{ a[b] }}`),
   touch `__proto__`, `constructor` or `prototype`, or load other templates

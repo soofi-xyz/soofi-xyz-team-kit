@@ -43,6 +43,10 @@ existing configuration API as one immutable version:
   "to": "reminder",
   "inputs": [{ "table": "account", "format": "json" }],
   "output": { "shape": "html", "format": "html" },
+  "filters": {
+    "usd": { "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" },
+    "date": { "type": "date", "locale": "en-US", "pattern": "MM/DD/YYYY" }
+  },
   "module": { "path": "template.njk", "sha256": "<sha256 of template.njk bytes>" }
 }
 ```
@@ -50,7 +54,10 @@ existing configuration API as one immutable version:
 - `inputs` holds **exactly one** `json` input, declared like every other
   Transform input (`table`, `format`). Its object fields are the template's
   variables, so an existing template renders unchanged (`{{ first_name }}`,
-  `{{ balance | usd }}`).
+  `{{ balance | usd }}`) once its mapping declares the filters it uses.
+- `filters` declares the template's formats by name. Formats are
+  configuration, never code in the engine: the engine holds no currency,
+  locale, date format or field name. See [Filters](#filters).
 - `output` is `{ "shape": "html", "format": "html" }` (values HTML-escaped) or
   `{ "shape": "text", "format": "text" }` (values printed as they are, for a
   subject line or SMS text). Validate it as a union discriminated by `shape`,
@@ -97,17 +104,35 @@ template approved there renders the same bytes here:
 - for `html` output an environment with `autoescape: true`, for `text` output
   one with `autoescape: false`, both with `throwOnUndefined: true` and **no
   loaders** (no file access);
-- the same filters:
-  - `usd`: `1234.5`, `"1234.5"`, `"$1,234.50"` → `$1,234.50`; anything else
-    fails;
-  - `date`: `MM/DD/YYYY`, `DD/MM/YYYY` or `D [de] MMMM [de] YYYY`
-    (`31 de diciembre de 2026`), in UTC;
-  - `default`: fills `undefined`, `null` and `""`.
+- Nunjucks' own generic filters (`upper`, `trim`, `round`, …), with `default`
+  also filling `null` and `""` as Jigglypuff's does;
+- the mapping's declared `filters`, built from configuration (below).
 
 A value the template needs and the caller did not provide **fails** the
-transaction. One difference from Jigglypuff follows: its `date` filter prints
-a blank for `undefined` or `null`; here a required date that is not provided
-fails like any other value. An empty string still renders blank.
+transaction. A required date that is not provided fails like any other value,
+where Jigglypuff prints a blank. An empty string still renders blank.
+
+### Filters
+
+Build each declared filter from its configuration with the standard `Intl`
+formatters, whose locale data (ICU/CLDR) ships with Node; the engine itself
+holds no locale or currency rules:
+
+| `type` | Options | Accepts | Example |
+| --- | --- | --- | --- |
+| `number` | `locale` (BCP 47), `style` (`decimal` or `currency`), `currency` (ISO 4217, only with `currency` style), `currencyDisplay`, `minimumFractionDigits`, `maximumFractionDigits`, `useGrouping`, `prefix`, `suffix` | a number or a plain numeric string (`"1234.5"`) | `{ "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" }`: `1234.5` → `$1,234.50`, `1.005` → `$1.01` |
+| `date` | `locale`, `pattern` from the tokens `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; read in UTC | a date string or epoch milliseconds | `{ "type": "date", "locale": "es-ES", "pattern": "DD/MM/YYYY" }`: `{{ due \| date }}` → `31/12/2026`, `{{ due \| date('D [de] MMMM [de] YYYY') }}` → `31 de diciembre de 2026` |
+
+- A template may pass a pattern to a `date` filter; the configured `pattern`
+  applies when it passes none.
+- Validate the configuration at registration: a valid locale, `currency` with
+  and only with `currency` style, digits from 0 to 20, at most 32 filters,
+  lowercase names, and no names that redeclare Nunjucks' own filters. Reject
+  any other field or `type`: a mapping never supplies filter code.
+- Reject at registration, and again before each render, a template that uses a
+  filter the mapping does not declare.
+- A missing value fails the filter; an invalid one fails with
+  `Invalid number value` or `Invalid date value`.
 
 When data is missing, name it: `The template is missing required values:
 account_number, due_date`. List a variable only when the template always prints
@@ -118,7 +143,7 @@ empty case as running the next one.
 
 ### Isolation and limits
 
-QuickJS has no `Intl`, which the `usd` and long `date` formats need, so render
+QuickJS has no `Intl`, which the number and date filters need, so render
 in Node instead, inside a **worker thread** that the handler can stop:
 
 - Keep one warm worker per memory limit. Give it `resourceLimits` from the
@@ -152,7 +177,11 @@ names or data.
   input, a `json` output, a mismatched `text`/`html` output, `subject` or
   `checks` in the rule, identical
   replay and changed-content `409`.
-- Rendering: filters (including `$1.005` → `$1.01`), HTML escaping for `html`
+- Filters: currency, plain-number, percent-with-suffix and date filters built
+  only from configuration (for example `de-DE`/`EUR` → `1.234,50 €`), an
+  undeclared filter, a redeclared Nunjucks filter, and invalid configuration
+  (unknown locale, currency without currency style, an unknown field or type).
+- Rendering: declared filters (including `$1.005` → `$1.01`), HTML escaping for `html`
   and none for `text` (`Tom & Jerry` stays as is), a missing
   variable and a missing date naming their fields, names set in every branch
   not listed, optional sections, a non-object input (`400`), and a second
