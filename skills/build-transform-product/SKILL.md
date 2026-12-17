@@ -27,8 +27,8 @@ Persist, or a plain JSON document (`json` output) for a caller that delivers to
 another system. Read [transactional JavaScript mappings](reference/transactional-javascript.md).
 Keep the Spark batch path unchanged.
 
-To render an approved message template per transaction, use the `nunjucks`
-engine: registered Nunjucks template → HTML and an optional plain-text subject.
+To render a message template per transaction, use the `nunjucks` engine:
+registered Nunjucks template → HTML, with no channel or language in the rule.
 Read [transactional template mappings](reference/transactional-templates.md).
 
 To keep incomplete or unusable records out of the output without failing the run,

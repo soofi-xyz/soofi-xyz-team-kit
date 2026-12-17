@@ -8,7 +8,7 @@ For records that must be kept out of the output without failing the run, load [r
 
 For one small transaction per run, load [transactional JavaScript mappings](../skills/build-transform-product/reference/transactional-javascript.md). Build the synchronous transaction route that runs a registered `javascript` mapping in a fresh QuickJS sandbox and returns GraphSON for Persist, or the mapping's JSON document for a mapping with `json` output. Keep it distinct from the Spark SQL contract below; implement its versioned registration and HTTP route before claiming support.
 
-To render an approved message template (for example a SOC consumer email) per transaction, load [transactional template mappings](../skills/build-transform-product/reference/transactional-templates.md). Build `engine: "nunjucks"`: one registered template and optional subject rendered to HTML from one JSON input, the same bytes Jigglypuff renders, in a worker thread with time, memory and output limits.
+To render a message template to HTML per transaction, load [transactional template mappings](../skills/build-transform-product/reference/transactional-templates.md). Build `engine: "nunjucks"`: one registered template rendered to HTML from one JSON input, the same bytes Jigglypuff renders, in a worker thread with time, memory and output limits. The mapping knows no channel or language; a subject or another language is its own mapping.
 
 For entities a caller cannot match with certainty, load [human certification](../skills/build-transform-product/reference/certification.md). Hold the entity and return the question for a person instead of creating a record; apply the answer and remember the identifier. Transform never calls a review tool: the calling System flow passes the question to Connect and posts the answer back.
 
@@ -60,11 +60,11 @@ Hand JavaScript mapping authoring and mapping tests to Silvally; keep engine and
 
 Deliver `engine: "nunjucks"` following [its contract](../skills/build-transform-product/reference/transactional-templates.md):
 
-1. **Registration:** Accept `{ rule, module: { "template.njk": "<source>" } }` with exactly one `json` input, `output: { shape: "html", format: "html" }`, an optional subject of at most 4 KiB and no `checks`. Verify the digest, then compile the template and subject without rendering. Reject syntax errors, function calls, computed lookups, `__proto__`/`constructor`/`prototype` and `include`/`import`/`extends` as `400 ValidationError`.
-2. **Rendering:** Match Jigglypuff: Nunjucks 3.2.4, an HTML-autoescaped body, a plain-text subject, `throwOnUndefined`, no loaders, and its `date`, `default` and `usd` filters. The one difference: a missing date fails instead of rendering blank. Name missing data in `MappingFailed`, listing only variables the template always prints and never sets itself first.
+1. **Registration:** Accept `{ rule, module: { "template.njk": "<source>" } }` with exactly one `json` input and `output: { shape: "html", format: "html" }`; reject unknown rule fields, including `subject` and `checks`. Verify the digest, then compile the template without rendering. Reject syntax errors, function calls, computed lookups, `__proto__`/`constructor`/`prototype` and `include`/`import`/`extends` as `400 ValidationError`.
+2. **Rendering:** Match Jigglypuff: Nunjucks 3.2.4, HTML autoescape, `throwOnUndefined`, no loaders, and its `date`, `default` and `usd` filters. The one difference: a required date that is not provided fails instead of rendering blank. Name missing data in `MappingFailed`, listing only variables the template always prints and never sets itself first.
 3. **Limits:** Render in a warm worker thread, not QuickJS (which lacks `Intl`). Time out at the runtime `timeoutMs`, capped to the Lambda's remaining time, then replace the worker. Cap its heap at `memoryLimitBytes` and the output at the response limit. Return `422 MappingTimeout`, `MappingMemoryExceeded` or `InvalidMappingOutput`.
 4. **Packaging:** Ship the worker as an obfuscated `nunjucks-worker.cjs` beside the transaction handler, and allow only that file, only in that asset, in the Marketplace asset check.
-5. **Verification:** Prove the contract's acceptance cases, including a runaway loop stopped with the next render still working, and byte-for-byte parity with Jigglypuff on an approved SOC template in English and Spanish.
+5. **Verification:** Prove the contract's acceptance cases with templates and data of your own (never a client's), including a runaway loop stopped with the next render still working, and byte-for-byte parity with Jigglypuff's renderer on a template taken from it.
 
 Hand template mapping authoring and tests to Silvally; keep engine fixtures here.
 

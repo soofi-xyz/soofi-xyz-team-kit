@@ -66,17 +66,17 @@ do not overwrite reserved Seed outputs `address`, `parcel`, or
 read back digests, and verify the returned `propertyCid`, `rootCid`, S3
 artifacts, and idempotent replay.
 
-To render an approved message template (for example a SOC consumer email) to
-HTML and an optional subject per transaction, author a `nunjucks` mapping
-(`engine: "nunjucks"`, one `json` input, `module.path: "template.njk"`,
+To render a message template to HTML per transaction, author a `nunjucks`
+mapping (`engine: "nunjucks"`, one `json` input, `module.path: "template.njk"`,
 `output: { shape: "html", format: "html" }`). Read
 [template mapping authoring](reference/template-mappings.md). Verify the
 deployment accepts `engine: "nunjucks"` first and hand missing support to
-Kecleon. Commit the approved template byte-for-byte, test it against
-independent expectations and, for a Jigglypuff template, byte-for-byte parity
-with Jigglypuff's renderer, then validate, register (with `"activate": true`
-when the pair has several transactional versions), read back digests, run one
-transaction and replay it.
+Kecleon. Register one mapping per template: each language, and any subject
+built from data, is its own mapping. Commit the approved template
+byte-for-byte, test it with your own data against independent expectations and,
+for a Jigglypuff template, byte-for-byte parity with Jigglypuff's renderer,
+then validate, register (with `"activate": true` when the pair has several
+transactional versions), read back digests, run one transaction and replay it.
 
 When a run's output goes to another product's bucket, the install must list
 that location in `OutputS3WriteArns`. Otherwise, on an install that sets the

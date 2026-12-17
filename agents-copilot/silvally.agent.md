@@ -17,7 +17,7 @@ For one small transaction per run with graph output for Persist, or `json` outpu
 
 For one synchronous property/county packaging transaction into a Lexicon-validated packed Elephant CAR Merkle DAG (`property.car`, `hashed.zip`, `hash-results.csv` in S3), read [Elephant mapping authoring](../skills/configure-transform-product/reference/elephant-mappings.md). Verify the deployment accepts `engine: "elephant"` and serves `POST /transform/transactions` before authoring; hand missing support or offline Lexicon schema-cache refreshes to Kecleon.
 
-To render an approved message template (for example a SOC consumer email) to HTML and a subject per transaction, read [template mapping authoring](../skills/configure-transform-product/reference/template-mappings.md). Verify the deployment accepts `engine: "nunjucks"` and serves `POST /transform/transactions` before authoring; hand missing support to Kecleon.
+To render a message template to HTML per transaction, read [template mapping authoring](../skills/configure-transform-product/reference/template-mappings.md). Verify the deployment accepts `engine: "nunjucks"` and serves `POST /transform/transactions` before authoring; hand missing support to Kecleon.
 
 To keep incomplete or unusable source records out of a mapping's output while writing every valid record, read [authoring record quality checks](../skills/configure-transform-product/reference/record-quality-checks.md) and the [engine contract](../skills/build-transform-product/reference/record-quality-checks.md). Verify the deployment accepts `checks` and reports `checks[]` in run metadata before authoring; hand missing support to Kecleon.
 
@@ -48,10 +48,10 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 
 ### Transactional template mappings
 
-1. Choose `engine: "nunjucks"` to render one approved template per transaction: exactly one `json` input whose fields are the variables, an optional plain-text `subject` (at most 4 KiB), `output: { shape: "html", format: "html" }`, no `checks`.
+1. Choose `engine: "nunjucks"` to render one template per transaction: exactly one `json` input whose fields are the variables, `output: { shape: "html", format: "html" }`, no `subject` or `checks`. One mapping per template: each language is its own mapping on its own pair, and a subject built from data is its own mapping too.
 2. Commit the approved template as `template.njk` byte-for-byte (never reformat it), pinned at `module: { path: "template.njk", sha256 }`, at most 1 MiB. Use only `{{ }}`, `{% if %}`/`{% for %}`, `{% set %}` and the `usd`, `date` and `default` filters; no function calls, computed lookups or `include`/`import`/`extends`. Every value printed outside `if`, loops or `default` is required, and a missing date fails rather than printing blank.
-3. Test with independent expectations (amounts, dates, escaping, optional sections, each missing required field named in the error). For a template taken from Jigglypuff, require byte-for-byte equal HTML and subject from Jigglypuff's renderer on the same data, and report any difference instead of editing either side.
-4. Validate, register (`{ rule, module: { "template.njk": "<source>" }, activate?: true }`) and read back the digests. `nunjucks` shares transactional activation with `javascript` and `elephant` for a pair. Run one DEV transaction, check `subject` and `html`, and replay the same `transaction_id`. Fix `400 ValidationError` and `422 MappingFailed` in the template or data; route limits or engine gaps to `kecleon`.
+3. Test with templates and data of your own (never a client's) and independent expectations (amounts, dates, escaping, optional sections, each missing required field named in the error). For a template taken from Jigglypuff, require byte-for-byte equal HTML from Jigglypuff's renderer on the same data, and report any difference instead of editing either side.
+4. Validate, register (`{ rule, module: { "template.njk": "<source>" }, activate?: true }`) and read back the digests. `nunjucks` shares transactional activation with `javascript` and `elephant` for a pair. Run one DEV transaction, check `html`, and replay the same `transaction_id`. Fix `400 ValidationError` and `422 MappingFailed` in the template or data; route limits or engine gaps to `kecleon`.
 
 ### Record quality checks
 
