@@ -1,7 +1,7 @@
 # Author transactional template mappings
 
 Use a `nunjucks` mapping when one transaction renders a message template to
-HTML. The caller sends the data and delivers the result; Transform only
+HTML or plain text. The caller sends the data and delivers the result; Transform only
 renders. Keep batch conversions on `spark-sql`, graph and JSON transactions on
 `javascript`, and property packaging on `elephant`.
 
@@ -20,9 +20,9 @@ language:
   `to: "reminder"` and `to: "reminder-es"`). The caller chooses which to call.
 - **A subject is its own mapping too.** The rule has no `subject` field. A
   fixed subject belongs to the caller. A subject built from data is a second
-  template mapping that the caller runs as well; until the engine offers a
-  plain-text output, its result is HTML-escaped, so hand plain-text output to
-  Kecleon when a subject needs it.
+  template mapping with plain-text output (below) that the caller runs with
+  the same data, for example `to: "reminder-subject"` with the template
+  `Your balance, {{ first_name }}`.
 
 ## Layout
 
@@ -59,14 +59,20 @@ sha256 of the `template.njk` bytes, at most 1 MiB.
 - Declare exactly one `json` input, like any Transform input (`table`,
   `format`). The fields of that one JSON object are the template's variables;
   the caller sends their values with each transaction.
+- Choose the output by what the result is:
+  - `{ "shape": "html", "format": "html" }` for HTML, such as an email body.
+    Values are HTML-escaped; the response holds `html`.
+  - `{ "shape": "text", "format": "text" }` for plain text, such as a subject
+    line or SMS text. Values are printed as they are; the response holds
+    `text`.
 - Do not declare `subject` or `checks`; the rule rejects them.
 
 ## Write or adapt the template
 
 The template is ordinary Nunjucks:
 
-- Print values with `{{ name }}`. Values are HTML-escaped (`A&B` prints as
-  `A&amp;B`).
+- Print values with `{{ name }}`. With `html` output values are HTML-escaped
+  (`A&B` prints as `A&amp;B`); with `text` output they print as they are.
 - Format with the filters Transform provides:
   - `{{ balance | usd }}`: `1234.5`, `"1234.5"` or `"$1,234.50"` → `$1,234.50`.
   - `{{ due_date | date('MM/DD/YYYY') }}`, `date('DD/MM/YYYY')` or
@@ -130,8 +136,9 @@ using a body like:
 }
 ```
 
-Expect `200 { transaction_id, mapping, html, durationMs }`. Check the `mapping`
-digest, compare `html` with the fixture's expected values, and replay the same
+Expect `200 { transaction_id, mapping, html, durationMs }`, or `text` in place
+of `html` for a plain-text mapping. Check the `mapping` digest, compare the
+output with the fixture's expected values, and replay the same
 `transaction_id` to get the stored result.
 
 | Response | Meaning | Fix |
@@ -140,7 +147,7 @@ digest, compare `html` with the fixture's expected values, and replay the same
 | `400 InvalidInput` | the input is not a JSON object | send the fields as one object |
 | `422 MappingFailed` | missing data, or a filter rejected a value | send the named fields, or fix the value |
 | `422 MappingTimeout` / `MappingMemoryExceeded` | the template does too much work | simplify the loops; if a real template needs more, hand the limits to Kecleon |
-| `422 InvalidMappingOutput` | the HTML is over the response limit | shrink the template or its data |
+| `422 InvalidMappingOutput` | the output is over the response limit | shrink the template or its data |
 
 Sending the message is the caller's step, for example a System flow through
 Connect. Do not add delivery to the mapping.

@@ -48,10 +48,10 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 
 ### Transactional template mappings
 
-1. Choose `engine: "nunjucks"` to render one template per transaction: exactly one `json` input whose fields are the variables, `output: { shape: "html", format: "html" }`, no `subject` or `checks`. One mapping per template: each language is its own mapping on its own pair, and a subject built from data is its own mapping too.
+1. Choose `engine: "nunjucks"` to render one template per transaction: exactly one `json` input whose fields are the variables, `output: { shape: "html", format: "html" }` for HTML or `{ shape: "text", format: "text" }` for plain text, no `subject` or `checks`. One mapping per template: each language is its own mapping on its own pair, and a subject built from data is its own `text` mapping.
 2. Commit the approved template as `template.njk` byte-for-byte (never reformat it), pinned at `module: { path: "template.njk", sha256 }`, at most 1 MiB. Use only `{{ }}`, `{% if %}`/`{% for %}`, `{% set %}` and the `usd`, `date` and `default` filters; no function calls, computed lookups or `include`/`import`/`extends`. Every value printed outside `if`, loops or `default` is required, and a missing date fails rather than printing blank.
 3. Test with templates and data of your own (never a client's) and independent expectations (amounts, dates, escaping, optional sections, each missing required field named in the error). For a template taken from Jigglypuff, require byte-for-byte equal HTML from Jigglypuff's renderer on the same data, and report any difference instead of editing either side.
-4. Validate, register (`{ rule, module: { "template.njk": "<source>" }, activate?: true }`) and read back the digests. `nunjucks` shares transactional activation with `javascript` and `elephant` for a pair. Run one DEV transaction, check `html`, and replay the same `transaction_id`. Fix `400 ValidationError` and `422 MappingFailed` in the template or data; route limits or engine gaps to `kecleon`.
+4. Validate, register (`{ rule, module: { "template.njk": "<source>" }, activate?: true }`) and read back the digests. `nunjucks` shares transactional activation with `javascript` and `elephant` for a pair. Run one DEV transaction, check `html` or `text`, and replay the same `transaction_id`. Fix `400 ValidationError` and `422 MappingFailed` in the template or data; route limits or engine gaps to `kecleon`.
 
 ### Record quality checks
 

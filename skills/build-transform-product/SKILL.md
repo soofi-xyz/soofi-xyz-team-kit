@@ -28,7 +28,8 @@ another system. Read [transactional JavaScript mappings](reference/transactional
 Keep the Spark batch path unchanged.
 
 To render a message template per transaction, use the `nunjucks` engine:
-registered Nunjucks template → HTML, with no channel or language in the rule.
+registered Nunjucks template → HTML or plain text, with no channel or language
+in the rule.
 Read [transactional template mappings](reference/transactional-templates.md).
 
 To keep incomplete or unusable records out of the output without failing the run,
@@ -133,7 +134,8 @@ object or array unchanged as `result` instead. Do not translate SQL, change
 ## Transactional template phase
 
 Implement `engine: "nunjucks"` using [its contract](reference/transactional-templates.md).
-Accept exactly one `json` input and `output: { shape: "html", format: "html" }`.
+Accept exactly one `json` input and `output: { shape: "html", format: "html" }`
+or `{ shape: "text", format: "text" }` (unescaped, for a subject line).
 Reject unsafe expressions and template loading at registration and before each
 render. Render the way Jigglypuff does (HTML autoescape, `throwOnUndefined`,
 the `date`, `default` and `usd` filters), so an approved template renders the

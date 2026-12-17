@@ -68,11 +68,12 @@ artifacts, and idempotent replay.
 
 To render a message template to HTML per transaction, author a `nunjucks`
 mapping (`engine: "nunjucks"`, one `json` input, `module.path: "template.njk"`,
-`output: { shape: "html", format: "html" }`). Read
+`output: { shape: "html", format: "html" }`, or `{ shape: "text", format:
+"text" }` for plain text such as a subject line). Read
 [template mapping authoring](reference/template-mappings.md). Verify the
 deployment accepts `engine: "nunjucks"` first and hand missing support to
 Kecleon. Register one mapping per template: each language, and any subject
-built from data, is its own mapping. Commit the approved template
+built from data (a `text` mapping), is its own mapping. Commit the approved template
 byte-for-byte, test it with your own data against independent expectations and,
 for a Jigglypuff template, byte-for-byte parity with Jigglypuff's renderer,
 then validate, register (with `"activate": true` when the pair has several

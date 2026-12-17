@@ -1,13 +1,15 @@
 # Transactional template mappings
 
 Implement `nunjucks` as a transactional Transform engine that renders **one
-registered Nunjucks template to HTML per transaction**. The caller sends the
-data, Transform returns the rendered `html`, and the caller delivers it. Keep
+registered Nunjucks template per transaction**, to HTML or to plain text. The
+caller sends the data, Transform returns the rendered `html` or `text`, and the
+caller delivers it. Keep
 `spark-sql`, `javascript` and `elephant` mappings unchanged.
 
 Transform knows nothing about the channel or the language. The rule has no
-email fields such as a subject: when a caller needs a rendered subject, that is
-its own mapping. Each language of a message is its own mapping too.
+email fields such as a subject: when a caller needs a subject built from data,
+that is its own mapping with plain-text output. Each language of a message is
+its own mapping too.
 
 Use this as an implementation requirement, not evidence of a deployed API.
 Kecleon builds the capability; Silvally authors and tests template mappings
@@ -49,7 +51,10 @@ existing configuration API as one immutable version:
   Transform input (`table`, `format`). Its object fields are the template's
   variables, so an existing template renders unchanged (`{{ first_name }}`,
   `{{ balance | usd }}`).
-- `output` is exactly `{ "shape": "html", "format": "html" }`.
+- `output` is `{ "shape": "html", "format": "html" }` (values HTML-escaped) or
+  `{ "shape": "text", "format": "text" }` (values printed as they are, for a
+  subject line or SMS text). Validate it as a union discriminated by `shape`,
+  so a mismatched pair such as `text`/`html` is rejected.
 - `module.path` is `template.njk`, at most 1 MiB.
 - The rule is strict: reject unknown fields, including `subject` and `checks`.
 - The configuration API body is `{ rule, module: { "template.njk": "<source>" },
@@ -70,7 +75,7 @@ existing configuration API as one immutable version:
 
 | Body | Result |
 | --- | --- |
-| `{ contractVersion: 3, from, to, inputs: { <table>: { value } \| { s3Uri } }, transaction_id? }` | `200 { transaction_id, mapping: { id, version, sha256 }, html, durationMs }` |
+| `{ contractVersion: 3, from, to, inputs: { <table>: { value } \| { s3Uri } }, transaction_id? }` | `html` output: `200 { transaction_id, mapping: { id, version, sha256 }, html, durationMs }`; `text` output: `200 { transaction_id, mapping, text, durationMs }` |
 
 - The input must be a JSON object; anything else is `400 InvalidInput`.
 - `transaction_id` replay, payload limits, S3 input scope and the 5.5 MiB
@@ -81,7 +86,7 @@ existing configuration API as one immutable version:
   | --- | --- |
   | `MappingTimeout` | the render ran past its time limit |
   | `MappingMemoryExceeded` | the render ran past its memory limit |
-  | `InvalidMappingOutput` | the HTML is larger than the response limit |
+  | `InvalidMappingOutput` | the output is larger than the response limit |
   | `MappingFailed` | the template is unsafe or broken, a filter rejects a value, or data is missing |
 
 ## Rendering
@@ -89,8 +94,9 @@ existing configuration API as one immutable version:
 Render with Nunjucks 3.2.4 the way Jigglypuff renders its templates, so a
 template approved there renders the same bytes here:
 
-- an HTML environment with `autoescape: true` and `throwOnUndefined: true`,
-  and **no loaders** (no file access);
+- for `html` output an environment with `autoescape: true`, for `text` output
+  one with `autoescape: false`, both with `throwOnUndefined: true` and **no
+  loaders** (no file access);
 - the same filters:
   - `usd`: `1234.5`, `"1234.5"`, `"$1,234.50"` → `$1,234.50`; anything else
     fails;
@@ -143,9 +149,11 @@ names or data.
 
 - Registration: valid template, digest mismatch, oversize, syntax error, each
   unsafe expression, `include`/`import`/`extends`, a second input, a non-`json`
-  input, a non-`html` output, `subject` or `checks` in the rule, identical
+  input, a `json` output, a mismatched `text`/`html` output, `subject` or
+  `checks` in the rule, identical
   replay and changed-content `409`.
-- Rendering: filters (including `$1.005` → `$1.01`), HTML escaping, a missing
+- Rendering: filters (including `$1.005` → `$1.01`), HTML escaping for `html`
+  and none for `text` (`Tom & Jerry` stays as is), a missing
   variable and a missing date naming their fields, names set in every branch
   not listed, optional sections, a non-object input (`400`), and a second
   language as a separate template.
@@ -159,6 +167,7 @@ names or data.
   fixtures.
 - Packaging: the Marketplace asset check accepts the obfuscated worker in the
   transaction asset and rejects an unobfuscated worker or one in another asset.
-- Live: run one DEV transaction, inspect the returned `html`, the Lambda log
+- Live: run one DEV transaction per output, inspect the returned `html` or
+  `text`, the Lambda log
   digest and durations, and replay the same `transaction_id`. Report local,
   synthesis and deployed evidence separately.
