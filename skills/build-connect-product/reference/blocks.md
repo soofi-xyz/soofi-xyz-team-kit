@@ -192,8 +192,11 @@ partner whose endpoints differ (ZeroBounce: `query_parameter` for
 `GET /v2/validate`, `body_field` for `POST /v2/validatebatch`; see
 `examples/partners/zerobounce-dev.json`). A request that already carries the
 parameter or field, or a `body_field` request whose body is missing or not a
-JSON object, fails with `ValidationFailed` before anything is sent. Never put a
-key in a flow's `Query` or `Body` to work around a placement.
+JSON object, fails with `ValidationFailed` before anything is sent. The field is
+added to the body's original text, so its other values keep their exact form. A
+response that echoes a key sent in the URL or body has it replaced with
+`[redacted]` before the output reaches flow state. Never put a key in a flow's
+`Query` or `Body` to work around a placement.
 
 ### Renewing HTTP tokens
 
