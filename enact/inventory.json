@@ -1829,7 +1829,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 22172,
+      "bytes": 22736,
       "files": 1,
       "flag_counts": {
         "aws-profile": 2,
@@ -1840,7 +1840,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 954193,
+      "library_pinned_bytes": 957244,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3506,7 +3506,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 954193,
+      "library_pinned_bytes": 957244,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3793,8 +3793,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.237.0",
-  "kit_version": "0.237.0",
+  "enact_version": "1.238.0",
+  "kit_version": "0.238.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -3902,8 +3902,8 @@
       ]
     },
     "build-connect-product": {
-      "bytes": 335352,
-      "files": 68,
+      "bytes": 338162,
+      "files": 69,
       "flags": {
         "aws-profile": [
           "skills/build-connect-product/reference/table-ingestion/aws-workflow.md:133"

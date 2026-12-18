@@ -78,7 +78,7 @@ products copy what they need to keep.
   assume roles in other accounts, and own-account roles only when tagged
   `connect:partner-role` = `true`; untagged own-account roles are denied.
 - SES roles in Connect's stack, inert until a partner configuration names them:
-  `connect-<stage>-ses` (opted in; trusted by the http and file workers) reads
+  `connect-<stage>-ses` (opted in; trusted by the http worker only) reads
   the SES account and identities, sends through and sets up
   `connect-<stage>-*` configuration sets, their event destinations and Firehose
   streams, and passes only the two service roles to SES and Firehose;
