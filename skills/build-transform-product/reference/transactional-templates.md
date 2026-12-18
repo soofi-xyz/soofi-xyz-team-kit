@@ -120,10 +120,10 @@ field name. Build them on the standard `Intl` formatters, whose locale data
 
 | Filter | Arguments | Accepts | Example |
 | --- | --- | --- | --- |
-| `currency` | ISO 4217 code, locale | a number or plain numeric text (`"1234.5"`) | `{{ 1234.5 \| currency("USD", "en-US") }}` → `$1,234.50`; `1.005` → `$1.01`; `currency("EUR", "de-DE")` → `1.234,50 €` |
+| `currency` | ISO 4217 code, locale | a number, plain numeric text (`"1234.5"`), or text in the filter's own locale and currency (`"$1,234.50"`) | `{{ 1234.5 \| currency("USD", "en-US") }}` → `$1,234.50`; `1.005` → `$1.01`; `currency("EUR", "de-DE")` → `1.234,50 €` |
 | `number` | locale, optional minimum and maximum decimals (0–20) | same | `{{ 1102.5 \| number("en-US", 2, 2) }}` → `1,102.50` |
 | `percent` | locale, optional decimals (0–20); the value is in points | same | `{{ 42 \| percent("en-US") }}` → `42%`; `percent("es-ES", 1)` on `42.4` → `42,4 %` |
-| `date` | pattern from `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; locale; read in UTC | a date string or epoch milliseconds | `{{ due \| date("D [de] MMMM [de] YYYY", "es-ES") }}` → `31 de diciembre de 2026` |
+| `date` | pattern from `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; locale; read in UTC on the Gregorian calendar | a date string or epoch milliseconds | `{{ due \| date("D [de] MMMM [de] YYYY", "es-ES") }}` → `31 de diciembre de 2026` |
 | `default` | fallback | anything | fills a missing value, `null` and `""`, as Jigglypuff's does |
 
 - The locale is always required, so nothing assumes a country.
@@ -136,8 +136,16 @@ field name. Build them on the standard `Intl` formatters, whose locale data
   filters: currency(currency code, locale) needs its locale`. A mapping that
   registers then never fails on a bad currency, locale or pattern.
 - A missing value fails the filter; an invalid one fails with
-  `Invalid number value` or `Invalid date value`. Pre-formatted text such as
-  `"$1,234.50"` is invalid: the caller sends the number.
+  `Invalid number value` or `Invalid date value`. Read localized text with
+  the separators, digits and symbols `Intl` gives for the filter's locale and
+  currency, never with rules of your own. Refuse another currency's symbol and
+  separators the locale would not put there. Fail text with two readings
+  (`"1.234"` is 1.234 as plain text and 1234 in German) as
+  `Ambiguous number value`: never guess an amount.
+- Set `calendar: "gregory"` for month names, so a locale with its own calendar
+  (`fa-IR`) does not mix it with the Gregorian day and year.
+- Shift `percent` points by text, not by dividing by 100, which misrounds
+  `0.35` at one decimal.
 - Keep the filters in the worker module itself, with no relative runtime
   imports, so the worker bundles on its own and runs from source under `tsx`
   on Node versions that strip types natively. The registration check imports

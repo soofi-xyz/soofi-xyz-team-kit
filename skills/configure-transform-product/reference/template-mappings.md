@@ -93,8 +93,13 @@ always required:
 - Date patterns use `YYYY`, `MMMM` (month name in the locale), `MMM`, `MM`,
   `M`, `DD`, `D`, with literal text in `[...]`. Dates are read in UTC.
 - `percent` takes points: send `42` for 42%.
-- Send numbers or plain numeric text (`"1234.5"`). Pre-formatted text such as
-  `"$1,234.50"` fails: have the caller send the number.
+- Send numbers or plain numeric text (`"1234.5"`). Text already
+  formatted in the filter's own locale and currency, such as `"$1,234.50"` for
+  `currency("USD", "en-US")`, works too. Text with two readings, such as
+  `"1.234"` in German, fails, so prefer numbers.
+- Choose the money locale by the format you want, not the template's language:
+  in a Spanish template `currency("USD", "es-ES")` prints `1234,50 US$`, so use
+  `currency("USD", "en-US")` to print `$1,234.50`.
 
 A template written for Jigglypuff uses `| usd` and `| date('MM/DD/YYYY')`
 without a locale. Transform rejects both. Ask the template's owner to change

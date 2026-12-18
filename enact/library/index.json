@@ -593,17 +593,17 @@
       "version": "1.0.0-sha256-03328ff6d4195200"
     },
     "build-transform-product": {
-      "bytes": 239458,
-      "digest": "sha256:52f4001ac71b013906194db7231b0d07d6e2b741cab8769736561bfd5c4aa21b",
-      "encoded_bytes": 264476,
+      "bytes": 240067,
+      "digest": "sha256:66c86bf3e672e4fd9a23c23a2551156407da4dbbdfcad2f78595ff1d104495ca",
+      "encoded_bytes": 265113,
       "files": 27,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 250577,
+      "stored_bytes": 251198,
       "used_by": [
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-12b217d7ce78227c"
+      "version": "1.0.0-sha256-c245b7dbb580b038"
     },
     "configure-access-product": {
       "bytes": 13895,
