@@ -43,34 +43,32 @@ existing configuration API as one immutable version:
   "to": "reminder",
   "inputs": [{ "table": "account", "format": "json" }],
   "output": { "shape": "html", "format": "html" },
-  "filters": {
-    "usd": { "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" },
-    "date": { "type": "date", "locale": "en-US", "pattern": "MM/DD/YYYY" }
-  },
   "module": { "path": "template.njk", "sha256": "<sha256 of template.njk bytes>" }
 }
 ```
 
 - `inputs` holds **exactly one** `json` input, declared like every other
   Transform input (`table`, `format`). Its object fields are the template's
-  variables, so an existing template renders unchanged (`{{ first_name }}`,
-  `{{ balance | usd }}`) once its mapping declares the filters it uses.
-- `filters` declares the template's formats by name. Formats are
-  configuration, never code in the engine: the engine holds no currency,
-  locale, date format or field name. See [Filters](#filters).
+  variables (`{{ first_name }}`).
+- The rule has no `filters` block: formats are written in the template as
+  arguments to Transform's generic filters
+  (`{{ balance | currency("USD", "en-US") }}`). See [Filters](#filters).
 - `output` is `{ "shape": "html", "format": "html" }` (values HTML-escaped) or
   `{ "shape": "text", "format": "text" }` (values printed as they are, for a
   subject line or SMS text). Validate it as a union discriminated by `shape`,
   so a mismatched pair such as `text`/`html` is rejected.
 - `module.path` is `template.njk`, at most 1 MiB.
-- The rule is strict: reject unknown fields, including `subject` and `checks`.
+- The rule is strict: reject unknown fields, including `subject`, `filters` and
+  `checks`.
 - The configuration API body is `{ rule, module: { "template.njk": "<source>" },
   activate? }`. Verify the declared sha256, then compile the template **without
   rendering it**. Reject:
   - syntax errors;
   - function calls (`{{ x() }}`), computed lookups (`{{ a[b] }}`) and
     `__proto__`, `constructor` or `prototype`;
-  - template loading (`include`, `import`, `extends`).
+  - template loading (`include`, `import`, `extends`);
+  - unknown filters, and Transform filter arguments that are not quoted text
+    or numbers or do not make a valid format (see [Filters](#filters)).
 
   Report each as `400 ValidationError`, for example
   `Module 'template.njk' is not a valid template: …`. Preserve immutable
@@ -106,7 +104,7 @@ template approved there renders the same bytes here:
   loaders** (no file access);
 - Nunjucks' own generic filters (`upper`, `trim`, `round`, …), with `default`
   also filling `null` and `""` as Jigglypuff's does;
-- the mapping's declared `filters`, built from configuration (below).
+- Transform's own generic filters (below), the same for every mapping.
 
 A value the template needs and the caller did not provide **fails** the
 transaction. A required date that is not provided fails like any other value,
@@ -114,25 +112,37 @@ where Jigglypuff prints a blank. An empty string still renders blank.
 
 ### Filters
 
-Build each declared filter from its configuration with the standard `Intl`
-formatters, whose locale data (ICU/CLDR) ships with Node; the engine itself
-holds no locale or currency rules:
+Add these as Nunjucks custom filters (`environment.addFilter`). They are
+generic: each template passes the currency, locale and pattern it wants as
+arguments, so the engine holds no business, country, language, date format or
+field name. Build them on the standard `Intl` formatters, whose locale data
+(ICU/CLDR) ships with Node:
 
-| `type` | Options | Accepts | Example |
+| Filter | Arguments | Accepts | Example |
 | --- | --- | --- | --- |
-| `number` | `locale` (BCP 47), `style` (`decimal` or `currency`), `currency` (ISO 4217, only with `currency` style), `currencyDisplay`, `minimumFractionDigits`, `maximumFractionDigits`, `useGrouping`, `prefix`, `suffix` | a number or a plain numeric string (`"1234.5"`) | `{ "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" }`: `1234.5` → `$1,234.50`, `1.005` → `$1.01` |
-| `date` | `locale`, `pattern` from the tokens `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; read in UTC | a date string or epoch milliseconds | `{ "type": "date", "locale": "es-ES", "pattern": "DD/MM/YYYY" }`: `{{ due \| date }}` → `31/12/2026`, `{{ due \| date('D [de] MMMM [de] YYYY') }}` → `31 de diciembre de 2026` |
+| `currency` | ISO 4217 code, locale | a number or plain numeric text (`"1234.5"`) | `{{ 1234.5 \| currency("USD", "en-US") }}` → `$1,234.50`; `1.005` → `$1.01`; `currency("EUR", "de-DE")` → `1.234,50 €` |
+| `number` | locale, optional minimum and maximum decimals (0–20) | same | `{{ 1102.5 \| number("en-US", 2, 2) }}` → `1,102.50` |
+| `percent` | locale, optional decimals (0–20); the value is in points | same | `{{ 42 \| percent("en-US") }}` → `42%`; `percent("es-ES", 1)` on `42.4` → `42,4 %` |
+| `date` | pattern from `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; locale; read in UTC | a date string or epoch milliseconds | `{{ due \| date("D [de] MMMM [de] YYYY", "es-ES") }}` → `31 de diciembre de 2026` |
+| `default` | fallback | anything | fills a missing value, `null` and `""`, as Jigglypuff's does |
 
-- A template may pass a pattern to a `date` filter; the configured `pattern`
-  applies when it passes none.
-- Validate the configuration at registration: a valid locale, `currency` with
-  and only with `currency` style, digits from 0 to 20, at most 32 filters,
-  lowercase names, and no names that redeclare Nunjucks' own filters. Reject
-  any other field or `type`: a mapping never supplies filter code.
-- Reject at registration, and again before each render, a template that uses a
-  filter the mapping does not declare.
+- The locale is always required, so nothing assumes a country.
+- Check every filter at registration, and again before each render: it is one
+  of Nunjucks' own or one of Transform's; a Transform filter's arguments are
+  quoted text or numbers (not variables or expressions), the right number of
+  them, and make a valid format (a supported locale, an ISO 4217 code, digits
+  from 0 to 20 with the minimum not above the maximum, a pattern of 1–64
+  characters). Name the problem, for example `template.njk has invalid
+  filters: currency(currency code, locale) needs its locale`. A mapping that
+  registers then never fails on a bad currency, locale or pattern.
 - A missing value fails the filter; an invalid one fails with
-  `Invalid number value` or `Invalid date value`.
+  `Invalid number value` or `Invalid date value`. Pre-formatted text such as
+  `"$1,234.50"` is invalid: the caller sends the number.
+- Keep the filters in the worker module itself, with no relative runtime
+  imports, so the worker bundles on its own and runs from source under `tsx`
+  on Node versions that strip types natively. The registration check imports
+  them from there; start the worker's message listener only in the worker the
+  renderer creates (mark it through `workerData`).
 
 When data is missing, name it: `The template is missing required values:
 account_number, due_date`. List a variable only when the template always prints
@@ -143,8 +153,8 @@ empty case as running the next one.
 
 ### Isolation and limits
 
-QuickJS has no `Intl`, which the number and date filters need, so render
-in Node instead, inside a **worker thread** that the handler can stop:
+QuickJS has no `Intl`, which the currency, number, percent and date filters
+need, so render in Node instead, inside a **worker thread** that the handler can stop:
 
 - Keep one warm worker per memory limit. Give it `resourceLimits` from the
   runtime `memoryLimitBytes` (default 64 MiB). An out-of-memory exit is
@@ -177,11 +187,12 @@ names or data.
   input, a `json` output, a mismatched `text`/`html` output, `subject` or
   `checks` in the rule, identical
   replay and changed-content `409`.
-- Filters: currency, plain-number, percent-with-suffix and date filters built
-  only from configuration (for example `de-DE`/`EUR` → `1.234,50 €`), an
-  undeclared filter, a redeclared Nunjucks filter, and invalid configuration
-  (unknown locale, currency without currency style, an unknown field or type).
-- Rendering: declared filters (including `$1.005` → `$1.01`), HTML escaping for `html`
+- Filters: each Transform filter in more than one locale (for example
+  `de-DE`/`EUR` → `1.234,50 €`, `es-ES` month names), an unknown filter
+  (`usd`), and each invalid argument (missing locale, lowercase currency code,
+  unsupported locale, too many arguments, decimals out of range, minimum above
+  maximum, a variable as an argument), plus a rule with a `filters` block.
+- Rendering: Transform filters (including `1.005` → `$1.01`), HTML escaping for `html`
   and none for `text` (`Tom & Jerry` stays as is), a missing
   variable and a missing date naming their fields, names set in every branch
   not listed, optional sections, a non-object input (`400`), and a second

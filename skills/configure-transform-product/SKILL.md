@@ -73,8 +73,10 @@ mapping (`engine: "nunjucks"`, one `json` input, `module.path: "template.njk"`,
 [template mapping authoring](reference/template-mappings.md). Verify the
 deployment accepts `engine: "nunjucks"` first and hand missing support to
 Kecleon. Register one mapping per template: each language, and any subject
-built from data (a `text` mapping), is its own mapping. Commit the approved template
-byte-for-byte, test it with your own data against independent expectations and,
+built from data (a `text` mapping), is its own mapping. Formats are Transform's
+filters with the currency, locale and pattern written in the template
+(`{{ balance | currency("USD", "en-US") }}`); the rule has no `filters`.
+Commit the approved template byte-for-byte, test it with your own data against independent expectations and,
 for a Jigglypuff template, byte-for-byte parity with Jigglypuff's renderer,
 then validate, register (with `"activate": true` when the pair has several
 transactional versions), read back digests, run one transaction and replay it.

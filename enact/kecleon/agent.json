@@ -35,7 +35,7 @@
     },
     {
       "name": "build-transform-product",
-      "version": "1.0.0-sha256-9c5f9c484450bf0a"
+      "version": "1.0.0-sha256-12b217d7ce78227c"
     },
     {
       "name": "configure-deploy-product",
@@ -47,7 +47,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-358623f363cb619e"
+      "version": "1.0.0-sha256-a7d3a1436ad42c45"
     },
     {
       "name": "migrate-elephant-cli-v2",

@@ -52,10 +52,6 @@ sha256 of the `template.njk` bytes, at most 1 MiB.
   "to": "reminder",
   "inputs": [{ "table": "account", "format": "json" }],
   "output": { "shape": "html", "format": "html" },
-  "filters": {
-    "usd": { "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" },
-    "date": { "type": "date", "locale": "en-US", "pattern": "MM/DD/YYYY" }
-  },
   "module": { "path": "template.njk", "sha256": "<sha256 of template.njk>" }
 }
 ```
@@ -69,47 +65,43 @@ sha256 of the `template.njk` bytes, at most 1 MiB.
   - `{ "shape": "text", "format": "text" }` for plain text, such as a subject
     line or SMS text. Values are printed as they are; the response holds
     `text`.
-- Declare every format the template uses in `filters` (below). Formats are
-  configuration: Transform has no built-in currency, locale or date format.
-- Do not declare `subject` or `checks`; the rule rejects them.
+- Write formats in the template, as arguments to Transform's filters (below).
+  The rule has no `filters` block.
+- Do not declare `subject`, `filters` or `checks`; the rule rejects them.
 
-## Declare filters
+## Format values with Transform's filters
 
-Name each filter the template uses (`{{ balance | usd }}` needs `usd`) and
-say what it does. Registration rejects a template that uses an undeclared
-filter. Two types exist; Transform builds them with the standard formatters,
-so the locale decides separators, currency symbols and month names:
+Transform has generic filters, the same for every mapping. The template passes
+the currency, locale and pattern it wants, so the business choice stays in the
+template and nothing is assumed about a country or language. The locale is
+always required:
 
-- **`number`**: `locale`, optional `style` (`decimal` or `currency`),
-  `currency` (with `currency` style only), `currencyDisplay`,
-  `minimumFractionDigits`, `maximumFractionDigits`, `useGrouping`, `prefix`,
-  `suffix`. Send numbers or plain numeric strings (`"1234.5"`).
-- **`date`**: `locale` and a default `pattern` built from `YYYY`, `MMMM`
-  (month name in the locale), `MMM`, `MM`, `M`, `DD`, `D`, with literal text
-  in `[...]`. The template may pass its own pattern:
-  `{{ due | date('D [de] MMMM [de] YYYY') }}`. Dates are read in UTC.
+| Filter | Example | Prints |
+| --- | --- | --- |
+| `currency(code, locale)` | `{{ balance \| currency("USD", "en-US") }}` | `$1,234.50` |
+| `currency(code, locale)` | `{{ total \| currency("EUR", "de-DE") }}` | `1.234,50 €` |
+| `number(locale, [min decimals], [max decimals])` | `{{ offer \| number("en-US", 2, 2) }}` | `1,102.50` |
+| `percent(locale, [decimals])` | `{{ savings \| percent("en-US") }}` with `42` | `42%` |
+| `date(pattern, locale)` | `{{ due \| date("MM/DD/YYYY", "en-US") }}` | `12/31/2026` |
+| `date(pattern, locale)` | `{{ due \| date("D [de] MMMM [de] YYYY", "es-ES") }}` | `31 de diciembre de 2026` |
+| `default(value)` | `{{ contact_name \| default("our team") }}` | `our team` when missing, `null` or `""` |
 
-Examples:
+- Write arguments as quoted text or numbers, never variables. Registration
+  checks them and rejects a template with an unknown filter or an invalid
+  argument, naming it, for example `currency(currency code, locale) needs its
+  locale`.
+- Date patterns use `YYYY`, `MMMM` (month name in the locale), `MMM`, `MM`,
+  `M`, `DD`, `D`, with literal text in `[...]`. Dates are read in UTC.
+- `percent` takes points: send `42` for 42%.
+- Send numbers or plain numeric text (`"1234.5"`). Pre-formatted text such as
+  `"$1,234.50"` fails: have the caller send the number.
 
-```json
-"filters": {
-  "usd": { "type": "number", "locale": "en-US", "style": "currency", "currency": "USD" },
-  "eur": { "type": "number", "locale": "de-DE", "style": "currency", "currency": "EUR" },
-  "percent": { "type": "number", "locale": "en-US", "maximumFractionDigits": 0, "suffix": "%" },
-  "amount": { "type": "number", "locale": "en-US", "minimumFractionDigits": 2, "maximumFractionDigits": 2, "useGrouping": false },
-  "date": { "type": "date", "locale": "es-ES", "pattern": "DD/MM/YYYY" }
-}
-```
-
-`1234.5 | usd` → `$1,234.50`; `1234.5 | eur` → `1.234,50 €`; `42.4 | percent`
-→ `42%`; `102.5 | amount` → `102.50`; `"2026-12-31" | date` → `31/12/2026`.
-
-For a template taken from Jigglypuff, declare `usd` as above and `date` with
-the template's locale (`en-US` for English, `es-ES` for Spanish); its
-templates then render byte-for-byte the same. Do not rely on the caller's
-field names in Transform: when a value must look a certain way (two decimals,
-for example), format it with a declared filter or have the caller send it
-formatted.
+A template written for Jigglypuff uses `| usd` and `| date('MM/DD/YYYY')`
+without a locale. Transform rejects both. Ask the template's owner to change
+them in the template's source of truth to `| currency("USD", "en-US")` and
+`| date("MM/DD/YYYY", "en-US")` (`"es-ES"` for a Spanish template), then copy
+the newly approved bytes. Do not edit an approved template in the mapping
+folder. Written this way, Jigglypuff's templates render byte-for-byte the same.
 
 ## Write or adapt the template
 
@@ -117,8 +109,9 @@ The template is ordinary Nunjucks:
 
 - Print values with `{{ name }}`. With `html` output values are HTML-escaped
   (`A&B` prints as `A&amp;B`); with `text` output they print as they are.
-- Format values with the filters the mapping declares
-  (`{{ balance | usd }}`, `{{ due_date | date }}`), and Nunjucks' own generic
+- Format values with Transform's filters
+  (`{{ balance | currency("USD", "en-US") }}`,
+  `{{ due_date | date("MM/DD/YYYY", "en-US") }}`), and Nunjucks' own generic
   ones (`upper`, `trim`, …).
 - Use `{{ contact_name | default('our team') }}` for a value that may be
   missing; it also fills `null` and `""`.
@@ -142,7 +135,8 @@ optional and wrap them in `{% if %}`.
   amount edge cases. Write the expected values independently of the output:
   formatted amounts and dates.
 - When the template came from Jigglypuff, render the same data through
-  Jigglypuff's renderer and require byte-for-byte equal HTML. Report any
+  Jigglypuff's renderer (with its own `usd` and `date`) and require
+  byte-for-byte equal HTML. Report any
   difference to the owner instead of editing either side.
 - Remove each required field in turn and confirm the error names it, for
   example `The template is missing required values: account_number`.
@@ -186,7 +180,7 @@ output with the fixture's expected values, and replay the same
 
 | Response | Meaning | Fix |
 | --- | --- | --- |
-| `400 ValidationError` at registration | broken or unsafe template, or an unknown rule field | fix `template.njk` or `mapping.json` |
+| `400 ValidationError` at registration | broken or unsafe template, an unknown filter or invalid filter argument, or an unknown rule field | fix `template.njk` (through its owner) or `mapping.json` |
 | `400 InvalidInput` | the input is not a JSON object | send the fields as one object |
 | `422 MappingFailed` | missing data, or a filter rejected a value | send the named fields, or fix the value |
 | `422 MappingTimeout` / `MappingMemoryExceeded` | the template does too much work | simplify the loops; if a real template needs more, hand the limits to Kecleon |
