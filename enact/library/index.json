@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.238.0",
+  "kit_version": "0.239.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -202,17 +202,17 @@
       "version": "1.0.0-sha256-b8929bcbc6f920d5"
     },
     "build-connect-product": {
-      "bytes": 314415,
-      "digest": "sha256:bc9507f1a468d789b4a103e01eaf358a679dbd266d8ff600c3f810119f8236d1",
-      "encoded_bytes": 372270,
-      "files": 65,
+      "bytes": 338162,
+      "digest": "sha256:fb3ff5e6f00ea642663c03fe604f341d09a8ae8d6ef0a661918d606e3e2af56a",
+      "encoded_bytes": 402013,
+      "files": 69,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 338951,
+      "stored_bytes": 365025,
       "used_by": [
         "lapras",
         "wingull"
       ],
-      "version": "1.0.0-sha256-0bdf52fc884433d5"
+      "version": "1.0.0-sha256-3e35dc0e953bd2b8"
     },
     "build-connect-service": {
       "bytes": 5431,
@@ -872,12 +872,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 298827,
-      "digest": "sha256:6b124e4c5c672db4a7bb1f37e502bad33dfa62800e89c33ab2446968cf3c8933",
-      "encoded_bytes": 314730,
+      "bytes": 299014,
+      "digest": "sha256:4a377b781fb5479cf179575990d8c1d77ad1f1521c9849dcc61b4acfa00e8408",
+      "encoded_bytes": 314917,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 305999,
+      "stored_bytes": 306186,
       "used_by": [
         "aegislash",
         "arceus",
@@ -921,7 +921,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-7a786e091ed11259"
+      "version": "1.0.0-sha256-aee34192c624fa66"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
@@ -1131,7 +1131,7 @@
     },
     "use-oracle": {
       "bytes": 436917,
-      "digest": "sha256:8ead90b7476d0205fd9b70fd369fd79372cfdf9ba6be6c74b14b2e10761a3aff",
+      "digest": "sha256:637e2400ce0ca7e4a92820a4e36a7f07639e119a901b31879fb1adc277879056",
       "encoded_bytes": 468790,
       "files": 46,
       "reason": "used by 3 packaged agents",
@@ -1141,7 +1141,7 @@
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-d073db28451a5bd2"
+      "version": "1.0.0-sha256-f6ea1c5dc87f2b76"
     },
     "validate-transform-configuration": {
       "bytes": 977456,

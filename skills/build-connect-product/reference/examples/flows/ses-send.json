@@ -1,0 +1,241 @@
+{
+  "version": "3",
+  "flow_name": "ses-send",
+  "kind": "flow",
+  "description": "Send one prepared email through SES in Connect's own AWS account and return SES's message id. The caller uploads the HTML through Connect's upload API (POST /connect/partners/{partner}/uploads, then the presigned PUT) and passes the returned file as request html; Connect reads no product bucket. The configuration set comes from the partner configuration, so every later SES event reaches the ses-event-setup stream. The caller's send_key is the side-effect key: a repeated job with the same key returns the recorded result without calling SES again. A timeout or 5xx is not retried, since SES may have sent; preventing a second send after such a failure is the caller's job. Failures keep Connect's codes: Throttled (SES 429, retried, nothing was sent), AuthFailed (access denied), UnexpectedStatus with SES's reason (rejected message, paused sending, invalid input; addresses redacted), Timeout or TransientFailure (outcome unknown), ValidationFailed (invalid request or HTML, before any call).",
+  "connections": {
+    "ses": {
+      "types": [
+        "http"
+      ]
+    }
+  },
+  "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "send_key",
+      "from",
+      "to",
+      "reply_to",
+      "subject",
+      "html",
+      "text",
+      "headers",
+      "tags"
+    ],
+    "properties": {
+      "send_key": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.@-]{1,256}$"
+      },
+      "from": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320
+      },
+      "to": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 50,
+        "items": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 320
+        }
+      },
+      "reply_to": {
+        "type": "array",
+        "maxItems": 50,
+        "items": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 320
+        }
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 998,
+        "pattern": "^[^\\r\\n]*$"
+      },
+      "text": {
+        "type": "string",
+        "maxLength": 1048576
+      },
+      "headers": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Name",
+            "Value"
+          ],
+          "properties": {
+            "Name": {
+              "enum": [
+                "List-Unsubscribe",
+                "List-Unsubscribe-Post"
+              ]
+            },
+            "Value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^[^\\r\\n]*$"
+            }
+          }
+        }
+      },
+      "tags": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 10,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Name",
+            "Value"
+          ],
+          "properties": {
+            "Name": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,256}$"
+            },
+            "Value": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.@-]{1,256}$"
+            }
+          }
+        },
+        "contains": {
+          "type": "object",
+          "required": [
+            "Name"
+          ],
+          "properties": {
+            "Name": {
+              "const": "send_key"
+            }
+          }
+        }
+      },
+      "html": {
+        "type": "object",
+        "required": [
+          "s3Uri",
+          "sha256",
+          "size"
+        ],
+        "properties": {
+          "s3Uri": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5242880
+          }
+        }
+      }
+    }
+  },
+  "partner_parameters": {
+    "type": "object",
+    "required": [
+      "configuration_set"
+    ],
+    "properties": {
+      "configuration_set": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      }
+    }
+  },
+  "triggers": [
+    "api"
+  ],
+  "limits": {
+    "timeout_seconds": 300
+  },
+  "definition": {
+    "StartAt": "Send",
+    "States": {
+      "Send": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "ses",
+          "Method": "POST",
+          "Path": "/v2/email/outbound-emails",
+          "EvaluateFormat": true,
+          "Idempotency": {
+            "KeyPath": "$.request.send_key"
+          },
+          "Body": {
+            "FromEmailAddress": "$.request.from",
+            "Destination": {
+              "ToAddresses": "$.request.to"
+            },
+            "ReplyToAddresses": "$.request.reply_to",
+            "Content": {
+              "Simple": {
+                "Subject": {
+                  "Data": "$.request.subject",
+                  "Charset": "UTF-8"
+                },
+                "Body": {
+                  "Html": {
+                    "Data": {
+                      "FileContent": {
+                        "File": "$.request.html",
+                        "MaxBytes": 5242880
+                      }
+                    },
+                    "Charset": "UTF-8"
+                  },
+                  "Text": {
+                    "Data": "$.request.text",
+                    "Charset": "UTF-8"
+                  }
+                },
+                "Headers": "$.request.headers"
+              }
+            },
+            "EmailTags": "$.request.tags",
+            "ConfigurationSetName": "$.partner.configuration_set"
+          },
+          "Response": {
+            "Format": "json",
+            "Mode": "inline",
+            "MaxInlineBytes": 4096
+          },
+          "Extract": {
+            "Save": {
+              "message_id": "$.MessageId"
+            }
+          },
+          "ErrorBody": {
+            "MaxChars": 500
+          }
+        },
+        "Retry": [
+          {
+            "ErrorEquals": [
+              "Connect.Timeout",
+              "Connect.TransientFailure"
+            ],
+            "MaxAttempts": 0
+          }
+        ],
+        "End": true
+      }
+    }
+  }
+}
