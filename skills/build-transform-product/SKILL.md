@@ -149,6 +149,11 @@ exact `from`, off when missing. `sourceDocuments` adds `--embed-captures` and
 `--decode-source-documents` and means one full county republish. Pin
 elephant-cli `build-e54ada1` or newer so table parts stay under 1 GiB.
 
+Read [Seedless Mortgage groups](reference/seedless-mortgage.md) before changing
+the elephant package step or anything that reads `propertyCid`. Only Mortgage
+may be Seedless: no `parcel.json`, `address.json` or `--property-seed`, keyed by
+`group_cid` with a null `propertyCid`. Seeded archives' CIDs must not change.
+
 ## Glue concurrency and Step Functions tasks
 
 Production hits the Glue concurrency limit: over 30 days, 178 runs failed

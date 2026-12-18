@@ -1527,7 +1527,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 27481,
+      "bytes": 27866,
       "files": 1,
       "flag_counts": {
         "aws-profile": 11,
@@ -1538,7 +1538,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1786086,
+      "library_pinned_bytes": 1788860,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2738,7 +2738,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2257975,
+      "library_pinned_bytes": 2260749,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -4216,8 +4216,8 @@
       ]
     },
     "build-transform-product": {
-      "bytes": 226794,
-      "files": 26,
+      "bytes": 229474,
+      "files": 27,
       "flags": {
         "aws-profile": [
           "skills/build-transform-product/reference/from-scratch.md:171",
