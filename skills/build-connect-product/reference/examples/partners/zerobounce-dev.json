@@ -1,0 +1,20 @@
+{
+  "configuration_id": "zerobounce-dev",
+  "partner": "zerobounce",
+  "tenant": "socapital",
+  "environment": "dev",
+  "connections": {
+    "api": {
+      "type": "http",
+      "base_url": "https://api-us.zerobounce.net",
+      "timeout_seconds": 60,
+      "auth": { "profile": "api_key", "query_parameter": "api_key", "credential": "zerobounce-api-key" }
+    },
+    "batch": {
+      "type": "http",
+      "base_url": "https://api-us.zerobounce.net",
+      "timeout_seconds": 90,
+      "auth": { "profile": "api_key", "body_field": "api_key", "credential": "zerobounce-api-key" }
+    }
+  }
+}

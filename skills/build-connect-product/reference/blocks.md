@@ -181,6 +181,20 @@ Auth names a Connect credential (`auth.credential`); its values are set only
 through the credentials API ([architecture.md](architecture.md) §7). Flows never
 name a credential.
 
+`api_key` sends the credential's key in one place, chosen on the connection:
+`header` (default `x-api-key`, with an optional `prefix` such as `Bearer`),
+`query_parameter` (a query parameter of that name) or `body_field` (a top-level
+field of that name in a JSON object body). At most one of the three is set, and
+`prefix` goes only with a header. The driver adds the key just before sending,
+so flows, partner configurations, job state and manifests never hold it. Two
+connections may name the same credential with different placements, for a
+partner whose endpoints differ (ZeroBounce: `query_parameter` for
+`GET /v2/validate`, `body_field` for `POST /v2/validatebatch`; see
+`examples/partners/zerobounce-dev.json`). A request that already carries the
+parameter or field, or a `body_field` request whose body is missing or not a
+JSON object, fails with `ValidationFailed` before anything is sent. Never put a
+key in a flow's `Query` or `Body` to work around a placement.
+
 ### Renewing HTTP tokens
 
 Two `http` auth profiles obtain a short-lived access token before each call and
