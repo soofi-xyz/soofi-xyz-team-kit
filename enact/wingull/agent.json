@@ -15,7 +15,7 @@
     },
     {
       "name": "build-connect-product",
-      "version": "1.0.0-sha256-30bd0025fd37d26e"
+      "version": "1.0.0-sha256-0bdf52fc884433d5"
     },
     {
       "name": "build-connect-service",
@@ -67,5 +67,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.236.0"
+  "version": "1.237.0"
 }
