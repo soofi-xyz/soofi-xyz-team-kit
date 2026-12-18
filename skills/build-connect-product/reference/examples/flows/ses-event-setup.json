@@ -1,0 +1,224 @@
+{
+  "version": "3",
+  "flow_name": "ses-event-setup",
+  "kind": "flow",
+  "description": "Set up SES event delivery for a partner configuration in Connect's own AWS account: an SES configuration set, a Firehose stream writing newline-delimited event files into the partner's drop zone (failed deliveries under a separate error prefix, outside the events prefix an activation watches), and the configuration set's event destination pointing at that stream. Each step looks first and creates only what is missing, so running it again changes nothing; existing resources are left as they are. The configuration set is meant for Connect only: an existing event destination of any name counts as set up.",
+  "connections": {
+    "ses": { "types": ["http"] },
+    "firehose": { "types": ["http"] }
+  },
+  "parameters": { "type": "object", "additionalProperties": false, "properties": {} },
+  "partner_parameters": {
+    "type": "object",
+    "required": [
+      "configuration_set",
+      "delivery_stream",
+      "event_destination",
+      "event_types",
+      "drop_zone_bucket_arn",
+      "drop_zone_prefix",
+      "error_prefix",
+      "firehose_role_arn",
+      "ses_events_role_arn",
+      "buffer_seconds"
+    ],
+    "properties": {
+      "configuration_set": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+      "delivery_stream": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+      "event_destination": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+      "event_types": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "enum": [
+            "SEND",
+            "REJECT",
+            "BOUNCE",
+            "COMPLAINT",
+            "DELIVERY",
+            "OPEN",
+            "CLICK",
+            "RENDERING_FAILURE",
+            "DELIVERY_DELAY",
+            "SUBSCRIPTION"
+          ]
+        }
+      },
+      "drop_zone_bucket_arn": { "type": "string", "pattern": "^arn:aws:s3:::[a-z0-9.-]+$" },
+      "drop_zone_prefix": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*/$" },
+      "error_prefix": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*/$" },
+      "firehose_role_arn": { "type": "string", "pattern": "^arn:aws:iam::[0-9]{12}:role/" },
+      "ses_events_role_arn": { "type": "string", "pattern": "^arn:aws:iam::[0-9]{12}:role/" },
+      "buffer_seconds": { "type": "integer", "minimum": 0, "maximum": 900 }
+    }
+  },
+  "triggers": ["api"],
+  "limits": { "timeout_seconds": 900 },
+  "definition": {
+    "StartAt": "FindConfigurationSet",
+    "States": {
+      "FindConfigurationSet": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "ses",
+          "Method": "GET",
+          "Path": "/v2/email/configuration-sets/{name}",
+          "PathParameters": { "name": "$.partner.configuration_set" },
+          "AcceptStatus": [200, 404],
+          "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 65536 },
+          "Extract": { "Save": { "configuration_set_found": "$.ConfigurationSetName" } }
+        },
+        "Next": "ConfigurationSetExists"
+      },
+      "ConfigurationSetExists": {
+        "Type": "Choice",
+        "Choices": [{ "Variable": "$.vars.configuration_set_found", "IsPresent": true, "Next": "FindStream" }],
+        "Default": "CreateConfigurationSet"
+      },
+      "CreateConfigurationSet": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "ses",
+          "Method": "POST",
+          "Path": "/v2/email/configuration-sets",
+          "Body": { "ConfigurationSetName": "$.partner.configuration_set" },
+          "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 4096 },
+          "ErrorBody": { "MaxChars": 500 }
+        },
+        "Next": "FindStream"
+      },
+      "FindStream": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "firehose",
+          "Method": "POST",
+          "Path": "/",
+          "Headers": {
+            "X-Amz-Target": "Firehose_20150804.DescribeDeliveryStream",
+            "Content-Type": "application/x-amz-json-1.1"
+          },
+          "Body": { "DeliveryStreamName": "$.partner.delivery_stream" },
+          "AcceptStatus": [200, 400],
+          "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 65536 },
+          "Extract": { "Save": { "stream_found": "$.DeliveryStreamDescription.DeliveryStreamStatus" } }
+        },
+        "Next": "StreamExists"
+      },
+      "StreamExists": {
+        "Type": "Choice",
+        "Choices": [{ "Variable": "$.vars.stream_found", "IsPresent": true, "Next": "WaitForStream" }],
+        "Default": "CreateStream"
+      },
+      "CreateStream": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "firehose",
+          "Method": "POST",
+          "Path": "/",
+          "Headers": {
+            "X-Amz-Target": "Firehose_20150804.CreateDeliveryStream",
+            "Content-Type": "application/x-amz-json-1.1"
+          },
+          "EvaluateFormat": true,
+          "Body": {
+            "DeliveryStreamName": "$.partner.delivery_stream",
+            "DeliveryStreamType": "DirectPut",
+            "ExtendedS3DestinationConfiguration": {
+              "RoleARN": "$.partner.firehose_role_arn",
+              "BucketARN": "$.partner.drop_zone_bucket_arn",
+              "Prefix": {
+                "Format": { "Template": "{}!{timestamp:yyyy/MM/dd}/", "Args": ["$.partner.drop_zone_prefix"] }
+              },
+              "ErrorOutputPrefix": {
+                "Format": {
+                  "Template": "{}!{firehose:error-output-type}/!{timestamp:yyyy/MM/dd}/",
+                  "Args": ["$.partner.error_prefix"]
+                }
+              },
+              "BufferingHints": { "IntervalInSeconds": "$.partner.buffer_seconds", "SizeInMBs": 1 },
+              "CompressionFormat": "UNCOMPRESSED",
+              "FileExtension": ".jsonl",
+              "ProcessingConfiguration": {
+                "Enabled": true,
+                "Processors": [{ "Type": "AppendDelimiterToRecord", "Parameters": [] }]
+              }
+            }
+          },
+          "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 4096 },
+          "ErrorBody": { "MaxChars": 500 }
+        },
+        "Next": "WaitForStream"
+      },
+      "WaitForStream": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "POLL",
+          "Call": {
+            "Type": "CALL",
+            "Connection": "firehose",
+            "Method": "POST",
+            "Path": "/",
+            "Headers": {
+              "X-Amz-Target": "Firehose_20150804.DescribeDeliveryStream",
+              "Content-Type": "application/x-amz-json-1.1"
+            },
+            "Body": { "DeliveryStreamName": "$.partner.delivery_stream" },
+            "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 65536 }
+          },
+          "Until": { "Variable": "$.DeliveryStreamDescription.DeliveryStreamStatus", "StringEquals": "ACTIVE" },
+          "IntervalSeconds": 15,
+          "MaxAttempts": 40,
+          "SaveOutputTo": "$.vars.stream"
+        },
+        "Next": "FindEventDestination"
+      },
+      "FindEventDestination": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "ses",
+          "Method": "GET",
+          "Path": "/v2/email/configuration-sets/{name}/event-destinations",
+          "PathParameters": { "name": "$.partner.configuration_set" },
+          "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 65536 },
+          "Extract": { "Save": { "event_destination_found": "$.EventDestinations[0].Name" } }
+        },
+        "Next": "EventDestinationExists"
+      },
+      "EventDestinationExists": {
+        "Type": "Choice",
+        "Choices": [{ "Variable": "$.vars.event_destination_found", "IsPresent": true, "Next": "SetUp" }],
+        "Default": "CreateEventDestination"
+      },
+      "CreateEventDestination": {
+        "Type": "Task",
+        "ResourceDefinition": {
+          "Type": "CALL",
+          "Connection": "ses",
+          "Method": "POST",
+          "Path": "/v2/email/configuration-sets/{name}/event-destinations",
+          "PathParameters": { "name": "$.partner.configuration_set" },
+          "Body": {
+            "EventDestinationName": "$.partner.event_destination",
+            "EventDestination": {
+              "Enabled": true,
+              "MatchingEventTypes": "$.partner.event_types",
+              "KinesisFirehoseDestination": {
+                "IamRoleArn": "$.partner.ses_events_role_arn",
+                "DeliveryStreamArn": "$.vars.stream.DeliveryStreamDescription.DeliveryStreamARN"
+              }
+            }
+          },
+          "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 4096 },
+          "ErrorBody": { "MaxChars": 500 }
+        },
+        "Next": "SetUp"
+      },
+      "SetUp": { "Type": "Pass", "End": true }
+    }
+  }
+}
