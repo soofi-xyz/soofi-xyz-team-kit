@@ -10,6 +10,8 @@ For one small transaction per run with graph output for Persist, or `json` outpu
 
 For one synchronous property/county packaging transaction into a Lexicon-validated packed Elephant CAR Merkle DAG (`property.car`, `hashed.zip`, `hash-results.csv` in S3), read [Elephant mapping authoring](../skills/configure-transform-product/reference/elephant-mappings.md). Verify the deployment accepts `engine: "elephant"` and serves `POST /transform/transactions` before authoring; hand missing support or offline Lexicon schema-cache refreshes to Kecleon.
 
+To render a message template to HTML per transaction, read [template mapping authoring](../skills/configure-transform-product/reference/template-mappings.md). Verify the deployment accepts `engine: "nunjucks"` and serves `POST /transform/transactions` before authoring; hand missing support to Kecleon.
+
 To keep incomplete or unusable source records out of a mapping's output while writing every valid record, read [authoring record quality checks](../skills/configure-transform-product/reference/record-quality-checks.md) and the [engine contract](../skills/build-transform-product/reference/record-quality-checks.md). Verify the deployment accepts `checks` and reports `checks[]` in run metadata before authoring; hand missing support to Kecleon.
 
 ## Work
@@ -37,6 +39,13 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 3. Validate (`POST /transform/mappings/validate`), register (`PUT /transform/mappings/{id}/versions/{version}` with `{ rule, module: { "handler.js": "<src>" }, activate?: true }`), and read back file digests. Remember `javascript` and `elephant` share `POST /transform/transactions` per `(from, to)` pair; activate the target version with `"activate": true` (latest `activated_at` wins, overridden by an SSM `activeVersions` pin) and roll back by re-registering the earlier version with identical content and `"activate": true`.
 4. Run one DEV transaction through `POST /transform/transactions` (ZIP inputs must be `s3Uri` inside `TransactionInputS3ObjectArns`, preserving literal S3 keys) and verify `elephant.layout == "packed"`, `propertyCid`, `rootCid`, all three S3 artifacts (`carS3Uri`, `hashedZipS3Uri`, `hashCsvS3Uri`), `counts`, and idempotent replay on the same `transaction_id`. Route `502 ElephantPackagerError` or missing offline Lexicon schemas to `kecleon`; fix `422 InvalidMappingOutput` (findings) and `422 MappingFailed` in `handler.js`.
 
+### Transactional template mappings
+
+1. Choose `engine: "nunjucks"` to render one template per transaction: exactly one `json` input whose fields are the variables, `output: { shape: "html", format: "html" }` for HTML or `{ shape: "text", format: "text" }` for plain text, no `subject` or `checks`. One mapping per template: each language is its own mapping on its own pair, and a subject built from data is its own `text` mapping.
+2. Commit the approved template as `template.njk` byte-for-byte (never reformat it), pinned at `module: { path: "template.njk", sha256 }`, at most 1 MiB. Format values with Transform's filters, passing the currency, locale and pattern in the template (`{{ balance | currency("USD", "en-US") }}`, `{{ due | date("MM/DD/YYYY", "en-US") }}`); a Jigglypuff `| usd` or locale-less `date` must be changed by the template's owner. Then use only `{{ }}`, `{% if %}`/`{% for %}`, `{% set %}`, Transform's filters and Nunjucks' own; no function calls, computed lookups or `include`/`import`/`extends`. Every value printed outside `if`, loops or `default` is required, and a missing date fails rather than printing blank.
+3. Test with templates and data of your own (never a client's) and independent expectations (amounts, dates, escaping, optional sections, each missing required field named in the error). For a template taken from Jigglypuff, require byte-for-byte equal HTML from Jigglypuff's renderer on the same data, and report any difference instead of editing either side.
+4. Validate, register (`{ rule, module: { "template.njk": "<source>" }, activate?: true }`) and read back the digests. `nunjucks` shares transactional activation with `javascript` and `elephant` for a pair. Run one DEV transaction, check `html` or `text`, and replay the same `transaction_id`. Fix `400 ValidationError` and `422 MappingFailed` in the template or data; route limits or engine gaps to `kecleon`.
+
 ### Record quality checks
 
 1. Start from a concrete defect: the records involved, the harmed consumer and the missing or invalid columns. Write the expected quarantine and written records independently before editing the mapping.
@@ -51,9 +60,9 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 Use `skills/configure-transform-product/scripts/transform_api.py` with `TRANSFORM_API_URL=https://<shared domain>` and the shared key the person exports as `PRISM_API_KEY`; it calls `/transform/...` with `x-api-key` only. Never read the URL or key from SSM, stack outputs or Secrets Manager, and never use SigV4. Deliver mappings through the configuration bundle repository; a direct `register` is for testing on your own dev/test stack only ([Configurer delivery](../skills/guide-product-work/SKILL.md#configurer-delivery); see [configuration API](../skills/configure-transform-product/reference/configuration-api.md#configuration-repositories)):
 
 1. `validate` the bundle; it stores nothing.
-2. `register` each new version (pass `--activate` for `javascript` or `elephant` transactional versions); a changed version is a new version, never an overwrite.
+2. `register` each new version (pass `--activate` for `javascript`, `elephant` or `nunjucks` transactional versions); a changed version is a new version, never an overwrite.
 3. `get` the version with `--root` and confirm every file digest matches the bundle.
-4. `start` batch runs with a `transaction_id`, then poll `status` until finished (`approve` only a run that is `AWAITING_APPROVAL`), or call `transaction` for synchronous `javascript`/`elephant` runs.
+4. `start` batch runs with a `transaction_id`, then poll `status` until finished (`approve` only a run that is `AWAITING_APPROVAL`), or call `transaction` for synchronous `javascript`/`elephant`/`nunjucks` runs.
 
 For certifications, which `transform_api.py` does not cover, use the configuration repository's registration script with the same validate → register → read-back-digest order and the same approval cards ([certifications](../skills/configure-transform-product/reference/certifications.md)).
 

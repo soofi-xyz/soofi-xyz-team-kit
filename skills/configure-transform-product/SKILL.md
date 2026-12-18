@@ -66,6 +66,21 @@ do not overwrite reserved Seed outputs `address`, `parcel`, or
 read back digests, and verify the returned `propertyCid`, `rootCid`, S3
 artifacts, and idempotent replay.
 
+To render a message template to HTML per transaction, author a `nunjucks`
+mapping (`engine: "nunjucks"`, one `json` input, `module.path: "template.njk"`,
+`output: { shape: "html", format: "html" }`, or `{ shape: "text", format:
+"text" }` for plain text such as a subject line). Read
+[template mapping authoring](reference/template-mappings.md). Verify the
+deployment accepts `engine: "nunjucks"` first and hand missing support to
+Kecleon. Register one mapping per template: each language, and any subject
+built from data (a `text` mapping), is its own mapping. Formats are Transform's
+filters with the currency, locale and pattern written in the template
+(`{{ balance | currency("USD", "en-US") }}`); the rule has no `filters`.
+Commit the approved template byte-for-byte, test it with your own data against independent expectations and,
+for a Jigglypuff template, byte-for-byte parity with Jigglypuff's renderer,
+then validate, register (with `"activate": true` when the pair has several
+transactional versions), read back digests, run one transaction and replay it.
+
 When a run's output goes to another product's bucket, the install must list
 that location in `OutputS3WriteArns`. Otherwise, on an install that sets the
 parameter, the run is rejected before it starts. Ask the installer to set the
