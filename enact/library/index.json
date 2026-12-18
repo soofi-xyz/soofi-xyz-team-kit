@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.236.0",
+  "kit_version": "0.237.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -202,17 +202,17 @@
       "version": "1.0.0-sha256-b8929bcbc6f920d5"
     },
     "build-connect-product": {
-      "bytes": 311999,
-      "digest": "sha256:cda0724a9983afc5c54126f7419cc679504c57de45445656e2d240e32b7a5598",
-      "encoded_bytes": 369297,
+      "bytes": 317712,
+      "digest": "sha256:873a53caa6b9e5b55e55e6c2bac7c592029196787d734dfd7450fa2e14635c5f",
+      "encoded_bytes": 375342,
       "files": 64,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 336300,
+      "stored_bytes": 342143,
       "used_by": [
         "lapras",
         "wingull"
       ],
-      "version": "1.0.0-sha256-30bd0025fd37d26e"
+      "version": "1.0.0-sha256-d25a7d2747d9dfb8"
     },
     "build-connect-service": {
       "bytes": 5431,
@@ -872,12 +872,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 298827,
-      "digest": "sha256:6b124e4c5c672db4a7bb1f37e502bad33dfa62800e89c33ab2446968cf3c8933",
-      "encoded_bytes": 314730,
+      "bytes": 299014,
+      "digest": "sha256:4a377b781fb5479cf179575990d8c1d77ad1f1521c9849dcc61b4acfa00e8408",
+      "encoded_bytes": 314917,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 305999,
+      "stored_bytes": 306186,
       "used_by": [
         "aegislash",
         "arceus",
@@ -921,7 +921,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-7a786e091ed11259"
+      "version": "1.0.0-sha256-aee34192c624fa66"
     },
     "integrate-ci-cd": {
       "bytes": 6805,

@@ -17,7 +17,7 @@ them as an engine-change feature piece. Follow the target worker/compiler confor
 | Construct | Compiles to |
 | --- | --- |
 | `CALL`, inline response within `MaxInlineBytes` | Native Step Functions HTTP Task (`arn:aws:states:::http:invoke`) bound to the connection's EventBridge Connection |
-| `CALL` with `Mode: file`, `Decode`, multipart/binary, `static_ip` egress or `client_certificate` auth | HTTP streaming worker (static-IP variant when required) writing to the Connect bucket |
+| `CALL` with `Mode: file`, `Decode`, multipart/binary, `static_ip` egress, `client_certificate` or `aws_sigv4` auth (Connect main runs every `CALL` here) | HTTP streaming worker (static-IP variant when required) writing to the Connect bucket |
 | `CALL` + `Paginate` | Inline loop (`Choice` + HTTP Task) for `Collect: inline`; paging worker writing JSONL for `Collect: file` |
 | `POLL` | HTTP Task (or worker) + `Wait` + `Choice` loop with attempt counter |
 | `WAIT_FOR_WEBHOOK` | `dynamodb:putItem.waitForTaskToken` registration; `EarlyArrival: buffer` checks the buffered-event table first |
@@ -74,6 +74,17 @@ products copy what they need to keep.
   `connect-*` EventBridge Connections. Only the credentials API role may create,
   update or delete them.
 - Scope STS `AssumeRole` to role ARNs registered in partner configurations.
+  The file worker (`s3` `assume_role`) and the http worker (`aws_sigv4`) may
+  assume roles in other accounts, and own-account roles only when tagged
+  `connect:partner-role` = `true`; untagged own-account roles are denied.
+- SES roles in Connect's stack, inert until a partner configuration names them:
+  `connect-<stage>-ses` (opted in; trusted by the http and file workers) reads
+  the SES account and identities, sends through and sets up
+  `connect-<stage>-*` configuration sets, their event destinations and Firehose
+  streams, and passes only the two service roles to SES and Firehose;
+  `connect-<stage>-ses-events` lets SES (this account) put records into those
+  streams; `connect-<stage>-firehose-drop-zone` lets Firehose (this account)
+  write files into the drop zone under `ses/` only.
 - Treat static-IP egress as an explicit engine capability gap unless verified in the target; route SFTP through supported Transfer Family connectors.
 - Never grant Connect roles access to Persist, product buckets, product queues
   or EventBridge buses other than the scheduler group it owns.

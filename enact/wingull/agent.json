@@ -15,7 +15,7 @@
     },
     {
       "name": "build-connect-product",
-      "version": "1.0.0-sha256-30bd0025fd37d26e"
+      "version": "1.0.0-sha256-d25a7d2747d9dfb8"
     },
     {
       "name": "build-connect-service",
@@ -43,7 +43,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-7a786e091ed11259"
+      "version": "1.0.0-sha256-aee34192c624fa66"
     },
     {
       "name": "operate-marketplace",
@@ -67,5 +67,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.236.0"
+  "version": "1.237.0"
 }
