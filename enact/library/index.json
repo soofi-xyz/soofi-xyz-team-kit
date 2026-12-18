@@ -202,17 +202,17 @@
       "version": "1.0.0-sha256-b8929bcbc6f920d5"
     },
     "build-connect-product": {
-      "bytes": 317712,
-      "digest": "sha256:873a53caa6b9e5b55e55e6c2bac7c592029196787d734dfd7450fa2e14635c5f",
-      "encoded_bytes": 375342,
-      "files": 64,
+      "bytes": 335352,
+      "digest": "sha256:6e9c120473ca4e4128e9f31567cba3a844abc16bf7e736952705171cd8adb15c",
+      "encoded_bytes": 398634,
+      "files": 68,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 342143,
+      "stored_bytes": 361974,
       "used_by": [
         "lapras",
         "wingull"
       ],
-      "version": "1.0.0-sha256-d25a7d2747d9dfb8"
+      "version": "1.0.0-sha256-4ab6472f502c81ce"
     },
     "build-connect-service": {
       "bytes": 5431,

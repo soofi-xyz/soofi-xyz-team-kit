@@ -137,8 +137,10 @@ multipart file handling and ordinary payload serialization unchanged.
 hold `{"FileContent": {"File": "$.vars.html", "Encoding": "text", "MaxBytes": 5242880}}`:
 the worker reads the landed `FileRef` (sha256 checked) and inserts it as UTF-8
 text (default), `base64` or `base64url`. `MaxBytes` is 1 to 52428800 (default
-5242880); a larger file fails `LimitExceeded` and non-UTF-8 text or a value
-that is not a landed file fails `ValidationFailed`, both before any request. It
+5242880); a larger file, or `FileContent` values of one `Body` that together
+pass 52428800 bytes after encoding, fails `LimitExceeded`; a file that does not
+match its sha256 fails `ChecksumMismatch`; non-UTF-8 text or a value that is
+not a landed file fails `ValidationFailed`; all before any request. It
 is allowed only in a JSON `Body` object, never in an array or another field
 (`FileContentNotAllowed`; a bad `File`, `Encoding` or `MaxBytes` is
 `FileContentInvalid`). Uses: SES `Content.Simple.Body.Html.Data` (text), Gmail

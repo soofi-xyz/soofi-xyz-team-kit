@@ -1840,7 +1840,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 934362,
+      "library_pinned_bytes": 954193,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3506,7 +3506,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 934362,
+      "library_pinned_bytes": 954193,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3902,8 +3902,8 @@
       ]
     },
     "build-connect-product": {
-      "bytes": 317712,
-      "files": 64,
+      "bytes": 335352,
+      "files": 68,
       "flags": {
         "aws-profile": [
           "skills/build-connect-product/reference/table-ingestion/aws-workflow.md:133"
