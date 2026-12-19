@@ -472,21 +472,33 @@
       "properties": {
         "profile": {
           "enum": ["none", "basic", "api_key", "bearer", "oauth2_client_credentials", "oauth2_refresh_token", "oauth2_jwt_bearer", "token_call", "client_certificate",
-                   "password", "private_key", "connection_string", "sas", "assume_role", "partner_principal"]
+                   "password", "private_key", "connection_string", "sas", "assume_role", "partner_principal", "aws_sigv4"]
         },
         "credential": { "$ref": "#/$defs/CredentialName" },
         "header": { "type": "string" },
         "prefix": { "type": "string" },
+        "query_parameter": { "type": "string", "minLength": 1 },
+        "body_field": { "type": "string", "minLength": 1 },
         "token_url": { "type": "string", "pattern": "^https://" },
         "token_path": { "type": "string", "pattern": "^\\$" },
         "scopes": { "type": "array", "items": { "type": "string" } },
         "subject": { "type": "string", "minLength": 1 },
         "audience": { "type": "string", "minLength": 1 },
         "role_arn": { "type": "string", "pattern": "^arn:aws:iam::" },
-        "external_id": { "type": "string", "pattern": "^[\\w+=,.@:\\/-]{2,1224}$" }
+        "external_id": { "type": "string", "pattern": "^[\\w+=,.@:\\/-]{2,1224}$" },
+        "service": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+        "region": { "type": "string", "pattern": "^[a-z]{2}(-[a-z]+)+-[0-9]$" }
       },
       "allOf": [
         { "if": { "properties": { "profile": { "const": "assume_role" } } }, "then": { "required": ["role_arn"] } },
+        { "if": { "properties": { "profile": { "const": "aws_sigv4" } } }, "then": { "required": ["role_arn", "service", "region"], "properties": { "credential": false } } },
+        { "if": { "anyOf": [{ "required": ["query_parameter"] }, { "required": ["body_field"] }] },
+          "then": { "properties": { "profile": { "const": "api_key" } }, "not": { "required": ["prefix"] } } },
+        { "not": { "anyOf": [
+          { "required": ["header", "query_parameter"] },
+          { "required": ["header", "body_field"] },
+          { "required": ["query_parameter", "body_field"] }
+        ] } },
         { "if": { "properties": { "profile": { "enum": ["basic", "api_key", "bearer", "oauth2_client_credentials", "oauth2_refresh_token", "oauth2_jwt_bearer", "token_call", "client_certificate", "password", "private_key", "connection_string", "sas"] } } }, "then": { "required": ["credential"] } },
         { "if": { "properties": { "profile": { "enum": ["oauth2_refresh_token", "oauth2_jwt_bearer"] } } }, "then": { "required": ["token_url"] } }
       ]

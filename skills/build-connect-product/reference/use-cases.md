@@ -28,6 +28,9 @@ Interprose table ingestion (the `stage` lineage) is specified in
 | M2D | Seller SFTP drops, PGP-encrypted | [encrypted-file-intake](examples/flows/encrypted-file-intake.json) | `sftp` | `schedule` |
 | M2D | Elevate Azure Blob container | [partner-file-intake](examples/flows/partner-file-intake.json) with [elevate-prod](examples/partners/elevate-prod.json) | `azure_blob` | `schedule` |
 | M2D | Upload of classified files back to Interprose and to seller Azure reporting | `CALL` (`RequestFormat: multipart`) / [partner-file-delivery](examples/flows/partner-file-delivery.json) | `http`, `azure_blob` | `api` |
+| Email | Set up SES event delivery in Connect's account: configuration set, Firehose stream into the `ses` drop zone (`ses/events/`), event destination; creates only what is missing | [ses-event-setup](examples/flows/ses-event-setup.json) with [ses-dev](examples/partners/ses-dev.json) | `http` (`aws_sigv4`) | `api` |
+| Email | Send one prepared email through SES; the caller uploads the HTML through Connect's upload API and passes the file; message id back | [ses-send](examples/flows/ses-send.json) with [ses-dev](examples/partners/ses-dev.json) | `http` (`aws_sigv4`) | `api` |
+| Email | Hand each landed SES event file (newline-delimited JSON, mixed event types, possible repeats) to the System subscriber | [partner-drop-receipt](examples/flows/partner-drop-receipt.json) with [ses-events-drop](examples/activations/ses-events-drop.json) | `drop_zone` | `drop_zone` |
 
 The two Azure intakes share one flow. Claydol and `seller-media-transfer-workflow`
 each hand-built that poller today; Connect replaces both with configuration.
@@ -208,15 +211,17 @@ memoryless, so reject it.
 
 ## 6. Known Connect gaps
 
-Found while building connect-slowking (Slowking on Prism). Each belongs to the
+Found while building connect-slowking (Slowking on Prism), and (g, h) while adding SES through Connect. Each belongs to the
 Connect builder; until it ships, configurations use the workaround and record
 it in the bundle README. Do not add a partner-specific verb to close one.
 
 | Gap | Blocks | Workaround |
 | --- | --- | --- |
-| a. A request body cannot include a credential value | Creating a GitHub webhook with its `config.secret`; creating an Asana webhook whose target URL carries the registration token | Connect flows list and verify hooks; an operator script run by the credential owner creates them, reading the value from their terminal. A scheduled list-and-poll flow covers sources whose hook is missing |
-| b. No RFC 2047 header encoding and no base64 encode | Non-ASCII email subjects; bodies an API wants base64 encoded (Gmail `raw`) | The caller sends the subject already encoded and the flow's `parameters` pattern accepts printable ASCII only; send Gmail through `/upload/gmail/v1/users/me/messages/send?uploadType=media` with `Content-Type: message/rfc822` and a binary body instead of `raw` |
-| c. Compiled default retries may resend a non-idempotent `POST` | Gmail send can deliver the same email twice | Set a deterministic `Message-ID` from the caller's idempotency key (Gmail threads, but does not dedupe); keep one send per job and retry in the calling product |
+| a. A request body cannot include a credential value, except an `api_key` in a top-level JSON field (`auth.body_field`, Connect PR #67) | Creating a GitHub webhook with its `config.secret`; creating an Asana webhook whose target URL carries the registration token | Connect flows list and verify hooks; an operator script run by the credential owner creates them, reading the value from their terminal. A scheduled list-and-poll flow covers sources whose hook is missing |
+| b. No RFC 2047 header encoding (the base64 half is closed by `FileContent` with `Encoding: base64`/`base64url` on a landed file, Connect branch `feat/aws-sigv4-ses`) | Non-ASCII email subjects | The caller sends the subject already encoded and the flow's `parameters` pattern accepts printable ASCII only. For Gmail `raw`, land the MIME message as a file and use `FileContent` (`base64url`), or keep the binary upload endpoint |
+| c. Compiled default retries may resend a non-idempotent `POST` | Gmail or SES send can deliver the same email twice | Put `"Retry": [{"ErrorEquals": ["Connect.Timeout", "Connect.TransientFailure"], "MaxAttempts": 0}]` on the send state (it is placed before the defaults, so throttling still retries); see `ses-send`. The side-effect ledger with an explicit `Idempotency.KeyPath` stops a repeated job with the same key, but is at-least-once if a worker dies between the call and the record: the calling product owns sending at most once |
 | d. Google token-endpoint `access_denied` surfaces as `AuthFailed` without the OAuth error code | Telling a revoked or missing delegation grant from other credential failures | Treat every `AuthFailed` as a credential incident (not retryable) and check the grant and scopes by hand |
 | e. Webhook intake cannot filter heartbeats or drop redeliveries, and event and delivery-id headers (`X-GitHub-Event`, `X-GitHub-Delivery`, `ce-*`, `x-goog-pubsub-*`) do not reach the flow | Ignoring Asana heartbeats and GitHub pings at the edge; deduping redeliveries | Branch on the body's shape in the flow and fail the ignorable case with a named error the subscriber drops; dedupe in the consuming product by event identity |
 | f. `Choice` has no string pattern match | Finding a hook by URL inside a flow | Land the list as a file and let the caller or operator script match it |
+| g. Paths inside JSON arrays are not resolved (arrays stay literal) | SES `Destination.ToAddresses`, `EmailTags`, `Content.Simple.Headers`; any API whose list items need request values | The caller passes the whole list in the request and the flow binds it with one path (`"ToAddresses": "$.request.to"`); the `parameters` schema constrains the items (`ses-send` requires a `send_key` tag with `contains`) |
+| h. A `Fail` state carries a fixed `Cause`, so a flow cannot rename a caught error and keep the provider's reason | Named send errors (`message_rejected`, `account_sending_paused`) with SES's message | Let Connect's codes through (`Throttled`, `AuthFailed`, `UnexpectedStatus` with `ErrorBody`, `Timeout`/`TransientFailure`) and map them in the flow description and the consuming product |

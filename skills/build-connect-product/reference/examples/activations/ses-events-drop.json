@@ -1,0 +1,17 @@
+{
+  "activation_id": "ses-dev-events",
+  "flow_name": "partner-drop-receipt",
+  "flow_version": 1,
+  "configuration_id": "ses-dev",
+  "trigger": {
+    "type": "drop_zone",
+    "connection": "drop",
+    "match": { "Pattern": "*.jsonl" },
+    "ledger": { "Key": ["path", "etag"] }
+  },
+  "subscriber": {
+    "url": "https://<system-api>/subscribers/ses-events",
+    "signing_credential": "subscriber-signing"
+  },
+  "enabled": true
+}

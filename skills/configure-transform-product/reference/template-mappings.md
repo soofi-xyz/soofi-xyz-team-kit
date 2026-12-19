@@ -101,8 +101,9 @@ locale every time, except in the Jigglypuff short forms below:
   in a Spanish template `currency("USD", "es-ES")` prints `1234,50 US$`, so use
   `currency("USD", "en-US")` to print `$1,234.50`.
 
-A template written for Jigglypuff works as it is; do not migrate its filters.
-Its exact calls are short forms of the filters above:
+A template written for Jigglypuff works as it is when it formats values with
+Jigglypuff's filters; do not migrate them. Its exact calls are short forms of
+the filters above:
 
 | Jigglypuff call | Same as |
 | --- | --- |
@@ -114,6 +115,15 @@ Its exact calls are short forms of the filters above:
 
 Any other pattern needs its locale. Use the full filters for another currency,
 language or number of decimals.
+
+Two things some Jigglypuff SMS templates rely on are not filters, so check for
+them before registering. Have the template's owner make the edit at its source;
+`usd` works in Jigglypuff too, so the edited template renders in both:
+
+| In the template | In Transform | Edit |
+| --- | --- | --- |
+| `${{ balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}` | rejected at registration: it calls a function | `{{ balance \| usd }}`, without the `$` in front; prints the same for a number |
+| `${{ settlement_offer_amount }}`, printed without a filter | prints the value as sent (`$1234.5`); for SMS, Jigglypuff first rounds this one field to two decimals (`$1234.50`) | `{{ settlement_offer_amount \| usd }}`; also adds the thousands comma (`$1,234.50`) |
 
 ## Write or adapt the template
 

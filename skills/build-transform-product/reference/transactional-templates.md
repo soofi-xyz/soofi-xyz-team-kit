@@ -126,12 +126,15 @@ field name. Build them on the standard `Intl` formatters, whose locale data
 | `date` | pattern from `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; locale; read in UTC on the Gregorian calendar | a date string or epoch milliseconds | `{{ due \| date("D [de] MMMM [de] YYYY", "es-ES") }}` → `31 de diciembre de 2026` |
 | `default` | fallback | anything | fills a missing value, `null` and `""`, as Jigglypuff's does |
 
-- Also accept Jigglypuff's exact calls, so its templates need no migration.
+- Also accept Jigglypuff's exact filter calls, so those need no migration.
   Resolve them in one place to the filters above, so both print the same:
   `usd` is `currency("USD", "en-US")`, `percent` is `percent("en-US")`, and
   `date` fills in the locale for `MM/DD/YYYY` (also the default pattern),
   `DD/MM/YYYY` and `D [de] MMMM [de] YYYY` (`es-ES`). These are the only
-  country-specific forms in the engine; add no others.
+  country-specific forms in the engine; add no others. Keep rejecting function
+  calls such as `balance.toLocaleString(…)`, and do not copy the rounding
+  Jigglypuff applies to `settlement_offer_amount` before an SMS render: the
+  engine knows no field names. Such templates use `usd` instead.
 - Every other call needs its locale, so nothing else assumes a country.
 - Check every filter at registration, and again before each render: it is one
   of Nunjucks' own or one of Transform's; a Transform filter's arguments are

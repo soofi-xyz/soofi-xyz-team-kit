@@ -132,6 +132,28 @@ support to arbitrary array elements or structural fields such as `Method`,
 `RequestFormat` or the `Path` template. Keep existing URL expansion/encoding,
 multipart file handling and ordinary payload serialization unchanged.
 
+**File contents in a JSON body (`FileContent`, Connect main, branch
+`feat/aws-sigv4-ses`).** With `EvaluateFormat: true`, a JSON `Body` object may
+hold `{"FileContent": {"File": "$.vars.html", "Encoding": "text", "MaxBytes": 5242880}}`:
+the worker reads the landed `FileRef` (sha256 checked) and inserts it as UTF-8
+text (default), `base64` or `base64url`. `MaxBytes` is 1 to 52428800 (default
+5242880); a larger file fails `LimitExceeded`. All `FileContent` values of one
+`Body` together, counted as serialized into the JSON body (after encoding and
+JSON escaping), stay within 52428800 bytes, and so does the whole encoded `Body`
+with its literal fields, or the call fails `LimitExceeded`. A file that does not
+match its sha256 fails `ChecksumMismatch`; non-UTF-8 text or a value that is
+not a landed file fails `ValidationFailed`; all before any request. Errors name
+the field and sizes, never the contents. It
+is allowed only in a JSON `Body` object, never in an array or another field
+(`FileContentNotAllowed`; a `File` that is not a `$.` path, an unknown
+`Encoding` or a `MaxBytes` out of range is `FileContentInvalid`). The
+side-effect identity counts the file by its sha256, so a retry of the same
+request with the same file is the same effect. Uses: SES
+`Content.Simple.Body.Html.Data` (text), Gmail `raw` and GitHub contents
+(base64). Without the opt-in the shape stays a literal.
+The kit's schema copy predates `EvaluateFormat`; validate such flows with
+Connect's own `prepareFlow`.
+
 Treat missing or inconsistent expression support as a shared product defect
 owned by Lapras. Do not solve it with a VoApps-only naming rule, a hard-coded
 campaign name, partner-side precomputation or a multipart-only interpreter.
@@ -165,10 +187,10 @@ Native ASL `Choice`, `Wait`, `Pass`, `Fail` stay intact. `Map` is open:
 
 | Type | Location fields | Auth profiles | Verbs | Notes |
 | --- | --- | --- | --- | --- |
-| `http` | `base_url` | `none`, `basic`, `api_key`, `bearer`, `oauth2_client_credentials`, `oauth2_refresh_token`, `oauth2_jwt_bearer`, `token_call`, `client_certificate` | `CALL`, `POLL`, `WAIT_FOR_WEBHOOK` | `egress: default \| static_ip`. Inline calls compile to native HTTP Tasks with an EventBridge Connection |
+| `http` | `base_url` | `none`, `basic`, `api_key`, `bearer`, `oauth2_client_credentials`, `oauth2_refresh_token`, `oauth2_jwt_bearer`, `token_call`, `client_certificate`, `aws_sigv4` | `CALL`, `POLL`, `WAIT_FOR_WEBHOOK` | `egress: default \| static_ip`. Inline calls compile to native HTTP Tasks with an EventBridge Connection |
 | `sftp` | `host`, `port`, `root`, `host_key_fingerprint` | `password`, `private_key` | `LIST`, `FETCH`, `PUT`, `MOVE`, `DELETE` | Runs through AWS Transfer Family connectors; no SSH client in Lambda |
 | `azure_blob` | `account_url`, `containers` (name or `*` with `exclude`), `root` | `connection_string`, `sas` | `LIST`, `FETCH`, `PUT`, `MOVE`, `DELETE` | Streams to S3; `*` treats each container as a tenant path segment |
-| `s3` | `bucket`, `root`, `region` | `assume_role` (`role_arn`, `external_id`) | `LIST`, `FETCH`, `PUT`, `MOVE`, `DELETE` | For partner-owned buckets. `MOVE` is copy + delete and is declared non-atomic |
+| `s3` | `bucket`, `root`, `region` | `assume_role` (`role_arn`, `external_id`) | `LIST`, `FETCH`, `PUT`, `MOVE`, `DELETE` | For partner-owned buckets, or an own-account bucket behind a role tagged `connect:partner-role` = `true`. `MOVE` is copy + delete and is declared non-atomic |
 | `drop_zone` | Connect-owned bucket prefix per partner | Partner write principal or presigned upload | `LIST`, `FETCH`, `MOVE` | Object-created events start activations |
 
 Every driver implements `validate`, `describeCapabilities`, `list`,
@@ -180,6 +202,48 @@ maximum object size; the compiler checks verbs and options against them.
 Auth names a Connect credential (`auth.credential`); its values are set only
 through the credentials API ([architecture.md](architecture.md) §7). Flows never
 name a credential.
+
+`api_key` sends the credential's key in one place, chosen on the connection:
+`header` (default `x-api-key`, with an optional `prefix` such as `Bearer`),
+`query_parameter` (a query parameter of that name) or `body_field` (a top-level
+field of that name in a JSON object body). At most one of the three is set, and
+`prefix` goes only with a header. The driver adds the key just before sending,
+so flows, partner configurations, job state and manifests never hold it. Two
+connections may name the same credential with different placements, for a
+partner whose endpoints differ (ZeroBounce: `query_parameter` for
+`GET /v2/validate`, `body_field` for `POST /v2/validatebatch`; see
+`examples/partners/zerobounce-dev.json`). A request that already carries the
+parameter or field, or a `body_field` request whose body is missing or not a
+JSON object, fails with `ValidationFailed` before anything is sent. The field is
+added to the body's original text, so its other values keep their exact form. A
+response that echoes a key sent in the URL or body has it replaced with
+`[redacted]` before the output reaches flow state. Never put a key in a flow's
+`Query` or `Body` to work around a placement.
+
+### AWS service APIs (`aws_sigv4`)
+
+`aws_sigv4` calls an AWS service API (SES, Firehose, ...) with a role Connect
+borrows; no AWS keys are stored (implemented
+in Connect main, branch `feat/aws-sigv4-ses`; verify the target revision). The
+connection holds `role_arn` (required), optional `external_id`, `service` (the
+service's signing name, such as `ses` or `firehose`) and `region` (both
+required), and names no credential; `base_url` is the service endpoint
+(`https://email.us-east-2.amazonaws.com`, `https://firehose.us-east-2.amazonaws.com`).
+
+- The http worker assumes the role with STS (session `connect-<configuration_id>`,
+  keys reused until five minutes before they expire) and signs the final
+  request (method, URL, query, headers, body) with SigV4. Every `http` call
+  already runs in the HTTP worker, so no routing change is needed.
+- An own-account role must carry the tag `connect:partner-role` = `true` and
+  trust Connect's http worker; an untagged role is denied outright
+  (`AuthFailed`, no call made). Connect's stack ships the SES roles
+  (`SesRoleArn`, `SesEventsRoleArn`, `FirehoseDropZoneRoleArn`; see
+  [aws-runtime.md](aws-runtime.md) §4).
+- JSON 1.1 services (Firehose) take `Method: POST`, `Path: /`, an
+  `X-Amz-Target` header and `Content-Type: application/x-amz-json-1.1`; REST
+  JSON services (SES v2) take their documented paths.
+- The borrowed secret key, session token and signature never reach errors or
+  logs.
 
 ### Renewing HTTP tokens
 
