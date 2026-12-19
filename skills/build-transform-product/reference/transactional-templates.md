@@ -126,7 +126,13 @@ field name. Build them on the standard `Intl` formatters, whose locale data
 | `date` | pattern from `YYYY`, `MMMM`, `MMM`, `MM`, `M`, `DD`, `D`, with `[...]` printed as is; locale; read in UTC on the Gregorian calendar | a date string or epoch milliseconds | `{{ due \| date("D [de] MMMM [de] YYYY", "es-ES") }}` → `31 de diciembre de 2026` |
 | `default` | fallback | anything | fills a missing value, `null` and `""`, as Jigglypuff's does |
 
-- The locale is always required, so nothing assumes a country.
+- Also accept Jigglypuff's exact calls, so its templates need no migration.
+  Resolve them in one place to the filters above, so both print the same:
+  `usd` is `currency("USD", "en-US")`, `percent` is `percent("en-US")`, and
+  `date` fills in the locale for `MM/DD/YYYY` (also the default pattern),
+  `DD/MM/YYYY` and `D [de] MMMM [de] YYYY` (`es-ES`). These are the only
+  country-specific forms in the engine; add no others.
+- Every other call needs its locale, so nothing else assumes a country.
 - Check every filter at registration, and again before each render: it is one
   of Nunjucks' own or one of Transform's; a Transform filter's arguments are
   quoted text or numbers (not variables or expressions), the right number of
@@ -196,8 +202,8 @@ names or data.
   `checks` in the rule, identical
   replay and changed-content `409`.
 - Filters: each Transform filter in more than one locale (for example
-  `de-DE`/`EUR` → `1.234,50 €`, `es-ES` month names), an unknown filter
-  (`usd`), and each invalid argument (missing locale, lowercase currency code,
+  `de-DE`/`EUR` → `1.234,50 €`, `es-ES` month names), each
+  Jigglypuff short form against its full form, an unknown filter (`eur`), and each invalid argument (missing locale, lowercase currency code,
   unsupported locale, too many arguments, decimals out of range, minimum above
   maximum, a variable as an argument), plus a rule with a `filters` block.
 - Rendering: Transform filters (including `1.005` → `$1.01`), HTML escaping for `html`

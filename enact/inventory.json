@@ -1527,7 +1527,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 30357,
+      "bytes": 30483,
       "files": 1,
       "flag_counts": {
         "aws-profile": 11,
@@ -1538,7 +1538,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1801106,
+      "library_pinned_bytes": 1801605,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2727,7 +2727,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 118525,
+      "bytes": 118728,
       "files": 10,
       "flag_counts": {
         "aws-profile": 69,
@@ -2738,7 +2738,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2272995,
+      "library_pinned_bytes": 2273494,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -4216,7 +4216,7 @@
       ]
     },
     "build-transform-product": {
-      "bytes": 240067,
+      "bytes": 240554,
       "files": 27,
       "flags": {
         "aws-profile": [
@@ -4512,7 +4512,7 @@
       ]
     },
     "configure-transform-product": {
-      "bytes": 73015,
+      "bytes": 73201,
       "files": 9,
       "flags": {
         "curl": [
@@ -4520,7 +4520,7 @@
           "skills/configure-transform-product/reference/configuration-api.md:117",
           "skills/configure-transform-product/reference/elephant-mappings.md:189",
           "skills/configure-transform-product/reference/javascript-mappings.md:173",
-          "skills/configure-transform-product/reference/template-mappings.md:165"
+          "skills/configure-transform-product/reference/template-mappings.md:172"
         ],
         "python3": [
           "skills/configure-transform-product/reference/configuration-api.md:96",

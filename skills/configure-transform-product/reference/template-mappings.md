@@ -73,8 +73,8 @@ sha256 of the `template.njk` bytes, at most 1 MiB.
 
 Transform has generic filters, the same for every mapping. The template passes
 the currency, locale and pattern it wants, so the business choice stays in the
-template and nothing is assumed about a country or language. The locale is
-always required:
+template and nothing is assumed about a country or language. Give the
+locale every time, except in the Jigglypuff short forms below:
 
 | Filter | Example | Prints |
 | --- | --- | --- |
@@ -101,12 +101,19 @@ always required:
   in a Spanish template `currency("USD", "es-ES")` prints `1234,50 US$`, so use
   `currency("USD", "en-US")` to print `$1,234.50`.
 
-A template written for Jigglypuff uses `| usd` and `| date('MM/DD/YYYY')`
-without a locale. Transform rejects both. Ask the template's owner to change
-them in the template's source of truth to `| currency("USD", "en-US")` and
-`| date("MM/DD/YYYY", "en-US")` (`"es-ES"` for a Spanish template), then copy
-the newly approved bytes. Do not edit an approved template in the mapping
-folder. Written this way, Jigglypuff's templates render byte-for-byte the same.
+A template written for Jigglypuff works as it is; do not migrate its filters.
+Its exact calls are short forms of the filters above:
+
+| Jigglypuff call | Same as |
+| --- | --- |
+| `usd` | `currency("USD", "en-US")` |
+| `percent` | `percent("en-US")` |
+| `date('MM/DD/YYYY')`, `date('DD/MM/YYYY')` | the same pattern with `"en-US"` (numbers only, so the locale changes nothing) |
+| `date` | `date("MM/DD/YYYY", "en-US")` |
+| `date('D [de] MMMM [de] YYYY')` | the same pattern with `"es-ES"` |
+
+Any other pattern needs its locale. Use the full filters for another currency,
+language or number of decimals.
 
 ## Write or adapt the template
 
