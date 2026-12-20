@@ -39,7 +39,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-aee34192c624fa66"
+      "version": "1.0.0-sha256-0ce74a0ddfc85821"
     },
     {
       "name": "migrate-elephant-cli-v2",
@@ -55,7 +55,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-f6ea1c5dc87f2b76"
+      "version": "1.0.0-sha256-739d15a98b491f31"
     }
   ],
   "limits": {
@@ -75,5 +75,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.239.0"
+  "version": "1.240.0"
 }
