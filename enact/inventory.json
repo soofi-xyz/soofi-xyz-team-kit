@@ -1922,7 +1922,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 61311,
+      "bytes": 62415,
       "files": 7,
       "flag_counts": {
         "aws-profile": 6,
@@ -4649,7 +4649,7 @@
       "references": []
     },
     "lucario-m2d-daily-check": {
-      "bytes": 26589,
+      "bytes": 27693,
       "files": 4,
       "flags": {
         "aws-profile": [

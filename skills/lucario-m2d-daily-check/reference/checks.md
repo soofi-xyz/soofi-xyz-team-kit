@@ -71,7 +71,7 @@ Two scheduled pickups:
 - per-seller ad-hoc scan, daily at 11:00 UTC
 - Capital One SFTP daily poller, daily at 12:00 UTC
 
-For each, confirm the schedule fired that day (EventBridge Scheduler / Step Functions execution or the poller Lambda's `Invocations` metric) and read its log lines with `filter-log-events` on a window of about 30 minutes after the scheduled time.
+For each, confirm the schedule fired that day (EventBridge rule or Scheduler schedule, then the Step Functions execution or the poller Lambda's `Invocations` metric) and read its log lines with `filter-log-events` on a window of about 30 minutes after the scheduled time.
 
 Capital One transfers — judge from the Transfer connector, not the poller log:
 

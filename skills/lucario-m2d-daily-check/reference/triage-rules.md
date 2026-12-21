@@ -18,7 +18,8 @@ The most common failure. M2D could not match the document to one of our accounts
 
 - Signals: `InterproseAccountNotFound`, "Account N not found in Interprose".
 - "Persistence or upload step failed" is not a glitch: it almost always means account not found.
-- Next step: check the account in Interprose, fix what is missing, then rerun. If we do not own it, note it and move on. Apply the seller quirks below.
+- Next step: check the account in Interprose and fix what is missing. If we do not own it, note it and move on. Apply the seller quirks below.
+- Once the account exists, recommend the upload-only replay (run-tracker `replayRunForInterprose`) for documents that still have their saved classification (`classifiedKey`): it reuses the classification and runs no AI. Recommend `RERUN_FAILED` only for documents without a saved classification, and say that it classifies them again.
 
 ### Something is broken
 
@@ -27,16 +28,16 @@ The file will not decrypt, a setting is wrong, or the run failed before any docu
 - Signals and what they really mean:
   - decrypt failures: key or staging config; ask the M2D engineering owner
   - configuration errors, missing staging-config entry, run failed before any document
-  - `OpenSearchIndexFailed` / `mapper_parsing_exception` on `[embedding]`: the OpenSearch k-NN circuit breaker tripped (confirm with step 5 health); not a document problem
-  - neptune-writer `LookupError`: Persist lacked the debt vertex for the account
+  - `OpenSearchIndexFailed` / `mapper_parsing_exception` on `[embedding]`: the OpenSearch k-NN circuit breaker tripped (confirm with step 5 health); not a document problem. These documents were classified and QC'd, but the result was not saved (no `classifiedKey`). Do not recommend `RERUN_FAILED` or a DLQ redrive: both pay for AI again. The classification survives only in the document-processing Step Functions logs, which expire after 7 days, so flag the expiry date and send it to the M2D engineering owner for a classification-reuse recovery.
+  - neptune-writer `LookupError`: Persist lacked the debt vertex for the account. The document is already in Interprose (`interproseUploaded` true): recommend a Persist-only repair, never a rerun or re-upload.
   - `ValueError: s3Key or classifiedKey is required`: a misleading downstream symptom; find the earlier step that failed for the same document
-- Next step: investigate, fix, then restart the run. Key or config problems go to the M2D engineering owner.
+- Next step: investigate and fix the cause before anything runs again; the signals above say what a safe recovery looks like. Key or config problems go to the M2D engineering owner.
 
 ## Seller Quirks
 
 | Seller | What to expect | What to do |
 | --- | --- | --- |
-| CAP | Media arrives before accounts are boarded, so new files fail at first with account not found. A broken key once went unnoticed for a month because of this. | Confirm the failures say account not found, not a decryption error. Rerun once accounts are in. |
+| CAP | Media arrives before accounts are boarded, so new files fail at first with account not found. A broken key once went unnoticed for a month because of this. | Confirm the failures say account not found, not a decryption error. Once accounts are boarded, recover with the upload-only replay, not `RERUN_FAILED`. |
 | SYF | Sends 200–250 files at once; media is pulled from SharePoint and has been put on the wrong page before. | At most 3 runs at once. If files look mixed up, check where they were pulled from. |
 | SF | Documents often carry an old or partial account number. | Failures are normal; add the other account number in Interprose so M2D can match it. |
 | GEN / DNF | Now the same seller; a GEN file can be either; files can use any of three account numbers. | M2D tries both automatically; most leftover failures are DNF files. |
@@ -60,7 +61,7 @@ Report the recommendation (approve / reject / ask) and the reason. Do not act on
 
 ### "Review run <ID>"
 
-The person opens the per-document CSV and sorts failures into the three buckets. Writing `RERUN_FAILED` in the description and completing the task restarts the failures from the very beginning (costs AI again), so the cause must be fixed first (often Interprose data). Completing without that word closes the run.
+The person opens the per-document CSV and sorts failures into the three buckets. Writing `RERUN_FAILED` in the description and completing the task restarts the failures from the very beginning (costs AI again), so the cause must be fixed first (often Interprose data). Completing without that word closes the run. For account-not-found failures that kept their classification, the upload-only replay is cheaper than `RERUN_FAILED`.
 
 Report: failure counts per bucket if readable from the task or run-tracker, and whether a rerun would help yet.
 
