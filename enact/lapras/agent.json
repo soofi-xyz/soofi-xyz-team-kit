@@ -15,7 +15,7 @@
     },
     {
       "name": "build-connect-product",
-      "version": "1.0.0-sha256-56c171ea68b906c9"
+      "version": "1.0.0-sha256-eb76cc5d7b75e06d"
     },
     {
       "name": "build-connect-service",
@@ -64,5 +64,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.242.0"
+  "version": "1.244.0"
 }
