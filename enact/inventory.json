@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1252972,
+      "library_pinned_bytes": 1255245,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -3743,7 +3743,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 23500,
+      "bytes": 23680,
       "files": 1,
       "flag_counts": {
         "aws-profile": 2,
@@ -3754,7 +3754,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 691571,
+      "library_pinned_bytes": 693844,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -4185,11 +4185,11 @@
       "references": []
     },
     "build-system-product": {
-      "bytes": 102122,
-      "files": 26,
+      "bytes": 104176,
+      "files": 27,
       "flags": {
         "python3": [
-          "skills/build-system-product/SKILL.md:281",
+          "skills/build-system-product/SKILL.md:284",
           "skills/build-system-product/reference/contracts.md:117",
           "skills/build-system-product/reference/contracts.md:118",
           "skills/build-system-product/reference/mock-scenarios.md:52",
@@ -4494,7 +4494,7 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 63886,
+      "bytes": 64026,
       "files": 12,
       "flags": {
         "aws-profile": [

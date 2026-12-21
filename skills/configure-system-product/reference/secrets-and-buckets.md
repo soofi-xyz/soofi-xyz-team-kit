@@ -129,8 +129,10 @@ writes nowhere). Any other write is denied by S3 when the run reaches the step.
   `States.Format` that builds its URI lies outside it, or when it writes an
   object named only at run time while the list is empty. The save still
   succeeds. Treat any warning as a failed install check.
-- **Size:** a body over `MaxBytes` (default 262,144, at most 5,242,880 bytes)
-  fails the step with `States.QueryEvaluationError` before anything is written.
+- **Size and errors:** a body over `MaxBytes` (default 262,144, at most
+  5,242,880 bytes) fails the step with `WriteObject.TooLarge`, and a target
+  that is not an `s3://` URI with `WriteObject.Rejected`, before anything is
+  written; a write outside `WritablePrefixes` fails with `AccessDenied`.
   A run's state is limited to 256 KB, input and earlier results included, so
   that is the practical limit.
 - **Reruns overwrite:** the same key gets the same object again, so a rerun or

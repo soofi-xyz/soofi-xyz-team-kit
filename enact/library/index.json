@@ -567,17 +567,17 @@
       "version": "1.0.0-sha256-bced6285a81c77d2"
     },
     "build-system-product": {
-      "bytes": 102122,
-      "digest": "sha256:2660950335b5ceb0bc1b3075cf856a941687f77007799a4a27a6240ba089094d",
-      "encoded_bytes": 114949,
-      "files": 26,
+      "bytes": 104176,
+      "digest": "sha256:24b518791d639c30d401608d68ad09bc2ed8850d4f2ffc16baac1668741f8721",
+      "encoded_bytes": 117140,
+      "files": 27,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 108317,
+      "stored_bytes": 110448,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-a4fff9e725d22596"
+      "version": "1.0.0-sha256-7962a3665bfaa20b"
     },
     "build-tenant-account-manager": {
       "bytes": 31653,
@@ -817,17 +817,17 @@
       "version": "1.0.0-sha256-4e773b4f8f030535"
     },
     "configure-system-product": {
-      "bytes": 63886,
-      "digest": "sha256:115e99efe3a16f18ffe8edb6422a2db6b0a64abe0acd6688af3b5a1f986cc996",
-      "encoded_bytes": 68384,
+      "bytes": 64026,
+      "digest": "sha256:279e6e91b2a8af158564aeb40bcc1c4167e2c609c302dca25e71a42ac356d39d",
+      "encoded_bytes": 68528,
       "files": 12,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 66237,
+      "stored_bytes": 66379,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-18366efd2b33e007"
+      "version": "1.0.0-sha256-b63b9a9c8c691c10"
     },
     "figma-to-code": {
       "bytes": 5675,

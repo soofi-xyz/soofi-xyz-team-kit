@@ -6,6 +6,10 @@ package, and large strings hit limits the package does not have. These were
 measured with `aws stepfunctions test-state` in us-east-2 in December 2026 while
 building `WriteObject` (prismteam-ai/system#134).
 
+- **`aws-sdk:s3:putObject` JSON-encodes a string `Body`** in both JSONata and
+  JSONPath states: `<p>José "q"⏎</p>` is stored as `"<p>José \"q\"\n</p>"`,
+  quotes and escapes included (UTF-8 kept). Step Functions cannot write raw
+  text to S3; `WriteObject` writes through the product-call function instead.
 - **`$hash(value, "SHA-256")`** returns the lowercase hex digest of the UTF-8
   bytes and takes a body up to the 256 KB state limit (checked at 213,750
   bytes). Only the JSONPath intrinsic `States.Hash` stops at about 10,000

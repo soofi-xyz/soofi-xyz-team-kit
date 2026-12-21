@@ -72,7 +72,10 @@ and [Step Functions JSONata facts](reference/jsonata-facts.md):
 - Treat `WritablePrefixes` (S3 object ARN patterns, empty by default) as the
   only place `WriteObject` may write, granting `s3:PutObject` alone. Warn,
   without refusing, at save when a `WriteObject` writes outside it, checking a
-  per-row URI by the literal start of its `States.Format`. Make the output
+  per-row URI by the literal start of its `States.Format` for every `Set` that
+  may give it. Write raw bytes from System-owned code (the product-call
+  function), never the S3 SDK integration, which JSON-encodes a string `Body`.
+  Make the output
   `{s3Uri, sha256, size}` describe exactly the stored bytes, refuse an
   oversized or non-text body before writing, and never log the body.
 - Keep every change opt-in: no changed defaults, no new required parameters,

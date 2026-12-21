@@ -27,7 +27,7 @@
     },
     {
       "name": "build-system-product",
-      "version": "1.0.0-sha256-a4fff9e725d22596"
+      "version": "1.0.0-sha256-7962a3665bfaa20b"
     },
     {
       "name": "configure-deploy-product",
@@ -35,7 +35,7 @@
     },
     {
       "name": "configure-system-product",
-      "version": "1.0.0-sha256-18366efd2b33e007"
+      "version": "1.0.0-sha256-b63b9a9c8c691c10"
     },
     {
       "name": "guide-product-work",
