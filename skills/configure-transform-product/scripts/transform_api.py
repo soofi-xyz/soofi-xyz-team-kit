@@ -18,7 +18,9 @@ each output declares (`spark-sql`) or the module file (`mapping.js` for
 `javascript`, `handler.js` for `elephant`, `template.njk` for `nunjucks`). The base URL is the environment's shared domain,
 https://<shared domain>, from --api-url or TRANSFORM_API_URL; routes are called
 under /transform there. The shared key comes from PRISM_API_KEY, is sent as
-x-api-key and is never printed. Every result is printed as JSON on stdout;
+x-api-key and is never printed. Requests send an explicit User-Agent, because
+Cloudflare in front of some shared domains rejects Python's default one with
+"error code: 1010". Every result is printed as JSON on stdout;
 validate, register and get --root also print one summary line per version on
 stderr. register reports each version as created (201), unchanged (200) or
 failed. Any non-2xx response, and any get --root difference, exits 1.
@@ -43,6 +45,7 @@ from typing import Any
 from urllib.parse import quote
 
 MAPPING_FILE = "mapping.json"
+USER_AGENT = "soofi-team-kit-transform-api/1.0"
 
 
 def sha256(text: str) -> str:
@@ -123,7 +126,7 @@ def compare_version(version_dir: Path, data: dict[str, Any]) -> list[dict[str, A
 
 def request(method: str, url: str, api_key: str, body: Any = None) -> tuple[int, Any]:
     data = None if body is None else json.dumps(body).encode("utf-8")
-    headers = {"x-api-key": api_key}
+    headers = {"x-api-key": api_key, "user-agent": USER_AGENT}
     if data is not None:
         headers["content-type"] = "application/json"
     http_request = urllib.request.Request(url, data=data, method=method, headers=headers)

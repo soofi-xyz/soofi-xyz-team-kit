@@ -156,6 +156,33 @@ class TransformApiTests(unittest.TestCase):
         self.assertEqual(calls[0][1], "https://api.example/v1/transform/runs/run-1/approval")
         self.assertEqual(calls[0][3], {"approved": False, "reviewedBy": "reviewer"})
 
+    def test_request_sends_explicit_user_agent(self):
+        sent = []
+
+        class Response:
+            status = 200
+
+            def read(self):
+                return b'{"ok": true}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def fake_urlopen(http_request, timeout):
+            sent.append(http_request)
+            return Response()
+
+        with mock.patch.object(transform_api.urllib.request, "urlopen", fake_urlopen):
+            status, payload = transform_api.request("GET", "https://api.example/transform/mappings/a/versions", "test-key")
+        self.assertEqual((status, payload), (200, {"ok": True}))
+        user_agent = sent[0].get_header("User-agent")
+        self.assertEqual(user_agent, transform_api.USER_AGENT)
+        self.assertNotIn("Python-urllib", user_agent)
+        self.assertEqual(sent[0].get_header("X-api-key"), "test-key")
+
     def test_missing_api_url_exits(self):
         with mock.patch.dict("os.environ", {}, clear=True), self.assertRaises(SystemExit):
             transform_api.main(["list", "alpha-to-canon"])

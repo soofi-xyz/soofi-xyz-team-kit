@@ -253,6 +253,15 @@ vertices and edges from their content and returns the final ids:
   add Persist write permissions to Transform only when requested. Persist's
   synchronous path accepts at most `SYNC_INGEST_MAX_ELEMENTS` (default 50)
   elements; report when typical transactions exceed it.
+- `graphson` output cannot link to a vertex already in Persist that the
+  transaction does not also emit: every edge endpoint must be among the
+  output's vertices, and the output has no Persist `vertexRefs`
+  (`g:VertexRef`, sync ingest only; see the
+  [Persist PRD](../../build-persist-service/reference/PRD.md#351-cross-authority-vertex-references)).
+  Until Transform supports refs, a mapping that must link to existing vertices
+  uses `json` output, returns the `POST /persist/ingest` body with its
+  `vertexRefs`, and the caller posts it. Treat adding refs to `graphson`
+  output as a product change.
 
 ## Acceptance
 
