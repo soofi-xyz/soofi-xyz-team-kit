@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.239.0",
+  "kit_version": "0.240.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -202,17 +202,17 @@
       "version": "1.0.0-sha256-b8929bcbc6f920d5"
     },
     "build-connect-product": {
-      "bytes": 338162,
-      "digest": "sha256:fb3ff5e6f00ea642663c03fe604f341d09a8ae8d6ef0a661918d606e3e2af56a",
-      "encoded_bytes": 402013,
+      "bytes": 337698,
+      "digest": "sha256:e8c05fd5a80e31104769a0f721037652137788b6e20bc3c6934f3ec0257ed215",
+      "encoded_bytes": 401397,
       "files": 69,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 365025,
+      "stored_bytes": 364503,
       "used_by": [
         "lapras",
         "wingull"
       ],
-      "version": "1.0.0-sha256-3e35dc0e953bd2b8"
+      "version": "1.0.0-sha256-56c171ea68b906c9"
     },
     "build-connect-service": {
       "bytes": 5431,
