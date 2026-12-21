@@ -2,7 +2,7 @@
   "version": "3",
   "flow_name": "ses-send",
   "kind": "flow",
-  "description": "Send one prepared email through SES in Connect's own AWS account and return SES's message id. The caller uploads the HTML through Connect's upload API (POST /connect/partners/{partner}/uploads, then the presigned PUT) and passes the returned file as request html; Connect reads no product bucket. The configuration set comes from the partner configuration, so every later SES event reaches the ses-event-setup stream. The caller's send_key is the side-effect key: a repeated job with the same key returns the recorded result without calling SES again. A timeout or 5xx is not retried, since SES may have sent; preventing a second send after such a failure is the caller's job. Failures keep Connect's codes: Throttled (SES 429, retried, nothing was sent), AuthFailed (access denied), UnexpectedStatus with SES's reason (rejected message, paused sending, invalid input; addresses redacted), Timeout or TransientFailure (outcome unknown), ValidationFailed (invalid request or HTML, before any call).",
+  "description": "Send one prepared email through SES in Connect's own AWS account and return SES's message id. The caller passes the HTML as text in request html, for example a System step passing Transform's rendered output straight through; the whole request_payload is limited to 240 KiB. Connect reads no product bucket. The configuration set comes from the partner configuration, so every later SES event reaches the ses-event-setup stream. The caller's send_key is the side-effect key: a repeated job with the same key returns the recorded result without calling SES again. A timeout or 5xx is not retried, since SES may have sent; preventing a second send after such a failure is the caller's job. Failures keep Connect's codes: Throttled (SES 429, retried, nothing was sent), AuthFailed (access denied), UnexpectedStatus with SES's reason (rejected message, paused sending, invalid input; addresses redacted), Timeout or TransientFailure (outcome unknown), ValidationFailed (invalid request or HTML, before any call).",
   "connections": {
     "ses": {
       "types": [
@@ -124,25 +124,9 @@
         }
       },
       "html": {
-        "type": "object",
-        "required": [
-          "s3Uri",
-          "sha256",
-          "size"
-        ],
-        "properties": {
-          "s3Uri": {
-            "type": "string"
-          },
-          "sha256": {
-            "type": "string"
-          },
-          "size": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 5242880
-          }
-        }
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 204800
       }
     }
   },
@@ -174,7 +158,6 @@
           "Connection": "ses",
           "Method": "POST",
           "Path": "/v2/email/outbound-emails",
-          "EvaluateFormat": true,
           "Idempotency": {
             "KeyPath": "$.request.send_key"
           },
@@ -192,12 +175,7 @@
                 },
                 "Body": {
                   "Html": {
-                    "Data": {
-                      "FileContent": {
-                        "File": "$.request.html",
-                        "MaxBytes": 5242880
-                      }
-                    },
+                    "Data": "$.request.html",
                     "Charset": "UTF-8"
                   },
                   "Text": {

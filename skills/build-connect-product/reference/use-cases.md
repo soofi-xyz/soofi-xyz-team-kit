@@ -29,7 +29,7 @@ Interprose table ingestion (the `stage` lineage) is specified in
 | M2D | Elevate Azure Blob container | [partner-file-intake](examples/flows/partner-file-intake.json) with [elevate-prod](examples/partners/elevate-prod.json) | `azure_blob` | `schedule` |
 | M2D | Upload of classified files back to Interprose and to seller Azure reporting | `CALL` (`RequestFormat: multipart`) / [partner-file-delivery](examples/flows/partner-file-delivery.json) | `http`, `azure_blob` | `api` |
 | Email | Set up SES event delivery in Connect's account: configuration set, Firehose stream into the `ses` drop zone (`ses/events/`), event destination; creates only what is missing | [ses-event-setup](examples/flows/ses-event-setup.json) with [ses-dev](examples/partners/ses-dev.json) | `http` (`aws_sigv4`) | `api` |
-| Email | Send one prepared email through SES; the caller uploads the HTML through Connect's upload API and passes the file; message id back | [ses-send](examples/flows/ses-send.json) with [ses-dev](examples/partners/ses-dev.json) | `http` (`aws_sigv4`) | `api` |
+| Email | Send one prepared email through SES; the caller passes the HTML as text in the request (for example Transform's render output, passed on by a System step); message id back | [ses-send](examples/flows/ses-send.json) with [ses-dev](examples/partners/ses-dev.json) | `http` (`aws_sigv4`) | `api` |
 | Email | Hand each landed SES event file (newline-delimited JSON, mixed event types, possible repeats) to the System subscriber | [partner-drop-receipt](examples/flows/partner-drop-receipt.json) with [ses-events-drop](examples/activations/ses-events-drop.json) | `drop_zone` | `drop_zone` |
 
 The two Azure intakes share one flow. Claydol and `seller-media-transfer-workflow`
