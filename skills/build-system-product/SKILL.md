@@ -50,10 +50,11 @@ Rule with Gallade/Meditite. Resolve other ownership from the product catalog.
 Use retained specialists for supporting work without reassigning product ownership.
 Never invent leaf engines inside System.
 
-## Invocation errors, step secrets and readable buckets
+## Invocation errors, step secrets, readable buckets and writable prefixes
 
-Keep these rules; see [invocation errors](../configure-system-product/reference/invocation-errors.md)
-and [step secrets and readable buckets](../configure-system-product/reference/secrets-and-buckets.md):
+Keep these rules; see [invocation errors](../configure-system-product/reference/invocation-errors.md),
+[step secrets, readable buckets and writable prefixes](../configure-system-product/reference/secrets-and-buckets.md)
+and [Step Functions JSONata facts](reference/jsonata-facts.md):
 
 - Never let an API route throw: API Gateway turns an unhandled error into a bare
   `502 Internal server error` that names no cause. State reused across requests
@@ -68,6 +69,12 @@ and [step secrets and readable buckets](../configure-system-product/reference/se
 - Treat `ReadableBuckets` as an install prerequisite covering every bucket a
   flow reads. Warn, without refusing, at template and flow save when an
   `ItemsFile` or `ReadObject` reads outside it.
+- Treat `WritablePrefixes` (S3 object ARN patterns, empty by default) as the
+  only place `WriteObject` may write, granting `s3:PutObject` alone. Warn,
+  without refusing, at save when a `WriteObject` writes outside it, checking a
+  per-row URI by the literal start of its `States.Format`. Make the output
+  `{s3Uri, sha256, size}` describe exactly the stored bytes, refuse an
+  oversized or non-text body before writing, and never log the body.
 - Keep every change opt-in: no changed defaults, no new required parameters,
   and no stricter save that refuses what was accepted; warn instead. List what
   existing installs, configurations and callers see in the pull request, with a

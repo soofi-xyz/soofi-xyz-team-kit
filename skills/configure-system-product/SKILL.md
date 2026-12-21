@@ -99,13 +99,16 @@ datapoints are in `System/RunProgress`, and one file per running run is under
 `progress/` in the batch bucket. Never make a step depend on `progress` being
 present.
 
-## Step secrets and readable buckets
+## Step secrets, readable buckets and writable prefixes
 
-Read [step secrets and readable buckets](reference/secrets-and-buckets.md) when a
-step needs a secret value or a run reads S3: send secrets with `Secrets` on a
-shared-domain api step and list their ARNs in `StepSecretArns`, never in input,
-bindings or staged files; list every bucket a flow reads in `ReadableBuckets` as
-an install prerequisite, and treat save `warnings` as a failed install check.
+Read [step secrets, readable buckets and writable prefixes](reference/secrets-and-buckets.md)
+when a step needs a secret value or a run reads or writes S3: send secrets with
+`Secrets` on a shared-domain api step and list their ARNs in `StepSecretArns`,
+never in input, bindings or staged files; list every bucket a flow reads in
+`ReadableBuckets` and every prefix it writes in `WritablePrefixes` as install
+prerequisites, and treat save `warnings` as a failed install check. To hand text
+such as rendered HTML to a Connect FileRef, write it with `WriteObject` to a
+per-row URI built in a `Set` step, and pass the step's output on unchanged.
 
 ## County flows
 

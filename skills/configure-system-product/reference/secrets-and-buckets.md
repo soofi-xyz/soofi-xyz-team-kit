@@ -1,8 +1,8 @@
-# Step secrets and readable buckets
+# Step secrets, readable buckets and writable prefixes
 
-Two install-level facts decide whether a flow can run at all: which secrets its
-steps may send, and which buckets its runs may read. Both are install
-parameters of the System stack. Record them as install prerequisites in the
+Three install-level facts decide whether a flow can run at all: which secrets its
+steps may send, which buckets its runs may read, and where they may write. All
+are install parameters of the System stack. Record them as install prerequisites in the
 configuration bundle, so Deploy sets them before the flow is installed. Do not
 patch them by hand after a run fails.
 
@@ -84,3 +84,59 @@ own batch bucket and the buckets the install lists in `ReadableBuckets`
 - **Runtime reads are not checked:** a bucket named at run time while the list
   is not empty cannot be checked at save. Name it in the prerequisites anyway,
   and prove it with a run that reaches the read.
+
+## Writable prefixes and WriteObject
+
+A `WriteObject` step (prismteam-ai/system#134) writes text as UTF-8 to one S3
+object and sets `$.steps.<Step>.output` to a Connect file reference
+`{ s3Uri, sha256, size }`: `sha256` is the lowercase hex SHA-256 of the stored
+bytes and `size` their count in bytes, not characters. Pass that output
+unchanged into a Connect FileRef, such as `ses-send`'s `html`.
+
+A run can write only under the object ARN patterns the install lists in
+`WritablePrefixes` (Marketplace install parameter, empty by default: a run
+writes nowhere). Any other write is denied by S3 when the run reaches the step.
+
+- **Build a per-row key in a `Set` step.** `Uri.$` takes a plain path only; an
+  intrinsic there is refused at save. Format the URI first and point `Uri.$` at
+  it:
+
+  ```json
+  "Target": {
+    "Type": "Set",
+    "Values": { "uri.$": "States.Format('s3://<bucket>/uploads/<partner>/{}.html', $.input.send_key)" },
+    "Next": "SaveHtml"
+  },
+  "SaveHtml": {
+    "Type": "WriteObject",
+    "Uri.$": "$.steps.Target.output.uri",
+    "Body.$": "$.steps.Render.output.html",
+    "ContentType": "text/html; charset=utf-8",
+    "Next": "Send"
+  }
+  ```
+
+  Template paths read `$.input.*` (`$.item.*` and `$.context.*` in batch item
+  steps), never a bare `$.send_key`.
+- **List every prefix the flow writes** in the bundle's install prerequisites,
+  as an object ARN pattern such as
+  `arn:aws:s3:::<connect-landing-bucket>/uploads/ses/*`. Deploy, through
+  Skarmory, updates the System stack's `WritablePrefixes` binding before
+  installing the flow. A Connect landing bucket's own upload area accepts a
+  same-account write with this grant alone; no Connect change is needed.
+- **Read the save `warnings`:** `PUT /templates` and `PUT /flows` warn when a
+  `WriteObject` names an object outside the list, when the literal start of the
+  `States.Format` that builds its URI lies outside it, or when it writes an
+  object named only at run time while the list is empty. The save still
+  succeeds. Treat any warning as a failed install check.
+- **Size:** a body over `MaxBytes` (default 262,144, at most 5,242,880 bytes)
+  fails the step with `States.QueryEvaluationError` before anything is written.
+  A run's state is limited to 256 KB, input and earlier results included, so
+  that is the practical limit.
+- **Reruns overwrite:** the same key gets the same object again, so a rerun or
+  redrive of a row is safe. Pair it with an idempotent downstream key, such as
+  Connect's `send_key`.
+- **Verify on the deployment:** check that the System stack has the
+  `WritablePrefixes` parameter set, run the flow once, and confirm that the
+  object's size and `ChecksumSHA256` (`aws s3api head-object --checksum-mode ENABLED`)
+  match the step output.
