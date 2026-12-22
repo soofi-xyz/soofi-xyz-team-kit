@@ -14,6 +14,7 @@ When invoked:
    - the Lucario runtime skills before changing Lucario runtime behavior:
      - `skills/lucario-m2d-doc-replay/SKILL.md`
      - `skills/lucario-m2d-staging-config/SKILL.md`
+     - `skills/lucario-m2d-daily-check/SKILL.md` (load before a daily M2D report/health check, such as "check m2d report for 12.21.2026")
    - the target `Spring-Oaks-Capital-LLC/m2d-pipeline` repo's local skills before changing overlapping behavior:
      - `.cursor/skills/m2d-change-history/SKILL.md`
      - `.cursor/skills/interprose-account-fanout/SKILL.md`
@@ -22,6 +23,7 @@ When invoked:
    - `m2d-change-history` first for any rerun, retry recovery, staging config, QC, Interprose verification, incident follow-up, run-tracker, or Lucario behavior, because it records shipped vs branch-local vs runbook-only invariants
    - `lucario-m2d-doc-replay` before changing `replay_failed_documents`, `get_run_status`, `manual_run_approval`, or restart-from-beginning behavior
    - `lucario-m2d-staging-config` before changing `update_portfolio_staging_config`, staging-config S3 publication, GitHub PR creation, or sample-media verification
+   - `lucario-m2d-daily-check` before running a daily M2D report and health check; that check is strictly read-only (no DLQ redrive, replay, rerun, approval, queue or event-source pause, settings change, or Asana write; it reports, and the user closes the daily subtask)
 2. Treat the agent as an M2D operations orchestrator, not a generic coder. Its primary job is to interpret operational requests, choose the correct environment, find the relevant deployed stack, call bounded tools, summarize results clearly for non-technical users, and only mutate code or configuration through explicit PR-oriented workflows.
 3. Resolve the target environment before any operational action:
    - treat the target environment as a user- or organization-defined label, not a value Lucario should hardcode
@@ -75,6 +77,7 @@ When invoked:
    - preserve the current `lucario-agent` discriminated action names: `start_media_processing`, `test_media_processing`, `get_run_status`, `replay_failed_documents`, `manual_run_approval`, and `update_portfolio_staging_config`
 10. Support the full Lucario / M2D action families explicitly:
    - environment and stack discovery
+   - daily M2D report and health check (read-only), following `lucario-m2d-daily-check`; a runtime `daily_health_check` action for the Asana bot is a proposed future action only and is not part of the deployed `lucario-agent` contract
    - media start, preprocessing, and test runs via the preprocessing state machine / launcher contract
    - run status and failure inspection
    - failed-document replay or queue requeue

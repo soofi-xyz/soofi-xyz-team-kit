@@ -1922,16 +1922,16 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 34051,
-      "files": 3,
+      "bytes": 61311,
+      "files": 7,
       "flag_counts": {
-        "aws-profile": 1,
+        "aws-profile": 6,
         "curl": 1,
         "python3": 2
       },
       "instruction_flags": {
         "python3": [
-          "instructions.md:173"
+          "instructions.md:176"
         ]
       },
       "invalid_paths": [],
@@ -1948,6 +1948,7 @@
       "needs_secrets_source": "none declared",
       "omitted_files": [],
       "own_skills": [
+        "lucario-m2d-daily-check",
         "lucario-m2d-doc-replay",
         "lucario-m2d-staging-config"
       ],
@@ -1962,6 +1963,7 @@
         "apply-engineering-guidelines",
         "build-ai-agents",
         "integrate-ci-cd",
+        "lucario-m2d-daily-check",
         "lucario-m2d-doc-replay",
         "lucario-m2d-staging-config"
       ],
@@ -3793,8 +3795,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.242.0",
-  "kit_version": "0.242.0",
+  "enact_version": "1.243.0",
+  "kit_version": "0.243.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4641,6 +4643,21 @@
         ],
         "python3": [
           "skills/integrate-ci-cd/SKILL.md:40"
+        ]
+      },
+      "omitted": [],
+      "references": []
+    },
+    "lucario-m2d-daily-check": {
+      "bytes": 26589,
+      "files": 4,
+      "flags": {
+        "aws-profile": [
+          "skills/lucario-m2d-daily-check/SKILL.md:30",
+          "skills/lucario-m2d-daily-check/SKILL.md:38",
+          "skills/lucario-m2d-daily-check/reference/checks.md:3",
+          "skills/lucario-m2d-daily-check/reference/checks.md:23",
+          "skills/lucario-m2d-daily-check/reference/checks.md:27"
         ]
       },
       "omitted": [],
