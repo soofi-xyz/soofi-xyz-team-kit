@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.240.0",
+  "kit_version": "0.242.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -202,17 +202,17 @@
       "version": "1.0.0-sha256-b8929bcbc6f920d5"
     },
     "build-connect-product": {
-      "bytes": 338162,
-      "digest": "sha256:fb3ff5e6f00ea642663c03fe604f341d09a8ae8d6ef0a661918d606e3e2af56a",
-      "encoded_bytes": 402013,
+      "bytes": 337698,
+      "digest": "sha256:e8c05fd5a80e31104769a0f721037652137788b6e20bc3c6934f3ec0257ed215",
+      "encoded_bytes": 401397,
       "files": 69,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 365025,
+      "stored_bytes": 364503,
       "used_by": [
         "lapras",
         "wingull"
       ],
-      "version": "1.0.0-sha256-3e35dc0e953bd2b8"
+      "version": "1.0.0-sha256-56c171ea68b906c9"
     },
     "build-connect-service": {
       "bytes": 5431,
@@ -394,12 +394,12 @@
       "version": "1.0.0-sha256-58070ecc3e333508"
     },
     "build-product-deployer": {
-      "bytes": 61406,
-      "digest": "sha256:58d6d8dbd745322fe79e0d340aa785291aae069bf7f57154b63477bb93b8f3f5",
-      "encoded_bytes": 63955,
+      "bytes": 61575,
+      "digest": "sha256:11a10e68aeb2384e333eac68c589e5e17e975bff52c743b22c29b8b4bee85cd0",
+      "encoded_bytes": 64144,
       "files": 5,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 62829,
+      "stored_bytes": 63005,
       "used_by": [
         "aegislash",
         "arceus",
@@ -443,7 +443,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-6d6f46054a803430"
+      "version": "1.0.0-sha256-264c24f2d546bf52"
     },
     "build-rag-systems": {
       "bytes": 34725,
@@ -593,17 +593,17 @@
       "version": "1.0.0-sha256-03328ff6d4195200"
     },
     "build-transform-product": {
-      "bytes": 240794,
-      "digest": "sha256:cc97f71efa137fa7dfcb9bf8c01af9e505025a4d99accd362c62a76df36924af",
-      "encoded_bytes": 265876,
+      "bytes": 241401,
+      "digest": "sha256:4ec3a4d2edeb1f8b1d5426385e73f1bc7be66fea127c03b30420ad1409493b38",
+      "encoded_bytes": 266501,
       "files": 27,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 251940,
+      "stored_bytes": 252556,
       "used_by": [
         "kecleon",
         "silvally"
       ],
-      "version": "1.0.0-sha256-9e1ed970c6be2978"
+      "version": "1.0.0-sha256-b83f35a23056dcd3"
     },
     "configure-access-product": {
       "bytes": 13895,
@@ -1131,7 +1131,7 @@
     },
     "use-oracle": {
       "bytes": 436917,
-      "digest": "sha256:a420b7372887ed2a870f55ecdaccd3ec60866101873eced620e12fbae390a822",
+      "digest": "sha256:fcc96176c63db688506ce0a565c35cde51c6c47a64adcced09e23b35b588fc89",
       "encoded_bytes": 468790,
       "files": 46,
       "reason": "used by 3 packaged agents",
@@ -1141,19 +1141,19 @@
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-739d15a98b491f31"
+      "version": "1.0.0-sha256-1bfa2ba7c590cd4a"
     },
     "validate-transform-configuration": {
-      "bytes": 977456,
-      "digest": "sha256:f62256ac1d7f1d2eb0a826138b20ea79834fb148bd8c35cf66203761e085cd91",
-      "encoded_bytes": 1123089,
+      "bytes": 977783,
+      "digest": "sha256:0ddec7aab86ea0a3fc756e7076d7ed428c391041e78bd3f9eca5c8204dd21702",
+      "encoded_bytes": 1123416,
       "files": 49,
       "reason": "keeps silvally within the package limits",
-      "stored_bytes": 1033290,
+      "stored_bytes": 1033617,
       "used_by": [
         "silvally"
       ],
-      "version": "1.0.0-sha256-91b42f7c54df775d"
+      "version": "1.0.0-sha256-4d171530cab1bdba"
     }
   },
   "version_rule": "1.0.0-sha256-<first 16 hex digits of SHA-256 over {name, description, files}>: a version always names the same content"

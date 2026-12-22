@@ -19,7 +19,7 @@
     },
     {
       "name": "build-product-deployer",
-      "version": "1.0.0-sha256-6d6f46054a803430"
+      "version": "1.0.0-sha256-264c24f2d546bf52"
     },
     {
       "name": "build-report-product",
@@ -64,5 +64,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.240.0"
+  "version": "1.242.0"
 }

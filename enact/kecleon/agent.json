@@ -27,7 +27,7 @@
     },
     {
       "name": "build-product-deployer",
-      "version": "1.0.0-sha256-6d6f46054a803430"
+      "version": "1.0.0-sha256-264c24f2d546bf52"
     },
     {
       "name": "build-saas-marketplace",
@@ -35,7 +35,7 @@
     },
     {
       "name": "build-transform-product",
-      "version": "1.0.0-sha256-9e1ed970c6be2978"
+      "version": "1.0.0-sha256-b83f35a23056dcd3"
     },
     {
       "name": "configure-deploy-product",
@@ -63,7 +63,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-739d15a98b491f31"
+      "version": "1.0.0-sha256-1bfa2ba7c590cd4a"
     }
   ],
   "limits": {
@@ -80,5 +80,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.240.0"
+  "version": "1.242.0"
 }
