@@ -40,10 +40,6 @@ it**. Exclude the folder from any formatter, because a reformatted file has a
 different sha256 and no longer matches the approval. Set `module.sha256` to the
 sha256 of the `template.njk` bytes, at most 1 MiB.
 
-In `templates-inventory`, a template's `bodies` is a JSON object in some files
-and a Python-style string in others. A script that copies templates must read
-both forms and write the body text unchanged.
-
 ## Rule contract (`mapping.json`)
 
 ```json
@@ -60,9 +56,6 @@ both forms and write the body text unchanged.
 }
 ```
 
-- Set `id` to `<from>-to-<to>` (`account-to-reminder`, or
-  `account-to-reminder-es` for `to: "reminder-es"`); registration rejects any
-  other id ([validation rules](configuration-api.md#configuration-routes)).
 - Declare exactly one `json` input, like any Transform input (`table`,
   `format`). The fields of that one JSON object are the template's variables;
   the caller sends their values with each transaction.
@@ -108,10 +101,8 @@ locale every time, except in the Jigglypuff short forms below:
   in a Spanish template `currency("USD", "es-ES")` prints `1234,50 US$`, so use
   `currency("USD", "en-US")` to print `$1,234.50`.
 
-A template written for Jigglypuff registers and renders as it is when it
-formats values with Jigglypuff's filters; do not migrate them. The output
-differs in one case: a missing date prints blank in Jigglypuff and fails here
-([below](#write-or-adapt-the-template)). Its exact calls are short forms of
+A template written for Jigglypuff works as it is when it formats values with
+Jigglypuff's filters; do not migrate them. Its exact calls are short forms of
 the filters above:
 
 | Jigglypuff call | Same as |
@@ -153,16 +144,9 @@ The template is ordinary Nunjucks:
 
 Every variable printed outside an `if`, a loop or `default` is **required**: if
 the caller does not provide it, the transaction fails and names it instead of
-printing a blank; `null` counts as missing. Dates are no exception, even
-inside `| date(...)`. Jigglypuff prints a blank date there, so check such
-templates for dates that are really optional and wrap them in `{% if %}`.
-
-A variable used only in an `if` test is never required: when it is missing,
-the section is silently left out, for example a licence line shown only
-`{% if state == "CA" %}`. Transform cannot tell that from an intended absence,
-so the caller checks, before rendering, that every field the template uses,
-including those its `if` tests read, is present when the business needs it,
-and rejects the row with its own reason otherwise.
+printing a blank. Dates are no exception, even inside `| date(...)`. Jigglypuff
+prints a blank date there, so check such templates for dates that are really
+optional and wrap them in `{% if %}`.
 
 ## Test before registering
 
@@ -178,16 +162,6 @@ and rejects the row with its own reason otherwise.
   difference to the owner instead of editing either side.
 - Remove each required field in turn and confirm the error names it, for
   example `The template is missing required values: account_number`.
-- Check the template against the caller's data contract, such as the output
-  contract of the query that feeds the flow: every variable printed outside
-  `if`, loops and `default` must be required there. A field the contract
-  marks optional but the template always prints fails the transaction
-  whenever it is absent; have the owner fix the contract or the template.
-- For SMS text, Transform does not count segments (GSM-7: 160 characters
-  alone, 153 per part; UCS-2: 70 and 67). The kit has no shared counter, so a
-  test that checks length carries its own. A shared one belongs with the SMS
-  template contract ([manage-channel-templates](../../manage-channel-templates/SKILL.md)),
-  not in Transform, which knows no channel.
 
 ## Register and run
 
