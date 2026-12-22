@@ -1829,7 +1829,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 23173,
+      "bytes": 23943,
       "files": 1,
       "flag_counts": {
         "aws-profile": 2,
@@ -1840,7 +1840,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 958061,
+      "library_pinned_bytes": 964313,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3491,7 +3491,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 65252,
+      "bytes": 68884,
       "files": 5,
       "flag_counts": {
         "aws-profile": 2,
@@ -3501,12 +3501,12 @@
       },
       "instruction_flags": {
         "curl": [
-          "instructions.md:53"
+          "instructions.md:57"
         ]
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 958061,
+      "library_pinned_bytes": 964313,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-batch-workflows",
@@ -3793,8 +3793,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.242.0",
-  "kit_version": "0.242.0",
+  "enact_version": "1.243.0",
+  "kit_version": "0.243.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -3902,7 +3902,7 @@
       ]
     },
     "build-connect-product": {
-      "bytes": 337698,
+      "bytes": 343643,
       "files": 69,
       "flags": {
         "aws-profile": [
@@ -4722,7 +4722,7 @@
       ]
     },
     "operate-connect-configurations": {
-      "bytes": 46732,
+      "bytes": 47856,
       "files": 4,
       "flags": {
         "curl": [

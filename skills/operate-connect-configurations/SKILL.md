@@ -171,6 +171,11 @@ Prefer, in order:
    real field names. Use it for anything that writes, sends or deletes at the
    partner.
 
+When the vendor has no sandbox (Quiq), dev sends use its production account
+and rate limit and reach real phones: with the user's approval, send only to
+approved test phones, never push the vendor into throttling, and prove 429,
+5xx and auth failures with the test partner (3).
+
 Keep scripts idempotent (`PUT` replaces; never create a second credential for
 the same purpose), tag infrastructure you create `connect:verify=dev`, and list
 what you created. See [dev runtime](reference/dev-runtime.md) for the credentials
@@ -239,8 +244,11 @@ Rules for the sample:
 - Start from the closest reference flow and example partner configuration.
   Keep the flow unchanged when it fits; put tenant specifics in the partner
   configuration's `connections` and `parameters`.
-- Name a dev partner configuration `<partner>-dev-<purpose>` and point every
-  `credential` at a dev credential set in step 4.
+- Name one partner configuration per system and vendor,
+  `<system>-connect-<vendor>-configuration` (for example
+  `sms-connect-quiq-configuration`), with the environment only in its
+  `environment` field, and point every `credential` at a dev credential set in
+  step 4.
 - Put the pull window (or the explicit item ids) in the request, never in a
   value saved by an earlier job, and derive `transaction_id` from the
   configuration, scope and window start.
@@ -278,6 +286,15 @@ Rules for the sample:
 - A state's own `Retry` is evaluated before Connect's default retries, and Step
   Functions uses only the first matching rule, so an authored rule replaces the
   default for its errors. Keep it short inside a deadline.
+- Send through a provider (SMS, email, any `CALL` that makes the partner act)
+  at most once: set `Idempotency.KeyPath` to the caller's key, pass that key to
+  the vendor where it takes one (Quiq `searchId`), and add
+  `"Retry": [{"ErrorEquals": ["Connect.Timeout", "Connect.TransientFailure"], "MaxAttempts": 0}]`.
+  Those errors mean the outcome is unknown; the caller never resends
+  automatically and checks the vendor by the key first. A vendor may reject
+  inside a 2xx answer (Quiq `{valid: false, errorCode: 24002, id: null}`):
+  save the whole answer, branch on `accepted`, and never require the message
+  id on a rejection. See `provider-send-and-confirm`.
 - When the partner addresses resources by multi-segment names (for example
   `conferenceRecords/<id>/transcripts/<id>`), fill one `{+name}` placeholder
   and pin the name's shape in `parameters`; use `{name}` for single segments.
@@ -396,7 +413,7 @@ System subscriber <--signed reply (file pointer)-- partner-drop-receipt job <--a
 
 1. **Partner configuration.** Partner `ses`; connections `ses` (`https://email.<region>.amazonaws.com`, `aws_sigv4`, `service: ses`) and `firehose` (`https://firehose.<region>.amazonaws.com`, `aws_sigv4`, `service: firehose`), both with `role_arn` `arn:aws:iam::<account>:role/connect-<stage>-ses`; drop zone `drop` with `prefix: events/`. `parameters`: `configuration_set` and `delivery_stream` (must start `connect-<stage>-`), `event_destination`, `event_types` (every type except `OPEN` and `CLICK` unless asked), `drop_zone_bucket_arn`, `drop_zone_prefix: ses/events/`, `error_prefix: ses/errors/` (outside the events prefix, or failed deliveries reach the subscriber), the two service role ARNs (`connect-<stage>-firehose-drop-zone`, `connect-<stage>-ses-events`) and `buffer_seconds` (60). Get the account, stage and drop-zone bucket name from the person who deployed Connect; do not read stack outputs yourself.
 2. **Set up once.** Register `ses-event-setup` and run one job (`request_payload: {}`). It creates the configuration set, the Firehose stream (waits until `ACTIVE`) and the event destination, only when missing; a second run creates nothing. It treats any existing event destination on the set as done, so keep the set for Connect only.
-3. **Send.** Register `ses-send`. For each email the caller starts a job with `send_key`, `from` (a verified identity), `to` and `reply_to` (lists), `subject`, `html` (the HTML body as text: a System step passes Transform's rendered output straight in; the whole `request_payload` is limited to 240 KiB), `text`, `headers` (`List-Unsubscribe`, `List-Unsubscribe-Post`) and `tags` (must include `{"Name": "send_key", ...}`). The result's `values.message_id` is SES's id. Errors are Connect codes: `Throttled` (retried; nothing sent), `AuthFailed`, `UnexpectedStatus` (SES's reason, addresses redacted), `Timeout`/`TransientFailure` (outcome unknown, not retried), `ValidationFailed`. A repeated `send_key` returns the first result without calling SES; sending at most once after an unknown outcome is the caller's job.
+3. **Send.** Register `ses-send`. For each email the caller starts a job with `send_key`, `from` (a verified identity), `to` and `reply_to` (lists), `subject`, `html` (the HTML body as text: a System step passes Transform's rendered output straight in; the whole `request_payload` is limited to 240 KiB), `text`, `headers` (`List-Unsubscribe`, `List-Unsubscribe-Post`) and `tags` (must include `{"Name": "send_key", ...}`). The result's `values.message_id` is SES's id. Errors are Connect codes: `Throttled` (retried; nothing sent), `AuthFailed`, `UnexpectedStatus` (SES's reason, addresses redacted), `Timeout`/`TransientFailure` (outcome unknown, not retried), `ValidationFailed`. A repeated `send_key` returns the first result without calling SES; after an unknown outcome the caller never resends automatically (the provider-send rule in step 6).
 4. **Receive events.** Activation on `partner-drop-receipt` (pinned version) with trigger `{type: drop_zone, connection: drop, match: {Pattern: "*.jsonl"}, ledger: {Key: [path, etag]}}` and subscriber `<systemApiUrl>/subscribers/<name>` signed with the `subscriber-signing` credential (System's subscriber secret). Only files that land after it is enabled start jobs. Each file holds several sends and event types and may repeat an event: the System flow splits and dedupes (`message_id`, `eventType`, event timestamp).
 5. **Test in dev** with SES mailbox simulator addresses only (`success@`, `bounce@`, `complaint@simulator.amazonses.com`): expect Send and Delivery, Bounce, and Complaint events in the files the subscriber receives, within a few minutes. Keep production off: no production partner configuration, activation or subscription until approved.
 

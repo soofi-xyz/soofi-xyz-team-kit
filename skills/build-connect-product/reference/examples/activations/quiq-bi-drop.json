@@ -2,7 +2,7 @@
   "activation_id": "quiq-bi-drop",
   "flow_name": "partner-drop-receipt",
   "flow_version": 1,
-  "configuration_id": "quiq-prod",
+  "configuration_id": "sms-connect-quiq-configuration",
   "trigger": {
     "type": "drop_zone",
     "connection": "drop",
