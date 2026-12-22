@@ -25,7 +25,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-1bfa2ba7c590cd4a"
+      "version": "1.0.0-sha256-07ca75049ad4a4a9"
     }
   ],
   "limits": {
@@ -53,5 +53,5 @@
   "tools": [
     "browser"
   ],
-  "version": "1.242.0"
+  "version": "1.243.0"
 }
