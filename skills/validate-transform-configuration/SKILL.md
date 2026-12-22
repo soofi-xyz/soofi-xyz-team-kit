@@ -388,7 +388,7 @@ Use only `PASS`, `FAIL`, `BLOCKED`, or `APPROVAL_REQUIRED` for phase/gate status
 
 Phase 1 also records the confirmed real window (or the owner's per-slice selection) and the per-slice real-data check. Phase 7 reads what PROD actually did. Phase 9 runs the canary of 10 real events per slice in DEV and compares it with the PROD actual. Phase 10 is the canary gate — the user's approval, or the owner's pre-approval of a passing canary — and the full-window DEV run. Phase 11 compares the full window with the PROD actual (or the stated fallback), the contracts, graph closure and regression. See `reference/validation-phases-and-gates.md`.
 
-Nothing is executed locally: no local Spark, no local replay of a Lambda or state machine, no parity harness and no fixture runs. Read-only work (profile and schema checks, mapping materialization, contract derivation, SQL scans, repository CI results) needs no execution; every mapping execution is an approved DEV Transform run. This governs validation runs only: authoring tests with synthetic data, such as a template mapping's pin, render and Jigglypuff parity tests ([template mapping authoring](../configure-transform-product/reference/template-mappings.md#test-before-registering)), run locally before registration and are never validation evidence.
+Nothing is executed locally: no local Spark, no local replay of a Lambda or state machine, no parity harness and no fixture runs. Read-only work (profile and schema checks, mapping materialization, contract derivation, SQL scans, repository CI results) needs no execution; every mapping execution is an approved DEV Transform run.
 
 ## Approval protocol
 

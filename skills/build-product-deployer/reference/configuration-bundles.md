@@ -150,12 +150,11 @@ files it pins. Select the payload by the rule's `engine` (absent means
 | --- | --- | --- |
 | `spark-sql` | Every `outputs[].queries[]` `{ path, sha256 }` under `queries/` | `{ rule, queries: { "<path>": "<SQL text>" } }` |
 | `javascript` | `module` `{ path: "mapping.js", sha256 }`; no `outputs` or `queries` | `{ rule, module: { "mapping.js": "<source>" } }` |
-| `nunjucks` | `module` `{ path: "template.njk", sha256 }`; no `outputs` or `queries` | `{ rule, module: { "template.njk": "<template>" } }` |
 
 - Verify every pinned file's sha256 against the bundle bytes before any write, and
-  reject a pinned file that is missing, a `javascript` or `nunjucks` rule with
-  `queries`, a `spark-sql` rule with `module`, and an unknown `engine`.
-- Reject a file in a `javascript` or `nunjucks` mapping's folder that nothing pins. Keep
+  reject a pinned file that is missing, a `javascript` rule with `queries` or a
+  `spark-sql` rule with `module`, and an unknown `engine`.
+- Reject a file in a `javascript` mapping's folder that nothing pins. Keep
   `spark-sql` folders as before: files the rule does not reference (such as a
   README) are left behind, not sent, because installed bundles rely on it.
 - Treat the `javascript` rule's `output` (`graph`/`graphson` or `json`/`json`)
