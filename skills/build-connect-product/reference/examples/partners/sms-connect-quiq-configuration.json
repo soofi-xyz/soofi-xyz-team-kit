@@ -1,5 +1,5 @@
 {
-  "configuration_id": "quiq-prod",
+  "configuration_id": "sms-connect-quiq-configuration",
   "partner": "quiq",
   "tenant": "socapital",
   "environment": "prod",

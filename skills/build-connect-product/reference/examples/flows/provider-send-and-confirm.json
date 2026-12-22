@@ -2,15 +2,64 @@
   "version": "3",
   "flow_name": "provider-send-and-confirm",
   "kind": "flow",
-  "description": "Send one request to a provider API and wait for the provider's webhook that confirms the outcome. Pattern for any provider with request + asynchronous status callback.",
+  "description": "Send one message to a provider API (here Quiq notify) and wait for the provider's webhook that confirms the outcome. Pattern for any provider with request + asynchronous status callback. idempotency_key is the caller's key: also the job's transaction_id and the provider's own id for the message (Quiq searchId). A timeout or 5xx is not retried, because the provider may have sent; the caller must not resend automatically. A rejection comes back 2xx (Quiq valid:false, errorCode, id null) and ends the job without waiting.",
   "connections": {
     "provider": { "types": ["http"] }
   },
   "parameters": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["message"],
-    "properties": { "message": { "type": "object" } }
+    "required": ["idempotency_key", "contact_point", "notifications"],
+    "properties": {
+      "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 50 },
+      "contact_point": { "type": "string", "minLength": 1 },
+      "notifications": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["searchInfo", "messageMap"],
+          "properties": {
+            "searchInfo": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["phoneNumber", "searchId"],
+              "properties": {
+                "phoneNumber": { "type": "string", "pattern": "^[0-9]{10}$" },
+                "searchId": { "type": "string", "minLength": 1, "maxLength": 50 }
+              }
+            },
+            "messageMap": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["default"],
+              "properties": {
+                "default": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text", "assets"],
+                  "properties": {
+                    "text": { "type": "string", "minLength": 1 },
+                    "assets": {
+                      "type": "array",
+                      "maxItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["assetId"],
+                        "properties": { "assetId": { "type": "string", "minLength": 1 } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "webhooks": {
     "status": { "connection": "provider", "content_type": "application/json" }
@@ -27,14 +76,30 @@
           "Connection": "provider",
           "Method": "POST",
           "Path": "/api/v1/messaging/notify",
-          "Body": "$.request.message",
+          "Body": {
+            "contactPoint": "$.request.contact_point",
+            "notifications": "$.request.notifications"
+          },
           "RequestFormat": "json",
           "Response": { "Format": "json", "Mode": "inline", "MaxInlineBytes": 16384 },
-          "Idempotency": { "Header": "Idempotency-Key" },
-          "Extract": { "Save": { "provider_message_id": "$.id" } }
+          "Idempotency": { "KeyPath": "$.request.idempotency_key", "Header": "Idempotency-Key" },
+          "Extract": {
+            "Save": {
+              "provider_message_id": "$.results[0].id",
+              "accepted": "$.results[0].valid",
+              "result": "$.results[0]"
+            }
+          }
         },
-        "Next": "WaitForStatus"
+        "Retry": [{ "ErrorEquals": ["Connect.Timeout", "Connect.TransientFailure"], "MaxAttempts": 0 }],
+        "Next": "Accepted"
       },
+      "Accepted": {
+        "Type": "Choice",
+        "Choices": [{ "Variable": "$.vars.accepted", "BooleanEquals": true, "Next": "WaitForStatus" }],
+        "Default": "Rejected"
+      },
+      "Rejected": { "Type": "Pass", "End": true },
       "WaitForStatus": {
         "Type": "Task",
         "ResourceDefinition": {
