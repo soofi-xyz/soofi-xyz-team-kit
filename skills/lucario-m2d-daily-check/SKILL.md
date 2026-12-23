@@ -27,7 +27,7 @@ Read SQS messages only with `VisibilityTimeout=0` so peeking never hides a messa
 ## Inputs
 
 - **Check day.** Accept `12.21.2026` (MM.DD.YYYY, the Asana card style), `2026-12-21`, `today`, or `yesterday`. Treat the day as a UTC day, `00:00:00Z` to `24:00:00Z`. When the user's time zone is known from their profile or wording, also show local times next to UTC. If the day is today and still in progress, say which checks cover only the hours so far.
-- **Environment.** Resolve it as `agents/lucario.md` steps 3–6 describe: explicit wording, task fields, user or org profile, runtime configuration. Because this check is read-only, default to the environment the profile or configuration makes unambiguous (normally the production M2D environment, since the daily check exists for it). If more than one candidate remains, list them and ask once. Show the chosen AWS profile only as `AWS_PROFILE=<selected-profile>`.
+- **Environment.** Resolve it in this order: explicit wording in the request, Asana task fields, the user or org profile, then runtime configuration (for example an existing AWS profile or config file that names the M2D environment). Because this check is read-only, default to the environment the profile or configuration makes unambiguous (normally the production M2D environment, since the daily check exists for it). If more than one candidate remains, list them and ask once. Show the chosen AWS profile only as `AWS_PROFILE=<selected-profile>`.
 
 ## Procedure
 
@@ -37,12 +37,13 @@ Run the steps in order. Steps 1–6 are independent once step 0 passes; run thei
 
 1. Run `aws sts get-caller-identity` with `AWS_PROFILE=<selected-profile>`. Confirm the account and region match the resolved environment from profile, configuration, or stack metadata. Stop on a mismatch.
 2. On `ExpiredToken`, `ExpiredTokenException`, or `InvalidClientTokenId`, stop and tell the user to refresh credentials. If the profile holds static temporary keys with an `aws_session_token`, say that `aws sso login` cannot refresh them; they need new keys from their access portal or credential process.
-3. Discover the stack (step 5 of `agents/lucario.md`): CloudFormation outputs and SSM parameters for the document-processing state machines, run-tracker table, per-portfolio queues and DLQs, Lambda names, OpenSearch domain, Neptune cluster, and the Seller Media Transfer report stack. Report what you could not find instead of guessing names.
-4. Plan cost. The document-processing log group is very large (roughly 200+ GB scanned, about $1, for a day-wide Logs Insights query). Prefer Step Functions history, DynamoDB, CloudWatch metrics, and `FilterLogEvents` with a narrow pattern and window. Run Logs Insights only on short windows around a known failure.
+3. Discover the stack, read-only, from evidence in this order: names or ARNs the user gave; CloudFormation stacks in the account and region whose names, tags, or outputs mention `m2d`, `media`, `document`, or `preprocess`, and their outputs; SSM parameters those stacks publish; then the resources those outputs reference. Find: the preprocessing state machine and both document-processing state machines (express and `-large`) with `list-state-machines`; the run-tracker table; per-portfolio processing queues and their `-dlq` queues; the m2d Lambda functions (including neptune-writer); the OpenSearch vector domain; the Neptune clusters; and the Seller Media Transfer report stack and its refresh state machine. Commands are in [reference/checks.md](reference/checks.md#0-preflight). Report what you could not find instead of guessing names. For the full discovery design, the optional reference is `agents/lucario.md` (steps 3–6) in the soofi-xyz-team-kit repository; the check does not need it.
+4. Run every date comparison in UTC: prefix CLI commands that filter on dates with `TZ=UTC` or compare epoch seconds. Without it the CLI prints local-offset timestamps (for example `+03:00`) and a string filter on `$START` silently pulls in the last hours of the previous day.
+5. Plan cost. The document-processing log group is very large (roughly 200+ GB scanned, about $1, for a day-wide Logs Insights query). Prefer Step Functions history, DynamoDB, CloudWatch metrics, and `FilterLogEvents` with a narrow pattern and window. Run Logs Insights only on short windows around a known failure.
 
 ### 1. Seller Media Transfer report
 
-Read the SellerMediaTransferRefresh state machine (scheduled hourly at :15 UTC by EventBridge Scheduler, every day including weekends). Report: executions that day by status and any gaps in the hourly cadence; the latest report `generatedAt` and `dataThrough`; transfers that day (succeeded/failed); ledger failures; anomalies; and the Failed Classification "Needs attention" count with any new classification exceptions. Check for the known failure: the StageExport Lambda running near its 900 s timeout and failing with `Sandbox.Timedout`, which pages on-call. Report URL for the user: https://data.springoaks.com/seller-media-transfer/
+Read the SellerMediaTransferRefresh state machine (scheduled hourly at :15 UTC by EventBridge Scheduler, every day including weekends). Report: executions that day by status and any gaps in the hourly cadence; the latest report `generatedAt` and `dataThrough`; transfers that day (succeeded/failed); ledger failures; anomalies; and the Failed Classification "Needs attention" count with any new classification exceptions. The report JSON has no "Needs attention" field: derive it only when the data allows, otherwise write "check the report page". Count transfers across all sellers from `transferTable` rows; the top-level overview covers only the default (Elevate) scope. Check for the known failure: the StageExport Lambda running near its 900 s timeout and failing with `Sandbox.Timedout`, which pages on-call. Report URL for the user: https://data.springoaks.com/seller-media-transfer/
 
 ### 2. Media pickups
 
@@ -50,7 +51,7 @@ Check the per-seller ad-hoc scan (daily 11:00 UTC) and the Capital One SFTP dail
 
 ### 3. Pipeline failures
 
-List failed executions of both document-processing state machines (the express one and the `-large` standard one) and run-tracker `FAILED` DOC rows for the day. Group by portfolio and error type, then sort every group into one of the three handbook buckets using [reference/triage-rules.md](reference/triage-rules.md) and apply the seller quirks there. Do not label a group "glitch" unless the error really is a timeout, throttle, or service-unavailable error.
+List failed executions of both document-processing state machines (the express one and the `-large` standard one) and run-tracker `FAILED` DOC rows for the day. The run-tracker has no status or date index and a Scan is not allowed: list the preprocessing state machine's executions for the day, take each run ID (from the execution input's `runId` for `cap-stagger-*` executions, whose names do not hold the full ID), and Query each run's partition; the run summary row has sk `RUN`. Also check preprocessing logs for a failed-run PagerDuty alert erroring with "PagerDuty service ... not found": it means failed runs page nobody, so report it as a follow-up. Group by portfolio and error type, then sort every group into one of the three handbook buckets or the known Interprose 403 issue using [reference/triage-rules.md](reference/triage-rules.md) and apply the seller quirks there. Do not label a group "glitch" unless the error really is a timeout, throttle, or service-unavailable error.
 
 ### 4. Queues
 
@@ -58,8 +59,8 @@ For each portfolio processing queue: visible, in flight, delayed, and drain rate
 
 ### 5. Health
 
-- OpenSearch vector domain: cluster health and `_plugins/_knn/stats` (`circuit_breaker_triggered`, per-node graph memory as a % of `knn.memory.circuit_breaker.limit`, `cache_capacity_reached`), plus `KNNCircuitBreakerTriggered` over the day.
-- Neptune writer: CPU, `MainRequestQueuePendingRequests`, Gremlin errors.
+- OpenSearch vector domain: cluster health and `_plugins/_knn/stats` (`circuit_breaker_triggered`, per-node `graph_memory_usage_percentage`, which is already a % of `knn.memory.circuit_breaker.limit`, not of heap; `cache_capacity_reached`), plus `KNNCircuitBreakerTriggered` over the day.
+- Neptune: there can be several clusters. Check the writer instance of the live Persist cluster (the one the neptune-writer Lambda's Persist API targets, with live load) and name it in the report. Read CPU, `MainRequestQueuePendingRequests`, and Gremlin errors as the change in the cumulative `GremlinErrors` Maximum over the day, not its Sum.
 - Lambda: errors and throttles across the m2d functions. neptune-writer has reserved concurrency and can throttle when writes slow down; throttles the state machine retried to success are not failures.
 - Run-tracker DynamoDB: throttles split by operation. A daily full-table `Scan` by another consumer throttles around 14:00 UTC and is not an M2D problem.
 

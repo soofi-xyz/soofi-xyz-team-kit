@@ -7,11 +7,11 @@ Write for a non-engineer. One line per area, plain words, no JSON, stack traces,
 ```text
 M2D daily check — <D> (UTC day) · environment: <label> · checked at <time UTC> (<local>)
 
-1. Media transfer report: <OK | Needs attention | Could not check> — <refresh runs N/24 succeeded; latest generated <time>, data through <time>; transfers <s> ok / <f> failed; "Needs attention" <n> (<+/-> vs yesterday)>
+1. Media transfer report: <OK | Needs attention | Could not check> — <refresh runs N/24 succeeded; latest generated <time>, data through <time>; transfers <s> ok / <f> failed; "Needs attention" <n> (<+/-> vs yesterday), or "check the report page" when the JSON cannot give it>
 2. Media pickups: <...> — <scan and Capital One poller ran; files landed; missing: <file names> because <reason>>
-3. Processing failures: <...> — <n> documents failed in <runs>; glitch <a>, account not found <b>, broken <c>; <one line per notable group>
+3. Processing failures: <...> — <n> documents failed in <runs>; glitch <a>, account not found <b>, broken <c>, Interprose 403 on stale debt <d>; <one line per notable group>
 4. Queues: <...> — <processing queues draining / stuck>; DLQs <total> (<+/-> since last check); oldest message <age>
-5. System health: <...> — <OpenSearch, Neptune, Lambda, run-tracker table in one or two sentences; say "throttles were retried, not failures" when true>
+5. System health: <...> — <OpenSearch, Neptune (name the cluster checked), Lambda, run-tracker table in one or two sentences; say "throttles were retried, not failures" when true>
 6. Asana: <n> approvals, <n> reviews, <n> engineering tasks waiting — <one line each with the recommendation>
 
 Costs (if quoted): <amount> recorded by run-tracker; this overstates Titan embedding cost about 1000× (recorded at $0.02 per 1K tokens, real price $0.00002 per 1K).
@@ -25,6 +25,7 @@ List each with what, why, and owner (seller, operator, M2D engineering owner, re
 
 ```text
 - <seller> to re-drop <file> (not extractable on their side) — owner: <who>
-- <portfolio> <n> account-not-found failures in run <ID>: fix accounts in Interprose, then RERUN_FAILED on the review task — owner: <who>
+- <portfolio> <n> account-not-found failures in run <ID>: fix accounts in Interprose, then the upload-only replay (classification was saved, no AI cost); never RERUN_FAILED for documents with a saved classification — owner: <who>
+- Failed-run PagerDuty alert errors with "PagerDuty service ... not found": failed runs page nobody — owner: M2D engineering owner
 - Approval for run <ID>: recommend <approve/reject> because <reason> — owner: <who>
 ```
