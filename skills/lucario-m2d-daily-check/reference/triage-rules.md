@@ -2,7 +2,9 @@
 
 Use these rules to sort failures and to say what each waiting Asana task needs. Always write down which bucket and why.
 
-## The Three Failure Buckets
+## The Failure Buckets
+
+The handbook has three buckets; the Interprose 403 known issue sits next to them and is counted separately.
 
 ### Temporary glitch
 
@@ -19,7 +21,16 @@ The most common failure. M2D could not match the document to one of our accounts
 - Signals: `InterproseAccountNotFound`, "Account N not found in Interprose".
 - "Persistence or upload step failed" is not a glitch: it almost always means account not found.
 - Next step: check the account in Interprose and fix what is missing. If we do not own it, note it and move on. Apply the seller quirks below.
-- Once the account exists, recommend the upload-only replay (run-tracker `replayRunForInterprose`) for documents that still have their saved classification (`classifiedKey`): it reuses the classification and runs no AI. Recommend `RERUN_FAILED` only for documents without a saved classification, and say that it classifies them again.
+- Once the account exists, recommend the upload-only replay (run-tracker `replayRunForInterprose`) for documents that still have their saved classification (`classifiedKey`): it reuses the classification and runs no AI. Never recommend `RERUN_FAILED` for a document whose classification was saved; recommend it only for documents without a saved classification, and say that it classifies them again.
+- Do not put an Interprose 403 (`InterproseClientError`) here; it has its own known-issue bucket below.
+
+### Known issue: Interprose 403 on a stale duplicate debt
+
+Interprose returned 403 for the debt ID Persist supplied. The cause is a stale duplicate debt in Persist, so M2D sent the wrong debt ID; the account exists.
+
+- Signals: `InterproseClientError` with HTTP 403 on the debt ID taken from Persist.
+- Do not count it as account not found or as a glitch, and do not recommend `RERUN_FAILED`: the classification was saved.
+- Next step: after the debt fix / Persist data cleanup removes the stale duplicate, recover with the upload-only replay. Owner: M2D engineering owner.
 
 ### Something is broken
 
