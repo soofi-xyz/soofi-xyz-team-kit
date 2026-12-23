@@ -7,6 +7,8 @@ Use these window values for the check day `D` (UTC):
 - `START=D T00:00:00Z`, `END=D+1 T00:00:00Z`
 - epoch milliseconds for CloudWatch Logs: `date -u -d "$START" +%s000`
 
+Run every AWS CLI command that compares dates with `TZ=UTC` (for example `export TZ=UTC` once per shell). The CLI prints timestamps such as `startDate` in the local time zone (for example `2026-12-22T23:30:00+03:00`), and a JMESPath filter like `startDate>='$START'` compares strings, so without `TZ=UTC` it silently includes 21:00–24:00Z of the previous day. When unsure, compare epoch seconds instead.
+
 ## Contents
 
 - [0. Preflight](#0-preflight)
@@ -30,10 +32,19 @@ AWS_PROFILE=<selected-profile> aws sts get-caller-identity
 Stack discovery (read-only):
 
 ```bash
-aws cloudformation describe-stacks --stack-name <m2d-stack> --query 'Stacks[0].Outputs'
+aws cloudformation list-stacks --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE \
+  --query 'StackSummaries[].StackName'                       # pick names with m2d/media/document/preprocess
+aws cloudformation describe-stacks --stack-name <m2d-stack> --query 'Stacks[0].{o:Outputs,t:Tags}'
+aws cloudformation list-stack-resources --stack-name <m2d-stack> \
+  --query 'StackResourceSummaries[].{t:ResourceType,id:PhysicalResourceId}'
 aws ssm get-parameters-by-path --path <m2d-ssm-prefix> --recursive --query 'Parameters[].Name'
-aws stepfunctions list-state-machines --query 'stateMachines[].name'
+aws stepfunctions list-state-machines --query 'stateMachines[].name'   # preprocessing, document-processing (express and -large), SellerMediaTransferRefresh
+aws sqs list-queues --queue-name-prefix <m2d-prefix>                    # processing queues and their -dlq
+aws opensearch list-domain-names
+aws neptune describe-db-clusters --query 'DBClusters[].{id:DBClusterIdentifier,members:DBClusterMembers}'
 ```
+
+Collect: the preprocessing state machine, both document-processing state machines, the run-tracker table, per-portfolio processing queues and DLQs, the m2d Lambda functions (including neptune-writer), the OpenSearch vector domain, the Neptune clusters, and the Seller Media Transfer report stack with its refresh state machine and report bucket.
 
 Cost guard: CloudWatch Logs Insights bills by data scanned. A day-wide query on the document-processing log group scans roughly 200+ GB (about $1 each). Use, in order: Step Functions history and DynamoDB reads, CloudWatch metrics, `aws logs filter-log-events` with a narrow `--filter-pattern` and a window of minutes to an hour, and Logs Insights on a short window only when the others cannot answer.
 
@@ -43,7 +54,7 @@ Read the SellerMediaTransferRefresh state machine and its schedule.
 
 ```bash
 aws scheduler list-schedules --query 'Schedules[].{n:Name,s:State}'      # find the refresh schedule; confirm ENABLED, rate hourly at :15
-aws stepfunctions list-executions --state-machine-arn <refresh-sm> --max-results 100 \
+TZ=UTC aws stepfunctions list-executions --state-machine-arn <refresh-sm> --max-results 100 \
   --query "executions[?startDate>='$START' && startDate<'$END'].{n:name,s:status,start:startDate,stop:stopDate}"
 ```
 
@@ -61,6 +72,12 @@ From that report, for the check day:
 - ledger failures (list file names and reasons)
 - anomalies the report flags
 - Failed Classification → "Needs attention" count and any new classification exceptions vs the previous day. The report shows only the latest run of each file; pick SYF as "synchrony" under Seller / product.
+
+Reading the report JSON:
+
+- The object is gzip-encoded but its name has no `.gz`. Decompress it (`aws s3 cp s3://<report-bucket>/<key> - | gunzip`) instead of parsing it as plain JSON.
+- Its top-level overview covers only the default (Elevate) scope. Count transfers across all sellers from the `transferTable` rows for the check day.
+- There is no "Needs attention" field. Derive the count only when the rows clearly support it; otherwise write "check the report page" and give the link.
 
 Give the user the report link: https://data.springoaks.com/seller-media-transfer/
 
@@ -97,13 +114,26 @@ Expected vs landed:
 Document processing runs one workflow per document on two state machines: the express one and the `-large` standard one.
 
 ```bash
-aws stepfunctions list-executions --state-machine-arn <doc-processing-large-sm> --status-filter FAILED --max-results 100 \
+TZ=UTC aws stepfunctions list-executions --state-machine-arn <doc-processing-large-sm> --status-filter FAILED --max-results 100 \
   --query "executions[?startDate>='$START' && startDate<'$END']"
 ```
 
 Express executions are not listed by `list-executions`; use the state machine's `ExecutionsFailed` CloudWatch metric (Sum, 1 h period) for counts, and the run-tracker table for details.
 
-Run-tracker (`<prefix>-run-tracker` table): read DOC rows with status `FAILED` updated that day, using the table's status or date index if one exists. Use `describe-table` to find indexes before falling back to a filtered scan; if a scan is the only option, use `--projection-expression` and report that it was a scan. For each row record portfolio, run ID, document key, failing step, and the capped error message.
+Run-tracker (`<prefix>-run-tracker` table): it has no status or date index, and a Scan is off-limits. Reach the day's rows through the runs:
+
+```bash
+# 1. The day's runs: preprocessing executions in the window
+TZ=UTC aws stepfunctions list-executions --state-machine-arn <preprocessing-sm> --max-results 100 \
+  --query "executions[?startDate>='$START' && startDate<'$END'].{n:name,a:executionArn,s:status}"
+# 2. For cap-stagger-* executions the name does not hold the full run ID: read it from the input
+aws stepfunctions describe-execution --execution-arn <arn> --query 'input' --output text | jq -r '.runId'
+# 3. Query each run's partition (read-only); the run summary row has sk = RUN, documents are DOC rows
+aws dynamodb query --table-name <run-tracker-table> \
+  --key-condition-expression 'pk = :p' --expression-attribute-values '{":p":{"S":"<run-partition-key>"}}'
+```
+
+Confirm the key attribute names and the run partition-key format with `aws dynamodb describe-table` before the first Query. Read the `RUN` row for run status and counts, then the DOC rows with status `FAILED`. For each failed row record portfolio, run ID, document key, failing step, and the capped error message. If `list-executions` paginates (`nextToken`), follow it until the window is covered.
 
 Group by portfolio × error type, count, and assign each group a bucket with [triage-rules.md](triage-rules.md). When one run accounts for most failures, say so (a single bad file is different from a widespread outage). For an unexplained group, read one or two failed execution histories, or one short `filter-log-events` window around a failure timestamp, before guessing.
 
@@ -126,15 +156,17 @@ Judge:
 
 ## 5. Health
 
-OpenSearch vector domain (sign requests with the selected profile, for example via `awscurl` or an existing SigV4 helper; read-only `GET` only):
+OpenSearch vector domain (sign requests with the selected profile, for example via `awscurl` or an existing SigV4 helper; read-only `GET` only). When a GET has a query string, sign the path with the query already URL-encoded (for example `filter_path=%2A%2A.knn.memory.circuit_breaker.limit`); signing the raw `**` and then sending an encoded path fails with a signature mismatch.
 
 - `GET _cluster/health`: report status (green/yellow/red), unassigned shards.
-- `GET _plugins/_knn/stats`: `circuit_breaker_triggered`; per node `graph_memory_usage_percentage` (or `graph_memory_usage` in KB vs the limit); `cache_capacity_reached`.
-- `GET _cluster/settings?include_defaults=true&filter_path=**.knn.memory.circuit_breaker.limit` for the limit.
+- `GET _plugins/_knn/stats`: `circuit_breaker_triggered`; per node `graph_memory_usage_percentage`, which is already a percentage of the k-NN circuit-breaker limit (not of JVM heap), so compare it with 100 directly; `cache_capacity_reached`.
+- `GET _cluster/settings?include_defaults=true&filter_path=**.knn.memory.circuit_breaker.limit` for the limit (the share of heap the breaker allows), only to explain the numbers.
 - CloudWatch `AWS/ES` `KNNCircuitBreakerTriggered` (Maximum, 1 h) over the day.
 - Judge: a tripped breaker or memory above about 90% of the limit explains `OpenSearchIndexFailed` / `mapper_parsing_exception` on `[embedding]` failures and is "something broken" for engineering.
 
-Neptune writer instance (`AWS/Neptune`, `DBInstanceIdentifier` of the writer, the day, 1 h period): `CPUUtilization` (Max), `MainRequestQueuePendingRequests` (Max), `GremlinErrors` (Sum). Sustained high CPU or a growing request queue explains neptune-writer slowness and throttles.
+Neptune: there can be several clusters in the account. Check the live Persist cluster: the one the neptune-writer Lambda's Persist API targets (read the Lambda's configuration or the Persist stack outputs for the endpoint it uses; do not print the endpoint), confirmed by live load (non-zero `CPUUtilization` and Gremlin requests that day). Name the chosen cluster in the report by its identifier and say why it was chosen. Use its writer instance (`IsClusterWriter` true in `describe-db-clusters`).
+
+Writer instance metrics (`AWS/Neptune`, `DBInstanceIdentifier` of that writer, the day, 1 h period): `CPUUtilization` (Max), `MainRequestQueuePendingRequests` (Max), and `GremlinErrors` (Maximum). `GremlinErrors` is a cumulative counter: report the day's errors as the last hourly Maximum minus the first, not the Sum (which adds the running total every hour). Sustained high CPU or a growing request queue explains neptune-writer slowness and throttles.
 
 Lambda (`AWS/Lambda`, each m2d function from the stack): `Errors` (Sum), `Throttles` (Sum), `Duration` (Max). neptune-writer has reserved concurrency and throttles when Neptune writes slow down; throttles that the state machine retried to success are not failures. Report them as load, and as failures only when they line up with failed executions in step 3.
 
