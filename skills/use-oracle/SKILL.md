@@ -133,7 +133,9 @@ orchestration path into this diagnostic.
 Run these stages in order:
 
 1. **Intake and readiness:** `onboard-county`, `county-discovery`,
-   `county-readiness-preflight`.
+   `county-readiness-preflight` (and, before a System `county-pipeline` /
+   `county-publish` rerun, its
+   [system rerun checks](../county-readiness-preflight/reference/system-rerun-checks.md)).
 2. **Parcel backbone:** `county-seed-data`, `county-appraisal-onboarding`,
    `build-county-transform`.
 3. **Official identity baseline:** corporate registry, then licensing authority. In

@@ -58,7 +58,9 @@ registry, or publication input; publication reads validated group directories.
    services, data directories, and the upload node when publication is in scope;
    record the proof in the catalog `stack` section.
 2. **Discovery and readiness:** `county-discovery`, then
-   `county-readiness-preflight`. A failed gate blocks seed, pilot, and full run.
+   `county-readiness-preflight`. A failed gate blocks seed, pilot, and full run. Before a
+   System `county-pipeline` / `county-publish` rerun, also run its
+   [system rerun checks](../county-readiness-preflight/reference/system-rerun-checks.md).
 3. **Seed:** `county-seed-data`. Keep the official seed CSV as input of record.
 4. **Appraisal:** `county-appraisal-onboarding`; smoke one parcel.
 5. **Transform validation:** `build-county-transform`; prove source-field coverage and

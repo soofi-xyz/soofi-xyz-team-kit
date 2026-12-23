@@ -619,18 +619,18 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 12564,
+      "bytes": 12594,
       "files": 1,
       "flag_counts": {
         "aws-profile": 9,
         "curl": 18,
-        "gh": 18,
-        "python3": 24
+        "gh": 21,
+        "python3": 29
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1249254,
+      "library_pinned_bytes": 1265179,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -640,6 +640,7 @@
         "build-system-product",
         "configure-deploy-product",
         "configure-system-product",
+        "county-readiness-preflight",
         "guide-product-work",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest",
@@ -673,6 +674,7 @@
         "build-system-product",
         "configure-deploy-product",
         "configure-system-product",
+        "county-readiness-preflight",
         "guide-product-work",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest",
@@ -1527,18 +1529,18 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 30501,
+      "bytes": 30531,
       "files": 1,
       "flag_counts": {
         "aws-profile": 11,
         "curl": 20,
-        "gh": 18,
-        "python3": 22
+        "gh": 21,
+        "python3": 27
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1802035,
+      "library_pinned_bytes": 1817960,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1550,6 +1552,7 @@
         "build-transform-product",
         "configure-deploy-product",
         "configure-model-product",
+        "county-readiness-preflight",
         "guide-product-work",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest",
@@ -1586,6 +1589,7 @@
         "build-transform-product",
         "configure-deploy-product",
         "configure-model-product",
+        "county-readiness-preflight",
         "guide-product-work",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest",
@@ -2331,13 +2335,13 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 87967,
+      "bytes": 87997,
       "files": 6,
       "flag_counts": {
         "aws-profile": 7,
         "curl": 21,
-        "gh": 8,
-        "python3": 15
+        "gh": 11,
+        "python3": 20
       },
       "instruction_flags": {
         "python3": [
@@ -2347,9 +2351,10 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 561401,
+      "library_pinned_bytes": 577326,
       "library_skills": [
         "build-county-transform",
+        "county-readiness-preflight",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest",
         "use-oracle"
@@ -2373,6 +2378,7 @@
       ],
       "skills": [
         "build-county-transform",
+        "county-readiness-preflight",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest",
         "real-browser-session",
@@ -3795,8 +3801,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.243.2",
-  "kit_version": "0.243.2",
+  "enact_version": "1.244.0",
+  "kit_version": "0.244.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4549,6 +4555,28 @@
         "guide-product-work"
       ]
     },
+    "county-readiness-preflight": {
+      "bytes": 14907,
+      "files": 2,
+      "flags": {
+        "gh": [
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:13",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:15",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:16"
+        ],
+        "python3": [
+          "skills/county-readiness-preflight/SKILL.md:105",
+          "skills/county-readiness-preflight/SKILL.md:108",
+          "skills/county-readiness-preflight/SKILL.md:142",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:37",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:55"
+        ]
+      },
+      "omitted": [],
+      "references": [
+        "use-oracle"
+      ]
+    },
     "deploy-open-data-mcp": {
       "bytes": 5036,
       "files": 1,
@@ -4890,7 +4918,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 436285,
+      "bytes": 436448,
       "files": 46,
       "flags": {
         "aws-profile": [
@@ -4902,9 +4930,9 @@
           "skills/use-oracle/reference/system-county-publish.md:74"
         ],
         "curl": [
-          "skills/use-oracle/SKILL.md:247",
-          "skills/use-oracle/SKILL.md:250",
-          "skills/use-oracle/SKILL.md:251",
+          "skills/use-oracle/SKILL.md:249",
+          "skills/use-oracle/SKILL.md:252",
+          "skills/use-oracle/SKILL.md:253",
           "skills/use-oracle/reference/car-publication.md:70",
           "skills/use-oracle/reference/car-publication.md:79",
           "skills/use-oracle/reference/cookbooks/qpublic.md:27",
@@ -4945,6 +4973,7 @@
       },
       "omitted": [],
       "references": [
+        "county-readiness-preflight",
         "migrate-elephant-cli-v2",
         "mortgage-index-harvest"
       ]

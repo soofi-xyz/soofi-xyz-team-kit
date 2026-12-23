@@ -38,6 +38,10 @@
       "version": "1.0.0-sha256-20e876af3c2e51a8"
     },
     {
+      "name": "county-readiness-preflight",
+      "version": "1.0.0-sha256-9a8db67fd03ca1f1"
+    },
+    {
       "name": "guide-product-work",
       "version": "1.0.0-sha256-0ce74a0ddfc85821"
     },
@@ -55,7 +59,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-9c15d7b1b10e771d"
+      "version": "1.0.0-sha256-d716315769547bba"
     }
   ],
   "limits": {
@@ -75,5 +79,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.243.2"
+  "version": "1.244.0"
 }

@@ -79,6 +79,22 @@ failure modes, not a list of special counties:
    `expected_count` equal to `advertised_listing_count` unless `listing_page_cap` and
    `cap_acknowledged` are both true.
 
+## Before a System county rerun
+
+Before a full rerun through System's `county-pipeline` and `county-publish` flows
+(Transform elephant engine, Seedless County), run the six checks in
+[`reference/system-rerun-checks.md`](reference/system-rerun-checks.md). Each is a stop
+until it is fixed or a person accepts it:
+
+1. **What Atlas accepts today:** if Atlas's `validate.yml` installs the latest
+   elephant-cli, read every release since the county's last good publish.
+2. **Unique `parcel_identifier`:** duplicates stop `hash --identity-field`.
+3. **Labelled captures:** every capture has a `contentType` that matches its bytes.
+4. **Sizes against downstream limits:** Report scan limits, Filebase uploads.
+5. **Real failure rate:** about 1,000 parcels per county locally, not 20.
+6. **Flow behaviour:** zero tolerated batch failures, FixWithAgent waiting on a person,
+   Connect's handling of 503 errors.
+
 Outside the validator, readiness also needs the county claimed in Asana and its official
 parcel count registered for the Console (`county-seed-data` step 6,
 [`pipeline-reporting.md`](../use-oracle/reference/pipeline-reporting.md#before-mining)).
