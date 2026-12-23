@@ -8,6 +8,8 @@ Integrate root, with the scripts in [`../scripts/daily/`](../scripts/daily/). Th
 
 - Never start Integrate or upload anything to LiveVox without explicit approval from the user. One approval
   covers only the run it names.
+- Never start Integrate before 04:05 ET (10:05 CET). `start-integrate.sh` refuses to. See "LiveVox SmartReach
+  day" below.
 - Never print or commit Interprose or LiveVox secrets. The scripts read Interprose credentials from Secrets
   Manager `prod/interprose/endpoint/privatelink` at run time. Only Integrate uses LiveVox credentials.
 - Never change calling hours or campaign config on your own. Ask first.
@@ -111,6 +113,16 @@ Integrate takes `<root>/scheduled_calls/` and reads the run summary from the sib
 judges each lane against that lane's own capacity, and `runDateEastern` is the execution time. Campaign names
 look like `FOUNDRY_SOLVER_F120_20261208_08_QC`. Read the result from the execution output, or from
 `get-execution-history --reverse-order` (`metrics.campaignsUploaded`, `campaignsFailed`, `rowsUploaded`).
+
+### LiveVox SmartReach day
+
+A SmartReach day starts at 04:00 AM ET and ends at 03:59 AM ET. So anything scheduled between 00:00 AM ET and
+03:59 AM ET with the `nextDay` flag set to `true` runs at 04:00 AM ET, and anything scheduled after 04:00 AM ET
+with `nextDay` set to `true` runs on the following day.
+
+Start Integrate at 04:05 ET or later. On 2026-12-23 Integrate ran at 03:29 ET: all 142 campaigns uploaded with
+`scheduled: true`, but stayed `SCHEDULED_UNBUILT` (`buildDate` 0) past their start times, and pressing Play did
+not build them. Every upload from 04:24 ET on built normally.
 
 ## Monitoring and restarts
 
