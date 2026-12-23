@@ -830,18 +830,18 @@
       "version": "1.0.0-sha256-20e876af3c2e51a8"
     },
     "county-readiness-preflight": {
-      "bytes": 10483,
-      "digest": "sha256:430b3d43a4ff01e05f35eb0219528f92c4134e744908fe6d09e4388b47b1108f",
-      "encoded_bytes": 11411,
-      "files": 1,
+      "bytes": 14907,
+      "digest": "sha256:ed3894bfa0e3f453f52a44a93882cb532b4eec0299319bdad318bec5bd626ac5",
+      "encoded_bytes": 16099,
+      "files": 2,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 11193,
+      "stored_bytes": 15760,
       "used_by": [
         "celebi",
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-f95f23bd21e95636"
+      "version": "1.0.0-sha256-9a8db67fd03ca1f1"
     },
     "figma-to-code": {
       "bytes": 5675,

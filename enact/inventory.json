@@ -624,13 +624,13 @@
       "flag_counts": {
         "aws-profile": 9,
         "curl": 18,
-        "gh": 18,
-        "python3": 27
+        "gh": 21,
+        "python3": 29
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1260612,
+      "library_pinned_bytes": 1265179,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1534,13 +1534,13 @@
       "flag_counts": {
         "aws-profile": 11,
         "curl": 20,
-        "gh": 18,
-        "python3": 25
+        "gh": 21,
+        "python3": 27
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1813393,
+      "library_pinned_bytes": 1817960,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2340,8 +2340,8 @@
       "flag_counts": {
         "aws-profile": 7,
         "curl": 21,
-        "gh": 8,
-        "python3": 18
+        "gh": 11,
+        "python3": 20
       },
       "instruction_flags": {
         "python3": [
@@ -2351,7 +2351,7 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 572759,
+      "library_pinned_bytes": 577326,
       "library_skills": [
         "build-county-transform",
         "county-readiness-preflight",
@@ -4556,13 +4556,20 @@
       ]
     },
     "county-readiness-preflight": {
-      "bytes": 10483,
-      "files": 1,
+      "bytes": 14907,
+      "files": 2,
       "flags": {
+        "gh": [
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:13",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:15",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:16"
+        ],
         "python3": [
           "skills/county-readiness-preflight/SKILL.md:105",
           "skills/county-readiness-preflight/SKILL.md:108",
-          "skills/county-readiness-preflight/SKILL.md:142"
+          "skills/county-readiness-preflight/SKILL.md:142",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:37",
+          "skills/county-readiness-preflight/reference/system-rerun-checks.md:55"
         ]
       },
       "omitted": [],
