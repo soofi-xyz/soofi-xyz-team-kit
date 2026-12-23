@@ -74,7 +74,11 @@ hours. Never edit `run-day.sh` while a run is using it: bash reads the script as
    With `ENABLE_BACKUP_CAMPAIGNS=1`, `run-day.sh` adds `"enable_backup_campaigns": true`. Each lane hour is then
    split into `window=fixed` (legal only in that hour) and `window=flex` (legal until the lane closes) folders;
    `zip.py` keeps the split and drops any flex row no longer legal for its whole window, and staging fails if a
-   lane file lacks `window=`. Don't pass `enable_offshore_split`, because the lane Solver refuses it. Always pass `schedule_hours`
+   lane file lacks `window=`. With `LANE_SCHEDULE_TABLE_S3_URI=s3://…/<table>.json`, `run-day.sh` adds
+   `"lane_schedule_table_s3_uri"`, so that run's lanes are sized by that table (for example a one-day holiday roster)
+   instead of the deployed `config/lane_schedules.json`; no Solver deploy or revert is needed. Validate the table with
+   Solver's `load_lane_schedule_table` first. `SOLVER_DONE` is preceded by a `SCHEDULE <version> <uri>` line, and a
+   reused Solver run that used a different table stops the run (rerun with `NEW_SOLVER=1`). Don't pass `enable_offshore_split`, because the lane Solver refuses it. Always pass `schedule_hours`
    explicitly. Output goes to `snf-jobs/<N>/lanes/<lane>/{scheduled_calls,run_summaries}`. The root summary has
    `lane_campaigns_enabled: true`, `campaign_lane: "all"` and `lane_outputs`, and its own `scheduled_calls` is
    empty.
