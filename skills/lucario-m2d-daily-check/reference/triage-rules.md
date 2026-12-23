@@ -42,7 +42,6 @@ The file will not decrypt, a setting is wrong, or the run failed before any docu
   - `OpenSearchIndexFailed` / `mapper_parsing_exception` on `[embedding]`: the OpenSearch k-NN circuit breaker tripped (confirm with step 5 health); not a document problem. These documents were classified and QC'd, but the result was not saved (no `classifiedKey`). Do not recommend `RERUN_FAILED` or a DLQ redrive: both pay for AI again. The classification survives only in the document-processing Step Functions logs, which expire after 7 days, so flag the expiry date and send it to the M2D engineering owner for a classification-reuse recovery.
   - neptune-writer `LookupError`: Persist lacked the debt vertex for the account. The document is already in Interprose (`interproseUploaded` true): recommend a Persist-only repair, never a rerun or re-upload.
   - `ValueError: s3Key or classifiedKey is required`: a misleading downstream symptom; find the earlier step that failed for the same document
-  - a failed-run PagerDuty alert erroring with "PagerDuty service ... not found" in preprocessing logs: failed runs page nobody. Not a document failure; report it as a follow-up for the M2D engineering owner
 - Next step: investigate and fix the cause before anything runs again; the signals above say what a safe recovery looks like. Key or config problems go to the M2D engineering owner.
 
 ## Seller Quirks

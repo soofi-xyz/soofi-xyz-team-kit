@@ -26,6 +26,5 @@ List each with what, why, and owner (seller, operator, M2D engineering owner, re
 ```text
 - <seller> to re-drop <file> (not extractable on their side) — owner: <who>
 - <portfolio> <n> account-not-found failures in run <ID>: fix accounts in Interprose, then the upload-only replay (classification was saved, no AI cost); never RERUN_FAILED for documents with a saved classification — owner: <who>
-- Failed-run PagerDuty alert errors with "PagerDuty service ... not found": failed runs page nobody — owner: M2D engineering owner
 - Approval for run <ID>: recommend <approve/reject> because <reason> — owner: <who>
 ```

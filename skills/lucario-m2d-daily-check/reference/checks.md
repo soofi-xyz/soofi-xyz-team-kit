@@ -135,8 +135,6 @@ aws dynamodb query --table-name <run-tracker-table> \
 
 Confirm the key attribute names and the run partition-key format with `aws dynamodb describe-table` before the first Query. Read the `RUN` row for run status and counts, then the DOC rows with status `FAILED`. For each failed row record portfolio, run ID, document key, failing step, and the capped error message. If `list-executions` paginates (`nextToken`), follow it until the window is covered.
 
-PagerDuty alerting: with `filter-log-events` on the preprocessing log group for the day, search for `"PagerDuty service"` and `"not found"`. A failed-run alert erroring with "PagerDuty service ... not found" means failed runs page nobody; report it as a follow-up for the M2D engineering owner.
-
 Group by portfolio × error type, count, and assign each group a bucket with [triage-rules.md](triage-rules.md). When one run accounts for most failures, say so (a single bad file is different from a widespread outage). For an unexplained group, read one or two failed execution histories, or one short `filter-log-events` window around a failure timestamp, before guessing.
 
 ## 4. Queues
