@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.243.2",
+  "kit_version": "0.244.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -829,6 +829,20 @@
       ],
       "version": "1.0.0-sha256-20e876af3c2e51a8"
     },
+    "county-readiness-preflight": {
+      "bytes": 10483,
+      "digest": "sha256:430b3d43a4ff01e05f35eb0219528f92c4134e744908fe6d09e4388b47b1108f",
+      "encoded_bytes": 11411,
+      "files": 1,
+      "reason": "used by 3 packaged agents",
+      "stored_bytes": 11193,
+      "used_by": [
+        "celebi",
+        "kecleon",
+        "oracle"
+      ],
+      "version": "1.0.0-sha256-f95f23bd21e95636"
+    },
     "figma-to-code": {
       "bytes": 5675,
       "digest": "sha256:809ac855787ac2e30e23a3b1cf83ce4281a89ae19df01a4e19602f352baa38fe",
@@ -1130,18 +1144,18 @@
       "version": "1.0.0-sha256-2c1a2ad5b1474b0d"
     },
     "use-oracle": {
-      "bytes": 436285,
-      "digest": "sha256:8330ded38d9cf85f81fe558ddc22895bf7b6909599c1d8ccf2f6fd56344cbb6d",
-      "encoded_bytes": 468146,
+      "bytes": 436448,
+      "digest": "sha256:202dc88ad473f472056e05d32327ba68f7f7f2dbf0d0765407db9779a40cd09f",
+      "encoded_bytes": 468313,
       "files": 46,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 451298,
+      "stored_bytes": 451463,
       "used_by": [
         "celebi",
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-9c15d7b1b10e771d"
+      "version": "1.0.0-sha256-d716315769547bba"
     },
     "validate-transform-configuration": {
       "bytes": 977456,

@@ -69,6 +69,9 @@ commands below from `skills/use-oracle/runtime`. Egress must be US
 
 ## 1. Pilot (always first)
 
+A full rerun through System's `county-pipeline` / `county-publish` flows starts with the
+[system rerun checks](../county-readiness-preflight/reference/system-rerun-checks.md).
+
 1. Pick ~25 parcels from the seed covering usage-type variability (commercial to exercise
    the permit path, residential to verify the skip path). Stage them as a pilot seed CSV.
 2. Start the workflow with a distinct pilot jobId:
