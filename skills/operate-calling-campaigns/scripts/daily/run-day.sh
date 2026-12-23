@@ -2,6 +2,7 @@
 # run-day.sh <day-dir>: live Interprose scrub -> four-lane Solver -> live PRIMARY ZIP per lane -> live check -> staged
 # Integrate-ready root. Reads <day-dir>/day.env from prepare-day.sh. Never starts Integrate.
 # Resumable: a finished scrub (scrub.log has SCRUB_COMPLETE) and Solver run (solver.txt) are reused; NEW_SOLVER=1 forces a new Solver.
+# LANE_SCHEDULE_TABLE_S3_URI=<s3 uri of a lane schedule table> sizes this run's lanes with that table instead of the deployed one.
 # Lanes: specialty, first_120_days, high_yield_cuspy, india (offshore). Markers in the log: SCRUB_DONE, SOLVER_STARTED,
 # SOLVER_DONE, CAP_<lane>, ZIP_DONE_<lane>, CHECK_DONE, READY, IDENTICAL <lane>, STAGED <root>.
 set -euo pipefail
@@ -26,7 +27,7 @@ log "SCRUB_DONE $(grep '^{"counts' "$D/scrub.log" | python3 -c 'import sys,json;
 # 2. Solver: graph_catalog, four lane campaigns, explicit hours. No offshore split.
 if [ -s "$D/solver.txt" ] && [ "${NEW_SOLVER:-0}" != 1 ]; then N=$(cat "$D/solver.txt"); log "SOLVER_REUSE $N"; else
   N=normal-daily-graph-catalog-$(date -u +%Y%m%dT%H%M%SZ); echo "$N" > "$D/solver.txt"
-  IN="{\"input_s3_uri\": \"$MB/live-interprose-scrub/solver-input/parts/results/\", \"enrichment_source\": \"graph_catalog\", \"payfail_autodetect\": true, \"enable_score_tiers\": true, \"tier_size\": 15000, \"selected_day_of_week\": \"$DAY\", \"schedule_hours\": $HOURS_JSON, \"enable_phone_rotation\": false, \"enable_coverage_pools\": false, \"enable_lane_campaigns\": true$([ "${ENABLE_BACKUP_CAMPAIGNS:-0}" = 1 ] && echo ', "enable_backup_campaigns": true' || true)}"
+  IN="{\"input_s3_uri\": \"$MB/live-interprose-scrub/solver-input/parts/results/\", \"enrichment_source\": \"graph_catalog\", \"payfail_autodetect\": true, \"enable_score_tiers\": true, \"tier_size\": 15000, \"selected_day_of_week\": \"$DAY\", \"schedule_hours\": $HOURS_JSON, \"enable_phone_rotation\": false, \"enable_coverage_pools\": false, \"enable_lane_campaigns\": true$([ "${ENABLE_BACKUP_CAMPAIGNS:-0}" = 1 ] && echo ', "enable_backup_campaigns": true' || true)$([ -n "${LANE_SCHEDULE_TABLE_S3_URI:-}" ] && echo ", \"lane_schedule_table_s3_uri\": \"$LANE_SCHEDULE_TABLE_S3_URI\"" || true)}"
   echo "$IN" > "$D/solver-input.json"
   aws stepfunctions start-execution --state-machine-arn $SM --name "$N" --input "$IN" --query executionArn --output text > /dev/null
   log "SOLVER_STARTED $N"
@@ -42,8 +43,13 @@ python3 - <<'PY'
 import json,os
 D=os.environ['D']; r=json.loads(open(f'{D}/summ/root.json').readline())
 assert r.get('lane_campaigns_enabled') is True and r.get('campaign_lane')=='all', (r.get('lane_campaigns_enabled'),r.get('campaign_lane'))
+# A reused Solver run must have used the schedule table asked for now; otherwise rerun with NEW_SOLVER=1.
+want=os.environ.get('LANE_SCHEDULE_TABLE_S3_URI') or None
+if want: assert r.get('lane_schedule_table_s3_uri')==want, ('schedule table', r.get('lane_schedule_table_s3_uri'), 'wanted', want)
+print('SCHEDULE', r.get('lane_schedule_version'), r.get('lane_schedule_table_s3_uri'))
 for o in r['lane_outputs']:
     s=json.loads(open(f"{D}/summ/{o['lane']}.json").readline()); assert s['campaign_lane']==o['lane']
+    assert s.get('lane_schedule_version')==r.get('lane_schedule_version'), (o['lane'], s.get('lane_schedule_version'))
     cap={k:v for k,v in sorted(s['hour_capacities'].items(),key=lambda x:int(x[0])) if v>0}
     open(f"{D}/summ/{o['lane']}.cap",'w').write(json.dumps(cap,separators=(',',':')))
     print('LANE',o['lane'],'scheduled',s['scheduled_count'],'unscheduled',s.get('unscheduled_count'),'compliance',s.get('compliance_excluded_count'),'input',s.get('input_record_count'),'cap',cap)

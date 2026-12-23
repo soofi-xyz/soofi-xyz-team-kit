@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.243.0",
+  "kit_version": "0.244.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -1131,7 +1131,7 @@
     },
     "use-oracle": {
       "bytes": 436917,
-      "digest": "sha256:e630f12bd98d48a50d9fa0e40606153f146423186adc2a6342161e2d61ff5573",
+      "digest": "sha256:71deb31f2f875c70f46895133788e8e6b338524e7ccfad930ff0e20f0a0affd6",
       "encoded_bytes": 468790,
       "files": 46,
       "reason": "used by 3 packaged agents",
@@ -1141,7 +1141,7 @@
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-07ca75049ad4a4a9"
+      "version": "1.0.0-sha256-8c4d71b6b8c39b33"
     },
     "validate-transform-configuration": {
       "bytes": 977456,

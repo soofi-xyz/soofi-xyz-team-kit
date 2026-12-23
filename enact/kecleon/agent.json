@@ -63,7 +63,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-07ca75049ad4a4a9"
+      "version": "1.0.0-sha256-8c4d71b6b8c39b33"
     }
   ],
   "limits": {
@@ -80,5 +80,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.243.0"
+  "version": "1.244.0"
 }
