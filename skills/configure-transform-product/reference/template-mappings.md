@@ -1,5 +1,9 @@
 # Author transactional template mappings
 
+For new work, send [template transactions](template-transactions.md) instead:
+no mapping per template, the template passed in each request. Use this page to
+maintain existing `nunjucks` mappings.
+
 Use a `nunjucks` mapping when one transaction renders a message template to
 HTML or plain text. The caller sends the data and delivers the result; Transform only
 renders. Keep batch conversions on `spark-sql`, graph and JSON transactions on
