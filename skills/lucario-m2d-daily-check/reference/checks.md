@@ -76,7 +76,7 @@ From that report, for the check day:
 Reading the report JSON:
 
 - The object is gzip-encoded but its name has no `.gz`. Decompress it (`aws s3 cp s3://<report-bucket>/<key> - | gunzip`) instead of parsing it as plain JSON.
-- Its top-level overview covers only the default (Elevate) scope. Count transfers across all sellers from the `transferTable` rows for the check day.
+- Its top-level overview covers only the default (Elevate) scope. Count transfers across all sellers from the `transferTable` rows for the check day. The rows have no `runDate`: select the day's rows by `updatedAt` (UTC) within `START`..`END`.
 - There is no "Needs attention" field. Derive the count only when the rows clearly support it; otherwise write "check the report page" and give the link.
 
 Give the user the report link: https://data.springoaks.com/seller-media-transfer/
@@ -113,12 +113,24 @@ Expected vs landed:
 
 Document processing runs one workflow per document on two state machines: the express one and the `-large` standard one.
 
+Count executions from CloudWatch, never by paging `list-executions`: without a status filter it walks the whole history of the large state machine (it hung for more than 3 minutes) before a client-side date filter applies.
+
+```bash
+for m in ExecutionsStarted ExecutionsFailed ExecutionsSucceeded; do
+  aws cloudwatch get-metric-statistics --namespace AWS/States --metric-name $m \
+    --dimensions Name=StateMachineArn,Value=<state-machine-arn> \
+    --start-time "$START" --end-time "$END" --period 86400 --statistics Sum
+done
+```
+
+Run this for each document-processing state machine (and the preprocessing one). Use `list-executions` only to get the IDs of failed `-large` runs, always with `--status-filter FAILED`:
+
 ```bash
 TZ=UTC aws stepfunctions list-executions --state-machine-arn <doc-processing-large-sm> --status-filter FAILED --max-results 100 \
   --query "executions[?startDate>='$START' && startDate<'$END']"
 ```
 
-Express executions are not listed by `list-executions`; use the state machine's `ExecutionsFailed` CloudWatch metric (Sum, 1 h period) for counts, and the run-tracker table for details.
+Express executions are not listed by `list-executions`; use the metrics above for counts and the run-tracker table for details.
 
 Run-tracker (`<prefix>-run-tracker` table): it has no status or date index, and a Scan is off-limits. Reach the day's rows through the runs:
 
@@ -126,14 +138,20 @@ Run-tracker (`<prefix>-run-tracker` table): it has no status or date index, and 
 # 1. The day's runs: preprocessing executions in the window
 TZ=UTC aws stepfunctions list-executions --state-machine-arn <preprocessing-sm> --max-results 100 \
   --query "executions[?startDate>='$START' && startDate<'$END'].{n:name,a:executionArn,s:status}"
-# 2. For cap-stagger-* executions the name does not hold the full run ID: read it from the input
+# 2. For cap-stagger-* and GEN (ele-*) executions the name does not hold the full run ID: read it from the input
 aws stepfunctions describe-execution --execution-arn <arn> --query 'input' --output text | jq -r '.runId'
-# 3. Query each run's partition (read-only); the run summary row has sk = RUN, documents are DOC rows
+# 3. Read the run summary row, then only the FAILED rows (a partition can hold about 12,000 rows)
+aws dynamodb get-item --table-name <run-tracker-table> \
+  --key '{"pk":{"S":"RUN#<runId>"},"sk":{"S":"RUN"}}'
 aws dynamodb query --table-name <run-tracker-table> \
-  --key-condition-expression 'pk = :p' --expression-attribute-values '{":p":{"S":"<run-partition-key>"}}'
+  --key-condition-expression 'pk = :p' --filter-expression '#s = :f' \
+  --expression-attribute-names '{"#s":"status"}' \
+  --expression-attribute-values '{":p":{"S":"RUN#<runId>"},":f":{"S":"FAILED"}}'
 ```
 
-Confirm the key attribute names and the run partition-key format with `aws dynamodb describe-table` before the first Query. Read the `RUN` row for run status and counts, then the DOC rows with status `FAILED`. For each failed row record portfolio, run ID, document key, failing step, and the capped error message. If `list-executions` paginates (`nextToken`), follow it until the window is covered.
+The run partition key is `RUN#<runId>`; still confirm the key attribute names and format with `aws dynamodb describe-table` before the first Query. Read the `RUN` row for run status and counts, then the `FAILED` DOC rows. A FAILED DOC row has no failing-step field: the error is in `lastError`. For each failed row record portfolio, run ID, document key, and the capped `lastError`. If `list-executions` paginates (`nextToken`), follow it until the window is covered.
+
+A failed preprocessing execution shows only a generic `PreprocessingError`. Do not stop there: read the real cause from `lastError` on that run's DOC rows.
 
 Group by portfolio × error type, count, and assign each group a bucket with [triage-rules.md](triage-rules.md). When one run accounts for most failures, say so (a single bad file is different from a widespread outage). For an unexplained group, read one or two failed execution histories, or one short `filter-log-events` window around a failure timestamp, before guessing.
 
@@ -151,7 +169,7 @@ From CloudWatch (`AWS/SQS`, per `QueueName`, the check day, 1 h period): `Number
 Judge:
 
 - Processing queue: visible messages that are not draining (deleted ≈ 0 while visible > 0 for hours) mean the consumer is stuck or its event source mapping is disabled. Read `aws lambda list-event-source-mappings --function-name <consumer>` for `State`; do not change it.
-- DLQ: compare depth with the previous check and give the change. Messages sent to a DLQ that day are new failures; tie them to step 3 groups. `ApproximateAgeOfOldestMessage` above about 12 days means messages will expire soon (retention is 14 days); flag it.
+- DLQ: compare depth with the previous check and give the change. Messages sent to a DLQ that day are new failures; tie them to step 3 groups. `ApproximateAgeOfOldestMessage` above about 12 days means messages will expire soon (retention is 14 days); flag it. Record each DLQ's depth, oldest message age, and expiry date (check time minus that age plus 14 days) for the report's DLQ depth line; take the previous count from the user's last report, or write "no previous count".
 - Peek a DLQ message only when needed to explain a group, and only with `aws sqs receive-message --queue-url <dlq-url> --visibility-timeout 0 --max-number-of-messages 1`. Never delete, purge, move, or redrive: there is no automatic redrive, and a redrive reruns full AI classification and can re-upload.
 
 ## 5. Health
@@ -159,12 +177,12 @@ Judge:
 OpenSearch vector domain (sign requests with the selected profile, for example via `awscurl` or an existing SigV4 helper; read-only `GET` only). When a GET has a query string, sign the path with the query already URL-encoded (for example `filter_path=%2A%2A.knn.memory.circuit_breaker.limit`); signing the raw `**` and then sending an encoded path fails with a signature mismatch.
 
 - `GET _cluster/health`: report status (green/yellow/red), unassigned shards.
-- `GET _plugins/_knn/stats`: `circuit_breaker_triggered`; per node `graph_memory_usage_percentage`, which is already a percentage of the k-NN circuit-breaker limit (not of JVM heap), so compare it with 100 directly; `cache_capacity_reached`.
+- `GET _plugins/_knn/stats`: `circuit_breaker_triggered`; per node `graph_memory_usage_percentage`, which is already a percentage of the k-NN circuit-breaker limit (not of JVM heap), so compare it with 100 directly; `cache_capacity_reached`. Data nodes that hold no vector shards show 0%: ignore them and report the busiest data node's value.
 - `GET _cluster/settings?include_defaults=true&filter_path=**.knn.memory.circuit_breaker.limit` for the limit (the share of heap the breaker allows), only to explain the numbers.
 - CloudWatch `AWS/ES` `KNNCircuitBreakerTriggered` (Maximum, 1 h) over the day.
 - Judge: a tripped breaker or memory above about 90% of the limit explains `OpenSearchIndexFailed` / `mapper_parsing_exception` on `[embedding]` failures and is "something broken" for engineering.
 
-Neptune: there can be several clusters in the account. Check the live Persist cluster: the one the neptune-writer Lambda's Persist API targets (read the Lambda's configuration or the Persist stack outputs for the endpoint it uses; do not print the endpoint), confirmed by live load (non-zero `CPUUtilization` and Gremlin requests that day). Name the chosen cluster in the report by its identifier and say why it was chosen. Use its writer instance (`IsClusterWriter` true in `describe-db-clusters`).
+Neptune: there can be several clusters in the account. Check the live Persist cluster. neptune-writer reaches Persist through an API Gateway URL (`PERSIST_API_URL`), so its configuration names no cluster. Pick the cluster by load: compare `GremlinRequestsPerSec` (and `CPUUtilization`) across the clusters' writer instances for the day and take the one with live load. Name the chosen cluster in the report by its identifier and say it was chosen by load; do not print the API URL. Use its writer instance (`IsClusterWriter` true in `describe-db-clusters`).
 
 Writer instance metrics (`AWS/Neptune`, `DBInstanceIdentifier` of that writer, the day, 1 h period): `CPUUtilization` (Max), `MainRequestQueuePendingRequests` (Max), and `GremlinErrors` (Maximum). `GremlinErrors` is a cumulative counter: report the day's errors as the last hourly Maximum minus the first, not the Sum (which adds the running total every hour). Sustained high CPU or a growing request queue explains neptune-writer slowness and throttles.
 

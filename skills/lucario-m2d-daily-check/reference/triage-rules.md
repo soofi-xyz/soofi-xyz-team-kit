@@ -4,7 +4,7 @@ Use these rules to sort failures and to say what each waiting Asana task needs. 
 
 ## The Failure Buckets
 
-The handbook has three buckets; the Interprose 403 known issue sits next to them and is counted separately.
+The handbook has three buckets; the Interprose 403 known issue and the last-step throttle on a document already in Interprose sit next to them and are counted separately.
 
 ### Temporary glitch
 
@@ -13,6 +13,14 @@ Timeouts, throttling, "service unavailable". The document is fine; the system ha
 - Next step: retry, carefully. `RERUN_FAILED` restarts the failures from scratch and costs AI money.
 - If the document failed at the very last step, the work is already done and a rerun can leave duplicate copies: send it to the M2D engineering owner instead.
 - Neptune-writer Lambda throttles that the state machine retried to success are not failures at all.
+
+### Last-step throttle on a document already in Interprose
+
+A slice-level `PartialBundleFailure` (or a failed document) whose error is a Lambda throttle (`TooManyRequests`) on a document Interprose already has (`interproseUploaded` true). It is a glitch at the last step: the upload is done.
+
+- Do not recommend a rerun or `RERUN_FAILED`: a rerun risks a duplicate copy.
+- Check whether the Persist vertex for the document is missing, and say so in the report.
+- Owner: M2D engineering owner.
 
 ### Account not found
 
