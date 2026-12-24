@@ -77,6 +77,12 @@ Before rendering, compile `source` without rendering it and reject:
 - unknown filters, and Transform filter arguments that are not quoted text or
   numbers or do not make a valid format.
 
+Run the checks in the render worker, under its time and memory limits, never
+on the Lambda's main thread: a request can carry almost 4 MiB of template, and
+a deeply nested one overflows the parser's stack (report it as
+`The template is nested too deeply`). A check that runs out of time is
+`422 MappingTimeout`.
+
 Each is `400 InvalidTemplate` with a message that names the problem, for
 example `Template is not valid: unknown filter 'eur'`. Never echo parameter
 values in an error.
@@ -128,8 +134,9 @@ names or data.
   unknown engine, unknown output, non-object `parameters`, body over 4 MiB,
   identical replay and changed-content `409`.
 - Checks: each unsafe expression, `include`/`import`/`extends`, a syntax error,
-  an unknown filter and each invalid filter argument, all as
-  `400 InvalidTemplate`.
+  a template nested too deeply, an unknown filter and each invalid filter
+  argument, all as `400 InvalidTemplate`; a template of several MiB checked
+  under a short time limit ends as `MappingTimeout`.
 - Rendering: the cases of [registered template mappings](transactional-templates.md#acceptance),
   run through this route with the same expected bytes.
 - Memory: the same template twice is checked once; a template that failed is
