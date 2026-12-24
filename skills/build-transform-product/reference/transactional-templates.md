@@ -1,5 +1,10 @@
 # Transactional template mappings
 
+New callers use [template transactions](template-transactions.md), which send
+the template in each request and store nothing. Keep this engine for its
+existing callers; its rendering, filters and limits are shared with template
+transactions.
+
 Implement `nunjucks` as a transactional Transform engine that renders **one
 registered Nunjucks template per transaction**, to HTML or to plain text. The
 caller sends the data, Transform returns the rendered `html` or `text`, and the
