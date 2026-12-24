@@ -701,7 +701,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 805871,
+      "library_pinned_bytes": 805886,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3344,7 +3344,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 805871,
+      "library_pinned_bytes": 805886,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -4317,7 +4317,7 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 83926,
+      "bytes": 83941,
       "files": 4,
       "flags": {
         "curl": [

@@ -33,10 +33,10 @@ Do not write a diagram type from memory; Mermaid 13 changed several.
 
 ## Which version an app has
 
-An app never installs `mermaid` itself. A published app draws with the Mermaid of the
-Console it runs on (`GET /information` gives that Console's version), without a rebuild. A
-local run or preview draws with the Mermaid of the app's own `@prism/console-app-kit`, so
-the two can differ.
+An app never installs `mermaid` itself. A published app and its Edit Mode preview draw with
+the Mermaid of the Console they run on (`GET /information` gives that Console's version),
+without a rebuild. A local run draws with the Mermaid of the app's own
+`@prism/console-app-kit`, so the two can differ.
 
 | Console or app kit | Mermaid | What to know |
 | --- | --- | --- |
