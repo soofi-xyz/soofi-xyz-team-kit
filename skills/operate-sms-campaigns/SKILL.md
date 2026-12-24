@@ -62,11 +62,11 @@ Never assume a team member can access the original local path.
 ## Standard SMS contract
 
 Every non-payfail SMS campaign MUST pass the exact ordered contract proven by
-the following execution, minus the rules removed in [PR #914](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/914), plus the Quiq rules from [PR #921](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/921):
+the following execution, minus the rules removed in [PR #914](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/914), plus the Quiq rules from [PR #921](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/921) and [PR #1012](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/1012):
 
 `arn:aws:states:us-east-2:014948052063:execution:FilterStateMachine2E447DC0-TPcQCbFc1gAN:credit-reporting-set-08-sms-deployed-bal25-rerun-20260923T081620Z`
 
-The 53 ordered rule IDs are:
+The 54 ordered rule IDs are:
 
 1. `has_single_version_2_phone_owner`
 2. `not_in_bankruptcy`
@@ -118,9 +118,10 @@ The 53 ordered rule IDs are:
 48. `third_party_placement`
 49. `phone_has_no_quiq_invalid_destination`
 50. `phone_has_no_quiq_delivery_error`
-51. `has_valid_10_digit_phone_number`
-52. `has_single_bundle_for_ssn_identity`
-53. `balance_over_25`
+51. `phone_has_no_repeated_quiq_24019_24007_failure`
+52. `has_valid_10_digit_phone_number`
+53. `has_single_bundle_for_ssn_identity`
+54. `balance_over_25`
 
 The standard contract intentionally:
 
@@ -132,7 +133,9 @@ The standard contract intentionally:
   [PR #914](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/914) with
   business sign-off, so their rule prefixes no longer exist and Filter fails a
   run that names any of them.
-- includes the two Quiq failure-code phone rules from [PR #921](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/921).
+- includes the three Quiq failure-code phone rules: 24002 and 24008 from
+  [PR #921](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/921), and two 24019/24007 failures in a row from
+  [PR #1012](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/1012).
 
 Resolve each rule ID to its current canonical deployed URI, then compare the
 ordered IDs against this list. Fail closed on any missing, additional,
@@ -140,8 +143,8 @@ duplicate, reordered, stale, or inactive rule.
 
 ## Payfail SMS contract
 
-Use the exact 51-rule contract proven by the following corrected execution,
-minus the rules removed in [PR #914](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/914), plus the Quiq rules from [PR #921](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/921):
+Use the exact 52-rule contract proven by the following corrected execution,
+minus the rules removed in [PR #914](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/914), plus the Quiq rules from [PR #921](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/921) and [PR #1012](https://github.com/Spring-Oaks-Capital-LLC/lexicon/pull/1012):
 
 `arn:aws:states:us-east-2:014948052063:execution:FilterStateMachine2E447DC0-TPcQCbFc1gAN:payfail-sms-recovery-20260923-20260923T161906Z`
 
@@ -195,9 +198,10 @@ The ordered rule IDs are:
 46. `third_party_placement`
 47. `phone_has_no_quiq_invalid_destination`
 48. `phone_has_no_quiq_delivery_error`
-49. `has_single_version_2_phone_owner`
-50. `has_valid_10_digit_phone_number`
-51. `has_single_bundle_for_ssn_identity`
+49. `phone_has_no_repeated_quiq_24019_24007_failure`
+50. `has_single_version_2_phone_owner`
+51. `has_valid_10_digit_phone_number`
+52. `has_single_bundle_for_ssn_identity`
 
 The payfail contract intentionally omits:
 
@@ -212,7 +216,7 @@ It also excludes the three rules removed from the standard contract:
 
 ### Exact standard versus payfail difference
 
-The contracts share 50 rule IDs.
+The contracts share 51 rule IDs.
 
 Standard-only rules:
 
@@ -225,7 +229,7 @@ Payfail-only rule:
 - `has_failed_or_returned_transaction_today` — requires the qualifying
   failed/returned payment or failed-installment event.
 
-Therefore `53 - 3 + 1 = 51`. Both contracts omit
+Therefore `54 - 3 + 1 = 52`. Both contracts omit
 `has_single_assigned_address` and `balance_over_250`; omission means those two
 rules do not block the campaign. This comparison is limited to the reviewed
 standard and payfail contracts, not every rule that exists in Lexicon.
