@@ -27,10 +27,12 @@ Persist, or a plain JSON document (`json` output) for a caller that delivers to
 another system. Read [transactional JavaScript mappings](reference/transactional-javascript.md).
 Keep the Spark batch path unchanged.
 
-To render a message template per transaction, use the `nunjucks` engine:
-registered Nunjucks template → HTML or plain text, with no channel or language
-in the rule.
-Read [transactional template mappings](reference/transactional-templates.md).
+To render a message template per transaction, build template transactions:
+the caller sends `template` and `parameters` as separate containers in each
+`contractVersion: 4` request and Transform stores nothing. Read
+[template transactions](reference/template-transactions.md). Registered
+`nunjucks` mappings ([transactional template mappings](reference/transactional-templates.md))
+stay only for existing callers.
 
 To keep incomplete or unusable records out of the output without failing the run,
 implement declarative per-record checks registered with the mapping. Read
@@ -133,7 +135,11 @@ object or array unchanged as `result` instead. Do not translate SQL, change
 
 ## Transactional template phase
 
-Implement `engine: "nunjucks"` using [its contract](reference/transactional-templates.md).
+Implement template transactions using [their contract](reference/template-transactions.md):
+`template` and `parameters` containers, checks in every request, no stored
+templates, the renderer shared with `engine: "nunjucks"`.
+
+Keep `engine: "nunjucks"` per [its contract](reference/transactional-templates.md).
 Accept exactly one `json` input and `output: { shape: "html", format: "html" }`
 or `{ shape: "text", format: "text" }` (unescaped, for a subject line).
 Reject unsafe expressions and template loading at registration and before each

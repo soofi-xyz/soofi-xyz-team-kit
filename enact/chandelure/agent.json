@@ -35,7 +35,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-0ce74a0ddfc85821"
+      "version": "1.0.0-sha256-91d95c6e5caeb36a"
     },
     {
       "name": "operate-marketplace",
@@ -59,5 +59,5 @@
   "tools": [
     "figma"
   ],
-  "version": "1.243.2"
+  "version": "1.244.0"
 }
