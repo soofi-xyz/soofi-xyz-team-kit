@@ -1,11 +1,9 @@
 # Diagrams with Mermaid
 
 Console's `MermaidDiagram` takes any Mermaid source and draws it in the design
-system's font and colors, light and dark. Every Mermaid diagram type is supported:
-flowchart, swimlane, sequence, class, state, ER, gantt, timeline, gitGraph, mindmap,
-journey, kanban, architecture, C4, block, sankey, treemap, quadrant, radar, XY, pie,
-venn, JSON, ZenUML and the rest of Mermaid's list. Never tell a person that a type is not
-available, or send `chandelure` a component request for a diagram, before trying it.
+system's font and colors, light and dark. Every Mermaid diagram type is supported. Never
+tell a person that a type is not available, or send `chandelure` a component request for a
+diagram, before trying it.
 
 ```tsx
 <MermaidDiagram
@@ -35,19 +33,21 @@ Do not write a diagram type from memory; Mermaid 13 changed several.
 
 ## Which version an app has
 
-The Mermaid version comes with `@prism/console-app-kit`; an app never installs
-`mermaid` itself.
+An app never installs `mermaid` itself. A published app draws with the Mermaid of the
+Console it runs on (`GET /information` gives that Console's version), without a rebuild. A
+local run or preview draws with the Mermaid of the app's own `@prism/console-app-kit`, so
+the two can differ.
 
-| App kit | Mermaid | What to know |
+| Console or app kit | Mermaid | What to know |
 | --- | --- | --- |
 | 1.86.0 and later | 13 | Every type, in the design system's colors. |
 | 1.81.0 to 1.85.x | 12.4.1 | Write `swimlane-beta`, not `swimlane`. ZenUML does not draw. Only flowchart, swimlane, sequence and state are dependable: gantt, gitGraph, timeline, architecture, class and ER edges and many others draw as black shapes. |
 | Before 1.81.0 | none | No `MermaidDiagram`. |
 
-For a type the app's version draws badly, move the app to a later app kit when the
-registry has one and the work allows it. In an Edit Mode turn the kit moves only as
-[the kit bump](edit-mode.md#bump-the-app-kit-when-the-registry-lacks-its-version)
-allows; otherwise use a flowchart and say why.
+Write for the older of the two. When the Console is 1.86.0 or later and only the app kit is
+behind, move the kit if the work allows it; in an Edit Mode turn only as
+[the kit bump](edit-mode.md#bump-the-app-kit-when-the-registry-lacks-its-version) allows.
+Otherwise use a flowchart and say why.
 
 ## Direction
 

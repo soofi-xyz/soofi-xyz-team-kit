@@ -645,17 +645,17 @@
       "version": "1.0.0-sha256-9b419ff3c4c0d09d"
     },
     "configure-console-product": {
-      "bytes": 83948,
-      "digest": "sha256:8acb0744bbcc2a164bda0c6d129bf1b870dad25924cce37ede0b38f44a5cf9f3",
-      "encoded_bytes": 90030,
+      "bytes": 83926,
+      "digest": "sha256:aad4f433a1c4ce4745be92a5e61b432aa84d4ad2ae7d96d383ebaeb93e12d980",
+      "encoded_bytes": 90008,
       "files": 4,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 86793,
+      "stored_bytes": 86771,
       "used_by": [
         "chandelure",
         "vivillon"
       ],
-      "version": "1.0.0-sha256-78a112c5ebede3a2"
+      "version": "1.0.0-sha256-fab22ca641859eef"
     },
     "configure-deploy-product": {
       "bytes": 8757,
