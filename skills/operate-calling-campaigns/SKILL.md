@@ -299,6 +299,9 @@ Stop at Integrate-ready output unless the user explicitly says to upload.
   requested common window and report held rows.
 - Before any upload, collision-check campaign names and source hashes.
 - Start Integrate or call LiveVox only after explicit user approval.
+- Never start Integrate between 00:00 and 04:05 ET. A LiveVox SmartReach day runs 04:00-03:59 ET, so
+  campaigns scheduled before 04:00 ET stay `SCHEDULED_UNBUILT`. See the daily runbook's "LiveVox
+  SmartReach day".
 
 ## Report
 
