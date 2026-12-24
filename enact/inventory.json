@@ -1922,7 +1922,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 69271,
+      "bytes": 72714,
       "files": 7,
       "flag_counts": {
         "aws-profile": 6,
@@ -3795,8 +3795,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.244.2",
-  "kit_version": "0.244.2",
+  "enact_version": "1.244.3",
+  "kit_version": "0.244.3",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4649,7 +4649,7 @@
       "references": []
     },
     "lucario-m2d-daily-check": {
-      "bytes": 34549,
+      "bytes": 37992,
       "files": 4,
       "flags": {
         "aws-profile": [
