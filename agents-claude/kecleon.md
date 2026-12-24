@@ -68,8 +68,8 @@ Hand JavaScript mapping authoring and mapping tests to Silvally; keep engine and
 
 Deliver the stateless render following [its contract](../skills/build-transform-product/reference/template-transactions.md):
 
-1. **Request:** Accept `{ contractVersion: 4, template: { engine: "nunjucks", output: "html" | "text", source }, parameters: { … }, transaction_id? }` as a union with the `contractVersion: 3` request. Keep `template` and `parameters` separate containers; reject a flattened body, unknown `template` fields, a non-object `parameters` and a body over 4 MiB (`413 PayloadTooLarge`). Same id and content replays; changed content is `409`.
-2. **Checks:** Compile `source` in every request, never ahead of time, with the same unsafe-expression and filter checks as registration below, each as `400 InvalidTemplate`. Cache compiled templates in the warm Lambda by `sha256`, bounded.
+1. **Request:** Accept `{ contractVersion: 4, template: { engine: "nunjucks", output: "html" | "text", source }, parameters: { … }, transaction_id? }` as a union with the `contractVersion: 3` request. Keep `template` and `parameters` separate containers; reject a flattened body, unknown `template` fields and a non-object `parameters` (`400 ValidationError`) and a body over 4 MiB (`413 PayloadTooLarge`). Same id and content replays; changed content is `409`.
+2. **Checks:** Compile `source` in every request, never ahead of time, with the same unsafe-expression and filter checks as registration below, each as `400 InvalidTemplate`. Remember checked templates in the warm Lambda by `sha256`, bounded; keep the safety and filter checks before each render.
 3. **Render:** Reuse the registered engine's renderer, filters, worker and limits below; never fork them. Return `200 { transaction_id, template: { engine, output, sha256 }, html | text, durationMs }`. Log the digest, sizes and durations, never the source or values.
 4. **Verification:** Prove the contract's acceptance cases with templates and data of your own, including byte-for-byte parity with Jigglypuff's renderer, and one live DEV request per output with replay.
 
