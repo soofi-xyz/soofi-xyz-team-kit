@@ -66,7 +66,13 @@ do not overwrite reserved Seed outputs `address`, `parcel`, or
 read back digests, and verify the returned `propertyCid`, `rootCid`, S3
 artifacts, and idempotent replay.
 
-To render a message template to HTML per transaction, author a `nunjucks`
+To render a message template to HTML or plain text per transaction, send a
+template transaction: `contractVersion: 4` with `template` (engine, output,
+source) and `parameters` as separate containers, and no mapping per template.
+Read [template transactions](reference/template-transactions.md). Templates
+stay with their owner, never in a Transform configuration.
+
+To maintain an existing registered template, author a `nunjucks`
 mapping (`engine: "nunjucks"`, one `json` input, `module.path: "template.njk"`,
 `output: { shape: "html", format: "html" }`, or `{ shape: "text", format:
 "text" }` for plain text such as a subject line). Read
