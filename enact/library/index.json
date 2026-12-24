@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.244.3",
+  "kit_version": "0.245.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -1130,18 +1130,18 @@
       "version": "1.0.0-sha256-2c1a2ad5b1474b0d"
     },
     "use-oracle": {
-      "bytes": 436285,
-      "digest": "sha256:8330ded38d9cf85f81fe558ddc22895bf7b6909599c1d8ccf2f6fd56344cbb6d",
-      "encoded_bytes": 468146,
+      "bytes": 436917,
+      "digest": "sha256:bfe21544afde6a819e88a1c657e90fd23d92d17c5d54e0c84297fd2041a16495",
+      "encoded_bytes": 468790,
       "files": 46,
       "reason": "used by 3 packaged agents",
-      "stored_bytes": 451298,
+      "stored_bytes": 451935,
       "used_by": [
         "celebi",
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-9c15d7b1b10e771d"
+      "version": "1.0.0-sha256-0eeb87598c6c3b33"
     },
     "validate-transform-configuration": {
       "bytes": 977456,
