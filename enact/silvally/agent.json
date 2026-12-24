@@ -37,7 +37,7 @@
     },
     {
       "name": "build-transform-product",
-      "version": "1.0.0-sha256-9e1ed970c6be2978"
+      "version": "1.0.0-sha256-175d291b1de6e2de"
     },
     {
       "name": "configure-deploy-product",
@@ -49,7 +49,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-0ce74a0ddfc85821"
+      "version": "1.0.0-sha256-b1b030f54377d2dd"
     },
     {
       "name": "operate-marketplace",
@@ -86,5 +86,5 @@
       "*"
     ]
   },
-  "version": "1.244.0"
+  "version": "1.245.0"
 }

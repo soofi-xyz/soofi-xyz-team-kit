@@ -15,7 +15,7 @@ For records that must be kept out of the output without failing the run, load [r
 
 For one small transaction per run, load [transactional JavaScript mappings](../skills/build-transform-product/reference/transactional-javascript.md). Build the synchronous transaction route that runs a registered `javascript` mapping in a fresh QuickJS sandbox and returns GraphSON for Persist, or the mapping's JSON document for a mapping with `json` output. Keep it distinct from the Spark SQL contract below; implement its versioned registration and HTTP route before claiming support.
 
-To render a message template to HTML or plain text per transaction, load [transactional template mappings](../skills/build-transform-product/reference/transactional-templates.md). Build `engine: "nunjucks"`: one registered template rendered to HTML or plain text from one JSON input, the same bytes Jigglypuff renders, in a worker thread with time, memory and output limits. The mapping knows no channel or language; a subject or another language is its own mapping.
+To render a message template to HTML or plain text per transaction, load [template transactions](../skills/build-transform-product/reference/template-transactions.md). Transform is a pure, stateless render: the caller sends `template` (engine, output, source) and `parameters` as separate containers in each `contractVersion: 4` request, and Transform stores no template and knows no channel, language or business. Render the same bytes Jigglypuff renders, in a worker thread with time, memory and output limits. Registered `engine: "nunjucks"` mappings ([transactional template mappings](../skills/build-transform-product/reference/transactional-templates.md)) stay only for their existing callers; build nothing new on them.
 
 For entities a caller cannot match with certainty, load [human certification](../skills/build-transform-product/reference/certification.md). Hold the entity and return the question for a person instead of creating a record; apply the answer and remember the identifier. Transform never calls a review tool: the calling System flow passes the question to Connect and posts the answer back.
 
@@ -63,9 +63,18 @@ Deliver `transactional-javascript` from the capability map as a usable feature i
 
 Hand JavaScript mapping authoring and mapping tests to Silvally; keep engine and sandbox fixtures here.
 
+## Template transactions
+
+Deliver the stateless render following [its contract](../skills/build-transform-product/reference/template-transactions.md):
+
+1. **Request:** Accept `{ contractVersion: 4, template: { engine: "nunjucks", output: "html" | "text", source }, parameters: { … }, transaction_id? }` as a union with the `contractVersion: 3` request. Keep `template` and `parameters` separate containers; reject a flattened body, unknown `template` fields and a non-object `parameters` (`400 ValidationError`) and a body over 4 MiB (`413 PayloadTooLarge`). Same id and content replays; changed content is `409`.
+2. **Checks:** Compile `source` in every request, never ahead of time, in the render worker under its time and memory limits (never on the main thread), with the same unsafe-expression and filter checks as registration below, each as `400 InvalidTemplate`. Remember checked templates in the warm Lambda by `sha256`, bounded; keep the safety and filter checks before each render.
+3. **Render:** Reuse the registered engine's renderer, filters, worker and limits below; never fork them. Return `200 { transaction_id, template: { engine, output, sha256 }, html | text, durationMs }`. Log the digest, sizes and durations, never the source or values.
+4. **Verification:** Prove the contract's acceptance cases with templates and data of your own, including byte-for-byte parity with Jigglypuff's renderer, and one live DEV request per output with replay.
+
 ## Transactional template mappings
 
-Deliver `engine: "nunjucks"` following [its contract](../skills/build-transform-product/reference/transactional-templates.md):
+Keep `engine: "nunjucks"` working for its existing callers; add nothing new to it. Its [contract](../skills/build-transform-product/reference/transactional-templates.md), which template transactions reuse for rendering:
 
 1. **Registration:** Accept `{ rule, module: { "template.njk": "<source>" } }` with exactly one `json` input and `output: { shape: "html", format: "html" }` (escaped) or `{ shape: "text", format: "text" }` (unescaped, for a subject line or SMS text); reject unknown rule fields, including `subject` and `checks`. Verify the digest, then compile the template without rendering. Reject syntax errors, function calls, computed lookups, `__proto__`/`constructor`/`prototype` and `include`/`import`/`extends` as `400 ValidationError`.
 2. **Rendering:** Match Jigglypuff: Nunjucks 3.2.4, HTML autoescape, `throwOnUndefined`, no loaders, and Jigglypuff's `default`. Add Transform's generic Nunjucks custom filters, built on the standard `Intl` formatters: `currency(code, locale)`, `number(locale, [min], [max])`, `percent(locale, [decimals])` and `date(pattern, locale)`; each template passes its currency, locale and pattern, so keep no business, country, date format or field name in the engine. Also accept Jigglypuff's exact `usd`, `percent` and `date` calls as short forms of these, so templates that format with them need no migration. The rule has no `filters` block. At registration and before each render, reject unknown filters and arguments that are not quoted text or numbers or do not make a valid format. The one difference: a required date that is not provided fails instead of rendering blank. Name missing data in `MappingFailed`, listing only variables the template always prints and never sets itself first.

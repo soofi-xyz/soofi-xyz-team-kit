@@ -35,7 +35,7 @@
     },
     {
       "name": "build-transform-product",
-      "version": "1.0.0-sha256-9e1ed970c6be2978"
+      "version": "1.0.0-sha256-175d291b1de6e2de"
     },
     {
       "name": "configure-deploy-product",
@@ -47,7 +47,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-0ce74a0ddfc85821"
+      "version": "1.0.0-sha256-b1b030f54377d2dd"
     },
     {
       "name": "migrate-elephant-cli-v2",
@@ -63,7 +63,7 @@
     },
     {
       "name": "use-oracle",
-      "version": "1.0.0-sha256-8c4d71b6b8c39b33"
+      "version": "1.0.0-sha256-0eeb87598c6c3b33"
     }
   ],
   "limits": {
@@ -80,5 +80,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.244.0"
+  "version": "1.245.0"
 }
