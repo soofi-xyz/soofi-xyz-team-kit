@@ -66,7 +66,7 @@ locale and pattern written in the template; Jigglypuff's `usd`, `percent` and
 
 | Status | Error | Fix |
 | --- | --- | --- |
-| `400` | `InvalidInput` | the body shape: containers, `parameters` not an object |
+| `400` | `ValidationError` | the body shape: containers, `parameters` not an object |
 | `400` | `InvalidTemplate` | the template, at its owner |
 | `413` | `PayloadTooLarge` | the body is over 4 MiB |
 | `409` | conflict | a reused `transaction_id` with different content |

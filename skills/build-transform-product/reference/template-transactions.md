@@ -45,7 +45,8 @@ object:
   - Reject unknown fields, including `subject`, `filters`, `checks`, `from`,
     `to` and `inputs`.
 - `parameters` is a JSON object; its fields are the template's variables
-  (`{{ first_name }}`). Anything else is `400 InvalidInput`. There is no
+  (`{{ first_name }}`). A body of any other shape is `400 ValidationError`, as
+  for other requests. There is no
   `s3Uri` form: a template and its parameters fit one request.
 - The whole request body is at most **4 MiB**, below the 5 MiB synchronous
   payload limit, so the envelope and an error always fit. Larger is
@@ -80,9 +81,10 @@ Each is `400 InvalidTemplate` with a message that names the problem, for
 example `Template is not valid: unknown filter 'eur'`. Never echo parameter
 values in an error.
 
-Cache compiled templates in the warm Lambda by `sha256` (bounded, least
-recently used), so a send that renders one template many times compiles it
-once. The cache is an optimisation only: a cold Lambda behaves the same.
+Remember checked templates in the warm Lambda by `sha256` (bounded, least
+recently used), so a send that renders one template many times checks it
+once. Keep the safety and filter checks before each render. The memory is an
+optimisation only: a cold Lambda behaves the same.
 
 ## Rendering, filters and limits
 
@@ -122,7 +124,7 @@ Use templates and data of your own in fixtures; never a client's templates,
 names or data.
 
 - Request: valid `html` and `text`, `contractVersion` 3 still served, flattened
-  body (variables beside `template`) rejected, unknown `template` field,
+  body (variables beside `template`) rejected as `400 ValidationError`, unknown `template` field,
   unknown engine, unknown output, non-object `parameters`, body over 4 MiB,
   identical replay and changed-content `409`.
 - Checks: each unsafe expression, `include`/`import`/`extends`, a syntax error,
@@ -130,8 +132,8 @@ names or data.
   `400 InvalidTemplate`.
 - Rendering: the cases of [registered template mappings](transactional-templates.md#acceptance),
   run through this route with the same expected bytes.
-- Cache: the same template twice compiles once; two templates with different
-  sources never share a compiled entry.
+- Memory: the same template twice is checked once; a template that failed is
+  checked again in the next request.
 - Parity: a template taken from Jigglypuff renders byte-for-byte the same HTML
   as Jigglypuff's renderer on the same data. Run this outside the repository's
   fixtures.
