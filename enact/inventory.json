@@ -694,14 +694,14 @@
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
-        "curl": 3,
+        "curl": 5,
         "gh": 10,
         "python3": 5
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 801391,
+      "library_pinned_bytes": 805893,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3337,14 +3337,14 @@
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
-        "curl": 3,
+        "curl": 5,
         "gh": 10,
         "python3": 5
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 801391,
+      "library_pinned_bytes": 805893,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -4317,9 +4317,14 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 79572,
-      "files": 3,
-      "flags": {},
+      "bytes": 83948,
+      "files": 4,
+      "flags": {
+        "curl": [
+          "skills/configure-console-product/reference/mermaid.md:26",
+          "skills/configure-console-product/reference/mermaid.md:28"
+        ]
+      },
       "omitted": [],
       "references": [
         "build-console-product",
