@@ -146,6 +146,10 @@ The person understands the business, not software. Use plain words.
    describes, list the logo host in `logoOrigins`, and confirm the company's
    record in Persist is reachable from the company's demo role (a grant edge
    Access writes).
+   Draw a flow, process, architecture, schedule or any other diagram with
+   `MermaidDiagram`: it supports all of Mermaid. Read
+   [Diagrams with Mermaid](reference/mermaid.md) first, for where Mermaid's docs are,
+   which version the app has, and tones.
 3. Declare each data binding and action with its registered product operation and
    required scopes, and keep a sample-data file beside each binding. Read and
    change data only through [the data hooks](../build-console-product/reference/app-kit.md#data-hooks);

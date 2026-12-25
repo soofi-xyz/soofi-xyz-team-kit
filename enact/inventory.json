@@ -694,14 +694,14 @@
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
-        "curl": 3,
+        "curl": 5,
         "gh": 10,
         "python3": 5
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 801132,
+      "library_pinned_bytes": 805886,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3333,18 +3333,18 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 21455,
+      "bytes": 21740,
       "files": 1,
       "flag_counts": {
         "aws-profile": 1,
-        "curl": 3,
+        "curl": 5,
         "gh": 10,
         "python3": 5
       },
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 801132,
+      "library_pinned_bytes": 805886,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-console-product",
@@ -3795,8 +3795,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.244.3",
-  "kit_version": "0.244.3",
+  "enact_version": "1.245.0",
+  "kit_version": "0.245.0",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4317,9 +4317,14 @@
       ]
     },
     "configure-console-product": {
-      "bytes": 79317,
-      "files": 3,
-      "flags": {},
+      "bytes": 83941,
+      "files": 4,
+      "flags": {
+        "curl": [
+          "skills/configure-console-product/reference/mermaid.md:24",
+          "skills/configure-console-product/reference/mermaid.md:26"
+        ]
+      },
       "omitted": [],
       "references": [
         "build-console-product",
