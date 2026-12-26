@@ -3795,8 +3795,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.245.0",
-  "kit_version": "0.245.0",
+  "enact_version": "1.245.1",
+  "kit_version": "0.245.1",
   "mcp_allow_list": [
     "enact",
     "browser",
