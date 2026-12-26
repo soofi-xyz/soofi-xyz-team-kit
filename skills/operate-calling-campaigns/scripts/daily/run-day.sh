@@ -60,7 +60,7 @@ log "SOLVER_DONE $N"
 rm -rf "$D"/solout-* "$D"/zipout-* "$D"/final-*; PIDS=""
 for l in $LANES; do
   mkdir -p "$D/solout-$l"; aws s3 sync "$SB/snf-jobs/$N/lanes/$l/scheduled_calls/" "$D/solout-$l/" --only-show-errors
-  H=$(find "$D/solout-$l" -name '*.csv' | grep -o 'hour=[0-9]*' | cut -d= -f2 | sort -un | tr '\n' ' ')
+  H=$(find "$D/solout-$l" -name '*.csv' | { grep -o 'hour=[0-9]*' || true; } | cut -d= -f2 | sort -un | tr '\n' ' ')
   C=$(cat "$D/summ/$l.cap"); for h in $H; do echo "$C" | grep -q "\"$h\":" || { log "CAP_$l missing hour $h with rows"; exit 1; }; done
   log "CAP_$l $C rows_hours $H"
   [ -n "$H" ] || { log "ZIP_SKIP_$l no rows"; continue; }
@@ -133,6 +133,7 @@ done
 [ -z "$(aws s3 ls "$ROOT/scheduled_calls/" 2>/dev/null)" ] || { log "ROOT_SCHEDULED_CALLS_NOT_EMPTY"; exit 1; }
 if grep -q enable_backup_campaigns "$D/solver-input.json" 2>/dev/null; then
   for l in $LANES; do
+    [ -n "$(find "$D/final-$l" -name '*.csv' | head -1)" ] || continue
     W=$(find "$D/verify/lanes/$l/scheduled_calls" -name '*.csv' 2>/dev/null | python3 -c 'import sys,re,collections;c=collections.Counter(re.search(r"/window=(fixed|flex)/",p).group(1) if re.search(r"/window=(fixed|flex)/",p) else "MISSING" for p in sys.stdin.read().split());print(dict(c))')
     case "$W" in *MISSING*) log "WINDOW_MISSING $l $W"; exit 1;; esac
     log "WINDOWS $l files $W"
