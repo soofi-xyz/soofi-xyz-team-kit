@@ -71,7 +71,7 @@ Find M2D subtasks still incomplete: "Approval required for run <ID>", "Review ru
 
 ### 7. Report
 
-Write the result with [reference/report-template.md](reference/report-template.md): one plain-language line per area (OK / Needs attention / Could not check, with the reason), and the day's open follow-ups with owner. When quoting run-tracker costs, say that recorded costs overstate Titan embedding cost about 1000× (priced at $0.02 per 1K tokens instead of the real $0.00002 per 1K).
+Write the result with [reference/report-template.md](reference/report-template.md): one plain-language line per area (OK / Needs attention / Could not check, with the reason), the day's open follow-ups split into "On us" and "Waiting on others", and a closing verdict: either "Nothing to do today. You can close the daily subtask." or "To do today:" with the "On us" items. Items waiting on a seller or another team never block closing. When quoting run-tracker costs, say that recorded costs overstate Titan embedding cost about 1000× (priced at $0.02 per 1K tokens instead of the real $0.00002 per 1K).
 
 ## Out Of Scope
 
