@@ -27,6 +27,7 @@ Read SQS messages only with `VisibilityTimeout=0` so peeking never hides a messa
 ## Inputs
 
 - **Check day.** Accept `12.21.2026` (MM.DD.YYYY, the Asana card style), `2026-12-21`, `today`, or `yesterday`. Treat the day as a UTC day, `00:00:00Z` to `24:00:00Z`. When the user's time zone is known from their profile or wording, also show local times next to UTC. If the day is today and still in progress, say which checks cover only the hours so far.
+- **Run time.** Run the check for today only after the day's first full report: the 12:15 UTC refresh, which is the first one after the 11:00 UTC ad-hoc scan and the 12:00 UTC Capital One poller, and normally finishes by about 12:40 UTC. When the user asks for today before 12:20 UTC and 12:20 UTC is 30 minutes away or less, tell them the start time in UTC, wait until 12:20 UTC, then run the AWS steps. When it is more than 30 minutes away, do not wait and run nothing: tell them the check can start after 12:20 UTC and give the request to send again then, for example `check m2d report for 12.28.2026` with today's date. If the 12:15 UTC refresh is still `RUNNING` at 12:45 UTC, stop waiting: report on the latest finished refresh and mark the 12:15 run as still running. Run a past day right away.
 - **Environment.** Resolve it in this order: explicit wording in the request, Asana task fields, the user or org profile, then runtime configuration (for example an existing AWS profile or config file that names the M2D environment). Because this check is read-only, default to the environment the profile or configuration makes unambiguous (normally the production M2D environment, since the daily check exists for it). If more than one candidate remains, list them and ask once. Show the chosen AWS profile only as `AWS_PROFILE=<selected-profile>`.
 
 ## Procedure
@@ -43,7 +44,7 @@ Run the steps in order. Steps 1–6 are independent once step 0 passes; run thei
 
 ### 1. Seller Media Transfer report
 
-Read the SellerMediaTransferRefresh state machine (scheduled hourly at :15 UTC by EventBridge Scheduler, every day including weekends). Report: executions that day by status and any gaps in the hourly cadence; the latest report `generatedAt` and `dataThrough`; transfers that day (succeeded/failed); ledger failures; anomalies; and the Failed Classification "Needs attention" count with any new classification exceptions. The report JSON has no "Needs attention" field: derive it only when the data allows, otherwise write "check the report page". Count transfers across all sellers from `transferTable` rows, selecting the day by `updatedAt` (the rows have no `runDate`); the top-level overview covers only the default (Elevate) scope. Check for the known failure: the StageExport Lambda running near its 900 s timeout and failing with `Sandbox.Timedout`, which pages on-call. Report URL for the user: https://data.springoaks.com/seller-media-transfer/
+Read the SellerMediaTransferRefresh state machine (scheduled hourly at :15 UTC by EventBridge Scheduler, every day including weekends). For today, wait for the 12:15 UTC run only as the Run time input allows. Report: executions that day by status and any gaps in the hourly cadence; the latest report `generatedAt` and `dataThrough`; transfers that day (succeeded/failed); ledger failures; anomalies; and the Failed Classification "Needs attention" count with any new classification exceptions. The report JSON has no "Needs attention" field: derive it only when the data allows, otherwise write "check the report page". Count transfers across all sellers from `transferTable` rows, selecting the day by `updatedAt` (the rows have no `runDate`); the top-level overview covers only the default (Elevate) scope. Check for the known failure: the StageExport Lambda running near its 900 s timeout and failing with `Sandbox.Timedout`, which pages on-call. Report URL for the user: https://data.springoaks.com/seller-media-transfer/
 
 ### 2. Media pickups
 
@@ -70,7 +71,7 @@ Find M2D subtasks still incomplete: "Approval required for run <ID>", "Review ru
 
 ### 7. Report
 
-Write the result with [reference/report-template.md](reference/report-template.md): one plain-language line per area (OK / Needs attention / Could not check, with the reason), and the day's open follow-ups with owner. When quoting run-tracker costs, say that recorded costs overstate Titan embedding cost about 1000× (priced at $0.02 per 1K tokens instead of the real $0.00002 per 1K).
+Write the result with [reference/report-template.md](reference/report-template.md): one plain-language line per area (OK / Needs attention / Could not check, with the reason), the day's open follow-ups split into "On us" and "Waiting on others", and a closing verdict: either "Nothing to do today. You can close the daily subtask." or "To do today:" with the "On us" items. Items waiting on a seller or another team never block closing. When quoting run-tracker costs, say that recorded costs overstate Titan embedding cost about 1000× (priced at $0.02 per 1K tokens instead of the real $0.00002 per 1K).
 
 ## Out Of Scope
 
