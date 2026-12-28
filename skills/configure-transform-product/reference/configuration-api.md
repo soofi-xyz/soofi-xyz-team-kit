@@ -34,6 +34,9 @@ directly.
 - the rule follows the schema-free mapping rule contract;
 - `rule.id` equals `<from>-to-<to>` and the path `mapping_id`; `rule.version`
   equals the path `version`; `status` is `ENABLED`;
+- each input `table` is lowercase: a letter, then letters, digits, `_` or `-`
+  (`send_list`, not `sendList`); anything else is refused as
+  `rule.inputs.<n>.table: Invalid`, also by Marketplace review;
 - every query path is `queries/*.sql` and is included in the body (no Lexicon
   paths); each declared `sha256` matches its SQL;
 - SQL returns no engine-generated columns;

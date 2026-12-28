@@ -67,8 +67,18 @@ and a failed run is resumed with `POST /invocations/{id}/redrive`.
 
 Read [human waits](reference/human-waits.md) before a template waits on a person
 or on a Connect job: chain products step to step with no event hand-offs, never
-retry a `WaitForCallback` Connect step on timeout or 5xx, change its transaction
-id on redrive, and await in rounds under the 604800 s (7-day) run cap.
+retry a `WaitForCallback` Connect step on timeout or 5xx, keep a stable
+transaction id on a step that must happen at most once (a dry run gets its own
+per run), change it on redrive only for a step that is safe to repeat, and
+await in rounds under the 604800 s (7-day) run cap.
+
+## Send flows
+
+Read [send flows](reference/send-flows.md) before a flow sends messages to
+people: one template per run with a `mappings` or `bodies` pin, rows refused
+by name, at most one send per message, the render's and the Quiq-to-graph
+mapping's separate `text_message` vertices, MMS assets, dry-run contracts and
+per-run counts.
 
 ## Invocation errors
 
@@ -97,7 +107,8 @@ threads and rate, and the run's `expectedCompletionAt`, from throughput while a
 batch runs and from the flow's recent succeeded runs otherwise. Per-flow
 datapoints are in `System/RunProgress`, and one file per running run is under
 `progress/` in the batch bucket. Never make a step depend on `progress` being
-present.
+present, except a step that counts its own run's batch items after its last
+side effect: it reads once more and then fails by name.
 
 ## Step secrets and readable buckets
 
@@ -106,6 +117,9 @@ step needs a secret value or a run reads S3: send secrets with `Secrets` on a
 shared-domain api step and list their ARNs in `StepSecretArns`, never in input,
 bindings or staged files; list every bucket a flow reads in `ReadableBuckets` as
 an install prerequisite, and treat save `warnings` as a failed install check.
+Configurations are stateless: add no S3 reads or writes of your own and no
+install-parameter change, and use S3 only for content over 4 MB
+([Configurer delivery](../guide-product-work/SKILL.md#configurer-delivery)).
 
 ## County flows
 

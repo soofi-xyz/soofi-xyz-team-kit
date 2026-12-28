@@ -18,6 +18,15 @@ For starting flows from S3 object events in addition to the API, follow [System 
 
 Own redrive and failure compilation; see [failures and redrive](../skills/configure-system-product/reference/failures-and-redrive.md). Keep these rules: compile no `Fail` state, including engine checks, which fail their own state; drop catches into `Fail` and report the Fail state's name from the failed state; refuse any other way into a `Fail` state; redrive only with Step Functions' native redrive, keeping the invocation id; compile every `Batch` as a Distributed Map with STANDARD children; merge an `OUTPUTS_JSONL` batch's results across attempts. Verify each change live: fail a step and a batch midway, redrive, and check only failed or unstarted work ran again. Celebi owns template migrations and configuration tests.
 
+## Gaps configurations work around
+
+Configurations work around these System gaps today. When asked to close one, keep it opt-in (the compatibility rule below) and tell `celebi`, so the workaround in [configure-system-product](../skills/configure-system-product/SKILL.md) can go:
+
+1. Batch counts: a `Batch` step's output names only its result files, so a configuration counts items through its own run's `/status`, whose `progress` may be absent. Add each batch's `total`, `succeeded` and `failed` (from `DescribeMapRun`) to the step output.
+2. Comparisons: `Choice` and `FailWhen` have no `IsNull` and no `StringEqualsPath`. Add both, next to `NumericEqualsPath`.
+3. Batch item errors: an item a `FailWhen` failed reports `States.QueryEvaluationError`, with the rule's code inside `Cause`. Report the rule's `Error` and cause for the item, as for a run.
+4. Fast-failing starts: on the shared domain, Cloudflare replaces System's 502 body for a run that failed within the wait, so the caller loses the `invocationId`. Keep the 502 and add a lookup of a run by its idempotency key.
+
 ## Invocation errors, step secrets and readable buckets
 
 Own these framework guarantees; see [invocation errors](../skills/configure-system-product/reference/invocation-errors.md) and [step secrets and readable buckets](../skills/configure-system-product/reference/secrets-and-buckets.md).

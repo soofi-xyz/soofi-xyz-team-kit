@@ -23,7 +23,7 @@
     },
     {
       "name": "configure-deploy-product",
-      "version": "1.0.0-sha256-bc96327ab015fdaa"
+      "version": "1.0.0-sha256-f97ec0bb77e15187"
     },
     {
       "name": "configure-inference-product",
@@ -31,11 +31,11 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-b1b030f54377d2dd"
+      "version": "1.0.0-sha256-a7de65b791003a22"
     },
     {
       "name": "operate-marketplace",
-      "version": "1.0.0-sha256-15bf4f21ef17429a"
+      "version": "1.0.0-sha256-98524cc69c8e9381"
     }
   ],
   "limits": {
@@ -52,5 +52,5 @@
       "pull_requests": "write"
     }
   },
-  "version": "1.245.2"
+  "version": "1.246.0"
 }

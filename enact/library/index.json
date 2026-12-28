@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.245.2",
+  "kit_version": "0.246.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -658,12 +658,12 @@
       "version": "1.0.0-sha256-9b9cbef0e4132451"
     },
     "configure-deploy-product": {
-      "bytes": 8757,
-      "digest": "sha256:09b505df763ac5483d2d45285eecae177f683e2b80e46120097445260cdf2dbe",
-      "encoded_bytes": 9358,
+      "bytes": 9044,
+      "digest": "sha256:cbc330f5bc775760d7ac9cffc6ebb69f21c56cc144379b1cf97b87ec15d6ceec",
+      "encoded_bytes": 9653,
       "files": 1,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 9204,
+      "stored_bytes": 9495,
       "used_by": [
         "aegislash",
         "arceus",
@@ -707,7 +707,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-bc96327ab015fdaa"
+      "version": "1.0.0-sha256-f97ec0bb77e15187"
     },
     "configure-documentation-product": {
       "bytes": 5811,
@@ -817,17 +817,17 @@
       "version": "1.0.0-sha256-4e773b4f8f030535"
     },
     "configure-system-product": {
-      "bytes": 60816,
-      "digest": "sha256:6fb4b3e3ae814fbab81d899c48d2dd9618e54b14bdd37d2a51aaf41d22d8d7c9",
-      "encoded_bytes": 65082,
+      "bytes": 66562,
+      "digest": "sha256:3acbf24bd0a1d7f66984e4882bd87bfa84b42ffc9002384e40d2bc8f66a25a78",
+      "encoded_bytes": 71266,
       "files": 12,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 63070,
+      "stored_bytes": 68997,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-20e876af3c2e51a8"
+      "version": "1.0.0-sha256-6403c00d98e29cd8"
     },
     "figma-to-code": {
       "bytes": 5675,
@@ -872,12 +872,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 301301,
-      "digest": "sha256:cd16735e63a15f32fa4862f2acb60b4a55ec6a5d36a56c074b3b47d61c95fda7",
-      "encoded_bytes": 317268,
+      "bytes": 301859,
+      "digest": "sha256:5084cbc2f68f2cf7cd4045d2f528f5d99147c27e1864edfc999f06c9c3dccae3",
+      "encoded_bytes": 317842,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 308495,
+      "stored_bytes": 309061,
       "used_by": [
         "aegislash",
         "arceus",
@@ -921,7 +921,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-b1b030f54377d2dd"
+      "version": "1.0.0-sha256-a7de65b791003a22"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
@@ -1011,12 +1011,12 @@
       "version": "1.0.0-sha256-0e3ed76e094443dc"
     },
     "operate-marketplace": {
-      "bytes": 43669,
-      "digest": "sha256:df57ccf9cb5bfda82a11b45c014070b66da4b8a015ad6bf51356a4d77fb5d083",
-      "encoded_bytes": 46571,
+      "bytes": 43766,
+      "digest": "sha256:d3910be8877c4052cb216ad6c5b8ada074aac1f015204da072cd0c04cc30625d",
+      "encoded_bytes": 46670,
       "files": 5,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 45402,
+      "stored_bytes": 45500,
       "used_by": [
         "aegislash",
         "arceus",
@@ -1060,7 +1060,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-15bf4f21ef17429a"
+      "version": "1.0.0-sha256-98524cc69c8e9381"
     },
     "responsive-design-tests": {
       "bytes": 86264,

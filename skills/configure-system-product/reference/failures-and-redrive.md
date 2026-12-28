@@ -68,6 +68,38 @@ runs that step again. `FailWhen` applies to `api` steps (not `ConnectJob`) and
   own result decided. A `Catch` that recovers still catches it.
 - A failed run reports the rule's `Error` and `Cause`, with
   `executionError: "States.QueryEvaluationError"`, and `failedStep`.
+- A batch item that a `FailWhen` failed shows only
+  `States.QueryEvaluationError` as its `Error`, in the batch's failed results
+  and in the item's execution. The rule's code is in `Cause` after the last
+  `[System.Fail ` marker (`... [System.Fail NO_PHONE] <cause>`). Read the last
+  one, as System does for a run: the `Cause` also quotes the whole expression,
+  which names every rule's code.
+
+### Values FailWhen cannot compare
+
+`FailWhen` and `Choice` have no null test, and compare a string only with a
+literal. Work around both in a `Set` before the `FailWhen`:
+
+- **null**: `null` is present and is not a string, so `IsPresent: false` and
+  `StringEquals: ""` both miss it. Rule out a missing value first, then format
+  the value in a `Set` and compare the text: `States.Format('{}', <path>)`
+  gives `"null"` for null, which `StringEquals: "null"` catches.
+- **Two strings**: make them the keys of one JSON object; equal values collapse
+  into one key, so the key count is 1 when they match. Fail on
+  `NumericGreaterThan: 1`. Use it only for identifiers without `"`, `,` or `\`:
+
+```json
+"SameTemplate": {
+  "Type": "Set",
+  "Values": {
+    "keys.$": "States.ArrayLength(States.StringSplit(States.JsonToString(States.StringToJson(States.Format('\\{\"{}\":1,\"{}\":1\\}', $.item.template_identifier, $.context.templateIdentifier))), ','))",
+    "phone.$": "States.Format('{}', $.item.phone_number_id)"
+  },
+  "Next": "TemplateMatches"
+}
+```
+
+Test every refusal rule with the value missing, empty and null.
 
 ## Retry timing for partner calls
 
