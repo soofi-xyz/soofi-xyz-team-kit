@@ -630,7 +630,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1257106,
+      "library_pinned_bytes": 1261727,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -3756,7 +3756,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 695705,
+      "library_pinned_bytes": 700326,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -4501,8 +4501,8 @@
       ]
     },
     "configure-system-product": {
-      "bytes": 66562,
-      "files": 12,
+      "bytes": 70996,
+      "files": 13,
       "flags": {
         "aws-profile": [
           "skills/configure-system-product/reference/batch-fix-with-agent.md:33"

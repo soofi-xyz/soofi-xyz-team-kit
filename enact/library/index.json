@@ -817,17 +817,17 @@
       "version": "1.0.0-sha256-4e773b4f8f030535"
     },
     "configure-system-product": {
-      "bytes": 66562,
-      "digest": "sha256:3acbf24bd0a1d7f66984e4882bd87bfa84b42ffc9002384e40d2bc8f66a25a78",
-      "encoded_bytes": 71266,
-      "files": 12,
+      "bytes": 70996,
+      "digest": "sha256:96e82d2b4fe526414caa5995ed55393f5d9fb1dc768632fdfb5d02f3b442f5d1",
+      "encoded_bytes": 76103,
+      "files": 13,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 68997,
+      "stored_bytes": 73618,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-6403c00d98e29cd8"
+      "version": "1.0.0-sha256-e6c28b0516a0df10"
     },
     "figma-to-code": {
       "bytes": 5675,
