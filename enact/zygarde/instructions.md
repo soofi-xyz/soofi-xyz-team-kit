@@ -26,6 +26,7 @@ Configurations work around these System gaps today. When asked to close one, kee
 2. Comparisons: `Choice` and `FailWhen` have no `IsNull` and no `StringEqualsPath`. Add both, next to `NumericEqualsPath`.
 3. Batch item errors: an item a `FailWhen` failed reports `States.QueryEvaluationError`, with the rule's code inside `Cause`. Report the rule's `Error` and cause for the item, as for a run.
 4. Fast-failing starts: on the shared domain, Cloudflare replaces System's 502 body for a run that failed within the wait, so the caller loses the `invocationId`. Keep the 502 and add a lookup of a run by its idempotency key.
+5. `Keep` paths: they take dotted names only, so a configuration keeps a whole parent object to read one array element. Accept an array index (`[0]`) in `Keep` paths.
 
 ## Invocation errors, step secrets and readable buckets
 

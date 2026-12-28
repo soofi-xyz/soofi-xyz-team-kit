@@ -31,11 +31,21 @@ To keep incomplete or unusable source records out of a mapping's output while wr
 ### Transactional JavaScript mappings
 
 1. Choose `javascript` only for per-transaction output; keep batch conversions on `spark-sql`. A pair may have one enabled mapping of each engine. Declare `graph` output for Persist, or `{ shape: "json", format: "json" }` when the result goes to another system through its caller (a System flow and Connect), and return a flat JSON array or object the caller's JSONPath can read.
-2. Author `src/mapping.ts` as a pure synchronous `transform(inputs)` returning `{vertices, edges}`. Produce stable, deterministic ids from source identities and make every edge endpoint exactly equal its vertex id; Transform wraps them as GraphSON `g:UUID` and Persist assigns the hashed ids. Use Lexicon labels and property names, plain JSON values and omitted (not `null`) absent properties. When another mapping writes the same vertex label for the same thing (a render and a provider-answer mapping both writing `text_message`), derive the id from the same business key so both write one vertex, check it with a Gremlin count per key, and raise a Lexicon identity that prevents it with `unown`. Do not import packages, read files, call the network, use clocks or randomness for values, apply Neptune CSV escaping or write server-managed properties.
+2. Author `src/mapping.ts` as a pure synchronous `transform(inputs)` returning `{vertices, edges}`. Produce stable, deterministic ids from source identities and make every edge endpoint exactly equal its vertex id; Transform wraps them as GraphSON `g:UUID` and Persist assigns the hashed ids. Use Lexicon labels and property names, plain JSON values and omitted (not `null`) absent properties. When another writer already writes the vertex (a render and a provider-answer mapping both writing one `text_message`), follow **Writing a vertex another writer owns** below. Do not import packages, read files, call the network, use clocks or randomness for values, apply Neptune CSV escaping or write server-managed properties.
 3. Build one `mapping.js` with esbuild (`--bundle --format=iife --global-name=mapping`), set `module.sha256` and commit source and script.
 4. Test the built script against independent expectations and failure cases. When the pair has a `spark-sql` mapping, port its fixtures and require identical ids, labels, endpoints and values except Neptune CSV escaping; report other differences to the owner instead of copying either side.
 5. Validate, register and read back the version with its `mapping.js` digest, run one DEV transaction through the transaction route and check the returned GraphSON with `POST /persist/validate`. Each DEV write keeps its approval card.
 6. For test-only validation, keep the readiness gates below; execute DEV canary and full-window cases as transactions on real PROD-derived inputs. Where the validation tooling cannot submit transactions yet, report `BLOCKED` with a Kecleon handoff; do not run mappings locally instead.
+
+### Writing a vertex another writer owns
+
+Persist ingest ignores the ids a caller sends and names each vertex `sha256(stableStringify({label, properties}))`, with keys sorted and each property's values in a sorted array ([`hashVertexId`](https://github.com/prismteam-ai/persist/blob/main/lambda/services/GraphSONHash.ts)). A mapping that writes a vertex someone else already wrote, above all through a Neptune CSV, must compute exactly that id from the same label and properties, or it creates a duplicate. Persist's CSV load in mode `NEW` then skips the existing vertex row and adds only the mapping's edges to it.
+
+1. Write exactly the properties the first writer wrote; an extra or missing property changes the id.
+2. Test the computed id against a vertex the first writer loaded in DEV, and count vertices per business key after a run.
+3. Raise an identity the Lexicon cannot express with `unown`.
+
+Example: [quiq-sms-to-lexicon 1.1.0](https://github.com/Spring-Oaks-Capital-LLC/sms-transform-quiq-to-lexicon-configuration/pull/5) computes the rendered `text_message` id, so Quiq answers land on it.
 
 ### Transactional Elephant mappings
 
@@ -73,7 +83,7 @@ Maintain existing `nunjucks` mappings only; new work uses template transactions 
 Use `skills/configure-transform-product/scripts/transform_api.py` with `TRANSFORM_API_URL=https://<shared domain>` and the shared key the person exports as `PRISM_API_KEY`; it calls `/transform/...` with `x-api-key` only. Never read the URL or key from SSM, stack outputs or Secrets Manager, and never use SigV4. Deliver mappings through the configuration bundle repository; a direct `register` is for testing on your own dev/test stack only ([Configurer delivery](../skills/guide-product-work/SKILL.md#configurer-delivery); see [configuration API](../skills/configure-transform-product/reference/configuration-api.md#configuration-repositories)):
 
 1. `validate` the bundle; it stores nothing.
-2. `register` each new version (pass `--activate` for `javascript`, `elephant` or `nunjucks` transactional versions); a changed version is a new version, never an overwrite.
+2. `register` each new version (pass `--activate` for `javascript`, `elephant` or `nunjucks` transactional versions); a changed version is a new version, never an overwrite: a new version directory with the full query set, then bump the flows' `mappingVersion` pins ([configuration API](../skills/configure-transform-product/reference/configuration-api.md)).
 3. `get` the version with `--root` and confirm every file digest matches the bundle.
 4. `start` batch runs with a `transaction_id`, then poll `status` until finished (`approve` only a run that is `AWAITING_APPROVAL`), or call `transaction` for synchronous `javascript`/`elephant`/`nunjucks` runs.
 

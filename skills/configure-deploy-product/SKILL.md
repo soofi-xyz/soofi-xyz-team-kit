@@ -32,11 +32,14 @@ full Deploy walkthrough; scope run-only or polling-only tasks to their features.
    existing API. Compare AUTO and PAUSED behavior, manual and scheduled reconcile,
    installed versus desired versions, and recovery from a missed update. Use
    discovered pause/resume/retry and subscription-retirement operations; verify
-   installed state changes only after terminal run success. After a manual
-   reconcile starts an install, the subscription may record the new installed
-   version only at the next reconcile, minutes after the Deploy run ended:
-   confirm the install from the Deploy run's status, then reconcile once more
-   before reading the subscription back. Do not create a cron
+   installed state changes only after terminal run success. A configuration
+   bundle reaches Marketplace only on a push to `main` (or a manual run of its
+   Publish workflow); a pull request's CI is a dry run
+   ([template workflow](https://github.com/prismteam-ai/configuration-bundle-template/blob/main/.github/workflows/marketplace.yml)).
+   An AUTO subscription (as on DEV) installs the newest VALID bundle at its
+   scheduled reconcile, with no manual reconcile. The subscription's
+   `installed` field lags one reconcile, so confirm an install from the live
+   configuration (for example `GET /system/definitions/{name}`). Do not create a cron
    job, edit DynamoDB or change EventBridge directly to bypass a missing API.
 5. Use the deployment's verified test adapters for external effects. If it lacks
    a safe test mode or required capability, leave that check pending and hand a

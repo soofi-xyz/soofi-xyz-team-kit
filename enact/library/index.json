@@ -658,12 +658,12 @@
       "version": "1.0.0-sha256-9b9cbef0e4132451"
     },
     "configure-deploy-product": {
-      "bytes": 9044,
-      "digest": "sha256:cbc330f5bc775760d7ac9cffc6ebb69f21c56cc144379b1cf97b87ec15d6ceec",
-      "encoded_bytes": 9653,
+      "bytes": 9327,
+      "digest": "sha256:8ebee37ed864835863195ba77a9cc32a490513e03cb6297e1bac010524eb5e4e",
+      "encoded_bytes": 9942,
       "files": 1,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 9495,
+      "stored_bytes": 9781,
       "used_by": [
         "aegislash",
         "arceus",
@@ -707,7 +707,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-f97ec0bb77e15187"
+      "version": "1.0.0-sha256-f52344b3d5db836b"
     },
     "configure-documentation-product": {
       "bytes": 5811,
@@ -817,17 +817,17 @@
       "version": "1.0.0-sha256-4e773b4f8f030535"
     },
     "configure-system-product": {
-      "bytes": 70996,
-      "digest": "sha256:96e82d2b4fe526414caa5995ed55393f5d9fb1dc768632fdfb5d02f3b442f5d1",
-      "encoded_bytes": 76103,
+      "bytes": 71799,
+      "digest": "sha256:ad5b4f28f5fd4e6a986ffee4db6648d3c900a539d041464db582b62f758e8788",
+      "encoded_bytes": 76922,
       "files": 13,
       "reason": "used by 2 packaged agents",
-      "stored_bytes": 73618,
+      "stored_bytes": 74430,
       "used_by": [
         "celebi",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-e6c28b0516a0df10"
+      "version": "1.0.0-sha256-9d74d07e6f21fe96"
     },
     "figma-to-code": {
       "bytes": 5675,

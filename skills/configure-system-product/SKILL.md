@@ -75,10 +75,19 @@ await in rounds under the 604800 s (7-day) run cap.
 ## Send flows
 
 Read [send flows](reference/send-flows.md) before a flow sends messages to
-people: one template per run with a `mappings` or `bodies` pin, rows refused
-by name, at most one send per message, the render's and the Quiq-to-graph
-mapping's separate `text_message` vertices, MMS assets, dry-run contracts and
-per-run counts.
+people: one template per run with a `bodies` pin, rows refused by name, at
+most one send per message, one `text_message` vertex per message, MMS assets,
+dry-run contracts and per-run counts.
+
+## Keeping part of a step's output
+
+`Keep` paths are dotted field names only (`$.data.result`), with no array
+index: `$.data.result.notifications[0].text` fails template validation, also in
+Marketplace review
+([System's rule](https://github.com/prismteam-ai/system/blob/44b2bfcfd2d2023bece9797492dae620abb6c26d/src/configuration/model.ts#L338)).
+Keep the parent object and index it in a later step's `.$` path, which may use
+an index
+([sms-system-render-configuration#4](https://github.com/Spring-Oaks-Capital-LLC/sms-system-render-configuration/pull/4)).
 
 ## Invocation errors
 

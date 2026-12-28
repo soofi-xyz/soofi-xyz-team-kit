@@ -24,20 +24,18 @@ whose `FailWhen` holds on `active`:
 
 ## The template pin
 
-Pin the template's metadata at one commit (identifier, path, commit, `active`,
-query) and how to render it, as exactly one of:
-
-- `mappings`: the registered Transform mapping per language, for a render that
-  runs a registered mapping;
-- `bodies`: the template text per language, byte for byte, for a render that
-  passes the template in the request (Transform `contractVersion: 4`).
-
-Enforce "exactly one" in the definition's schema and pass the pin to the render
-unchanged; never translate one form into the other in the template:
+Pin the template from its templates inventory at one commit: its metadata
+(identifier, path, commit, `active`), its query document and `bodies`, the
+template text per language byte for byte:
 
 ```json
-"oneOf": [{ "required": ["mappings"] }, { "required": ["bodies"] }]
+"bodies": { "english": "<template text>", "spanish": "<template text>" }
 ```
+
+The render sends that text in each Transform request (`contractVersion: 4`), so
+no Transform mapping is registered per template. Pass the pin to the render
+unchanged. Example:
+[sms-send-flow `sms-hourly-send` definition](https://github.com/prismteam-ai/sms-send-flow/blob/main/system/sms-hourly-send/definition.json).
 
 ## Refuse rows by name
 
@@ -59,14 +57,16 @@ and read each code from the batch's failed results
 - Never resend after a timeout or 5xx: the partner may already have the
   message.
 
-## One message, two vertices
+## One message, one vertex
 
-Today the SMS render writes one `text_message` vertex (PENDING, with template,
-campaign and short-URL edges) and the Quiq-to-graph mapping writes another
-(the Quiq status and message id, no template edge), both with the same
-`interaction_identifier`. A lookup that needs both, such as "this debt already
-got this template", groups the debt's messages by `interaction_identifier`
-instead of expecting both edges on one vertex:
+The render writes the `text_message` vertex (PENDING, with template, campaign
+and short-URL edges); the Quiq-to-graph mapping adds the Quiq status edges to
+it, because it computes the same Persist vertex id
+([quiq-sms-to-lexicon 1.1.0](https://github.com/Spring-Oaks-Capital-LLC/sms-transform-quiq-to-lexicon-configuration/pull/5)).
+Messages answered by earlier versions have a second vertex with the same
+`interaction_identifier`, so a lookup that needs both, such as "this debt
+already got this template", groups the debt's messages by
+`interaction_identifier` instead of expecting both edges on one vertex:
 
 ```groovy
 g.V().has('debt', 'debt_identifier', '<debt>').out('debt_has_text_message')
@@ -78,15 +78,17 @@ g.V().has('debt', 'debt_identifier', '<debt>').out('debt_has_text_message')
 
 Whenever a flow chains two leaves that write the same vertex label, count the
 vertices per business key in the mock proof, and test lookups that span both
-with ids from a rerun. Route the identity mismatch to `silvally` (the mappings)
-and `unown` (the Lexicon).
+with ids from a rerun. Route a duplicate to `silvally`: the second writer must
+compute Persist's vertex id.
 
 ## MMS
 
-An MMS template has an asset id per language, and the render's send list
-carries each line's `asset_id`. Send it as Quiq's one asset,
-`"assets": [{ "assetId": "<asset_id>" }]`; `"assets": []` sends the message as
-an SMS without the picture. Test one SMS and one MMS template.
+For an MMS template, the render's (Content's) batch result carries `asset_id`,
+the template's asset for the language it rendered; for an SMS it is absent.
+Send `"assets": [{ "assetId": "<asset_id>" }]` for an MMS and `"assets": []`
+for an SMS; `[]` sends an MMS template as text without its picture. Test one
+SMS and one MMS template
+([sms-send-flow#19](https://github.com/prismteam-ai/sms-send-flow/pull/19)).
 
 ## Dry runs
 

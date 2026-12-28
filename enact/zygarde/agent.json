@@ -27,11 +27,11 @@
     },
     {
       "name": "configure-deploy-product",
-      "version": "1.0.0-sha256-f97ec0bb77e15187"
+      "version": "1.0.0-sha256-f52344b3d5db836b"
     },
     {
       "name": "configure-system-product",
-      "version": "1.0.0-sha256-e6c28b0516a0df10"
+      "version": "1.0.0-sha256-9d74d07e6f21fe96"
     },
     {
       "name": "guide-product-work",

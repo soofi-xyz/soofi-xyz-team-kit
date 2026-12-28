@@ -44,8 +44,8 @@ instead of SQL. Read
 [engine contract](../build-transform-product/reference/transactional-javascript.md).
 Verify the deployment accepts `engine: "javascript"` and serves the transaction
 route first. Write a pure `transform(inputs)` that returns `{vertices, edges}`
-with stable mapping-produced ids (the same id as any other mapping that writes
-the same vertex), build it to one `mapping.js`, pin its sha256,
+with stable mapping-produced ids (for a vertex another writer owns, Persist's
+ingest id: see `silvally`), build it to one `mapping.js`, pin its sha256,
 test the built script against independent expectations (and against the pair's
 `spark-sql` fixtures when one exists), then validate, register, read back and run
 one transaction. Do not translate SQL, re-implement Lexicon validation or apply
