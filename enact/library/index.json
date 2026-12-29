@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.247.0",
+  "kit_version": "0.248.0",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -872,12 +872,12 @@
       "version": "1.0.0-sha256-2bf41e6b17c43a95"
     },
     "guide-product-work": {
-      "bytes": 301859,
-      "digest": "sha256:5084cbc2f68f2cf7cd4045d2f528f5d99147c27e1864edfc999f06c9c3dccae3",
-      "encoded_bytes": 317842,
+      "bytes": 301874,
+      "digest": "sha256:1db2be54d76d0d6e828e3dc9ed6b8c85dbc0879640bbfc65a80d17def8aa32bc",
+      "encoded_bytes": 317865,
       "files": 25,
       "reason": "used by 41 packaged agents",
-      "stored_bytes": 309061,
+      "stored_bytes": 309079,
       "used_by": [
         "aegislash",
         "arceus",
@@ -921,7 +921,7 @@
         "zorua",
         "zygarde"
       ],
-      "version": "1.0.0-sha256-a7de65b791003a22"
+      "version": "1.0.0-sha256-0eb12448716364e2"
     },
     "integrate-ci-cd": {
       "bytes": 6805,
@@ -1131,7 +1131,7 @@
     },
     "use-oracle": {
       "bytes": 436917,
-      "digest": "sha256:0a6212f4b6563d211a7392dac1927768e724d2a2e43f46984ec6b74c613b086f",
+      "digest": "sha256:bdd2eca4a15173ac51f052b70a5e3bce7691d82c1ca5ec9f42c6112b3550c29d",
       "encoded_bytes": 468790,
       "files": 46,
       "reason": "used by 3 packaged agents",
@@ -1141,7 +1141,7 @@
         "kecleon",
         "oracle"
       ],
-      "version": "1.0.0-sha256-b44f8b0a30d4fc72"
+      "version": "1.0.0-sha256-707b164c1d78df8b"
     },
     "validate-transform-configuration": {
       "bytes": 977456,
