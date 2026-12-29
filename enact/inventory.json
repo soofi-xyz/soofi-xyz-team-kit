@@ -235,8 +235,37 @@
       "wave_reason": "enact/config.json waves"
     },
     "ariados": {
-      "wave": "stays-local",
-      "wave_reason": "enact/config.json stays_local"
+      "assumptions": [
+        "python3"
+      ],
+      "blocked_by": [],
+      "bytes": 7436,
+      "files": 1,
+      "flag_counts": {
+        "python3": 1
+      },
+      "instruction_flags": {
+        "python3": [
+          "instructions.md:8"
+        ]
+      },
+      "invalid_paths": [],
+      "kit_model": null,
+      "library_pinned_bytes": 0,
+      "library_skills": [],
+      "mcp_servers": [],
+      "model": "haiku",
+      "needs_secrets": [],
+      "needs_secrets_source": "none declared",
+      "omitted_files": [],
+      "own_skills": [],
+      "readonly": true,
+      "requires_mcp": [],
+      "requires_mcp_reason": "Ariados reads the email graph through the read-only S3 profile email-graph with a script from its one repository; no remote MCP server is required.",
+      "secret_env_mentions": [],
+      "skills": [],
+      "wave": "3",
+      "wave_reason": "retained specialist (default)"
     },
     "ash": {
       "assumptions": [

@@ -1,9 +1,6 @@
 {
   "$comment": "Inputs to scripts/sync-enact-agents.mjs. Everything under enact/ except config.json, overrides/ and schema/ is generated; do not edit it by hand.",
-  "$stays_local": "ariados is only the editor's way to ask the email-graph agent already on Enact. Packaging it would add a second agent in front of that one.",
-  "stays_local": [
-    "ariados"
-  ],
+  "stays_local": [],
   "$skill_excludes": "Skill-relative path prefixes omitted when packaging for Enact (for example a heavy local application runtime that lives in its own repository rather than inline agent files).",
   "skill_excludes": {
     "use-oracle": [
