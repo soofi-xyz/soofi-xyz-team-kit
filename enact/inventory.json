@@ -239,7 +239,7 @@
         "python3"
       ],
       "blocked_by": [],
-      "bytes": 8853,
+      "bytes": 9083,
       "files": 1,
       "flag_counts": {
         "python3": 1
@@ -3828,8 +3828,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.247.1",
-  "kit_version": "0.247.1",
+  "enact_version": "1.247.2",
+  "kit_version": "0.247.2",
   "mcp_allow_list": [
     "enact",
     "browser",
