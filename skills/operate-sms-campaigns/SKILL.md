@@ -407,6 +407,8 @@ When the workflow prepares Campaign Assignment, validate the `campaign` object
 and pass it unchanged. Required parameter keys come from the selected
 template's `has('parameter_key', ...)` query plus its variables listing.
 
+Run the [template gate](reference/send-verification.md#template-gate): required variables such as `short_url`.
+
 When the selected template declares `last_day_to_prevent_placement`:
 
 - place the optional field inside `campaign.parameters` as
@@ -428,7 +430,7 @@ If the template does not declare the variable, omit the key from
 
 Publish:
 
-- final nonempty `parts/results/`;
+- final nonempty `parts/results/`, in part files for a large audience (see send-verification.md);
 - account/phone/ZIP/provider audits;
 - debt-phone reservation;
 - SHA256 manifest and AES256 proof;
@@ -478,6 +480,8 @@ Preparing or returning a payload does not authorize starting SMS. Start
 start/send. Verify `RUNNING` and return the execution link. Do not separately
 start assignment, rendering, dispatch, or provider sending.
 
+`SUCCEEDED` does not mean texts were sent: [check render counts](reference/send-verification.md#after-start).
+
 When the operator requires the SMS Do-Not-Text compliance page, submit the
 send record as the last scrub step, following hoothoot-agent
 `docs/sms-dnt-compliance-source-contract.md`, and wait for the send to show
@@ -492,4 +496,4 @@ hash), SLDBCK and worklist 1151 counts, safe phones, ZIP
 exclusions, suppression-list and Quiq removals, operator removals, daily-cap
 drops by set and any re-cut lower-ranked sets, account DNT recount, final debt/phone counts, rule
 contract name/count, execution links, final/audit/reservation URIs, payload,
-and whether SMS was started.
+whether SMS was started, and its assigned/generated/failed render counts.
