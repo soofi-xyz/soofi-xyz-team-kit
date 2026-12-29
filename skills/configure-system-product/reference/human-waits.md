@@ -22,16 +22,32 @@ attaches a new `callback.task_token` nor resends the reply. So:
 
 - A `WaitForCallback` Connect step never retries `States.Timeout` or 5xx; retry
   only `ApiGateway.429`, which happens before a job exists.
-- A step a redrive may rerun sends a transaction id that changes on redrive:
-  `States.Format('{}-{}', <base>, $$.Execution.RedriveCount)`. That needs
-  JSONPath, so the step cannot carry `FailWhen`. Check its status in a
+Choose each step's transaction id by what its side effect allows, and state
+that choice for every `WaitForCallback` Connect step in the flow's README:
+
+- **Must happen at most once** (sending a message, opening a ticket): keep a
+  stable id from the business key, such as the message's interaction id. A
+  rerun or redrive then gets the stored job and never repeats the side effect,
+  even after a timeout or 5xx that may already have reached the partner. Connect
+  does not call back again for a stored job, so check before the step whether
+  it already happened (for a send, the message's status in the graph) and skip
+  it by name. If such a step must be retried, that needs a Connect change; hand
+  it to `zygarde` and `lapras`.
+- **Dry run of such a step**: give it its own id per run, chosen in a `Choice`
+  on the dry-run flag, for example `States.Format('{}-dry-{}', <business key>, $.input.runId)`.
+  A repeated dry run then gets a new job and a callback instead of waiting
+  until its timeout on a stored one, and never takes the real send's id.
+- **Safe to repeat** (a poll, a round of a human wait): change the id on
+  redrive: `States.Format('{}-{}', <base>, $$.Execution.RedriveCount)`. That
+  needs JSONPath, so the step cannot carry `FailWhen`. Check its status in a
   following `Set` whose `FailWhen` adds
   `{ "Variable": "$$.Execution.RedriveCount", "NumericEqualsPath": "$.steps.<RoundSet>.output.redrive" }`:
   it fails the first time, and after a redrive it lets a `Choice` route back to
   the Connect step with a fresh id.
-- Never use a fresh id for a step whose side effect must happen once (opening a
-  ticket). For it, a redrive cannot recover without a Connect change; hand that
-  to `zygarde` and `lapras`.
+
+In the mock proof, run each such step twice as a dry run and twice as a real
+send with the same business key: the second dry run finishes, and the second
+real send sends nothing.
 
 ## Wait in rounds
 

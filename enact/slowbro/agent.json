@@ -31,7 +31,7 @@
     },
     {
       "name": "configure-deploy-product",
-      "version": "1.0.0-sha256-bc96327ab015fdaa"
+      "version": "1.0.0-sha256-f52344b3d5db836b"
     },
     {
       "name": "figma-to-email-template",
@@ -39,7 +39,7 @@
     },
     {
       "name": "guide-product-work",
-      "version": "1.0.0-sha256-c184a54bde6d699d"
+      "version": "1.0.0-sha256-0eb12448716364e2"
     },
     {
       "name": "manage-channel-templates",
@@ -51,7 +51,7 @@
     },
     {
       "name": "operate-marketplace",
-      "version": "1.0.0-sha256-15bf4f21ef17429a"
+      "version": "1.0.0-sha256-98524cc69c8e9381"
     },
     {
       "name": "select-communication-audience",
