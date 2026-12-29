@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "model": "haiku",
+    "model": "sonnet",
     "limits": {
       "max_cost_usd": 3,
       "max_turns": 40

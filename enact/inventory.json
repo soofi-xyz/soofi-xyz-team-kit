@@ -254,7 +254,7 @@
       "library_pinned_bytes": 0,
       "library_skills": [],
       "mcp_servers": [],
-      "model": "haiku",
+      "model": "sonnet",
       "needs_secrets": [],
       "needs_secrets_source": "none declared",
       "omitted_files": [],
@@ -3828,8 +3828,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.247.2",
-  "kit_version": "0.247.2",
+  "enact_version": "1.247.3",
+  "kit_version": "0.247.3",
   "mcp_allow_list": [
     "enact",
     "browser",
