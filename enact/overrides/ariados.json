@@ -1,0 +1,23 @@
+{
+  "manifest": {
+    "model": "haiku",
+    "limits": {
+      "max_cost_usd": 3,
+      "max_turns": 40
+    },
+    "repositories": [
+      {
+        "name": "prismteam-ai/gmail-mailbox-pipeline",
+        "permissions": {
+          "contents": "read",
+          "pull_requests": "read"
+        }
+      }
+    ],
+    "s3_buckets": [
+      "email-graph"
+    ]
+  },
+  "requires_mcp": [],
+  "requires_mcp_reason": "Ariados reads the email graph through the read-only S3 profile email-graph with a script from its one repository; no remote MCP server is required."
+}
