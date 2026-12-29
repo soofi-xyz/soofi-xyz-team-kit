@@ -322,7 +322,8 @@ checkout.
    Code: zips the commit and scans it. Build: checks `GET /settings/status`,
    resolves `product_id` (`MARKETPLACE_PRODUCT_ID` or
    `GET /ontology/products/by-name` with `MARKETPLACE_PRODUCT_NAME`, default
-   the manifest's `component_name`), requires the component to be registered
+   the manifest's `component_name`; set `MARKETPLACE_PRODUCT_ID` when the
+   product's name differs, or the lookup finds no product), requires the component to be registered
    (§2 step 6) with the manifest's `bundle_type`, checks Build accepts the key
    and builds through Build. Publish: uploads through
    `POST .../components/{component_id}/bundle-uploads`, then performs steps

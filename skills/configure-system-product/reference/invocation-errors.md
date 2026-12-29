@@ -15,6 +15,7 @@ have not read.
 | `503 INPUT_NORMALIZER_UNAVAILABLE` | The definition's input normalizer did not answer. | Check the normalizer product. |
 | `504` | The API Lambda did not answer within API Gateway's 29 s, for example because of a slow input normalizer. | Read the ApiFn log for the request. |
 | `202` with `status: RUNNING` | Not an error: the run outlasted the 20 s wait. | Poll `GET /invocations/{id}`. |
+| `502` with an HTML or Cloudflare body (`origin_bad_gateway`) on the shared domain | Cloudflare replaced the origin's 502 body with its own page. Either the API Lambda threw or a run started and failed within the wait; the `invocationId` is lost. | Assume a run may exist and do not start it again under a new idempotency key. Have an operator with System access find the flow's execution started at that time, then diagnose it as above. Route the missing lookup by idempotency key to Zygarde. |
 
 ## 2. Join the access log to the API Lambda log
 

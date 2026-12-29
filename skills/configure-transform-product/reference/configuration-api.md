@@ -34,12 +34,22 @@ directly.
 - the rule follows the schema-free mapping rule contract;
 - `rule.id` equals `<from>-to-<to>` and the path `mapping_id`; `rule.version`
   equals the path `version`; `status` is `ENABLED`;
+- each input `table` is lowercase: a letter, then letters, digits, `_` or `-`
+  (`send_list`, not `sendList`); anything else is refused as
+  `rule.inputs.<n>.table: Invalid`, also by Marketplace review;
 - every query path is `queries/*.sql` and is included in the body (no Lexicon
   paths); each declared `sha256` matches its SQL;
 - SQL returns no engine-generated columns;
 - each SQL file is at most 1 MiB and the body at most 5 MB.
 
-Versions are immutable. To change a mapping, register a new version.
+Versions are immutable. To change a mapping, register a new version. In a
+configuration repository, put it in a new version directory with the full
+query set, unchanged queries included: a version holds only the queries in its
+own request, and every query its rule references must be there
+([`mapping-package.ts`](https://github.com/prismteam-ai/transform/blob/fdb0e50f2a31fee0cac7a94efbfca0b2fc29fb0f/src/shared/mapping-package.ts#L116-L128),
+[L249-L258](https://github.com/prismteam-ai/transform/blob/fdb0e50f2a31fee0cac7a94efbfca0b2fc29fb0f/src/shared/mapping-package.ts#L249-L258)).
+Then bump the `mappingVersion` pins of the flows that should use it; a flow
+keeps running the version it pins.
 
 The `mapping.json` digest is the sha256 of the stored compact JSON, so it
 differs from a pretty-printed local file with identical content (SQL digests

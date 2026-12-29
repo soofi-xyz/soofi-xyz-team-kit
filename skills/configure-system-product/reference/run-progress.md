@@ -58,9 +58,46 @@ table over `progress/` with one `line` string column, read the fields with
 - A batch has no estimate until its first item finishes.
 - `progress` can be absent from a status answer (no batch started and no
   history, or the counts were not read within 5 seconds). Never make a template
-  step or a client depend on the field being there.
+  step or a client depend on the field being there, except a step that counts
+  its own run as below, which reads it again and then fails by name.
 - The 2-minute reading takes the 100 newest running runs per template; older
   ones keep the file they have.
+
+## Count a run's own items
+
+A `Batch` step's output names its result files, not its item counts, and flow
+`metrics` are published only for succeeded runs. To put per-run counts in a
+run's output, read the run's own status after its last side effect, while it
+is still `RUNNING`:
+
+1. `GET /system/invocations/{id}/status` with `id` from
+   `$$.Execution.Input.invocationId`.
+2. `progress.batches` lists the run's batches (up to 20) in the order they
+   started. Check that the last batch you count is there (`IsPresent` on
+   `progress.batches[<n>].total`).
+3. If it is missing, `Wait` about 10 seconds and read once more. If it is still
+   missing, fail that read with a `FailWhen` and a named error such as
+   `COUNT_FAILED`. Every side effect has already happened, so a redrive runs
+   only the count again.
+4. Pick each batch in a `Set` and map its counts in the template `Output`:
+
+```json
+"Batches": {
+  "Type": "Set",
+  "As": "Batches",
+  "Values": { "rows.$": "States.ArrayGetItem($.steps.RunStatus.output.progress.batches, 0)" },
+  "Next": "Done"
+},
+"Done": {
+  "Type": "Succeed",
+  "Output": { "received.$": "$.steps.Batches.output.rows.total", "refused.$": "$.steps.Batches.output.rows.failed" }
+}
+```
+
+Never count by reading the batches' result files, which grow by one line per
+item, or by sending them to Transform as an S3 input: Transform refuses inputs
+outside its approved input scope, and widening it breaks the stateless rule
+([Configurer delivery](../../guide-product-work/SKILL.md#configurer-delivery)).
 
 ## Verify
 

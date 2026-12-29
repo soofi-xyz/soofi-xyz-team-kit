@@ -93,6 +93,14 @@ calls and runs of installed configuration are not configuration writes.
   Shaymin, Metang, Registeel, Skarmory) are the delivery path itself; run them
   through their APIs, but install only configuration that was merged and
   published.
+- Keep configurations stateless: a configuration adds no S3 reads or writes of
+  its own and no install-parameter change (such as a new `ReadableBuckets`
+  entry or Transform input scope). Pass inputs and results inline, and use S3
+  only for content over 4 MB. Files the products write and read themselves
+  (System batch items and results, Transform output handed to Persist, Persist
+  loads) don't count. Stored files outlive the run and need their own access,
+  retention and cleanup, so name any exception in the pull request for the
+  user's approval.
 - Call product HTTP APIs only, on `https://<shared domain>/<product>` with the
   environment's shared `x-api-key`. Do not read Secrets Manager, SSM, stack
   outputs, CloudFormation or the AWS console, and do not ask for AWS credentials.

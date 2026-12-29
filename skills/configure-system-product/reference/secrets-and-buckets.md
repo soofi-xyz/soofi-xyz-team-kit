@@ -64,6 +64,11 @@ path:
 
 ## Readable buckets
 
+Configurations are stateless
+([Configurer delivery](../../guide-product-work/SKILL.md#configurer-delivery)):
+a new bucket to read is an install-parameter change and needs the user's
+approval as an exception. Prefer inline input and System's own batch bucket.
+
 A run can read objects (`Batch` `ItemsFile`, `ReadObject`) only in System's
 own batch bucket and the buckets the install lists in `ReadableBuckets`
 (Marketplace install parameter; a live deploy's `readableBuckets` in
