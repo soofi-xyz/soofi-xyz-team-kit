@@ -407,7 +407,7 @@ When the workflow prepares Campaign Assignment, validate the `campaign` object
 and pass it unchanged. Required parameter keys come from the selected
 template's `has('parameter_key', ...)` query plus its variables listing.
 
-Run the [template gate](reference/send-verification.md#template-gate): required variables such as `short_url`.
+Run the [pre-scheduling check](reference/send-verification.md#before-scheduling) (template gate plus audience dry run); stop on any reason it gives.
 
 When the selected template declares `last_day_to_prevent_placement`:
 
@@ -475,12 +475,12 @@ priority input field.
 
 ## Start only with approval
 
-Preparing or returning a payload does not authorize starting SMS. Start
-`SmsOrchestrationWorkflowStateMachine` only after the user explicitly says to
+Preparing or returning a payload does not authorize starting SMS. Ask with the expected texts
+and dry-run result; start `SmsOrchestrationWorkflowStateMachine` only after the user explicitly says to
 start/send. Verify `RUNNING` and return the execution link. Do not separately
 start assignment, rendering, dispatch, or provider sending.
-
-`SUCCEEDED` does not mean texts were sent: [check render counts](reference/send-verification.md#after-start).
+`SUCCEEDED` does not mean texts were sent: [check render counts](reference/send-verification.md#after-start), then
+call a send done only on a `DONE` [verdict](reference/send-verification.md#done-only-when-texts-went-out), with its counts on the send task.
 
 When the operator requires the SMS Do-Not-Text compliance page, submit the
 send record as the last scrub step, following hoothoot-agent
@@ -496,4 +496,4 @@ hash), SLDBCK and worklist 1151 counts, safe phones, ZIP
 exclusions, suppression-list and Quiq removals, operator removals, daily-cap
 drops by set and any re-cut lower-ranked sets, account DNT recount, final debt/phone counts, rule
 contract name/count, execution links, final/audit/reservation URIs, payload,
-whether SMS was started, and its assigned/generated/failed render counts.
+whether SMS was started, assigned/generated/failed renders, and the send verdict with expected/rendered/sent.

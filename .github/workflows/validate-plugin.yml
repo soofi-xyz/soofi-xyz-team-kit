@@ -71,6 +71,9 @@ jobs:
           python3 -m py_compile scripts/test-build-system-product-contract.py
           python3 -m py_compile scripts/test-model-kpi-contract.py
           python3 -m py_compile scripts/test-enact-packaging.py
+          python3 -m py_compile skills/operate-sms-campaigns/reference/scripts/sms_preflight.py
+          python3 -m py_compile skills/operate-sms-campaigns/reference/scripts/sms_send_verdict.py
+          python3 -m py_compile scripts/test-sms-send-checks.py
           node --check scripts/sync-enact-agents.mjs
           node --check skills/configure-console-product/scripts/edit-turn.mjs
           node --check skills/configure-inference-product/scripts/compare-versions.mjs
@@ -95,6 +98,9 @@ jobs:
 
       - name: Test Inference version comparison
         run: node --test scripts/test-inference-compare-versions.mjs
+
+      - name: Test SMS send checks
+        run: python3 scripts/test-sms-send-checks.py
 
       - name: Check Enact test data
         run: node scripts/run-enact-tests.mjs --dry-run
