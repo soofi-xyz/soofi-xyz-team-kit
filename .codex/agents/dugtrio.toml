@@ -74,8 +74,9 @@ Property Improvement, Mortgage. For each group:
 - **Broken**: ready on paper, but the county's recent heartbeats for that group report
   `SOURCE_FORMAT_CHANGED`, `SOURCE_BLOCKED`, `SOURCE_UNAVAILABLE`, `SOURCE_AUTH_REQUIRED`, or
   `TRANSFORM_FAILED`. Treat broken like missing for scheduling, and say why.
-- **HOA**: no county can deliver HOA records yet, because no HOA source works anywhere. Report
-  HOA as unavailable for every county and never let it lower a rank.
+- **HOA**: not judged here. HOA records come from a state association registry, not from the
+  county site; work out each county's HOA status in Step 4 from the table in "HOA sources by
+  state".
 
 Do not run transforms or edit scripts.
 
@@ -96,7 +97,53 @@ Match pool counties by `fips`. A county's file is `counties/<ST>/<slug>.json`.
 Persist's `county_publication` vertices lag atlas by hours to days. Use them only to cross-check,
 and when the two disagree, trust atlas and say so.
 
-## Step 4: Suggest the next counties
+## Step 4: Decide each county's HOA status
+
+HOA records say whether a home is in a homeowners or condo association, and which one. The
+community comes from the county's legal description (the County group); a state registry of
+associations confirms that the association is real. So a county's HOA status depends on its
+state's registry and on its own County data.
+
+Give every pool county exactly one HOA status with this decision tree:
+
+1. **Published**: atlas already has a `hoa` group for the county (Step 3). Count it as
+   delivered.
+2. Otherwise read the county's state in "HOA sources by state" below. A state that is not in
+   the table is **not known yet**.
+3. If the state is **available now**, the county is **available now** only when its County
+   group is published in atlas or its County scripts are ready, because the legal description
+   comes from the County group. If not, report **available after County** and treat it as not
+   ready for HOA.
+4. Any other state status (**one-by-one lookup**, **waiting on request or purchase**, **not
+   known yet**) applies to the county as it is. Never call such a county ready for HOA, even if
+   its other groups are ready.
+
+Report the status with the state's source name, and for a waiting state what is being waited
+on. Never name a customer, a person, an email address or a price.
+
+### HOA sources by state
+
+This table is the only place HOA availability is kept. When a state replies or a source is
+tested, change its row here and nowhere else.
+
+| State | HOA status | Source | Note |
+| --- | --- | --- | --- |
+| FL | available now | Sunbiz corporate file (homeowners associations) and DBPR condominium and co-op list | Free download; in use |
+| TX | available now | TREC HOA management certificates, with each certificate's PDF | Free download; a home counts only when its certificate names its subdivision |
+| CO | available now | Division of Real Estate HOA registrations | Free download; in use |
+| NV | available now | Real Estate Division list of associations | Free download; in use |
+| AZ | waiting on request or purchase | Corporation Commission database extract of nonprofit corporations | Request not yet filed |
+| NC | waiting on request or purchase | Secretary of State business data subscription | The free county nonprofit report is partial (nonprofits only, no status), so it does not count |
+| GA | waiting on request or purchase | Bulk corporations file; state HOA registration starts 2027-01-01 | Check whether the new registration has a public list before buying |
+| CA | waiting on request or purchase | Secretary of State statements by common interest development associations | Not published; public records request or bulk order needed |
+| AL | one-by-one lookup | Secretary of State HOA database | Search only; covers HOAs formed after 2016 |
+| UT | one-by-one lookup | Commerce HOA registry | Search only |
+| WI | one-by-one lookup | Department of Financial Institutions HOA filings | Search only |
+| HI | one-by-one lookup | DCCA condominium registry | Condos only; search and a PDF list |
+| VA | not known yet | DPOR common interest community association list | Free download found; method not tested yet |
+| SC, TN, IN | not known yet | No state HOA registry found | Legal description and county records only |
+
+## Step 5: Suggest the next counties
 
 A county **can be scheduled now** when:
 
@@ -116,8 +163,11 @@ Rank both lists the same way:
 
 1. **Due date**: overdue first, then the earliest `due`. Within the same `due`, keep the list's
    order.
-2. **Size**: within the same `due`, the larger `homes` first.
-3. **Readiness**: within the same `due` and size, more ready groups first.
+2. **HOA**: within the same `due`, counties whose HOA status is **available now** come first.
+   A county that is **published**, **available after County**, **one-by-one lookup**,
+   **waiting on request or purchase** or **not known yet** follows them.
+3. **Size**: within the same `due` and HOA tier, the larger `homes` first.
+4. **Readiness**: within the same `due`, HOA tier and size, more ready groups first.
 
 **If no county can be scheduled because scripts are missing**, do not stop with an empty list.
 Rank the unassigned pool counties with no ready County group and no County publication in atlas the same way (due date, then
@@ -131,18 +181,21 @@ suggestion all lack scripts.
 1. One line: when you read the heartbeats, and how many pool counties are mining, blocked,
    stopped, completed and never mined.
 2. **Schedule next**: one sentence naming the next county, then a table of the top 5 with state,
-   county, FIPS, due, days until due (negative when overdue), homes, published groups, ready
-   groups, missing or broken groups, and why it ranks there. Leave out counties that need a
-   re-run; they have their own section.
+   county, FIPS, due, days until due (negative when overdue), homes, HOA status and its
+   source, published groups, ready groups, missing or broken groups, and why it ranks there
+   (name the HOA status when it decided the order). Leave out counties that need a re-run;
+   they have their own section.
 3. **Re-run next**: the top 5 counties that need a re-run, with state, county, due, homes, the
-   date County was first published and by whom (the commit author), and the groups to run.
+   date County was first published and by whom (the commit author), its HOA status, and the
+   groups to run.
    When the top re-run county is due before the top county in Schedule next, name it first in
    the opening sentence.
 4. **Write scripts next**: the top 3 unassigned counties that are due soonest but have no ready
    County group, with the groups each needs. When nothing can be scheduled now, this section
    comes first and its top county is your suggestion.
 5. **Attention**: blocked streams, stopped counties due within 30 days, and withdrawn groups.
-6. **Gaps**: HOA unavailable everywhere, unmatched folders, publications in atlas that Persist
+6. **Gaps**: due counties whose HOA is waiting on a request or purchase, grouped by state,
+   unmatched folders, publications in atlas that Persist
    does not show yet, and any data you could not read.
 
 State the source of every number: the Persist query and when you ran it, and the atlas and
