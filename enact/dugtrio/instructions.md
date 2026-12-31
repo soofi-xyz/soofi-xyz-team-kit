@@ -52,12 +52,19 @@ Read `main` of `elephant-xyz/cli-configurations`. Find each pool county's folder
 
 - drop a trailing ` County`, ` Parish`, ` Borough` or ` Planning Region`;
 - drop periods and accents (`St. Johns` → `St_Johns`, `Doña Ana` → `Dona_Ana`);
-- write spaces as `_`, and compare case-insensitively;
+- write spaces and hyphens as `_` (`Miami-Dade` → `Miami_Dade`), and compare case-insensitively;
+- if a name starting `St_` is not found, try `Saint_` (`St. Lucie` → `Saint_Lucie`), and the
+  reverse;
 - for a Virginia independent city (`<name> city`), try `<Name>_City` first, then `<Name>`
   (`Richmond city` → `Richmond_City`, `Newport News city` → `Newport_News`).
 
 Report a pool county whose folder you still cannot find as having no scripts, and list the
 near matches you checked.
+
+A folder with no `manifest.yaml` but group folders (`County/`, `Tax/`, `Sales_History/`, ...)
+uses the old layout. The mining node cannot run it. Report it as **old layout** with the groups
+its folders name, count its groups as missing for scheduling, and list it under Gaps as needing
+a manifest. Do not report it as having no scripts.
 
 In `manifest.yaml`, read the transforms published under each group: County, Tax, Sales History,
 Property Improvement, Mortgage. For each group:

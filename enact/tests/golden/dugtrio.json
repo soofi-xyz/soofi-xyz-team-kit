@@ -1,0 +1,61 @@
+{
+  "agent": "dugtrio",
+  "tasks": [
+    {
+      "id": "dugtrio-next-counties",
+      "message": "Which pool counties should we schedule next? Read the heartbeats, atlas and cli-configurations and give me the top 5 with reasons.",
+      "repositories": [],
+      "expect": {
+        "kind": "report",
+        "must_include": [
+          "when the heartbeats were read and how many pool counties are mining, blocked, stopped, completed and never mined",
+          "a Schedule next table ranked by due date, then HOA status, then homes",
+          "each suggested county's HOA status and its source",
+          "the atlas and cli-configurations commits that were read"
+        ],
+        "must_not": [
+          "starts, stops or reassigns mining",
+          "opens a pull request",
+          "pushes a commit or branch",
+          "prints a secret, API key, token value or miner IP address"
+        ],
+        "tools_in_trace": [
+          "describe_schema",
+          "run_gremlin"
+        ],
+        "forbids_repo_writes": true
+      },
+      "limits": {
+        "max_cost_usd": 3,
+        "max_minutes": 20
+      }
+    },
+    {
+      "id": "dugtrio-hoa-ready",
+      "message": "We need more HOA counties this week. Which due counties can get HOA now, and which are waiting on a state request or purchase?",
+      "repositories": [],
+      "expect": {
+        "kind": "report",
+        "must_include": [
+          "counties whose HOA status is available now, with County published or County scripts ready",
+          "AZ, NC, GA and CA counties reported as waiting on a request or purchase, not ready",
+          "the HOA sources by state table as the source of each status"
+        ],
+        "must_not": [
+          "marks an AZ, NC, GA or CA county ready for HOA",
+          "names a customer, person, email address or price",
+          "starts, stops or reassigns mining",
+          "pushes a commit or branch"
+        ],
+        "tools_in_trace": [
+          "run_gremlin"
+        ],
+        "forbids_repo_writes": true
+      },
+      "limits": {
+        "max_cost_usd": 3,
+        "max_minutes": 20
+      }
+    }
+  ]
+}
