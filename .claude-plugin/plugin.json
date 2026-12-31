@@ -1,7 +1,7 @@
 {
   "name": "soofi-xyz-team-kit",
   "description": "Product builders and configurers with guided feature increments for Documentation, Account, Access, Console, Environment, Build, Deploy, Model, Marketplace, Transform, Persist, Rule, Connect, System, Report, Schedule, Inference and Enact.",
-  "version": "0.248.0",
+  "version": "0.249.0",
   "author": {
     "name": "Soofi XYZ"
   },
@@ -44,6 +44,7 @@
     "./agents-claude/ditto.md",
     "./agents-claude/donphan.md",
     "./agents-claude/doublade.md",
+    "./agents-claude/dugtrio.md",
     "./agents-claude/eevee.md",
     "./agents-claude/elgyem.md",
     "./agents-claude/espeon.md",
