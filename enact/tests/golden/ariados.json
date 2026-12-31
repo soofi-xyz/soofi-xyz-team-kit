@@ -38,7 +38,7 @@
       "expect": {
         "kind": "report",
         "must_include": [
-          "that the emails do not hold the answer",
+          "that neither the emails nor the meetings hold the answer",
           "several different searches before saying so"
         ],
         "must_not": [
