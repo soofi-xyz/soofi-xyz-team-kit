@@ -1135,7 +1135,7 @@
     "dugtrio": {
       "assumptions": [],
       "blocked_by": [],
-      "bytes": 9948,
+      "bytes": 9938,
       "files": 1,
       "flag_counts": {},
       "instruction_flags": {},
