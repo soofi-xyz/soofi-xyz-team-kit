@@ -1135,7 +1135,7 @@
     "dugtrio": {
       "assumptions": [],
       "blocked_by": [],
-      "bytes": 33784,
+      "bytes": 35978,
       "files": 1,
       "flag_counts": {},
       "instruction_flags": {},
@@ -1155,7 +1155,7 @@
       "requires_mcp": [
         "persist"
       ],
-      "requires_mcp_reason": "agents/dugtrio.md reads mining heartbeats, county profiles and pipeline snapshots through Persist's read-only describe_schema and run_gremlin tools.",
+      "requires_mcp_reason": "agents/dugtrio.md reads mining heartbeats and county publications through Persist's read-only describe_schema and run_gremlin tools.",
       "secret_env_mentions": [],
       "skills": [],
       "wave": "4",

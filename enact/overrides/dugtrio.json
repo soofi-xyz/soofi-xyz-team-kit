@@ -11,13 +11,20 @@
           "contents": "read",
           "pull_requests": "read"
         }
+      },
+      {
+        "name": "elephant-xyz/atlas",
+        "permissions": {
+          "contents": "read",
+          "pull_requests": "read"
+        }
       }
     ]
   },
   "requires_mcp": [
     "persist"
   ],
-  "requires_mcp_reason": "agents/dugtrio.md reads mining heartbeats, county profiles and pipeline snapshots through Persist's read-only describe_schema and run_gremlin tools.",
+  "requires_mcp_reason": "agents/dugtrio.md reads mining heartbeats and county publications through Persist's read-only describe_schema and run_gremlin tools.",
   "appendix": [
     "**Persist on Enact.** Use the `persist` MCP server's `describe_schema` and `run_gremlin` tools. If `run_gremlin` is not listed, say that heartbeats cannot be read here and stop instead of ranking without them."
   ]
