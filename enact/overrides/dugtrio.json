@@ -6,13 +6,6 @@
     },
     "repositories": [
       {
-        "name": "prismteam-ai/meet-backfill-progress-report",
-        "permissions": {
-          "contents": "read",
-          "pull_requests": "read"
-        }
-      },
-      {
         "name": "elephant-xyz/cli-configurations",
         "permissions": {
           "contents": "read",

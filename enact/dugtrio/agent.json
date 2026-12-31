@@ -2,7 +2,7 @@
   "channels": [
     "direct"
   ],
-  "description": "County mining scheduler. Use proactively to see which counties in the pool are being mined now, judging by their mining heartbeats, to check whether each county has working transformation scripts, and to suggest the next counties to schedule, ranked by due date and size. Read-only: it never starts, stops or reassigns mining.",
+  "description": "County mining scheduler. Use proactively to see which counties in the delivery pool are being mined now, judging by their mining heartbeats in Persist, to check in cli-configurations whether each county's transformation scripts are ready, and to suggest the next counties to schedule, ranked by due date and size; when every due county lacks scripts, it names the best county to write scripts for. Read-only: it never starts, stops or reassigns mining.",
   "hosts": [],
   "limits": {
     "max_cost_usd": 5,
@@ -14,13 +14,6 @@
   "model": "opus",
   "name": "dugtrio",
   "repositories": [
-    {
-      "name": "prismteam-ai/meet-backfill-progress-report",
-      "permissions": {
-        "contents": "read",
-        "pull_requests": "read"
-      }
-    },
     {
       "name": "elephant-xyz/cli-configurations",
       "permissions": {
