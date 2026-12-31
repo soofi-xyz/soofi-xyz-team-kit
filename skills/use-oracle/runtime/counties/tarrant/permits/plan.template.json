@@ -1,0 +1,29 @@
+{
+  "countyKey": "tarrant",
+  "countyName": "Tarrant",
+  "parcelIndex": "parcel-index.csv",
+  "linkRules": ["parcel", "address"],
+  "notImprovementTerms": [
+    "garage sale", "rental management", "short term rental", "facility rental", "registration",
+    "license renewal", "quadplex renewal", "vacant building renewal", "special event", "special events",
+    "temporary sign", "sign temporary", "tent", "canopy", "mobile vendor", "mobile food", "food truck",
+    "food vendor", "temporary food", "itinerant food", "food manager", "food handler", "regulated facility",
+    "massage", "alcoholic beverage", "open records", "fireworks", "clean and show", "receipts", "misc insp",
+    "consultation", "tap fees", "apartment inspections", "health"
+  ],
+  "sources": [
+    { "sourceKey": "mansfield-mygov", "sourceSystem": "mygov", "jurisdictionKey": "mansfield", "rows": "rows/mansfield.ndjson" },
+    { "sourceKey": "grand-prairie-energov", "sourceSystem": "tyler-energov-css", "jurisdictionKey": "grand-prairie", "rows": "rows/grand-prairie.ndjson" },
+    { "sourceKey": "hurst-energov", "sourceSystem": "tyler-energov-css", "jurisdictionKey": "hurst", "rows": "rows/hurst.ndjson" },
+    { "sourceKey": "keller-energov", "sourceSystem": "tyler-energov-css", "jurisdictionKey": "keller", "rows": "rows/keller.ndjson" },
+    { "sourceKey": "colleyville-energov", "sourceSystem": "tyler-energov-css", "jurisdictionKey": "colleyville", "rows": "rows/colleyville.ndjson" },
+    { "sourceKey": "trophy-club-energov", "sourceSystem": "tyler-energov-css", "jurisdictionKey": "trophy-club", "rows": "rows/trophy-club.ndjson" },
+    { "sourceKey": "haltom-city-mygov", "sourceSystem": "mygov", "jurisdictionKey": "haltom-city", "rows": "rows/haltom-city.ndjson" },
+    { "sourceKey": "crowley-mygov", "sourceSystem": "mygov", "jurisdictionKey": "crowley", "rows": "rows/crowley.ndjson" },
+    { "sourceKey": "watauga-mygov", "sourceSystem": "mygov", "jurisdictionKey": "watauga", "rows": "rows/watauga.ndjson" },
+    { "sourceKey": "kennedale-mygov", "sourceSystem": "mygov", "jurisdictionKey": "kennedale", "rows": "rows/kennedale.ndjson" },
+    { "sourceKey": "westlake-mygov", "sourceSystem": "mygov", "jurisdictionKey": "westlake", "rows": "rows/westlake.ndjson" },
+    { "sourceKey": "pantego-mygov", "sourceSystem": "mygov", "jurisdictionKey": "pantego", "rows": "rows/pantego.ndjson" },
+    { "sourceKey": "blue-mound-mygov", "sourceSystem": "mygov", "jurisdictionKey": "blue-mound", "rows": "rows/blue-mound.ndjson" }
+  ]
+}

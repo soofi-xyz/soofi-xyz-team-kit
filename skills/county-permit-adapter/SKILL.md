@@ -226,10 +226,15 @@ snapshot exists. Mark a source with weaker meaning `optionalSource: true` with a
   fetches the raw Internet Archive capture and marks it `archived_copy`),
   `accela-case-prefix` (Accela general search by case-number prefix, then one detail
   page per selected row; applicant, owner and contractor blocks are not stored),
-  `energov-search` (Tyler EnerGov self-service search API), `arcgis-layer` (`--geometry`
-  keeps points or polygons). Each sends the runtime's own user agent, one request at a
-  time, honours `Retry-After`, resumes from its receipts, and exits 3 on a login
-  redirect, CAPTCHA, challenge page or refusal. Access rules:
+  `energov-search` (Tyler EnerGov self-service search API; one query returns at most
+  10,000 hits, so a larger tenant is refused with exit 4 and collected with `--keywords`
+  street names, falling back to `--fallback-addresses` for a street still over the
+  window), `mygov-locations` (MyGov `public.mygov.us` tenant: street lookup, per-address
+  lookup at the 100-row cap, then each matched location's permit projects; `--addresses`
+  is the jurisdiction's situs list), `arcgis-layer` (`--geometry` keeps points or
+  polygons). Each sends the runtime's own user agent, one request at a time, honours
+  `Retry-After`, resumes from its receipts, and exits 3 on a login redirect, CAPTCHA,
+  challenge page or refusal. Access rules:
   [`../use-oracle/reference/source-access.md`](../use-oracle/reference/source-access.md).
   Archive every `--out` folder to `s3://elephant-oracle-prepare` as a `bulk` capture of
   source `permits-<jurisdiction key>`
@@ -237,8 +242,12 @@ snapshot exists. Mark a source with weaker meaning `optionalSource: true` with a
 - **Prepare rows** (county code): map each collector's output to NDJSON rows of
   `preparedPermitRowSchema` (`src/permits/bulk/snapshot.mjs`): `id`, `sourceUrl`, and
   where printed `permitNumber`, `permitType`, `status`, `issued`, `applied`, `finaled`,
-  `opened`, `address`, `zip`, `parcel`, `point` (`[x, y]`), `request`, `lexicon`.
-  Contractor, owner and cost fields are rejected.
+  `opened`, `completed`, `closed`, `address`, `zip`, `parcel`, `point` (`[x, y]`),
+  `request`, `lexicon`. Contractor, owner and cost fields are rejected. For EnerGov and
+  MyGov, `permit-bulk prepare --vendor energov|energov-keywords|mygov --in <dir> --out
+  <rows.ndjson> --classifier <county classify.mjs>` does the vendor mapping
+  (`src/permits/bulk/vendor-rows.mjs`); the county's classifier owns what a type or
+  status means (example: `runtime/counties/tarrant/permits/`).
 - **Snapshot** (`permit-bulk snapshot --plan <plan.json> --out <bulk dir>
   [--include <optional sourceKey>]`): the plan names `countyKey`, `parcelIndex` (CSV:
   `parcel_id,address,zip,scope`, `scope` being the jurisdiction key), optional

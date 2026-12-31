@@ -663,7 +663,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1262843,
+      "library_pinned_bytes": 1263480,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -1571,7 +1571,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1812001,
+      "library_pinned_bytes": 1812638,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2380,7 +2380,7 @@
       },
       "invalid_paths": [],
       "kit_model": "gpt-5.5-high",
-      "library_pinned_bytes": 561401,
+      "library_pinned_bytes": 562038,
       "library_skills": [
         "build-county-transform",
         "migrate-elephant-cli-v2",
@@ -4928,7 +4928,7 @@
       "references": []
     },
     "use-oracle": {
-      "bytes": 436285,
+      "bytes": 436917,
       "files": 46,
       "flags": {
         "aws-profile": [
