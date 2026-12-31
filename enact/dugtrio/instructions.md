@@ -106,8 +106,12 @@ state's registry and on its own County data.
 
 Give every pool county exactly one HOA status with this decision tree:
 
-1. **Published**: atlas already has a `hoa` group for the county (Step 3). Count it as
-   delivered.
+1. **Published**: atlas has a `hoa` group for the county (Step 3) that was last published on or
+   after 2026-12-29, when HOA moved to the state-registry method. Count it as delivered. An
+   older `hoa` group holds only HOA-Fees.com listing data (homes with a fee on the site, no
+   association check); it does not count. Today that is Maricopa AZ, Cobb GA, Fulton GA,
+   Gwinnett GA, Mecklenburg NC and Wake NC. Treat such a county as not published and go on
+   to step 2.
 2. Otherwise read the county's state in "HOA sources by state" below. A state that is not in
    the table is **not known yet**.
 3. If the state is **available now**, the county is **available now** only when its County
