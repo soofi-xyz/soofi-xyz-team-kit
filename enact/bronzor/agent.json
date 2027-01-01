@@ -15,7 +15,7 @@
     },
     {
       "name": "build-persist-service",
-      "version": "1.0.0-sha256-58070ecc3e333508"
+      "version": "1.0.0-sha256-b0d2be919c84f518"
     },
     {
       "name": "build-product-deployer",
@@ -67,5 +67,5 @@
   "secrets": [
     "PRISM_API_KEY"
   ],
-  "version": "1.248.0"
+  "version": "1.248.1"
 }

@@ -8,7 +8,7 @@
       "used_by_stays_local": []
     }
   },
-  "kit_version": "0.248.0",
+  "kit_version": "0.248.1",
   "limits": {
     "body_bytes": 4194304,
     "encoded_bytes": 5242880,
@@ -377,12 +377,12 @@
       "version": "1.0.0-sha256-0fb8850b217a9657"
     },
     "build-persist-service": {
-      "bytes": 279286,
-      "digest": "sha256:4ccb9d222f41e4ebefbe85f7dba8ad78e675a40e74d8857dda36453a5bc9be59",
-      "encoded_bytes": 289551,
+      "bytes": 281624,
+      "digest": "sha256:8d27c418bbb33242bb3a7e2be4fb9f3483677824fd893e341a6734dc7ddc3700",
+      "encoded_bytes": 291969,
       "files": 10,
       "reason": "used by 6 packaged agents",
-      "stored_bytes": 284380,
+      "stored_bytes": 286757,
       "used_by": [
         "bronzong",
         "bronzor",
@@ -391,7 +391,7 @@
         "silvally",
         "uxie"
       ],
-      "version": "1.0.0-sha256-58070ecc3e333508"
+      "version": "1.0.0-sha256-b0d2be919c84f518"
     },
     "build-product-deployer": {
       "bytes": 61406,

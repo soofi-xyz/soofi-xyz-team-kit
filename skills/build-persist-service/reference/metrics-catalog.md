@@ -125,6 +125,43 @@ them.
 - `PersistMetricLegacyCleanupWorkflow` remains deployed to drop retired
   `realtime-v1` cells during the `05:00–11:00 UTC` cleanup window.
 
+### Why values per debt were slow, and how to keep them current
+
+**Cause (found 2027-01-01, XS-12).** The retired stack recounted a debt's whole
+history for every change, then added each debt into the company totals through a
+second queue. On busy days work arrived faster than it finished: 2.4 million
+notices waited on 2026-11-19, 15 to 32 hours of work at the measured 75,000 to
+155,000 debts per hour. The Neptune writer was at 4 to 23% CPU, so the way of
+counting was the limit, not the database. Never answer slow per-debt metrics with
+more queue workers or a larger writer, and never bring recounting back.
+
+**How to keep them current.** Add each new fact once, on the additive stream, as
+for GLOBAL totals. Values per debt come from `prismteam-ai/persist#602`; check
+that it is merged and installed before relying on any of this:
+
+- Name the family in `METRIC_SCOPE_ADDITIVE_SCOPES` as `DEBT:<family>`. It is off
+  by default; GLOBAL totals of the family stay.
+- Set this **before** the catalog publishes the family, or live counting of the
+  scope's other families stops too. Backfill after it, never before.
+- An item's event can arrive before its link to the debt (45% of 2,681 sampled
+  emails on DEV). A per-debt value keeps which events it counted, so a late link
+  adds each one once. Do not replace that with a plain counter.
+- A debt without facts has no cell. A reader must treat a missing value as zero
+  **only** while the definition is in `active_definition_ids`; otherwise a metric
+  that is still being filled reads as "nothing happened".
+
+**Backfill.** A per-debt backfill reads every debt and always covers the whole
+history. Measured on DEV with 3.58 million debts and one metric: about 90 minutes
+to read, then an estimated 2.5 hours to save (many debts per transaction; one
+transaction per debt would take about 6 hours). Any catalog release published
+during the run fails it, and it must start again. Where pull requests deploy the
+Lexicon to a shared DEV, agree a window without such deploys first.
+
+**Not proven yet.** Almost every change is its own write per debt, up to four
+cells each: an estimated 3 to 6 million cell writes a day at production volume,
+against at most 387,000 measured for GLOBAL totals. Replay a production day on DEV
+and record the stream lag before switching this on in production.
+
 ### Visibility and activation
 
 Consumers read only the generation named by
