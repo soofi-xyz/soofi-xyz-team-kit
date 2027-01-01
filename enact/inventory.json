@@ -509,7 +509,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 914759,
+      "library_pinned_bytes": 917136,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -572,7 +572,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 914759,
+      "library_pinned_bytes": 917136,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -822,7 +822,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 803626,
+      "library_pinned_bytes": 806003,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -1571,7 +1571,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 1812001,
+      "library_pinned_bytes": 1814378,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-county-transform",
@@ -2773,7 +2773,7 @@
       "instruction_flags": {},
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 2283890,
+      "library_pinned_bytes": 2286267,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-lexicon-product",
@@ -3317,7 +3317,7 @@
       },
       "invalid_paths": [],
       "kit_model": null,
-      "library_pinned_bytes": 888907,
+      "library_pinned_bytes": 891284,
       "library_skills": [
         "apply-engineering-guidelines",
         "build-marketplace-puller",
@@ -3828,8 +3828,8 @@
       "wave_reason": "role: build"
     }
   },
-  "enact_version": "1.248.0",
-  "kit_version": "0.248.0",
+  "enact_version": "1.248.1",
+  "kit_version": "0.248.1",
   "mcp_allow_list": [
     "enact",
     "browser",
@@ -4084,15 +4084,15 @@
       ]
     },
     "build-persist-service": {
-      "bytes": 279286,
+      "bytes": 281624,
       "files": 10,
       "flags": {
         "aws-profile": [
           "skills/build-persist-service/reference/PRD.md:1375"
         ],
         "curl": [
-          "skills/build-persist-service/reference/metrics-catalog.md:559",
-          "skills/build-persist-service/reference/metrics-catalog.md:574"
+          "skills/build-persist-service/reference/metrics-catalog.md:596",
+          "skills/build-persist-service/reference/metrics-catalog.md:611"
         ],
         "python3": [
           "skills/build-persist-service/reference/neptune-csv-bulk-load.md:122"
